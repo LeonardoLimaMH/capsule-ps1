@@ -145,7 +145,59 @@ s32 func_800B2984(u16 arg0, u16 arg1)
   return 1;
 }
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800B1700__800B284C", func_800B2C64);
+static inline s16 B2C64_roll(void) {
+    extern u8 D_8008542E[];
+    extern s32 func_800202A4(s32);
+    s32 n;
+    if (D_8008542E[0] & 0x40) n = 5;
+    else n = 4;
+    n = func_800202A4(n) * 2 + 1;
+    return n;
+}
+
+void func_800B2C64(u16 arg0, u16 arg1) {
+    typedef struct { u16 f0; u8 pad2[0x1A6]; } RecB2C64;
+    typedef struct { s16 f0; s16 f2[3]; s16 f8[3][2]; s16 f14; s16 f16[2]; s16 f1a; s16 f1c; } BufB2C64;
+    typedef struct { u8 pad0[0x348]; s32 f348; u8 pad34c[0x3E8-0x34C]; s32 f3e8[10]; } WorkB2C64;
+    extern RecB2C64 D_80091618[];
+    extern BufB2C64 D_8006AF90[];
+    extern WorkB2C64 D_800EFF58[];
+    extern s32 D_800EEB64[], D_800EEB68[];
+    extern s16 D_8008EE4C[];
+    BufB2C64 *d = D_8006AF90;
+    s32 n;
+    s16 count = D_8006AF90[0].f0;
+    if (count < 3) {
+        n = count;
+        d->f2[n] = 5;
+        d->f2[n] += B2C64_roll();
+        d->f8[n][0] = D_80091618[arg0].f0;
+        d->f8[n][1] = D_80091618[arg1].f0;
+        D_8006AF90[0].f0++;
+        D_800EFF58[0].f348++;
+        {
+            s32 value = d->f2[n];
+            s32 state = D_800EEB64[0];
+            D_800EFF58[0].f3e8[n] = value;
+            if (state == 0) {
+                register s32 total asm("v1") = *(volatile s32 *)&D_800EFF58[0].f348;
+                *(volatile s32 *)D_800EEB64 = 2;
+                D_800EEB68[0] = total;
+            }
+        }
+    } else {
+        n = d->f14;
+        d->f16[n] = 5;
+        d->f16[n] += B2C64_roll();
+        d->f1a = D_80091618[arg0].f0;
+        {
+            u16 value = D_80091618[arg1].f0;
+            d->f14 += 1;
+            D_8008EE4C[0] = 0;
+            d->f1c = value;
+        }
+    }
+}
 
 s32 func_800B2EA4(void) {
     extern u8 D_8008ED68[];
