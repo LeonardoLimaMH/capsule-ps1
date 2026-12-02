@@ -22,7 +22,6 @@ typedef struct {
 } RaiseEntB;
 
 extern u8 D_80092008[];
-extern u8 D_80092008[];
 
 /* Máscara de flags em +0x798 de cada entrada de D_80100F38 */
 typedef struct {
@@ -67,8 +66,6 @@ INCLUDE_ASM("asm/raise/nonmatchings/raise_800DEA54__800DFB80", func_800DFCA0);
 
 INCLUDE_ASM("asm/raise/nonmatchings/raise_800DEA54__800DFB80", func_800E01C8);
 
-#include "common.h"
-
 extern u8 D_80100F38[];
 
 void func_800E06A4(u8 *obj, s32 ctx) {
@@ -78,20 +75,12 @@ void func_800E06A4(u8 *obj, s32 ctx) {
     *(s16 *)(obj + 0x4E) = v;
 }
 
-#include "common.h"
-
-extern u8 D_80100F38[];
-
 void func_800E071C(u8 *obj, s32 ctx) {
     u8 *rec = D_80100F38 + (func_800B1260(ctx) & 0xFFFF) * 0x79C;
     s16 v = func_800E0A90(ctx, rec + 0x1EC, &obj);
 
     *(s16 *)(obj + 0x4E) = v;
 }
-
-#include "common.h"
-
-extern u8 D_80100F38[];
 
 void func_800E0794(u8 *obj, s32 ctx) {
     u8 *rec = D_80100F38 + (func_800B1260(ctx) & 0xFFFF) * 0x79C;
@@ -119,7 +108,30 @@ void func_800E085C(s32 arg0) {
 #define P16(o) (*(u16 *)(p + (o)))
 #define PS16(o) (*(s16 *)(p + (o)))
 extern void func_800D0730(void *, s32, s32, s32);
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800DEA54__800DFB80", func_800E088C);
+void func_800E088C(s32 a0) {
+    extern s32 func_800B1260(s32);
+    u8 *p = PL(a0);
+    register s32 x asm("v0");
+    func_800D0730(p + 0x1F4, (s16)(P16(0x336) - 1), (s16)(P16(0x338) - 1), 0);
+    func_800D0730(p + 0x1EC, (s16)(P16(0x332) - 1), (s16)(P16(0x334) - 1), 0);
+    P16(0x204) = (PS16(0x1F4) - PS16(0x1EC)) / PS16(0x220);
+    P16(0x206) = (PS16(0x1F6) - PS16(0x1EE)) / PS16(0x220);
+    P16(0x208) = (PS16(0x1F8) - PS16(0x1F0)) / PS16(0x220);
+    x = (PS16(0x1F4) + PS16(0x1EC)) / 2;
+    *(volatile s16 *)(p + 0x1FC) = x;
+    x = PS16(0x1F4);
+    x -= PS16(0x1FC);
+    P32(0x210) = x * x;
+    *(volatile s16 *)(p + 0x1FE) = (PS16(0x1F6) + PS16(0x1EE)) / 2;
+    x = PS16(0x1F6);
+    x -= PS16(0x1FE);
+    P32(0x214) = x * x;
+    *(volatile s16 *)(p + 0x200) = (PS16(0x1F8) + PS16(0x1F0)) / 2;
+    x = PS16(0x1F8);
+    x -= PS16(0x200);
+    P32(0x218) = x * x;
+    P32(0x20C) = P32(0x210) + P32(0x214) + P32(0x218);
+}
 
 void func_800E0A50(void) {
     func_800CF1B4();
