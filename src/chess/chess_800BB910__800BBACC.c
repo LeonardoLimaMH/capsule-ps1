@@ -511,4 +511,80 @@ void func_800BF0D0(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess_800BB910__800BBACC", func_800BF39C);
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800BB910__800BBACC", func_800BF6A0);
+void func_800BF6A0(void *arg0) {
+    extern u8 D_8008ED68[];
+    u8 *s0;
+    s32 idx;
+    u8 *a1;
+    s32 sub;
+    s32 flags;
+    u16 temp;
+    u16 v;
+    u8 *p;
+    s32 offset;
+    u8 *base;
+    register u8 *global_base asm("v0");
+    register s32 addr asm("v1");
+
+    s0 = (u8 *)arg0 + 0x5D0;
+    idx = s0[0x5FA];
+    a1 = s0 + idx;
+    sub = a1[0x5FB];
+    base = D_8008ED68;
+    switch (*(u16 *)(base + 0xE8)) {
+    case 0:
+        *(u16 *)((u8 *)arg0 + 0xC) = 0;
+        func_80012628();
+        break;
+    case 1:
+        if (s0[0x61A] != 0) {
+            break;
+        }
+        if (a1[0x10] != 0) {
+            temp = *(u16 *)((u8 *)arg0 + 0xC);
+            if (base[0x103] >= 2) {
+                v = temp + base[0x103];
+            } else {
+                v = temp + 1;
+            }
+            *(u16 *)((u8 *)arg0 + 0xC) = v;
+            if ((u32)(v & 0xFFFF) >= 0x15) {
+                func_800AECC4(s0, idx);
+            }
+        }
+        global_base = D_8008ED68;
+        addr = idx * 16 + (s32)global_base;
+        flags = *(s32 *)(addr + 0x88);
+        if (flags & 0x20) {
+            if (func_800C9254(s0) != 0) {
+                func_80034AB0(0x48);
+                s0[0x619] = 0;
+                func_8001264C(2);
+                break;
+            }
+            func_80034AB0(0x4C);
+            break;
+        }
+        if (flags & 0x40) {
+            func_80034AB0(0x5D);
+            s0[0x619] = 0;
+            func_8001264C(3);
+        }
+        break;
+    case 2:
+        s0[0x7A7] = 1;
+        s0[0x615] = 1;
+        s0[0x614] = 0;
+        func_800125D8();
+        break;
+    case 3:
+        offset = sub * 0x7C;
+        offset += idx * 0x2E8;
+        p = s0 + offset;
+        s0[0x7A7] = 1;
+        s0[0x615] = 1;
+        p[0x2F] = 1;
+        func_800125AC(3);
+        break;
+    }
+}
