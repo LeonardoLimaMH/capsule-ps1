@@ -117,4 +117,45 @@ void func_800C0E1C(s32 a0, s32 a1, s32 a2) {
     }
 }
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800C0898", func_800C0EE8);
+void func_800C0EE8(s32 a0, s16 a1, s16 a2) {
+    extern s32 D_800F0C94[];
+    extern void func_800C17D8(s32);
+    extern void func_800E194C(s32, s32, s16, s16, s32);
+    s32 k = func_800B1260(a0);
+    s32 v;
+    register const s32 *base asm("v1");
+    const s32 *p;
+
+    if ((u16)k == 0xFFFF) {
+        return;
+    }
+
+    switch (a1) {
+    case 0:
+        v = D_800F0C94[0];
+        func_800C17D8(a0);
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        base = D_800F0C94;
+        p = base + a2;
+        v = p[1];
+        break;
+    case 5:
+        base = D_800F0C94;
+        p = base + a2;
+        v = p[0x17];
+        func_800C17D8(a0);
+        break;
+    case 6:
+    default:
+        base = D_800F0C94;
+        p = base + a2;
+        v = p[0x25];
+        break;
+    }
+
+    func_800E194C(a0, (u16)k, a1, a2, v);
+}

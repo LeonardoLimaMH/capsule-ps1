@@ -60,6 +60,8 @@ segments:
       - [0x8E4, rodata]
       - [0x9B4, .rodata, raise_800B9C3C__800BCF98]
       - [0x9CC, rodata]
+      - [0xEF0, .rodata, raise_800C0898]
+      - [0xF0C, rodata]
       - [0x1084, .rodata, raise_800CC1FC]
       - [0x10A0, rodata]
       - [0x10E0, .rodata, raise_800D1018__800D1214]
