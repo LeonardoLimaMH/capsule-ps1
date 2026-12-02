@@ -146,7 +146,90 @@ void func_800D90C0(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800C4ECC__800CB844__800CBAA0__800CBBB4__SsQuit__800CFC9C__800CFE1C__800D00B0__800D0360__800D08FC__800D09D8__800D10A0__800D113C__800D23F0__800D24B4__800D3274__800D33B0__800D4F74__800D862C", func_800D9268);
+void func_800D9268(u32 arg0, u32 arg1) {
+    typedef struct {
+        u8 x, y, unk2, unk3, unk4, unk5, unk6;
+    } ChessUnit;
+    typedef struct {
+        u16 unk0[4];
+        u8 unk8[8];
+        ChessUnit units[2][6];
+        u8 grid[13][13];
+    } ChessState;
+    typedef struct {
+        u32 *board;
+        void *unk4;
+        s16 unk8;
+        u8 depth;
+        u8 unkB;
+        s8 unkC;
+        u8 padD[0x392 - 0xD];
+        ChessState states[5];
+    } ChessWork;
+    typedef struct {
+        u8 pad0[0x10];
+        u32 unk10;
+        u8 pad14[0x58 - 0x14];
+    } Move6B2A4;
+    extern D63940_t D_80063940[];
+    extern Move6B2A4 D_8006B2A4[];
+    extern u8 D_80085428[];
+    extern ChessWork D_80118C18;
+    extern u8 func_800D7E94(u32, u8);
+    extern u8 func_800D80F8(u32, u8);
+    extern u32 func_800D7CFC(u8, u8);
+
+    register u32 targetId asm("a1") = arg1;
+    register D63940_t *d63940 asm("t0") = D_80063940;
+    register u8 *d5428 asm("a3") = D_80085428;
+    s32 attacker = (arg0 & 0x7F) - 1;
+    register u8 id asm("a0");
+    register u8 *p asm("a2") = attacker * 0x7C + ((id = (u8)arg0) >> 7) * 0x2E8 + d5428;
+    u8 unit = p[0x5E8];
+    u32 defender = targetId;
+    u32 off = ((d63940[unit].unk8 >> 17) & 0x7F) * sizeof(Move6B2A4);
+    s32 mode;
+    u32 side1;
+    register s32 dmg asm("a1");
+    ChessWork *w;
+    s32 idx;
+    s32 off2;
+    u32 side2;
+    u8 *hp_ptr;
+    u8 hp;
+
+    {
+        register u8 *tbl2 asm("v1") = (u8 *)D_8006B2A4;
+        mode = ((((Move6B2A4 *)(off + tbl2))->unk10) >> 2) & 0x1F;
+    }
+    side1 = (u8)defender >> 7;
+
+    if (mode == 3) {
+        dmg = func_800D7E94(id, (u8)defender);
+    } else if (mode == 6) {
+        dmg = func_800D80F8(id, (u8)defender);
+    } else {
+        dmg = (u8)func_800D7CFC(id, (u8)defender);
+    }
+
+    w = &D_80118C18;
+    idx = (defender & 0x7F) - 1;
+    off2 = idx * 7;
+    side2 = (u32)(defender & 0xFF) >> 7;
+    hp_ptr = (u8 *)w + (off2 + side2 * 0x2A);
+    hp = hp_ptr[0x5C0];
+    if (dmg < hp) {
+        register s32 remaining asm("v0") = hp - dmg;
+        hp_ptr[0x5C0] = remaining;
+    } else {
+        register u8 *base asm("a1") = D_80085428;
+        u8 *q;
+        hp_ptr[0x5C0] = 0;
+        q = (idx * 0x7C + side2 * 0x2E8) + base;
+        w->states[2].grid[q[0x5FD]][q[0x5FE]] = 0;
+        w->states[2].unk8[6 + side1]--;
+    }
+}
 
 void func_800D943C(s32 arg0, s32 arg1) {
     typedef struct { u8 pad[0x10]; u32 unk10; u8 pad2[0x44]; } T6B2A4;
