@@ -209,8 +209,6 @@ void func_800BD684(s32 arg0) {
     }
 }
 
-#include "common.h"
-
 extern u8 D_800EE5F0[];
 extern u8 D_800EFF58[];
 
@@ -221,11 +219,6 @@ s32 func_800BD830(void) {
     return r;
 }
 
-#include "common.h"
-
-extern u8 D_800EE5F0[];
-extern u8 D_800EFF58[];
-
 s32 func_800BD8A8(void) {
     s32 r = func_800BDE30(0x1A, 0x50, -0x88, 5, 0, D_800EE5F0, M2C_GFIELD(D_800EFF58, s32, 0x430), 1, 0, 0, 2, 0, 0);
 
@@ -233,19 +226,12 @@ s32 func_800BD8A8(void) {
     return r;
 }
 
-#include "common.h"
-
-extern u8 D_800EE5F0[];
-extern u8 D_800EFF58[];
-
 s32 func_800BD920(void) {
     s32 r = func_800BDE30(0x1A, 0x10, 0x160, 5, 0, D_800EE5F0, M2C_GFIELD(D_800EFF58, s32, 0x5B4), 1, 0, 0, 2, 0, 0);
 
     M2C_GFIELD(D_800EFF58, s32, 0x5B0) = r;
     return r;
 }
-
-#include "common.h"
 
 void func_800BD998(s32 arg0)
 {
@@ -258,23 +244,29 @@ void func_800BD998(s32 arg0)
   *((s32 *) (((s8 *) temp_s0) + 0x5E0)) = func_800BDE30(0x19, 0, 0, 4, 0, D_800EE5F0, *((s32 *) (new_var + 0x5E8)), 0, 1, 0, 2, 0, 0);
 }
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800B9C3C__800BCF98", func_800BDA18);
+void func_800BDA18(void) {
+    extern u8 D_800EE5F0[];
+    extern u8 D_800EFF58[];
+    s32 i;
+    u8 *p;
+
+    for (i = 0; i < 3; i++) {
+        s32 y = (s16)(0x168 + i * 0x14);
+        u8 *t = (i * 4) + D_800EFF58;
+        s32 r = func_800BDE30(0x19, 0x108, y, 4, 0, D_800EE5F0, *(s32 *)(t + 0x5C4), 1, 0, 0, 2, 0, 0);
+        *(s32 *)(t + 0x5B8) = r;
+    }
+    {
+        register u8 *ee asm("s1") = D_800EE5F0;
+        p = D_800EFF58;
+        *(s32 *)(p + 0x5D0) = func_800BDE30(0x19, 0x108, 0x1A4, 4, 0, ee, *(s32 *)(p + 0x5D4), 1, 0, 0, 2, 0, 0);
+        *(s32 *)(p + 0x5D8) = func_800BDE30(0x19, 0x108, 0x1B8, 4, 0, ee, *(s32 *)(p + 0x5DC), 1, 0, 0, 2, 0, 0);
+    }
+}
 
 INCLUDE_ASM("asm/raise/nonmatchings/raise_800B9C3C__800BCF98", func_800BDB68);
 
 INCLUDE_ASM("asm/raise/nonmatchings/raise_800B9C3C__800BCF98", func_800BDE30);
-
-extern u8 D_800EE5F0[];
-extern u8 D_800EFF58[];
-
-
-extern u8 D_800EE5F0[];
-extern u8 D_800EFF58[];
-
-
-extern u8 D_800EE5F0[];
-extern u8 D_800EFF58[];
-
 
 extern u8 D_800178F8[];
 extern s32 D_8008ED68[];
@@ -326,29 +318,18 @@ void func_800BE020(s32 arg0) {
     }
 }
 
-
 extern u8 D_800F05E8[];
 extern s32 func_8001F1A8(s32, s32, s32, s32, s32, void *, s32, s32, s32);
-
 
 extern s32 D_800F062C[], D_800ED890, D_800ED894;
 extern u16 D_800F2CF2, D_800F2CF0, D_800F2D10, D_80100D4E, D_80100D48, D_80100D4C, D_80100D44;
 extern u16 D_80100D46, D_800F062A, D_80100D4A, D_800F0654, D_800F0656;
 
-#include "common.h"
-
-extern u8 D_800F05E8[];
 extern s32 func_8001F1A8(s32, s32, s32, s32, s32, void *, s32, s32, s32);
 
 s32 func_800BE190(u8 *o) {
     return func_8001F1A8((s16)(*(u16 *)(o + 0x46) + 8), *(s16 *)(o + 0x4A), 0, 1, 0, D_800F05E8, 1, 0xE, 4);
 }
-
-#include "common.h"
-
-extern s32 D_800F062C[], D_800ED890, D_800ED894;
-extern u16 D_800F2CF2, D_800F2CF0, D_800F2D10, D_80100D4E, D_80100D48, D_80100D4C, D_80100D44;
-extern u16 D_80100D46, D_800F062A, D_80100D4A, D_800F0654, D_800F0656;
 
 s32 func_800BE1F0(void) {
     s32 i;
