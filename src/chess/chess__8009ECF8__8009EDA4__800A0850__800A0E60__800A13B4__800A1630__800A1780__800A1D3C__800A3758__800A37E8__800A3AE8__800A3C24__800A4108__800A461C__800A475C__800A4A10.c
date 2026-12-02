@@ -47,7 +47,50 @@ static inline void montar_A4A10(int param_1, int param_2, int param_3, int param
         iVar3++;
     } while (iVar4 < 4);
 }
-INCLUDE_ASM("asm/chess/nonmatchings/chess__8009ECF8__8009EDA4__800A0850__800A0E60__800A13B4__800A1630__800A1780__800A1D3C__800A3758__800A37E8__800A3AE8__800A3C24__800A4108__800A461C__800A475C__800A4A10", func_800A4A10);
+void func_800A4A10(int param_1, int param_2, int param_3, int param_4, short *param_5)
+{
+    extern u8 D_80118AC8[];
+    register short *src asm("v1");
+    int iVar4;
+    int sVar5;
+    int sVar6;
+    int iVar7;
+
+    iVar4 = sVar5 = sVar6 = 0;
+    iVar7 = (*(u8 *)(param_1 + param_2 + 0x5de) - 1) * 0x40;
+    do {
+        if (iVar4 < 2) {
+            register short *src asm("v0");
+            src = (short *)(D_80118AC8 + (((param_3 + iVar4) % param_4) * 8 + iVar7));
+            param_5[0] = src[0];
+            param_5[1] = src[1];
+            param_5[2] = src[2];
+        } else {
+            switch (param_3) {
+            case 0:
+                sVar6 = 8;
+                break;
+            case 1:
+                sVar5 = -8;
+                break;
+            case 2:
+            case 4:
+                sVar6 = -8;
+                break;
+            case 3:
+            case 5:
+                sVar5 = 8;
+                break;
+            }
+            src = (short *)(D_80118AC8 + (((param_3 + iVar4 - 2) % param_4) * 8 + iVar7));
+            param_5[0] = src[0] + sVar6;
+            param_5[1] = src[1];
+            param_5[2] = src[2] + sVar5;
+        }
+        param_5 += 4;
+        iVar4++;
+    } while (iVar4 < 4);
+}
 
 void func_800A4B34(void *arg0) {
     extern int func_800161C4();
