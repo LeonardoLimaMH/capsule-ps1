@@ -84,7 +84,53 @@ void func_8001F35C(s32 x, s32 y, s32 z, s32 big, s32 c4, u32 val, u32 count, s32
     }
 }
 
-INCLUDE_ASM("asm/yuugi/nonmatchings/main_8001A1DC__8001DF7C__8001E180__8001EC74__8001EEC4", func_8001F524);
+void func_8001EEC4(s32 x, s32 y, s32 pal, u32 d, s16 sx, s16 sy, s32 abr, s32 ot);
+
+void func_8001F524(s32 x, s32 y, s32 z, s32 m, u32 val, u32 n, s32 w, u16 c, s32 c8, s32 mode) {
+    extern u8 D_8008ED68[];
+    extern s32 func_8001AA44(s32, s32);
+    s32 started = 0;
+    s32 last = -1;
+    u32 i = started;
+    s32 _x = x;
+    s32 _y = y;
+    u16 _z = z;
+    register s32 rawWidth asm("v1") = w;
+    u16 _w = rawWidth;
+    u16 _c = c;
+
+    if (n != 0) {
+        u8 *b = D_8008ED68;
+        register s32 widthShift asm("v0") = (u32)rawWidth << 16;
+        register s32 _w1 asm("s3") = widthShift >> 16;
+        s32 step = _w1 * 14;
+        u32 xb = i;
+        do {
+            u32 d = (val / (u32)func_8001AA44(10, n - i - 1)) % 10;
+            if (d == 0 && !started && i < n - 1) {
+                last = i;
+            } else {
+                register s32 palette asm("a2") = (s16)_z;
+                register s32 scaleY asm("v0") = (s16)_c;
+
+                started = 1;
+                func_8001EEC4((s16)(_x + *(s32 *)(b + 0x108) / 2 + (xb >> 12)),
+                              (s16)(_y + *(s32 *)(b + 0x10C) / 2),
+                              palette, d, _w1, scaleY, m, c8);
+            }
+            xb += step;
+            i++;
+        } while (i < n);
+    }
+    if (mode != 0) {
+        u8 *b = D_8008ED68;
+        s32 _w2 = (s16)_w;
+        register s32 symbolStep asm("v0") = _w2 * 14;
+        func_8001EEC4((s16)(_x + *(s32 *)(b + 0x108) / 2 + (last * symbolStep) / 4096),
+                      (s16)(_y + *(s32 *)(b + 0x10C) / 2),
+                      (s16)_z, mode == 2 ? 10 : 11, _w2, (s16)_c, m, c8);
+    }
+}
 
 void func_8001F7A4(s32 x, s32 y, s32 z, s32 a3, s32 idx, s32 e6) {
     extern u8 D_8008ED68[], D_8006D60C[];
