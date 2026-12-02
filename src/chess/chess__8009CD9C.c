@@ -447,7 +447,82 @@ second_loop:
     return ret;
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__8009CD9C", func_8009DED8);
+s32 func_8009DED8(u8 *p, s32 arg1, s32 arg2) {
+    extern u8 D_8008ED68[];
+    extern s32 func_80034AB0();
+    extern s32 func_800A8E34(u8 *, s32, s32);
+    register u8 *base asm("v0") = D_8008ED68;
+    u8 *entry = base + arg1 * 16;
+    u32 flags = *(u32 *)(entry + 0x80);
+    register u8 initial asm("s3") = p[0x628];
+    register u8 pos asm("s0");
+    register s32 next asm("s1");
+    register u8 fallback asm("s5");
+    register s32 result asm("a2");
+
+    if (flags & 0x1000) {
+        fallback = initial;
+        pos = initial;
+        do {
+            if (pos == 0) {
+                goto limit;
+            }
+            --pos;
+            {
+                register u8 *state asm("a0") = p;
+                register s32 side asm("a1") = arg2;
+
+                next = pos;
+                if (func_800A8E34(state, side, next) == 0) {
+                    break;
+                }
+            }
+        } while (1);
+        result = next;
+        goto store;
+    limit:
+        result = fallback;
+        goto store;
+    } else if (flags & 0x4000) {
+        fallback = initial;
+        pos = initial;
+        do {
+            if (pos >= 5) {
+                goto limit;
+            }
+            ++pos;
+            {
+                register u8 *state asm("a0") = p;
+                register s32 side asm("a1") = arg2;
+
+                next = pos;
+                if (func_800A8E34(state, side, next) == 0) {
+                    break;
+                }
+            }
+        } while (1);
+        result = next;
+    store:
+        p[0x628] = result;
+    } else if (*(u32 *)(entry + 0x88) & 0x40) {
+        func_80034AB0(0x5D);
+        return 1;
+    }
+
+    {
+        register s32 current asm("v1") = *(s8 *)(p + 0x628);
+        register s32 previous asm("v0") = (s8)initial;
+
+        if (current == previous) {
+            return 0;
+        }
+    }
+    {
+        func_80034AB0(0x84);
+        func_8009DB7C(p, p[0x624] - 5);
+    }
+    return 0;
+}
 
 void func_8009E024(u8 *arg0, u8 *arg1, s32 arg2)
 {
@@ -657,7 +732,6 @@ block_15:
     }
 }
 
-extern s32 D_80069AD4[];
 extern u8 D_80085428[];
 extern s32 func_800A8E34(u8 *, s32, s32);
 extern void func_800CA730(u8 *, u8, s32 *, s32 *);
