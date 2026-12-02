@@ -93,7 +93,38 @@ void func_800EE690(undefined4 param_1,undefined4 param_2,int param_3,int param_4
   return;
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC__800EE224__800EE434", func_800EE7D4);
+void func_800EE7D4(u8 *arg0) {
+    extern u8 D_8011974D[];
+    s32 ten = 10;
+    s32 eighty = 0x50;
+    s32 c230 = 0xE6;
+    s32 cnt;
+    s32 v;
+    s32 c;
+
+    cnt = (s16)(*(u16 *)(arg0 + 0x16) += 1);
+    if (cnt == 1) {
+        func_80034AB0(0x8007);
+    }
+    if (cnt > ten + eighty) {
+        func_80013920(arg0);
+    } else {
+        D_8011974D[0] = 0;
+        if (cnt < ten) {
+            v = (cnt * c230) / ten;
+            arg0[0x30] = 0x80;
+            arg0[0x31] = 0x80;
+            arg0[0x32] = 0x80;
+            *(s16 *)(arg0 + 0x3A) = v;
+        } else {
+            c = ((eighty - (cnt - ten)) * 0x80) / eighty;
+            *(s16 *)(arg0 + 0x3A) = c230;
+            arg0[0x32] = c;
+            arg0[0x31] = c;
+            arg0[0x30] = c;
+        }
+    }
+}
 
 static inline s32 mul_800EE8CC(s32 a, s32 b) {
     return a * b;
