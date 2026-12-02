@@ -216,7 +216,65 @@ static inline void Etc97B_Move(s32 offset) {
         MoveImage(&r, *(s16 *)t + (i++ << 5), *(s16 *)(t + 2));
     } while (i < 2);
 }
-INCLUDE_ASM("asm/etc/nonmatchings/etc", func_80097B24);
+void func_80097B24(u8 *base, s32 side, s32 slot) {
+    extern s32 func_80019F30(u32, s32);
+    extern void func_80012A20(s32, s32, s32, s32);
+    s16 rect[4];
+    s32 *p;
+    s16 *t;
+    register s32 i asm("s0");
+    s32 x;
+    s32 off;
+    s32 image;
+    register s32 ret asm("v0");
+    u8 *entry;
+    s32 index = slot * 124;
+
+    index += side * 744;
+    entry = (u8 *)((u32)base + index);
+    if (entry[0x5E8] != 0x5C) {
+        register s32 off asm("v0");
+        register s32 mode asm("a1");
+        register s16 *table asm("a1");
+        s32 j;
+        s32 id;
+        id = entry[0x5E8];
+        id += 0x10D;
+        id |= 0x10000;
+        ret = func_80019F30(id, 0);
+        j = 0;
+        table = (s16 *)D_800AD55C;
+        t = (s16 *)((u8 *)table + (slot * 4 + side * 24));
+        p = (s32 *)ret;
+        mode = 3;
+        do {
+        image = p[3];
+        p++;
+        off = j << 5;
+        j++;
+        func_80012A20(image, mode, (s16)((u16)t[0] + off), t[1]);
+        mode = 3;
+        } while (j < 2);
+    } else {
+        register s16 *table asm("v0");
+        register s16 *r asm("a0");
+        i = 0;
+        table = (s16 *)D_800AD55C;
+        t = (s16 *)((u8 *)table + (slot * 4 + side * 24));
+        x = 0x3C0;
+    loop2:
+        r = rect;
+        rect[0] = x;
+        x += 0x20;
+        off = i << 5;
+        i++;
+        rect[1] = 0x180;
+        rect[2] = 0x20;
+        rect[3] = 0x80;
+        MoveImage((Etc97BRect *)rect, t[0] + off, t[1]);
+        if (i < 2) goto loop2;
+    }
+}
 
 static inline s32 func_80097C6C_img(u8 *arg0, s32 arg1, s32 arg2) {
     return arg0[arg2 * 0x7C + arg1 * 0x2E8 + 0x5E8] + 0x10D;
