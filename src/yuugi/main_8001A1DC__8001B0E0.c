@@ -254,7 +254,72 @@ fim_b:
   return 1;
 }
 
-INCLUDE_ASM("asm/yuugi/nonmatchings/main_8001A1DC__8001B0E0", func_8001B964);
+extern u8 D_80078B94[] __attribute__((aligned(4)));
+
+extern u8 D_80078B9C[] __attribute__((aligned(4)));
+
+extern u8 D_80078BA4[];
+
+extern void *firstfile();
+
+extern void *func_8004FF5C();
+
+extern char *func_8001BB18(char *, char *, u32);
+
+extern s32 func_8004FEFC();
+
+extern s32 func_8004FF1C();
+
+extern void func_8004FF3C();
+
+static inline s32 readhdr(char *path, u8 *buf, s32 erro) {
+    s32 fd = func_8004FEFC(path, 1);
+    if (fd == erro) {
+        return -2;
+    }
+    if (func_8004FF1C(fd, buf, 0x80) == erro) {
+        func_8004FF3C(fd);
+        return -2;
+    }
+    func_8004FF3C(fd);
+    return 0;
+}
+
+static inline s32 readentry(char *de, u8 *buf, s32 porta, s32 erro) {
+    char path[0x20];
+    func_8001BB18(de, path, porta);
+    return readhdr(path, buf, erro);
+}
+
+s32 func_8001B964(s32 porta) {
+    s32 name[8];
+    u8 buf[0x80];
+    char de[0x28];
+    void *p;
+    void *entry;
+    s32 total = 0;
+    s32 r;
+
+    if (porta == 0) {
+        memcpy(name, D_80078B94, 6);
+    } else {
+        memcpy(name, D_80078B9C, 6);
+    }
+    memcpy((char *)name + 5, D_80078BA4, 2);
+    entry = firstfile(name, de);
+    if (entry == de) {
+        s32 erro = -1;
+        p = entry;
+        do {
+            r = readentry(de, buf, porta, erro);
+            if (r < 0) {
+                return r;
+            }
+            total += buf[3];
+        } while (func_8004FF5C(p) == p);
+    }
+    return 15 - total;
+}
 
 u8 func_8001BAA0(u8 *buf, s32 len, u8 *out) {
     register u32 sum asm("a3") = 7;
