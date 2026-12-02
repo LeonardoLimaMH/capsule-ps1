@@ -273,7 +273,100 @@ void func_8003793C(u8 *p) {
 
 extern u8 D_80078CC8[];
 extern u16 D_80078C7C;
-INCLUDE_ASM("asm/yuugi/nonmatchings/main_8003742C", func_80037A7C);
+
+typedef struct { u8 _p[0x288]; s16 k; s16 _p2; s16 l; s16 r; u8 _p3[0x2AC - 0x290]; } Ent_80037A7C;
+
+typedef struct { u8 _p[0x18]; u8 vol; u8 _p2[2]; u8 pan; } Smp_80037A7C;
+
+u16 D_80078C7C;
+
+void func_80037A7C(u8 *v, u8 *p) {
+    extern u8 D_800944B8[], D_800947E8[], D_80078CC8[];
+    register u8 *voice asm("t0") = v;
+    s32 k = ((Ent_80037A7C *)D_800944B8)[voice[3] >> 4].k;
+    Ent_80037A7C *entry;
+    register s32 pan asm("a0");
+    register s32 vol asm("v1");
+    register s32 l asm("a3");
+    register s32 r asm("a2");
+    register s32 panSum asm("v0");
+    register s32 gain asm("v1");
+    register s32 product asm("v0");
+
+    if (D_80078CC8[0] != 0) {
+        pan = 0x40;
+    } else {
+        panSum = ((Smp_80037A7C *)D_800947E8)[k].pan + voice[0x12] + voice[0x13] + p[1];
+        pan = panSum - 0xC0;
+    }
+    if (pan < 0) {
+        pan = 0;
+    }
+    if (pan >= 0x80) {
+        pan = 0x7F;
+    }
+    *(s16 *)(voice + 0x14) = pan;
+    gain = ((Smp_80037A7C *)D_800947E8)[k].vol;
+    gain *= D_80078C7C;
+    gain *= p[5];
+    gain *= p[3];
+    gain >>= 14;
+    gain *= voice[0x10];
+    product = gain * voice[0x11];
+    vol = product >> 14;
+    l = vol;
+    if (pan < 0x40) {
+        goto panLeft;
+    }
+    r = vol;
+    l = 0x40;
+    if (pan != l) {
+        goto panRight;
+    }
+    gain = 0;
+    l = r;
+    goto scale;
+
+panRight:
+    product = pan & 0x3F;
+    product = l - product;
+    gain = r << 1;
+    l = (product * gain) >> 7;
+    goto scale;
+
+panLeft:
+    r = (pan * (l << 1)) >> 7;
+
+scale:
+    {
+        register Ent_80037A7C *base asm("a0") = (Ent_80037A7C *)D_800944B8;
+        entry = &base[voice[3] >> 4];
+    }
+    gain = l * entry->l;
+    product = entry->r;
+    pan = r * product;
+    l = gain >> 7;
+    r = pan >> 7;
+    gain = l * (voice[0x1A] & 0x7F);
+    product = gain >> 7;
+    *(s16 *)(voice + 0xC) = product;
+    r *= (voice[0x1A] & 0x7F);
+    product = r >> 7;
+    *(s16 *)(voice + 0xE) = product;
+    if (p[0x11] >= 0x40) {
+        register s32 leftSquare asm("a2");
+        register s32 rightSquare asm("v1");
+
+        product = *(u16 *)(voice + 0xC);
+        leftSquare = product * product;
+        product = *(u16 *)(voice + 0xE);
+        rightSquare = product * product;
+        product = leftSquare >> 14;
+        *(s16 *)(voice + 0xC) = product;
+        product = rightSquare >> 14;
+        *(s16 *)(voice + 0xE) = product;
+    }
+}
 
 extern u16 D_80078D54;
 extern u16 D_80078D56;
