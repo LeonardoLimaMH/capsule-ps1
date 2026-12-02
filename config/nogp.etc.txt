@@ -3,3 +3,4 @@ func_800AAE64
 func_800AAE64
 func_800AC20C
 func_800AC20C
+func_8009B7EC
