@@ -150,7 +150,103 @@ typedef struct Manager_800136C8 {
     s32 c;
     u32 overflow;
 } Manager_800136C8;
-INCLUDE_ASM("asm/yuugi/nonmatchings/main__arVcount", func_800136C8);
+Node_800136C8 *func_800136C8(void (*arg0)(Node_800136C8 *), void (*arg1)(Node_800136C8 *), s32 arg2, u32 prio) {
+    extern Manager_800136C8 *D_80078B7C;
+    Node_800136C8 *node;
+    Node_800136C8 *next;
+    register Node_800136C8 *head asm("v0");
+    s32 size;
+    u32 count;
+    s32 i;
+
+    if (prio >= 8) {
+        prio = 7;
+    }
+
+    node = D_80078B7C->first;
+    next = node->next;
+    size = 0x90;
+    if (next != NULL) {
+        do {
+            if (node < next) {
+                node = next;
+            }
+            next = next->next;
+        } while (next != NULL);
+    }
+
+    node = (Node_800136C8 *)((u8 *)node + node->size);
+    count = D_80078B7C->count;
+    if (count != 0) {
+        node = D_80078B7C->nodes[count];
+        D_80078B7C->count = count - 1;
+    }
+
+    if ((u32)size + (u32)node > (u32)D_80078B7C + 0xC000) {
+        return NULL;
+    }
+
+    func_80013C14(node, size);
+    node->size = size;
+    node->prio = prio;
+
+    i = prio;
+    if (i >= 0) {
+        register u32 offset asm("a0") = 0xC558;
+        do {
+            head = *(Node_800136C8 **)((u8 *)D_80078B7C + i * 4 + offset);
+            if (head != NULL) {
+                if (head->next == NULL) {
+                    head->next = node;
+                    node->prev = head;
+                    node->next = NULL;
+                } else {
+                    node->next = head->next;
+                    head->next->prev = node;
+                    head->next = node;
+                    node->prev = head;
+                }
+                break;
+            }
+            i--;
+        } while (i >= 0);
+    }
+
+    if (i == -1) {
+        i = prio + 1;
+        if (i < 8) {
+            register u32 offset asm("a3") = 0xC558;
+            register Manager_800136C8 *mgr asm("a2") = D_80078B7C;
+            u32 scaled = i * 4;
+            u8 *cursor = (u8 *)(scaled + (u32)mgr);
+            do {
+                register Node_800136C8 *candidate asm("v1") = *(Node_800136C8 **)(cursor + offset);
+                if (candidate != NULL) {
+                    register u8 *p asm("v0") = (u8 *)mgr + 0x8000;
+                    register Node_800136C8 *first asm("v1") = *(Node_800136C8 **)(p + 0x4578);
+                    first->prev = node;
+                    node->next = first;
+                    *(Node_800136C8 **)(p + 0x4578) = node;
+                    node->prev = NULL;
+                    break;
+                }
+                i++;
+                cursor += 4;
+            } while (i < 8);
+        }
+    }
+
+    if (i == 8) {
+        D_80078B7C->first = node;
+        node->prev = NULL;
+        node->next = NULL;
+    }
+
+    node->funcC = arg1;
+    node->func10 = arg0;
+    D_80078B7C->heads[prio] = node;
+    return node;
+}
 
 typedef struct Node_80013A68 {
     u16 size;
