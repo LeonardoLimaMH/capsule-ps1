@@ -50,7 +50,29 @@ u8 func_800D2CE4(u32 arg0, u32 arg1) {
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess_800C4ECC__800CB844__800CBAA0__800CBBB4__SsQuit__800CFC9C__800CFE1C__800D00B0__800D0360__800D08FC__800D09D8__800D10A0__800D113C__800D23F0__800D24B4", func_800D2DA8);
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800C4ECC__800CB844__800CBAA0__800CBBB4__SsQuit__800CFC9C__800CFE1C__800D00B0__800D0360__800D08FC__800D09D8__800D10A0__800D113C__800D23F0__800D24B4", func_800D2EEC);
+void func_800D2EEC(u32 arg0, u32 arg1, u32 arg2) {
+    extern u8 D_80085428[];
+    extern s32 D_80118C18[];
+    u8 *base = D_80085428;
+    s32 i = ((arg0 & 0x7F) - 1) * 0x7C + ((arg0 & 0xFF) >> 7) * 0x2E8;
+    u8 *q = base + i;
+    u8 oldX = q[0x5FD];
+    u8 oldY = q[0x5FE];
+    u32 x, y, prevX, prevY, row;
+
+    q[0x5FD] = arg1;
+    q[0x5FE] = arg2;
+    x = (u8)arg1;
+    y = (u8)arg2 * 4;
+    prevX = (u8)oldX;
+    prevY = oldY * 4;
+    row = prevX * 0x34;
+    prevY += row + D_80118C18[0];
+    *(u8 *)(prevY + 3) = 0;
+    row = x * 0x34;
+    row += D_80118C18[0];
+    *(u8 *)(y + row + 3) = arg0;
+}
 
 u32 func_800D2FA0(u8 arg0) {
     typedef struct {
