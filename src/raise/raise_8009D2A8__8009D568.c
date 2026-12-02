@@ -4,8 +4,6 @@ void func_8009D568(void) {
 
 }
 
-#include "common.h"
-
 void func_8009D570(void) {
     extern s32 D_800EBDE4[];
     func_8001A49C(0x80113000);
@@ -19,8 +17,6 @@ void func_8009D570(void) {
     func_8009DAAC();
     func_80012508();
 }
-
-#include "common.h"
 
 extern char D_80097BF0[];
 extern char D_80097C04[];
@@ -43,8 +39,6 @@ void func_8009D5E8(void) {
     func_8001DB8C(D_80097C64, (*D_800EBFF0));
     func_8001DB8C(D_80097C78, (*D_800EBFF4));
 }
-
-#include "common.h"
 
 void func_8009D678(void) {
     extern M2C_UNK D_800238FC[];
@@ -138,7 +132,46 @@ void func_8009DAAC(void) {
     }
 }
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_8009D2A8__8009D568", func_8009DC78);
+s32 func_8009DC78(s32 a0) {
+    struct P8 { u8 b[8]; };
+    struct T5B { u8 _p0[0x5b]; u8 f5b; struct P8 f5c; };
+    struct Entry { u8 _p0[0x28]; struct T5B *q[15]; struct P8 f64; };
+    extern struct P8 D_80097C8C[];
+    extern struct Entry D_800EFF58[];
+    extern s16 D_800ED878[];
+    extern s32 D_800EFFB8[];
+    extern void func_800BB310(s32, s32);
+    struct P8 tmp;
+    s32 i;
+    s32 one;
+    struct Entry *b;
+    struct T5B *q;
+    s32 m;
+
+    tmp = *D_80097C8C;
+    i = 0;
+    if (a0 == 1) {
+        tmp = D_800EFF58->f64;
+    }
+    one = 1;
+    b = D_800EFF58;
+loop:
+    if (a0 == one) {
+        q = b->q[0];
+        q->f5b = a0;
+        q->f5c = tmp;
+    } else {
+        q = b->q[0];
+        q->f5b = a0;
+        m = i * D_800ED878[0];
+        q->f5c = tmp;
+        func_800BB310(m, 1);
+    }
+    b = (struct Entry *)((u8 *)b + 4);
+    i++;
+    if (i < 7) goto loop;
+    *D_800EFFB8 = a0;
+}
 
 void func_8009DDB4(void) {
     func_800BAF7C();
@@ -189,7 +222,6 @@ void func_8009DEF0(void) {
 
 }
 
-#include "common.h"
 typedef struct {
     u8 _p0[0x10];
     u16 f_10;
@@ -221,8 +253,6 @@ s32 func_8009DEF8(void)
     return new_var;
   }
 }
-
-#include "common.h"
 
 s32 func_8009DFAC(void)
 {
