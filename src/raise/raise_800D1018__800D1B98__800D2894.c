@@ -46,7 +46,6 @@ typedef struct {
     s32 f_E0;
 } Struct_80069AD4;
 
-
 typedef struct { u8 pad[0x386]; s16 field; u8 tail[0x414]; } Record_800D2894;
 
 void func_800D2894(s32 unused, s32 player) {
@@ -180,6 +179,27 @@ s32 func_800D2E90(s32 arg0) {
     return r << 1;
 }
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800D1018__800D1B98__800D2894", func_800D2FB0);
+s32 func_800D2FB0(s32 arg0, s32 arg1) {
+    register s32 r asm("s0") = 0xFF;
+    u8 *p = (u8 *)&D_80100F38[(u16)func_800B1260(arg0)];
+    switch (arg1) {
+    case 1:
+        if (*(s16 *)(p + 0x332) == 8) break;
+        if (*(s16 *)(p + 0x334) != 1) {
+            r = func_800D30B0(arg0, 1, -1);
+            if ((s16)r < 0) break;
+            r = 0xFF;
+        }
+        break;
+    case 5:
+        if (*(s16 *)(p + 0x332) != 1 && *(s16 *)(p + 0x334) != 8) {
+            r = func_800D30B0(arg0, -1, 1);
+            if ((s16)r < 0) break;
+            r = 0xFF;
+        }
+        break;
+    }
+    return (s16)r;
+}
 
 INCLUDE_ASM("asm/raise/nonmatchings/raise_800D1018__800D1B98__800D2894", func_800D30B0);
