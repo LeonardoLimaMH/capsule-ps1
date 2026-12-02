@@ -244,7 +244,38 @@ void func_800A2660(u8 *arg0) {
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess__8009ECF8__8009EDA4__800A0850__800A0E60__800A13B4__800A1630__800A1780__800A1D3C", func_800A2810);
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__8009ECF8__8009EDA4__800A0850__800A0E60__800A13B4__800A1630__800A1780__800A1D3C", func_800A2D38);
+void func_800A2D38(u8 *obj)
+{
+    extern u8 D_80085428[];
+    extern u16 D_8008EE4C[];
+    extern void func_800A14EC(void);
+    extern void func_800185F8();
+    extern s32 func_80019F30();
+
+    u8 *base = D_80085428;
+    u16 modo = D_8008EE4C[0];
+    u8 indice = base[0xBCA];
+
+    if (modo == 5) {
+        u32 flags = M2C_FIELD(obj, u32 *, 0x38);
+        u32 estado = M2C_FIELD(obj, u32 *, 0x34);
+        M2C_FIELD(obj, u32 *, 0x38) = flags & ~1U;
+        if ((estado & 0x7F) == 0) {
+            func_800A14EC();
+        } else {
+            M2C_FIELD(obj, s16 *, 0x46) = indice * 28 - 0x48;
+            if (base[indice + 0x5E0] == 0) {
+                M2C_FIELD(obj, s32 *, 0x18) = func_80019F30(0x60012, indice + 0x18);
+            } else {
+                M2C_FIELD(obj, s32 *, 0x18) = func_80019F30(0x60012, 0x1A);
+            }
+        }
+    } else if (modo >= 0xC) {
+        func_800185F8(obj);
+    } else {
+        M2C_FIELD(obj, u32 *, 0x38) |= 1;
+    }
+}
 
 void func_800A2E20(void *arg0) {
     typedef struct {
