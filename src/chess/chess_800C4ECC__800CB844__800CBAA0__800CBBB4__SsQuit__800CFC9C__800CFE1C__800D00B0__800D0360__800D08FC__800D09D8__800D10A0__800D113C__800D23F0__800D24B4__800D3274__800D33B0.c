@@ -320,4 +320,108 @@ void func_800D46D0(ChessState_X46D0 *arg0, u32 arg1, ChessMove_X46D0 *arg2)
     chess_search_byte_D46D0(arg0, arg1, arg2);
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800C4ECC__800CB844__800CBAA0__800CBBB4__SsQuit__800CFC9C__800CFE1C__800D00B0__800D0360__800D08FC__800D09D8__800D10A0__800D113C__800D23F0__800D24B4__800D3274__800D33B0", func_800D497C);
+u8 func_800D4100(void *arg0, u8 arg1, u8 *arg2, u8 arg3);
+
+static inline u8 chess_move_dfs_D497C(ChessState_D3F7C *board, u8 id, u8 *dst, u8 mode)
+{
+    ChessMove_X46D0 move;
+    u8 buf[169];
+    u8 *p;
+    u8 count;
+    u8 dir;
+    s32 i;
+
+    count = 0;
+    p = board->unk10[id >> 7][(id & 0x7F) - 1];
+    func_8001A998(buf, 0xA9);
+    move.buffer = buf;
+    func_800D3D2C(board, id, buf, 0);
+    dir = 0;
+    do {
+        move.x = p[0];
+        move.y = p[1];
+        move.direction = dir;
+        move.distance = 0;
+        func_800D46D0((ChessState_X46D0 *)board, id, &move);
+        dir++;
+    } while (dir < 4);
+    for (i = 0; i < 169; i++) {
+        if (buf[i] != 0) {
+            if (mode == 0) dst[i] = buf[i];
+            else dst[count] = i;
+            count++;
+        }
+    }
+    return count;
+}
+
+u16 func_800D497C(arg0, arg1)
+u8 arg0;
+u8 *arg1;
+{
+    extern D63940_t D_80063940[];
+    extern void func_8001A998(void *, s32);
+    extern u8 func_800D4100(void *, u8, u8 *, u8);
+    extern u8 func_800D449C(void *, u8, u8 *, u8);
+    typedef struct {
+        u8 x, y, unk2, unk3, unk4, unk5, unk6;
+    } ChessUnit_D497C;
+    typedef struct {
+        s16 unk0[4];
+        u8 unk8[8];
+        ChessUnit_D497C units[2][6];
+        u8 grid[13][13];
+    } ChessState_D497C;
+    typedef struct {
+        u32 *board;
+        u8 pad4[6];
+        u8 depth;
+        u8 padB[0x392 - 0xB];
+        ChessState_D497C states[5];
+    } ChessGlobal_D497C;
+    typedef struct {
+        u8 species;
+        u8 pad[0x7B];
+    } BattleUnit_D497C;
+    typedef struct {
+        u8 pad0[0x5E8];
+        BattleUnit_D497C units[2][6];
+    } BattleGlobal_D497C;
+
+    ChessState_D497C *board;
+    u8 *p;
+    u16 count;
+    s32 side;
+
+    count = 0;
+    board = &((ChessGlobal_D497C *)D_80118C18)->states[((ChessGlobal_D497C *)D_80118C18)->depth];
+    side = arg0 >> 7;
+    p = (u8 *)&board->units[side][(arg0 & 0x7F) - 1];
+    func_8001A998(arg1, 0xA9);
+    if (arg0 != 0) {
+        s32 index = (arg0 & 0x7F) - 1;
+        if (index == 5) {
+            count = func_800D3F7C((ChessState_D3F7C *)board, arg0, arg1, 0);
+        } else if (p[5] != 0) {
+            switch ((D_80063940[((BattleGlobal_D497C *)D_80085428)->units[side][index].species].unk8 >> 8) & 0xF) {
+            case 0:
+            case 1:
+            case 2:
+            case 4:
+            case 6:
+            case 7:
+            case 8:
+                count = func_800D4100(board, arg0, arg1, 0);
+                break;
+            case 5:
+                count = func_800D449C(board, arg0, arg1, 0);
+                break;
+            case 3:
+            case 9:
+                count = chess_move_dfs_D497C((ChessState_D3F7C *)board, arg0, arg1, 0);
+                break;
+            }
+        }
+    }
+    return count;
+}
