@@ -216,7 +216,35 @@ void func_800FF740(u8 *arg0) {
     func_800FF820();
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800FE98C", func_800FF820);
+void func_800FF820(void) {
+    extern u8 D_80118C18[];
+    u8 i = 1;
+    u8 *d = D_80118C18;
+    s32 c = d[0x9E9];
+    s32 value;
+    u8 *p;
+
+    d[0x9E8] = 0;
+    value = *(s32 *)(d + c * 4 + 0xA14);
+    for (;;) {
+        u8 *d = D_80118C18;
+        if (d[(c & 0xFF) * 4 + 0x9EB] != 1) {
+            return;
+        }
+        c = d[0x9E9];
+        c -= i;
+        c += 10;
+        c %= 10;
+        p = (u8 *)((c & 0xFF) * 4);
+        p = (u8 *)((u32)p + (u32)d);
+        if (*(s32 *)(p + 0xA14) == value) {
+            d[0x9E8] = i;
+            return;
+        }
+        i++;
+        if (i >= 10) return;
+    }
+}
 
 s32 func_800FF8E0(u8 *arg0) {
     extern u8 D_80118C18[];
