@@ -221,7 +221,44 @@ INCLUDE_ASM("asm/etc/nonmatchings/etc", func_80097B24);
 static inline s32 func_80097C6C_img(u8 *arg0, s32 arg1, s32 arg2) {
     return arg0[arg2 * 0x7C + arg1 * 0x2E8 + 0x5E8] + 0x10D;
 }
-INCLUDE_ASM("asm/etc/nonmatchings/etc", func_80097C6C);
+void func_80097C6C(u8 *base, s32 side, s32 slot) {
+    extern s32 func_80019F30(s32, s32);
+    extern void func_80012A20(s32, s32, s32, s32);
+
+    register s32 r_side asm("s1");
+    s32 side_off;
+    u8 *e;
+    s32 slot_off;
+    s32 k;
+    u8 *h;
+    u8 *e0;
+    u8 *b2;
+
+    r_side = side;
+    side_off = r_side * 0x2E8;
+    e0 = base + side_off + 0x5E8;
+    slot_off = slot * 124;
+
+    b2 = base + (slot_off + side_off);
+    e = e0 + slot_off;
+    k = e[0x26] * 2 + 2;
+    h = (u8 *)func_80019F30((b2[0x5E8] + 0x10D) | 0x10000, 0);
+
+    if (e[0x26] != 3) {
+        s32 side_shift = r_side << 23;
+        s32 x = 0x2800000;
+        s32 i = 0;
+        do {
+            register s32 step asm("v0");
+            func_80012A20(*(s32 *)(h + (k + i) * 4 + 0xC), 3, x >> 16, side_shift >> 16);
+            i++;
+            step = 0x200000;
+            x += step;
+        } while (i < 2);
+    } else {
+        func_80012A20(*(s32 *)(h + k * 4 + 0xC), 3, (s16)(slot * 32 + 0x2C0), (s32)(r_side << 23) >> 16);
+    }
+}
 
 s32 func_80097D8C(s32 arg0, s32 arg1, s32 arg2)
 {
