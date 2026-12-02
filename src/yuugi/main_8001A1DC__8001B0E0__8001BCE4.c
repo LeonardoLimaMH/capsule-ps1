@@ -9,7 +9,65 @@ INCLUDE_ASM("asm/yuugi/nonmatchings/main_8001A1DC__8001B0E0__8001BCE4", func_800
 
 INCLUDE_ASM("asm/yuugi/nonmatchings/main_8001A1DC__8001B0E0__8001BCE4", func_8001C5D4);
 
-INCLUDE_ASM("asm/yuugi/nonmatchings/main_8001A1DC__8001B0E0__8001BCE4", func_8001C864);
+extern s32 D_80078B94[];
+
+extern s32 D_80078B9C[];
+
+extern s32 D_80078BA8[];
+
+extern s32 D_80078BB0[];
+
+extern s32 D_80078BB8[];
+
+extern s32 D_80078BC0[];
+
+extern s32 D_80078BC8[];
+
+extern s32 D_80078BD0[];
+
+s32 func_8001CB94(u32 idx);
+
+s32 func_8004FF4C(char *p);
+
+s32 func_8001C864(u32 idx) {
+    s32 buf[8];
+    s32 r;
+    switch (idx) {
+    case 0:
+        memcpy(buf, D_80078B94, 6);
+        break;
+    case 1:
+        memcpy(buf, D_80078BA8, 6);
+        break;
+    case 2:
+        memcpy(buf, D_80078BB0, 6);
+        break;
+    case 3:
+        memcpy(buf, D_80078BB8, 6);
+        break;
+    case 16:
+        memcpy(buf, D_80078B9C, 6);
+        break;
+    case 17:
+        memcpy(buf, D_80078BC0, 6);
+        break;
+    case 18:
+        memcpy(buf, D_80078BC8, 6);
+        break;
+    case 19:
+        memcpy(buf, D_80078BD0, 6);
+        break;
+    }
+    r = func_8001CB94(idx);
+    if (r != 3) {
+        return r;
+    }
+    r = func_8004FF4C((char *)buf);
+    if (r != 0) {
+        return -1;
+    }
+    return 5;
+}
 
 #include "common.h"
 
