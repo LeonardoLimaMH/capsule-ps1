@@ -28,7 +28,27 @@ typedef struct {
 static inline s32 mul_800EEAE0(s32 a, s32 b) {
     return a * b;
 }
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC__800EE224__800EE434__800EEAE0", func_800EEAE0);
+void func_800EEAE0(u8 *arg0) {
+    extern u8 D_8011974D[];
+    s32 d = 40;
+    u8 *p = arg0;
+    short n;
+    short v;
+
+    n = (*(s16 *)(p + 0x16) += 1);
+    D_8011974D[0] = 0;
+    if (n > d) {
+        func_80013920(p);
+    } else {
+        register s32 numerator asm("v0") = n << 12;
+        register s32 ang asm("s0") = numerator / d;
+        *(s16 *)(p + 0x2A) = *(s16 *)(p + 0x1C) - mul_800EEAE0(rsin(ang), 60) / 4096;
+        v = 50 - mul_800EEAE0(rcos(ang), 20) / 4096;
+        *(s16 *)(p + 0x3A) = v;
+        *(s16 *)(p + 0x3E) += 100;
+        *(s16 *)(p + 0x3C) = v + 12;
+    }
+}
 
 extern s32 rsin(s32);
 extern s32 rcos(s32);
