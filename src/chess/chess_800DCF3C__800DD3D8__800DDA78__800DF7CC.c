@@ -255,7 +255,49 @@ INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC", func_800E78A4);
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC", func_800E7E5C);
+void func_800E7E5C(u8 *arg0) {
+    extern u8 D_8008ED68[];
+    extern s16 D_8008F754[];
+    extern void func_80013920(void *);
+    u8 *ed = D_8008ED68;
+    s32 timer;
+    s32 cor;
+    s32 passo = 0x14;
+    s32 margem = 10;
+
+    timer = *(s16 *)(arg0 + 0x16);
+    if (ed[0x103] >= 2U) {
+        timer += ed[0x103];
+    } else {
+        timer += 1;
+    }
+    *(volatile s16 *)(arg0 + 0x16) = timer;
+    {
+        register s32 deslocado asm("v1") = (s32)((u32)timer << 16);
+
+        deslocado >>= 16;
+        if (passo + margem < deslocado) {
+            func_80013920(arg0);
+        } else {
+            *(u16 *)(arg0 + 0x3E) += 400;
+            if (D_8008F754[0] == 0) {
+                *(u16 *)(arg0 + 0x2A) += 0x14;
+            } else {
+                *(u16 *)(arg0 + 0x3A) += 0x40;
+                *(u16 *)(arg0 + 0x3C) += 0x40;
+                if (arg0[0x30] >= 0x28U) {
+                    cor = arg0[0x36] - 0x28;
+                    arg0[0x36] = cor;
+                    arg0[0x35] = cor;
+                    arg0[0x34] = cor;
+                    arg0[0x32] = cor;
+                    arg0[0x31] = cor;
+                    arg0[0x30] = cor;
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC", func_800E7F4C);
 
