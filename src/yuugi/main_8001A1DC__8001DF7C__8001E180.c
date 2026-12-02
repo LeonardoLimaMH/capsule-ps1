@@ -3,8 +3,6 @@
 
 INCLUDE_ASM("asm/yuugi/nonmatchings/main_8001A1DC__8001DF7C__8001E180", func_8001E180);
 
-#include "common.h"
-
 void func_8001E1E4(void) {
     extern s32 D_8008F6D0[];
     (*D_8008F6D0) = 0;
@@ -19,7 +17,17 @@ void func_8001E208(undefined4 param_1)
   return;
 }
 
-INCLUDE_ASM("asm/yuugi/nonmatchings/main_8001A1DC__8001DF7C__8001E180", func_8001E228);
+void func_8001E228(void) {
+    extern u8 D_800861B0[];
+    u32 i = 0;
+
+    do {
+        register u8 *base asm("a0") = D_800861B0;
+        base = i * 0x18 + base;
+        func_8001A998(base, 0x18);
+        i++;
+    } while (i < 5);
+}
 
 s32 *func_8001E284(void) {
     typedef struct {
