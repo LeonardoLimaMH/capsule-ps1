@@ -63,7 +63,62 @@ void func_8009C1B4(u8 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__8009B948__8009BAD8__8009BEE0__8009C0E4", func_8009C278);
+void func_8009C278(u8 *base, s32 side, s32 slot) {
+    extern s16 D_80100BC4[];
+    extern s32 MoveImage();
+    s16 rect[4];
+    s32 *p;
+    s16 *t;
+    register s32 i asm("s0");
+    s32 x;
+    s32 off;
+    s32 image;
+    register s32 ret asm("v0");
+
+    s32 index = slot * 124;
+    u8 *entry;
+
+    index += side * 744;
+    entry = (u8 *)((u32)base + index);
+    if (entry[0x5E8] != 0x5C) {
+        register s32 off asm("v0");
+        register s32 mode asm("a1");
+        register s16 *table asm("a1");
+        ret = func_80019F30(func_800A8994(base, side, slot) | 0x10000, 0);
+        i = 0;
+        table = D_80100BC4;
+        t = (s16 *)((u8 *)table + (slot * 4 + side * 24));
+        p = (s32 *)ret;
+        mode = 3;
+        do {
+        image = p[3];
+        p++;
+        off = i << 5;
+        i++;
+        func_80012A20(image, mode, (s16)((u16)t[0] + off), t[1]);
+        mode = 3;
+        } while (i < 2);
+    } else {
+        register s16 *table asm("v0");
+        register s16 *r asm("a0");
+        i = 0;
+        table = D_80100BC4;
+        t = (s16 *)((u8 *)table + (slot * 4 + side * 24));
+        x = 0x3C0;
+        r = rect;
+    loop2:
+        rect[0] = x;
+        x += 0x20;
+        off = i << 5;
+        i++;
+        rect[1] = 0x180;
+        rect[2] = 0x20;
+        rect[3] = 0x80;
+        MoveImage(r, t[0] + off, t[1]);
+        r = rect;
+        if (i < 2) goto loop2;
+    }
+}
 
 void func_8009C3BC(void) {
     extern u8 D_80085428[];
