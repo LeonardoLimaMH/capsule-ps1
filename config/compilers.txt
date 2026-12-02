@@ -638,3 +638,4 @@ src/chess/chess_800C4ECC__800CB844__800CBAA0__800CBBB4__SsQuit__800CFC9C__800CFE
 src/etc/etc__8009B738__8009B7EC.c 2.7.2-cdk
 src/etc/etc__800AA238__800AA7DC.c 2.7.2-cdk
 src/etc/etc__800AA238__800AA7DC__800AAE64.c 2.7.2-cdk
+src/yuugi/main_8003C808.c 2.7.2-cdk

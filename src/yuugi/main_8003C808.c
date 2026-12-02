@@ -127,4 +127,40 @@ void func_8003CACC(s16 arg0) {
     D_80078CC4 = arg0;
 }
 
-INCLUDE_ASM("asm/yuugi/nonmatchings/main_8003C808", func_8003CAD8);
+typedef struct {
+    u8 pad0[0x16];
+    u16 unk16;
+    u8 pad18[0x36];
+} SndKeyEnt_CAD8;
+
+void func_8003CAD8(void) {
+    extern s16 D_80078CC4;
+    extern s32 D_80078C78[];
+    extern SndKeyEnt_CAD8 D_80093D68[];
+    extern s32 D_8007142C[];
+    s32 mask = 0;
+    s32 i;
+    s32 st;
+    u16 v;
+
+    if (D_80078CC4 == 0) {
+        for (i = 0; i < D_80078C78[0]; i++) {
+            if (D_80093D68[i].unk16 != 0 && SpuGetKeyStatus(D_8007142C[i]) == 3) {
+                v = D_80093D68[i].unk16;
+                if (v >= 2) {
+                    mask |= D_8007142C[i];
+                    do {
+                        SpuSetKey(0, D_8007142C[i]);
+                        st = SpuGetKeyStatus(D_8007142C[i]);
+                    } while (st != 2 && st != 0);
+                    D_80093D68[i].unk16 = 0;
+                } else {
+                    D_80093D68[i].unk16 = v + 1;
+                }
+            }
+        }
+    }
+    if (mask != 0) {
+        SpuSetKey(0, mask);
+    }
+}
