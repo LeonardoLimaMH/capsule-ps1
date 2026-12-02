@@ -46,7 +46,7 @@ segments:
       - [0x1C, .rodata, etc__8009B738__8009B7EC]
       - [0x38, rodata]
       - [0x48, .rodata, etc__8009BD30]
-      - [0x5C, rodata]
+      - [0xAC, rodata]
       - [0xB0, .rodata, etc__8009BD30__8009E854]
       - [0xC4, rodata]
       - [0xC8, .rodata, etc__8009BD30__8009EBD8]

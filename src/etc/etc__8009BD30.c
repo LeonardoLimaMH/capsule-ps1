@@ -593,7 +593,179 @@ static inline void desenhar_opcao(s32 x, s16 y, s32 selecionada, s32 indice, s32
     if (selecionada == indice) c = cor;
     func_8001F1A8(x, y, c, 1, 0, texto, 1, largura, 3);
 }
-INCLUDE_ASM("asm/etc/nonmatchings/etc__8009BD30", func_8009DFCC);
+void func_8009DFCC(u8 *p) {
+extern struct {
+        u8 pad0[0x88];
+        u32 unk88;
+        u8 pad8C[0xC];
+        u32 unk98;
+    } D_8008ED68[];
+    extern s16 D_800B3B60[];
+extern s16 D_800B3B38[];
+extern char D_800B27C4[], D_800B27DC[], D_800B2848[], D_800B2868[], D_800B2964[], D_800B2968[];
+extern s32 func_8001F1A8(s32, s32, s32, s32, s32, char *, s32, s32, s32);
+extern void func_800A2BB0(s32, s32, s32, s32, char *, s32, char *, s32);
+extern s32 func_80034AB0(s32);
+extern void func_800A2A80(u8 *), func_800A2588(s32), func_8001D850(void);
+extern s32 func_80012544(s32), func_80012508(void);
+
+    register u32 pad asm("s6") = D_8008ED68[0].unk88;
+    u8 *estado = p + 0x5D0;
+    s32 k, y, m, indice;
+    register s32 c asm("s3");
+    s32 cor;
+    s16 linha;
+    register s32 coordenada asm("a1");
+    register u32 cancelamento asm("v0");
+    s16 *s0;
+    s16 v;
+    if (*estado == 2) pad |= D_8008ED68[0].unk98;
+    c = 1;
+    if (B[0] == 0) c = 3;
+    for (k = 0; k < 3; k++) {
+        register s32 selecionada asm("v0");
+        linha = (s16)(-0x5C + k * 0x16);
+        selecionada = B[4];
+        coordenada = linha;
+        cor = 0;
+        if (selecionada == k) cor = c;
+        func_8001F1A8(-0x90, coordenada, cor, 1, 0, D_800B27C4 + k * 8, 1, 4, 3);
+    }
+    c = B[0] == 1 ? 3 : 0;
+    for (k = 0, y = -0x60; k < 9; k++, y += 0x10) {
+        register s32 selecionada asm("v1");
+        register s32 linha_alta asm("v0");
+        if (k == 3) y += 0x10;
+        else if (k == 8) y += 0x20;
+        linha_alta = (u32)y << 16;
+        selecionada = B[6];
+        coordenada = linha_alta >> 16;
+        cor = 0;
+        if (selecionada == k) cor = c;
+        func_8001F1A8(-0x48, coordenada, cor, 1, 0, D_800B27DC + k * 12, 1, 6, 3);
+    }
+    c = (B[0] == 1 && B[6] == 3) ? 3 : 1;
+    func_8001F1A8(0x20, -0x20, c, 1, 0, D_800B2848 + B[23] * 10, 1, 5, 3);
+    c = (B[0] == 1 && B[6] == 5) ? 3 : 1;
+    func_8001F1A8(0x20, 0, c, 1, 0, D_800B2868 + B[25] * 8, 1, 4, 3);
+    func_800A2BB0(0x20, -0x40, 2, B[22], D_800B2964, 2, D_800B2968, 3);
+    func_800A2BB0(0x20, -0x10, 4, B[24], D_800B2964, 2, D_800B2968, 3);
+    func_800A2BB0(0x20, 0x10, 6, B[26], D_800B2964, 2, D_800B2968, 3);
+    func_800A2BB0(0x20, 0x20, 7, B[27], D_800B2964, 2, D_800B2968, 3);
+    if (B[0] == 0) {
+        if (pad & 0x5000) {
+            func_80034AB0(0x84);
+            B[4] ^= 1;
+        }
+        if (pad & 0x830) {
+            func_80034AB0(0x48);
+            func_800A2A80(p);
+            v = B[4];
+            if (v == 0) {
+                B[4] = 0;
+                m = *estado;
+                if (m == 1) {
+                    func_80012544(0xF);
+                } else if (m == 2) {
+                    func_800A2588(0);
+                    func_80012544(0x10);
+                } else {
+                    func_80012508();
+                }
+            } else {
+                B[0] = 1;
+                B[6] = 0;
+            }
+            return;
+        }
+        cancelamento = pad & 0xC0;
+        if (!cancelamento) return;
+        func_80034AB0(0x5D);
+        func_800A2A80(p);
+        B[6] = 0;
+        B[0] = 0;
+        B[4] = p[0x5D0];
+        if (p[0x5D0] == 2) func_8001D850();
+        { func_80012544(6); return; }
+    }
+    if (pad & 0x1000) {
+        func_80034AB0(0x84);
+        B[6] -= 1;
+        if (B[6] < 0) B[6] = 8;
+    } else if (pad & 0x4000) {
+        func_80034AB0(0x84);
+        B[6] = (s16)(B[6] + 1) % 9;
+    }
+    s0 = D_800B3B60;
+    indice = s0[-14];
+    s0 += indice;
+    if (pad & 0x2000) {
+        switch (indice) {
+        case 0:
+        case 1:
+            func_80034AB0(0x84);
+            {
+                register s32 vv asm("v1");
+                s32 w;
+                vv = (s16)++*s0;
+                w = vv;
+                if (vv < 0) w = vv + 7;
+                v = vv - ((w >> 3) << 3);
+            }
+            goto gravar;
+        case 3:
+            if (++B[23] < 3) goto snd;
+            B[23] = 2;
+            break;
+        case 5:
+            if (++B[25] < 7) goto snd;
+            B[25] = 6;
+            break;
+        case 8:
+            break;
+        default:
+            goto alternar;
+        }
+    } else if (pad & 0x8000) {
+        switch (indice) {
+        case 0:
+        case 1:
+            func_80034AB0(0x84);
+            if (--*s0 < 0) { v = 7; goto gravar; }
+            break;
+        case 3:
+            if (--B[23] >= 0) goto snd;
+            B[23] = 0;
+            break;
+        case 5:
+            if (--B[25] >= 0) goto snd;
+            B[25] = 0;
+            break;
+        case 8:
+            break;
+        default:
+            goto alternar;
+        }
+    }
+    goto tail;
+snd:
+    func_80034AB0(0x84);
+    goto tail;
+alternar:
+    func_80034AB0(0x84);
+    v = *s0 ^ 1;
+gravar:
+    *s0 = v;
+tail:
+    if (pad & 0x830) func_80034AB0(0x48);
+    else {
+        cancelamento = pad & 0xC0;
+        if (cancelamento) func_80034AB0(0x5D);
+        else return;
+    }
+    B[0] = 0;
+    return;
+}
 
 void func_8009E6AC(void *arg0) {
     extern int func_80012508();
