@@ -43,6 +43,8 @@ segments:
       - [0x0, rodata]
       - [0x4, .rodata, etc__80099B18__8009AA0C]
       - [0x18, rodata]
+      - [0x1C, .rodata, etc__8009B738__8009B7EC]
+      - [0x38, rodata]
       - [0x48, .rodata, etc__8009BD30]
       - [0x5C, rodata]
       - [0xB0, .rodata, etc__8009BD30__8009E854]
