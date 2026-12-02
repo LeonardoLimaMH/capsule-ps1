@@ -79,7 +79,102 @@ void func_80033CEC(u16 *param_1, s32 param_2) {
     }
 }
 
-INCLUDE_ASM("asm/yuugi/nonmatchings/main_80033C10", func_80033E5C);
+void func_80033E5C(u16 *list, int n)
+{
+  struct Element16
+  {
+    u8 _pad[0xC];
+    s32 fC;
+  };
+  struct Fila
+  {
+    u16 f0;
+    u8 _p[0x132];
+    s16 f134;
+    u8 _q[0xA];
+    struct Element16 *f140;
+  };
+  extern struct Fila D_800922F0;
+  extern struct 
+  {
+    u16 h;
+    u16 _;
+    u32 w;
+  } D_80070594[];
+  extern u16 D_80093510[];
+  extern void func_80033CEC(u16 *, s32);
+  extern s16 D_80078D3C;
+  extern s16 D_80092424[];
+  extern void func_80034C10(s32);
+  extern void func_8003727C(s32, s32);
+  extern void func_80036DB0(void *);
+  struct 
+  {
+    u8 c;
+    u8 a;
+    u16 s;
+    u32 w4;
+    u32 w8;
+    u32 wC;
+  } cmd;
+  s32 i;
+  s32 j;
+  s32 k;
+  short found;
+
+  D_800922F0.f134 = 0;
+  D_80078D3C = 0;
+  for (i = 0; i < 0x99; i++)
+  {
+    D_800922F0.f140[i].fC = 0;
+  }
+
+  D_800922F0.f134 = 0;
+  D_80078D3C = 0;
+  for (j = 0; j < n; j++)
+  {
+    if (list[j] != 0xFFFF)
+    {
+      for (k = 0; k < D_80070594[list[j]].h; k++)
+      {
+        found = 0;
+        for (i = 0; i < D_800922F0.f134; i++)
+        {
+          if (D_80093510[i] == ((u16 *)D_80070594[list[j]].w)[k])
+          {
+            found = 1;
+          }
+        }
+        if (!found)
+        {
+          D_80093510[D_800922F0.f134] = ((u16 *)D_80070594[list[j]].w)[k];
+          D_800922F0.f134++;
+        }
+      }
+    }
+  }
+
+  func_80033CEC(D_80093510, D_800922F0.f134);
+  if (D_800922F0.f0 & 0x80)
+  {
+    func_80034C10(-4);
+  }
+  if (D_800922F0.f0 & 0xF)
+  {
+    func_8003727C(-0x20, 0);
+    cmd.c = 0x26;
+    func_80036DB0(&cmd);
+  }
+  cmd.c = 0x50;
+  D_800922F0.f0 |= 2;
+  func_80036DB0(&cmd);
+  cmd.c = 0x52;
+  cmd.wC = (u32) D_80093510;
+  cmd.s = D_800922F0.f134;
+  func_80036DB0(&cmd);
+  cmd.c = 0x11;
+  func_80036DB0(&cmd);
+}
 
 s16 func_800340B4(s32 a0) {
     struct Voz { u8 _p[0x125]; u8 f125; u8 f126; u8 _q[5]; u16 f12c[4]; };
@@ -228,8 +323,6 @@ void func_80034AB0(s32 arg0) {
     func_80034714(arg0 & 0xFFFF, 0);
 }
 
-#include "common.h"
-
 void func_80034AD4(void) {
     extern s16 D_80078D3C;
     extern u8 D_80078D4E;
@@ -239,8 +332,6 @@ void func_80034AD4(void) {
     SpuSetKeyOnWithAttr(D_800934D0);
     D_80078D3C = 0;
 }
-
-#include "common.h"
 
 void func_80034B14(void) {
     extern M2C_UNK D_800922F0[];
