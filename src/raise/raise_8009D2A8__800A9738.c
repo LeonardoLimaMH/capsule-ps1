@@ -220,4 +220,94 @@ typedef struct {
     u32 state;
 } WorkSlotRecord;
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_8009D2A8__800A9738", func_800A9AC0);
+void func_800A9AC0(void) {
+    typedef struct {
+        u8 pad0[0x10];
+        u16 unk10;
+        u8 pad12[0x78];
+        u16 unk8A;
+        u8 pad8C[0x11C];
+    } Mon_A9AC0;
+    typedef struct {
+        u16 unk0;
+        u8 pad2[2];
+        s32 unk4;
+    } S6AF80_A9AC0;
+    typedef struct {
+        u8 pad0[0xC];
+        s32 unkC;
+    } SEEB9C_A9AC0;
+
+    extern SEEB9C_A9AC0 D_800EEB9C;
+    extern s16 D_800EEA88;
+    extern S6AF80_A9AC0 D_8006AF80;
+    extern Mon_A9AC0 D_80091618[];
+    extern s16 D_80078C28;
+    extern s32 D_800EEA98;
+    extern s32 D_800EEA94;
+    extern s8 D_8008ED90;
+    extern s32 D_800EEBA8;
+    extern s32 D_800EEA8C;
+
+    extern s32 func_800E16EC(void);
+    extern s32 func_800B1198(void);
+    extern s32 func_800E0FB8(s32, s32);
+    extern u16 func_800B0440(s32, s32);
+    extern s32 func_800AEEDC(s32);
+    extern void func_800E53CC(s32);
+    extern s32 func_800AF2B0(void);
+
+    s32 timer;
+    s32 i;
+    s32 ret;
+
+    if ((u32)(D_800EEB9C.unkC - 0x19) < 4U) {
+        return;
+    }
+    if ((u32)(D_800EEB9C.unkC - 0x1D) < 4U) {
+        return;
+    }
+    if (D_800EEA88 == 1) {
+        return;
+    }
+    if (D_8006AF80.unk0 == 0xFFFF) {
+        return;
+    }
+    if (D_80091618[D_8006AF80.unk0].unk10 == 0xFFFF) {
+        return;
+    }
+    if (D_80078C28 != 0 && func_800E16EC() == 1) {
+        return;
+    }
+    if (func_800B1198() != 0) {
+        return;
+    }
+    if (func_800E0FB8(D_8006AF80.unk0, D_80091618[D_8006AF80.unk0].unk8A) != 0) {
+        ret = func_800B0440(D_8006AF80.unk0, D_80091618[D_8006AF80.unk0].unk8A);
+        goto set_eea8c;
+    }
+    if ((u32)(D_800EEB9C.unkC - 0x28) < 5U) {
+        return;
+    }
+    timer = D_8006AF80.unk4;
+    timer = (timer == 0x7FFFFFFF) ? 0 : timer + 1;
+    D_8006AF80.unk4 = timer;
+    for (i = 0; i < 6; i++) {
+        if (func_800AEEDC((u16)i) != 1) {
+            func_800E53CC((u16)i);
+        }
+    }
+    if ((timer - D_800EEA98) % 28800 == 0) {
+        D_8008ED90 = 1;
+    } else if ((timer - D_800EEA94) % 28800 == 0) {
+        D_8008ED90 = 3;
+    }
+    if ((u32)(D_800EEBA8 - 0xF) < 0x19U) {
+        return;
+    }
+    ret = func_800AF2B0();
+    if (ret != 0) {
+set_eea8c:
+        D_800EEA8C = ret;
+    }
+}
