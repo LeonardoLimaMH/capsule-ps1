@@ -60,7 +60,42 @@ u8 func_800D8EB4(u8 arg0, u8 arg1) {
     return 0xFF;
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800C4ECC__800CB844__800CBAA0__800CBBB4__SsQuit__800CFC9C__800CFE1C__800D00B0__800D0360__800D08FC__800D09D8__800D10A0__800D113C__800D23F0__800D24B4__800D3274__800D33B0__800D4F74__800D862C", func_800D8FC4);
+u32 func_800D8FC4(u8 *arg0, u8 *arg1, s32 count) {
+    extern s32 func_800D0B4C(u8, u8);
+    u32 nextX = arg0[0x15];
+    u32 nextY = arg0[0x16];
+    u32 x = arg1[0x15];
+    u32 y = arg1[0x16];
+    s32 dx = (s32)x - (s32)nextX;
+    s32 dy = (s32)y - (s32)nextY;
+    register s32 i asm("s2");
+
+    if (dx > 0) {
+        dx = 1;
+    } else if (dx < 0) {
+        dx = -1;
+    }
+    if (dy > 0) {
+        dy = 1;
+    } else if (dy < 0) {
+        dy = -1;
+    }
+
+    i = 0;
+    if (count > 0) {
+        do {
+            nextX = x + dx;
+            nextY = y + dy;
+            if ((u8)func_800D0B4C((u8)nextX, (u8)nextY) != 0) {
+                break;
+            }
+            i++;
+            x = nextX;
+            y = nextY;
+        } while (i < count);
+    }
+    return (x * 13 + y) & 0xFF;
+}
 
 void func_800D90C0(s32 arg0) {
     typedef struct {
