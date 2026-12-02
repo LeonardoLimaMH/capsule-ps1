@@ -847,4 +847,32 @@ void func_800B360C(u8 *arg0, u8 *arg1, u8 *arg2) {
     *(s32 *)(arg0 + 0x784) = (arg1[0x16] + arg2[0x16] - 11) * -50;
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__800AF9D4", func_800B3714);
+s32 func_800B3714(u8 *arg0, u8 *arg1, u8 *arg2) {
+    extern void func_80012668(void);
+    extern u8 D_80069AD4[];
+    extern u16 D_8008EE54[];
+    s32 ret = 0;
+    u8 *p;
+    s32 v;
+
+    switch (*D_8008EE54) {
+    case 0:
+        p = D_80069AD4;
+        arg1[0x7A4] = 0;
+        *(s32 *)(arg1 + 0x78C) = *(s32 *)(p + 0x44);
+        *(s32 *)(arg1 + 0x790) = *(s32 *)(p + 0x48);
+        *(s32 *)(arg1 + 0x794) = *(s32 *)(p + 0x4C);
+        *(s32 *)(arg1 + 0x77C) = (arg2[0x15] * 2 - 11) * -50;
+        v = (D_801010B0[arg1[9]].b[arg2[0x15]][arg2[0x16]] >> 19) & 7;
+        *(s32 *)(arg1 + 0x780) = v * 50;
+        *(s32 *)(arg1 + 0x784) = (arg2[0x16] * 2 - 11) * -50;
+        func_80012668();
+        break;
+    case 1:
+        if (func_800B2F48(arg0, 0) != 0) {
+            ret = 1;
+        }
+        break;
+    }
+    return ret;
+}
