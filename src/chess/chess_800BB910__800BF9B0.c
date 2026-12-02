@@ -147,7 +147,24 @@ void func_800BFC70(u8 *arg0) {
     func_800125D8();
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800BB910__800BF9B0", func_800BFD34);
+void func_800BFD34(u8 *arg0) {
+    extern void func_800CB9F4(u8 *, s32, s32);
+    extern s32 func_800C20E8(u8 *, u8 *, s32, s32, s32, s32);
+    extern void func_800125D8(void);
+    u8 *base = arg0 + 0x5D0;
+    s32 c2 = base[0x712];
+    s32 o = base[0x713];
+    s32 c = base[0x5FA];
+    s32 index = (base + c)[0x5FB];
+    u8 *y = base + (c2 * 0x2E8 + 0x18) + o * 0x7C;
+    s32 res;
+
+    func_800CB9F4(base, c2, o);
+    res = func_800C20E8(arg0, base, c, index, c2, o);
+    base[0x715] = res;
+    *(s16 *)(base + 0x710) = (y + res)[0x6B] - (y + res)[0xE];
+    func_800125D8();
+}
 
 void func_800BFE18(u8 *arg0, s32 arg1) {
     typedef struct {
