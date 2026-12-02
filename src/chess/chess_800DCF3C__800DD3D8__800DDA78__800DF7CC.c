@@ -258,7 +258,109 @@ void func_800E4764(S_E4764_Task *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC", func_800E4914);
+typedef struct {
+    u8 pad0[0x28];
+    u8 dir;
+    S_E4764_Vec prev_pos;
+    S_E4764_Vec pos;
+    s16 unk3A;
+    s16 x;
+    s16 y;
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 pad43;
+    s16 unk44;
+    s16 delay;
+} S_E4914_Task;
+
+s32 func_800E4914(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
+    struct Work119710 {
+        s32 unk00;
+        s32 unk04;
+        u8 pad08[0x34];
+        u8 unk3C;
+    };
+    extern u8 D_8008ED68[];
+    extern u8 D_8008EE6A[];
+    extern struct Work119710 D_80119710[];
+    extern s32 D_80119714[];
+    extern u8 D_8011974C[];
+    extern void func_800F6320();
+    extern s32 func_800D3274(u8, u8 *, u8 *);
+    extern void func_800FE188(void *, S_E4764_Vec *);
+    extern void func_800FE21C(s32, s32, S_E4764_Vec *);
+    extern s32 func_800202A4(s32);
+    extern void func_800FE958(s32, s32, s32);
+    extern s32 func_80034AB0();
+    u8 *ed = D_8008ED68;
+    u8 x;
+    u8 y;
+    u8 i;
+    S_E4914_Task *task;
+
+    switch (*(u16 *)(ed + 0xEC)) {
+    case 0: {
+        struct Work119710 *t;
+        ed[0x102] = 2;
+        arg2[0x17] = 0x88;
+        arg2[0x23] = 1;
+        func_800FE958(0x80, func_800202A4(2) ? 0xFA : -0xFA, 0);
+        t = D_80119710;
+        t->unk3C = 1;
+        func_80034AB0(0x801A);
+        t->unk04 = 0;
+        *(u16 *)(ed + 0xEC) += 1;
+        break;
+    }
+    case 1:
+        *(u16 *)(ed + 0xEC) = 2;
+        D_80119714[0] = 0;
+        break;
+    case 2: {
+        u8 *q;
+        for (i = 0; i < 8; i++) {
+            x = arg2[0x15];
+            y = arg2[0x16];
+            if (func_800D3274(i, &x, &y) < 2) {
+                task = (S_E4914_Task *)func_80015B3C(func_800E4764, func_800F6320, 1);
+                task->dir = i;
+                func_800FE188(arg2, &task->prev_pos);
+                func_800FE21C(x, y, &task->pos);
+                task->unk44 = 0xA0;
+                task->delay = 0x10;
+                task->x = x;
+                task->y = y;
+                task->r = 0xFF;
+                task->g = func_800202A4(0x80) + 0x3F;
+                task->b = func_800202A4(0x80) + 0x3F;
+            }
+        }
+        q = D_8008ED68;
+        *(u16 *)(q + 0xEC) += 1;
+        D_80119714[0] = 0;
+        break;
+    }
+    case 3: {
+        struct Work119710 *t = D_80119710;
+        if (t->unk04 < 0xB4) {
+            return 0;
+        }
+        t->unk3C = 2;
+        t->unk04 = 0;
+        *(u16 *)(ed + 0xEC) += 1;
+        break;
+    }
+    case 4:
+        if (D_8011974C[0] != 0) {
+            break;
+        }
+    case 99:
+        D_8008EE6A[0] = 0;
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC", func_800E4B48);
 
