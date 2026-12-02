@@ -64,7 +64,23 @@ void func_8001E2BC(void *arg0, s32 arg1, s32 arg2, s32 arg3, volatile s32 arg4, 
 typedef struct {
     u8 data[0x18];
 } Unk_800861B0;
-INCLUDE_ASM("asm/yuugi/nonmatchings/main_8001A1DC__8001DF7C__8001E180", func_8001E310);
+void func_8001E310(void) {
+    extern u8 D_8008ED68[];
+    extern u8 D_800861B0[];
+    u8 *b = D_8008ED68;
+    u32 i;
+
+    *(s32 *)(b + 0x968) = 0;
+    func_8001F160();
+    i = 0;
+    do {
+        register u8 *base asm("a0") = D_800861B0;
+        base = i * 0x18 + base;
+        func_8001A998(base, 0x18);
+        i++;
+    } while (i < 5);
+    *(s32 *)(b + 0x990) = 0;
+}
 
 INCLUDE_ASM("asm/yuugi/nonmatchings/main_8001A1DC__8001DF7C__8001E180", func_8001E388);
 
