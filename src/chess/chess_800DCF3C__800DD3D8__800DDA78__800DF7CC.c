@@ -178,7 +178,85 @@ INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC", func_800E4414);
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC", func_800E4764);
+typedef struct {
+    s16 vx, vy, vz, pad;
+} S_E4764_Vec;
+
+typedef struct {
+    u8 pad0[0x28];
+    u8 dir;
+    S_E4764_Vec prev_pos;
+    S_E4764_Vec pos;
+    s16 unk3A;
+    s16 x;
+    s16 y;
+    u8 pad40[6];
+    s16 delay;
+    s16 step;
+    s16 timer;
+    s16 count;
+} S_E4764_Task;
+
+typedef struct {
+    u8 pad0[0x28];
+    S_E4764_Vec pos;
+    u8 pad30[0xC];
+    u8 unk3C;
+    s16 unk3E;
+    s16 unk40;
+    u8 pad42[4];
+    s16 unk46;
+    u16 tpage;
+    u16 clut;
+    u8 unk4C;
+    u8 unk4D;
+    u8 unk4E;
+} S_E4764_Child;
+
+void func_800E4764(S_E4764_Task *arg0) {
+    extern void func_800E6828(u8 *);
+    extern void func_800F68C8();
+    extern s32 func_800D3274(u8, u8 *, u8 *);
+    extern void func_800FE21C(s32, s32, S_E4764_Vec *);
+    S_E4764_Child *child;
+    u8 x;
+    u8 y;
+
+    if (++arg0->timer < arg0->delay) {
+        return;
+    }
+    arg0->timer = 0;
+    if (++arg0->step == 1) {
+        child = (S_E4764_Child *)func_80015B3C(func_800E6828, func_800F68C8, 1);
+        child->pos = arg0->pos;
+        child->unk3C = 9;
+        child->unk3E = 0x28;
+        child->unk40 = 0x78;
+        child->unk46 = 0x8C;
+        child->tpage = GetTPage(0, 1, 0x280, 0x100);
+        child->clut = GetClut(0x10, 0x1F0);
+        child->unk4D = 0;
+        child->unk4E = 0;
+        child->unk4C = 1;
+    } else {
+        arg0->step = 0;
+        if (++arg0->count < 2) {
+            x = arg0->x;
+            y = arg0->y;
+            if (func_800D3274(arg0->dir, &x, &y) >= 2) {
+                func_80013920(arg0);
+                return;
+            }
+        } else {
+            func_80013920(arg0);
+            return;
+        }
+        arg0->prev_pos = arg0->pos;
+        func_800FE21C(x, y, &arg0->pos);
+        arg0->x = x;
+        arg0->y = y;
+    }
+}
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC", func_800E4914);
 
