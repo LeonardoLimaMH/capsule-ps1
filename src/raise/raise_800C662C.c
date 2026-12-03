@@ -1,6 +1,52 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800C662C", func_800C662C);
+s32 func_800C662C(s32 a0, s32 a1) {
+    extern u8 D_80100F38[];
+    extern u8 D_80091618[];
+    extern s32 func_800B1260(s32);
+
+    typedef struct {
+        u8 _p00[0x2BC];
+        u8 *unk2BC;
+        u8 _p2C0[0xB6];
+        s16 unk376;
+        u8 _p378[0x424];
+    } S_100F38;
+    typedef struct {
+        u8 _p00[0xE4];
+        s16 unkE4;
+        u8 _pE6[0xC2];
+    } S_91618;
+    S_100F38 *p;
+    s16 v;
+    s32 n;
+
+    p = &((S_100F38 *)D_80100F38)[func_800B1260(a1) & 0xFFFF];
+    p->unk2BC++;
+    switch (p->unk376 = *p->unk2BC) {
+    case 0xFF:
+        v = ((S_91618 *)D_80091618)[func_800B1260(a1) & 0xFFFF].unkE4;
+        if (v < 0x1A) {
+            n = 2;
+        } else if (v < 0x34) {
+            n = 3;
+        } else if (v < 0x67) {
+            n = 4;
+        } else if (v < 0x9A) {
+            n = 5;
+        } else if (v < 0xCD) {
+            n = 6;
+        } else {
+            n = 7;
+        }
+        p->unk376 = n;
+        break;
+    case 0xFE:
+        p->unk376 = 100;
+        break;
+    }
+    return (s32)++p->unk2BC;
+}
 
 s32 func_800C675C(s32 a0, s32 a1) {
     extern u8 D_80100F38[];
