@@ -204,6 +204,8 @@ segments:
       - [0x181D4, c, chess__800AF9D4]
       - [0x1C078, c, chess__800B3878]
       - [0x1C0B0, c, chess__800B38B0]
+      - [0x1FF34, c, chess__800B38B0__800B7734]
+      - [0x1FF90, c, chess__800B38B0__800B7790]
       - [0x219F0, c, chess__800B91F0]
       - [0x21A48, c, chess__800B9248]
       - [0x21E84, c, chess__800B9248__800B9684]
