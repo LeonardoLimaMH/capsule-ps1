@@ -43,9 +43,34 @@ INCLUDE_ASM("asm/slpm/nonmatchings/loader_80110D1C__80110E10", func_801111D4);
 
 INCLUDE_ASM("asm/slpm/nonmatchings/loader_80110D1C__80110E10", func_80111268);
 
-INCLUDE_ASM("asm/slpm/nonmatchings/loader_80110D1C__80110E10", func_80111464);
+void func_80111464(LdrMovie *m)
+{
+  extern char D_801100D0[];
+  extern s32 slpm_printf(char *, ...);
+  register volatile LdrMovie *movie asm("s0");
+  volatile s32 cnt;
 
-#include "common.h"
+  do {
+    movie = m;
+  } while (0);
+  cnt = 0x800000;
+  if (movie->done == 0) {
+    do {
+      cnt--;
+      if (cnt == 0) {
+        s32 sel;
+
+        slpm_printf(D_801100D0);
+        movie->done = 1;
+        sel = movie->sel == 0;
+        movie->sel = sel;
+        movie->x = movie->r[sel].x;
+        movie->y = movie->r[movie->sel].y;
+      }
+    } while (movie->done == 0);
+  }
+  movie->done = 0;
+}
 
 void func_80111538(s32 arg0)
 {
