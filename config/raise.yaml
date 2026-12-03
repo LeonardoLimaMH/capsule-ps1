@@ -317,6 +317,7 @@ segments:
       - [0x49408, c, raise_800DEA54__800DFB80__800E0C08]
       - [0x49B88, c, raise_800DEA54__800E1388]
       - [0x49BC8, c, raise_800DEA54__800E13C8]
+      - [0x49C50, c, raise_800DEA54__800E13C8__800E1450]
       - [0x49CC4, c, raise_800DEA54__800E13C8__800E14C4]
       - [0x49D54, c, raise_800DEA54__800E1554]
       - [0x49D8C, c, raise_800DEA54__800E158C]
