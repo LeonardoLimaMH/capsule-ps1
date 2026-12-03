@@ -127,4 +127,38 @@ void func_80025514(u8 *o)
     }
 }
 
-INCLUDE_ASM("asm/yuugi/nonmatchings/main_800241E8__80024990__80025050", func_800255FC);
+void func_800255FC(s32 arg0)
+{
+    extern u8 D_80069E4C[];
+    extern u8 D_80085428[];
+    extern u8 D_80100F38[];
+    extern u16 func_800B1260(s32);
+
+    if (arg0 != 0) {
+        switch (*D_80085428) {
+        case 0:
+            {
+                u8 *q = D_80100F38 + func_800B1260(arg0) * 0x79C;
+                u8 *p = D_80069E4C;
+
+                *(s32 *)D_80069E4C = (*(s16 *)(q + 0x33E) - p[0x11]) * 100;
+                *(s32 *)(p + 4) = (*(s16 *)(q + 0x340) - p[0x10]) * 100;
+                *(s32 *)(p + 8) = (*(s16 *)(q + 0x33C) - p[0x12]) * 50;
+            }
+            break;
+        case 1:
+            {
+                u8 *p = D_80069E4C;
+                s32 x = p[0x14] - p[0x11];
+                s32 y = p[0x15] - p[0x10];
+                s32 z;
+
+                *(s32 *)D_80069E4C = x * 100;
+                z = p[0x1B] - p[0x12];
+                *(s32 *)(p + 4) = y * 100;
+                *(s32 *)(p + 8) = z * 50;
+            }
+            break;
+        }
+    }
+}
