@@ -347,7 +347,6 @@ src/raise/raise_800C8CAC__800C9478.c 2.7.2-cdk
 src/raise/raise_800DEA54__800DEB28__800DEBA0__800DEF3C.c 2.7.2-cdk
 src/raise/raise_800DEA54__800DEB28__800DEBA0__800DEE18.c 2.7.2-cdk
 src/raise/raise_800DEA54__800DEB28__800DEBA0__800DF058__800DF914.c 2.8.1-psx
-src/raise/raise_800E6E68__800E79C0.c 2.8.1-psx
 src/raise/raise_800E6E68__800E7934.c 2.7.2-cdk
 src/etc/etc__8009B738__8009B774.c 2.7.2-cdk
 src/etc/etc__800AA238__800AB78C__800AC780__800ACD40.c 2.8.1-psx
@@ -655,3 +654,4 @@ src/raise/raise_800D1018__800D1B98.c 2.7.2-cdk
 src/chess/chess_800C4ECC__800DCC28__800DCD20.c 2.7.2-cdk
 src/raise/raise_800DEA54__800E1624.c 2.7.2-cdk
 src/raise/raise_800E6E68.c 2.7.2-cdk
+src/raise/raise_800E6E68__800E79C0.c 2.7.2-cdk
