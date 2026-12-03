@@ -25,5 +25,3 @@ s32 func_800E1450(u32 a) {
 ret0:
     return 0;
 }
-
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800DEA54__800E13C8", func_800E14C4);
