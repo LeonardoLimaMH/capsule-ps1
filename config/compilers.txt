@@ -644,3 +644,4 @@ src/raise/raise.c 2.7.2-cdk
 src/raise/raise_8009B088.c 2.7.2-cdk
 src/raise/raise_8009B150.c 2.7.2-cdk
 src/raise/raise_8009D2A8__800A6DBC__800A7280.c 2.7.2-cdk
+src/raise/raise_8009D2A8__800A6DBC__800A7280__800A7600.c 2.7.2-cdk
