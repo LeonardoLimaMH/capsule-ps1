@@ -640,3 +640,4 @@ src/etc/etc__800AA238__800AA7DC__800AAE64.c 2.7.2-cdk
 src/yuugi/main_8003C808.c 2.7.2-cdk
 src/yuugi/main_8001A1DC__8001CB88.c 2.7.2-cdk
 src/yuugi/main_800241E8__80024990.c 2.7.2-cdk
+src/yuugi/main_800241E8__80024990__80025050.c 2.7.2-cdk
