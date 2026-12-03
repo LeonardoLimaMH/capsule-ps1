@@ -76,7 +76,6 @@ src/raise/raise_8009D27C.c 2.8.1-psx
 src/raise/raise_800B15CC.c 2.8.1-psx
 src/raise/raise_800BF800.c 2.8.1-psx
 src/raise/raise_800C0038.c 2.8.1-psx
-src/raise/raise_800C8C44.c 2.8.1-psx
 src/raise/raise_800CB438.c 2.8.1-psx
 src/raise/raise_800CF290.c 2.8.1-psx
 src/raise/raise_800DDCFC.c 2.8.1-psx
@@ -651,3 +650,4 @@ src/chess/chess_800C4ECC__800C63AC.c 2.7.2-cdk
 src/raise/raise_800C662C.c 2.7.2-cdk
 src/raise/raise_800C6ACC.c 2.7.2-psx
 src/chess/chess_800C4ECC__800C63AC__800C656C__800C65EC__800C7864__800C7DD8.c 2.7.2-cdk
+src/raise/raise_800C8C44.c 2.7.2-psx
