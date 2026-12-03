@@ -105,4 +105,44 @@ s32 func_800C6800(s32 a0, s32 a1) {
     return *(s32 *)(p + 0x2BC);
 }
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800C662C", func_800C69B0);
+s32 func_800C69B0(s32 unused, s32 arg1) {
+    extern u8 D_80100F38[];
+    extern s32 D_8006AF84[];
+    extern u8 D_8006AFCC[];
+    extern s32 func_800B1260(s32);
+    extern s32 func_800B46EC(s32);
+    s32 t = D_8006AF84[0];
+    u8 *p = D_80100F38 + (func_800B1260(arg1) & 0xFFFF) * 0x79C;
+    register u8 *pc asm("a0");
+    register u8 *table asm("v1") = D_8006AFCC;
+    struct { u8 pad[0x38]; s32 value; } *entry;
+
+    entry = (void *)&table[*(s16 *)(p + 0x2BA) * 4];
+    t -= entry->value;
+    if (t >= func_800B46EC(*(s16 *)(p + 0x36A))) {
+        pc = *(u8 **)(p + 0x2BC);
+        if (*pc != 0x21) {
+            register u8 *n asm("v0");
+            register u8 *old asm("v1");
+            do {
+                n = pc + 1;
+                old = pc;
+                *(u8 **)(p + 0x2BC) = n;
+                pc = n;
+            } while (old[1] != 0x21);
+        }
+        return (s32)*(u8 **)(p + 0x2BC);
+    }
+    pc = *(u8 **)(p + 0x2BC);
+    if (*pc != 0x20) {
+        register u8 *n asm("v0");
+        register u8 *old asm("v1");
+        do {
+            n = pc - 1;
+            old = pc;
+            *(u8 **)(p + 0x2BC) = n;
+            pc = n;
+        } while (old[-1] != 0x20);
+    }
+    return (s32)(++*(u8 **)(p + 0x2BC));
+}
