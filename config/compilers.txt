@@ -647,3 +647,4 @@ src/raise/raise_800B9C3C__800B9CEC.c 2.7.2-cdk
 src/raise/raise_800B9C3C__800BF154.c 2.7.2-cdk
 src/raise/raise_800C17D8.c 2.7.2-psx
 src/raise/raise_800C4964.c 2.7.2-psx
+src/raise/raise_800C49CC__800C57A8.c 2.7.2-cdk
