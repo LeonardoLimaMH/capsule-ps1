@@ -656,3 +656,4 @@ src/raise/raise_800DEA54__800E1624.c 2.7.2-cdk
 src/raise/raise_800E6E68.c 2.7.2-cdk
 src/raise/raise_800E6E68__800E79C0.c 2.7.2-cdk
 src/slpm/loader_80110D1C__80110E10.c 2.7.2-cdk
+src/chess/chess__8009CBDC__8009CC8C.c 2.7.2-cdk

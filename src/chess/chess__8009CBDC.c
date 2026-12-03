@@ -29,5 +29,3 @@ void func_8009CC34(void) {
 }while(i<2);
 
 }
-
-INCLUDE_ASM("asm/chess/nonmatchings/chess__8009CBDC", func_8009CC8C);

@@ -138,6 +138,7 @@ segments:
       - [0x4DC4, c, chess__8009B948__8009BAD8__8009BEE0__8009C5C4]
       - [0x5260, c, chess__8009B948__8009BAD8__8009BEE0__8009C5C4__8009CA60]
       - [0x53DC, c, chess__8009CBDC]
+      - [0x548C, c, chess__8009CBDC__8009CC8C]
       - [0x559C, c, chess__8009CD9C]
       - [0x74F8, c, chess__8009ECF8]
       - [0x752C, c, chess__8009ECF8__8009ED2C]
