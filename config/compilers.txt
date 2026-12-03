@@ -103,7 +103,6 @@ src/yuugi/sdk_libgpu_sys__DrawMode.c 2.8.1-psx
 src/slpm/sdk_libgpu_sys__DrawMode.c 2.8.1-psx
 src/raise/raise_800B61E4__800B84BC.c 2.8.1-psx
 src/raise/raise_800B9C3C__800BEB68.c 2.8.1-psx
-src/raise/raise_800E6E68.c 2.8.1-psx
 src/chess/chess__800B3878.c 2.8.1-psx
 src/chess/chess_800C4ECC__800C942C.c 2.8.1-psx
 src/chess/chess_800DCF3C__800FE958.c 2.8.1-psx
@@ -655,3 +654,4 @@ src/raise/raise_800CF290.c 2.7.2-psx
 src/raise/raise_800D1018__800D1B98.c 2.7.2-cdk
 src/chess/chess_800C4ECC__800DCC28__800DCD20.c 2.7.2-cdk
 src/raise/raise_800DEA54__800E1624.c 2.7.2-cdk
+src/raise/raise_800E6E68.c 2.7.2-cdk
