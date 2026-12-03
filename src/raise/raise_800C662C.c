@@ -64,6 +64,45 @@ s32 func_800C675C(s32 a0, s32 a1) {
     return *(s32 *)(p + 0x2BC);
 }
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800C662C", func_800C6800);
+s32 func_800C6800(s32 a0, s32 a1) {
+    extern u8 D_80100F38[], D_80091618[];
+    extern s32 D_8006AF84[];
+    extern s32 func_800B1260(s32);
+    extern s32 func_800B46EC(s32);
+    register s32 t asm("s2") = *D_8006AF84;
+    u16 k = func_800B1260(a1);
+    u8 *p = D_80100F38 + k * 0x79C;
+    u8 *base;
+    u8 *e;
+    register s32 d asm("s0");
+    base = D_80091618;
+    e = k * 0x1A8 + base;
+    if (*(u16 *)(e + 0x62) == 1) {
+        d = *(s32 *)(e + 0x6C);
+        d = t - d;
+        d = d < func_800B46EC(*(s16 *)(p + 0x36A));
+        if (d == 0) {
+            while (**(u8 **)(p + 0x2BC) != 0x21) {
+                (*(u8 **)(p + 0x2BC))++;
+            }
+            return *(s32 *)(p + 0x2BC);
+        }
+    } else if (*(u16 *)(e + 0x66) == 1) {
+        d = *(s32 *)(e + 0x74);
+        d = t - d;
+        d = d < func_800B46EC(*(s16 *)(p + 0x36A));
+        if (d == 0) {
+            while (**(u8 **)(p + 0x2BC) != 0x21) {
+                (*(u8 **)(p + 0x2BC))++;
+            }
+            return *(s32 *)(p + 0x2BC);
+        }
+    }
+    while (**(u8 **)(p + 0x2BC) != 0x20) {
+        (*(u8 **)(p + 0x2BC))--;
+    }
+    *(s32 *)(p + 0x2BC) += 1;
+    return *(s32 *)(p + 0x2BC);
+}
 
 INCLUDE_ASM("asm/raise/nonmatchings/raise_800C662C", func_800C69B0);
