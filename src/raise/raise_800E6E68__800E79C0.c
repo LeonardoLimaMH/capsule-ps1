@@ -63,6 +63,29 @@ s32 func_800E7AA0(s32 id) {
     return 0;
 }
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800E6E68__800E79C0", func_800E7B18);
+s32 func_800E7B18(u16 arg0) {
+    typedef struct {
+        u8 pad[0x1A4];
+        u16 unk1A4;
+        u8 pad1A6[2];
+    } S_91618;
+    extern u8 D_80091618[];
+    extern u8 D_80085428[];
+    register S_91618 *base asm("v1") = (S_91618 *)D_80091618;
+    S_91618 *r = &base[arg0];
+    register s32 result asm("v0");
+
+    if (r->unk1A4 == 0) {
+        u8 *entry = D_80085428 + arg0;
+
+        r->unk1A4 = 0;
+        entry[0xD7C] = 0;
+        result = 1;
+    } else {
+        r->unk1A4 -= 1;
+        result = 0;
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/raise/nonmatchings/raise_800E6E68__800E79C0", func_800E7B80);
