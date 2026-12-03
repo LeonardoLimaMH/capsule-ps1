@@ -231,7 +231,75 @@ u8 func_800D3F7C(ChessState_D3F7C *arg0, u8 arg1, u8 *arg2, u8 arg3)
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess_800C4ECC__800CB844__800CBAA0__800CBBB4__SsQuit__800CFC9C__800CFE1C__800D00B0__800D0360__800D08FC__800D09D8__800D10A0__800D113C__800D23F0__800D24B4__800D3274__800D33B0", func_800D4100);
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800C4ECC__800CB844__800CBAA0__800CBBB4__SsQuit__800CFC9C__800CFE1C__800D00B0__800D0360__800D08FC__800D09D8__800D10A0__800D113C__800D23F0__800D24B4__800D3274__800D33B0", func_800D449C);
+u8 func_800D449C(void *arg0, u8 arg1, u8 *arg2, u8 arg3)
+{
+    extern s32 func_800D3A2C(s32, u8, u8 *, u8 *);
+    s32 id;
+    u8 *p;
+    u8 count;
+    short side;
+    register s32 result asm("t0");
+    s32 i;
+    s32 j;
+    register u8 x;
+    u8 y;
+    u8 startX;
+    u8 startY;
+    unsigned long type;
+    s32 shortMove;
+    u32 w;
+    s32 terrain;
+    u32 piece;
+
+    count = 0;
+    result = 0;
+    side = arg1 >> 7;
+    id = arg1;
+    p = ((ChessState_D3F7C *)arg0)->unk10[side][(arg1 & 0x7F) - 1];
+    startX = p[0];
+    startY = p[1];
+    type = p[5];
+    for (i = 0; i < 8; i++) {
+        if (result == 1) {
+            break;
+        }
+        shortMove = type < 4;
+        x = startX;
+        y = startY;
+        for (j = 0; j < 2; j++) {
+            result = func_800D3A2C(id, i + j * 8, &x, &y);
+            if (result != 0) {
+                break;
+            }
+            {
+                register u32 column asm("a3") = y;
+                w = ((u32 (*)[13])D_80118C18[0])[x][column];
+            }
+            terrain = (w >> 6) & 0x1FFF;
+            if (terrain == 0 || terrain == 2 || terrain >= 3 || (s32)(w & (unsigned short)0x3F) < 2) {
+                break;
+            }
+            piece = ((ChessState_D3F7C *)arg0)->unk64[x][y];
+            if ((u8)piece != 0 && (((u8)piece >> 7) != side || (piece & 0x7F) - 1 == 5)) {
+                break;
+            }
+            if (arg3 == 0) {
+                if (!j) {
+                    arg2[x * 13 + y] = 3;
+                } else {
+                    arg2[x * 13 + y] = 4;
+                }
+            } else {
+                arg2[count] = y + x * 13;
+            }
+            count++;
+            if (j == 1 || shortMove || piece != 0) {
+                break;
+            }
+        }
+    }
+    return count;
+}
 
 extern u32 *D_80118C18[];
 
