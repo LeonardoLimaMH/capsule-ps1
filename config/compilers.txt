@@ -660,3 +660,4 @@ src/chess/chess__8009CBDC__8009CC8C.c 2.7.2-cdk
 src/raise/raise_8009D2A8__800A6DBC__800A6E14.c 2.7.2-cdk
 src/chess/chess_800DCF3C__800DD3D8__800DDA78__800DDBC8.c 2.7.2-cdk
 src/raise/raise_800DEA54__800E13C8__800E14C4.c 2.7.2-cdk
+src/raise/raise_800C8CAC__800C92B0.c 2.7.2-cdk

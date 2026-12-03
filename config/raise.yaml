@@ -244,6 +244,7 @@ segments:
       - [0x2FDC0, c, raise_800C75C0]
       - [0x31444, c, raise_800C8C44]
       - [0x314AC, c, raise_800C8CAC]
+      - [0x31AB0, c, raise_800C8CAC__800C92B0]
       - [0x31C78, c, raise_800C8CAC__800C9478]
       - [0x31D90, c, raise_800C8CAC__800C9590]
       - [0x33018, c, raise_800C8CAC__800C9590__800CA818]

@@ -17,5 +17,3 @@ void func_800C9234(void *arg0, s32 arg1, void *arg2)
   new_var = (*((s32 *) (((s8 *) arg2) + 0x30))) & (~0x1C0);
   *((s32 *) (((s8 *) arg2) + 0x30)) = (s32) ((new_var & (~0x30)) | 0x10);
 }
-
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800C8CAC", func_800C92B0);
