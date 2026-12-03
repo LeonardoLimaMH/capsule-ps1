@@ -76,7 +76,6 @@ src/raise/raise_8009D27C.c 2.8.1-psx
 src/raise/raise_800B15CC.c 2.8.1-psx
 src/raise/raise_800BF800.c 2.8.1-psx
 src/raise/raise_800C0038.c 2.8.1-psx
-src/raise/raise_800C17D8.c 2.8.1-psx
 src/raise/raise_800C4964.c 2.8.1-psx
 src/raise/raise_800C6ACC.c 2.8.1-psx
 src/raise/raise_800C8C44.c 2.8.1-psx
@@ -647,3 +646,4 @@ src/raise/raise_8009D2A8__800A6DBC__800A7280__800A7600.c 2.7.2-cdk
 src/raise/raise_8009D2A8__800A6DBC__800A7730__800A79D8__800A7C7C__800A7F20.c 2.7.2-cdk
 src/raise/raise_800B9C3C__800B9CEC.c 2.7.2-cdk
 src/raise/raise_800B9C3C__800BF154.c 2.7.2-cdk
+src/raise/raise_800C17D8.c 2.7.2-psx
