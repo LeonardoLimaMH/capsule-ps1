@@ -48,4 +48,34 @@ char func_800C8DE0(s32 arg0, u8 *p, s32 idx)
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess_800C4ECC__800C7F74__800C867C__800C8DE0", func_800C8EF0);
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800C4ECC__800C7F74__800C867C__800C8DE0", func_800C9254);
+extern u8 *func_800A8E84(s32);
+
+extern s32 func_800A8E34(s32, s32, s32);
+
+s32 func_800C9254(s32 arg0)
+{
+    s32 i;
+    s32 j;
+    s32 off;
+    s32 off2;
+    u8 *p;
+
+    if (((*(u32 *)(func_800A8E84(arg0) + 0x10) >> 7) & 0xF) == 1) {
+        return 1;
+    }
+
+    for (i = 0, off2 = 0; i < 2; i++, off2 += 0x2E8) {
+        j = 0;
+        for (off = off2; j < 6; j++, off += 0x7C) {
+            if (func_800A8E34(arg0, i, j) == 0) {
+                register s32 terrain asm("v0") = 2;
+
+                p = (u8 *)(arg0 + off);
+                if (*(u8 *)(arg0 + p[0x2D] * 13 + p[0x2E] + 0x630) == terrain) {
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
