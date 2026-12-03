@@ -45,7 +45,23 @@ u16 id;
     return result;
 }
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800E6E68__800E79C0", func_800E7AA0);
+s32 func_800E7AA0(s32 id) {
+    extern u8 D_80085428[];
+    extern struct { u8 pad0[0xD4]; s16 unkD4; u8 padD6[0x1A4 - 0xD6]; s16 unk1A4; u8 pad1A6[2]; } D_80091618[];
+    u8 *flags = D_80085428;
+    u8 *entry;
+
+    id &= 0xFFFF;
+    entry = flags + id;
+    if (entry[0xD7C] == 1) {
+        if (D_80091618[id].unkD4 >= 0x97) {
+            D_80091618[id].unk1A4 = 0x47;
+            return 1;
+        }
+        entry[0xD7C] = 0;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/raise/nonmatchings/raise_800E6E68__800E79C0", func_800E7B18);
 
