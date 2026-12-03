@@ -534,7 +534,6 @@ src/chess/chess_800C23A8__800C28A8__800C31E8__800C416C.c 2.7.2-cdk
 src/chess/chess_800C4ECC__800C5300__800C5748.c 2.7.2-cdk
 src/chess/chess_800C4ECC__800C5300__800C5A74__800C5C34.c 2.7.2-cdk
 src/chess/chess_800C4ECC__800C7F74__800C8368.c 2.7.2-cdk
-src/chess/chess_800C4ECC__800C7F74__800C867C__800C8DE0.c 2.8.1-psx
 src/chess/chess_800C4ECC__800C7F74__800C867C__800C8BF4.c 2.7.2-cdk
 src/chess/chess_800C4ECC__800DCC28__800DCC84.c 2.7.2-cdk
 src/chess/chess_800DCE78.c 2.7.2-cdk
@@ -651,3 +650,4 @@ src/raise/raise_800C662C.c 2.7.2-cdk
 src/raise/raise_800C6ACC.c 2.7.2-psx
 src/chess/chess_800C4ECC__800C63AC__800C656C__800C65EC__800C7864__800C7DD8.c 2.7.2-cdk
 src/raise/raise_800C8C44.c 2.7.2-psx
+src/chess/chess_800C4ECC__800C7F74__800C867C__800C8DE0.c 2.7.2-cdk
