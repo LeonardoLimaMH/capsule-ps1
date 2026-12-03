@@ -58,7 +58,68 @@ out:
     return last;
 }
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_8009D2A8__800A6DBC__800A7280", func_800A7340);
+void func_800A7340(s32 arg0, s32 arg1)
+{
+    typedef struct {
+        u8 pad0[0x9E];
+        u16 unk9E;
+        u8 padA0[0x1E];
+        s16 unkBE;
+        u8 padC0[4];
+        s32 unkC4, unkC8, unkCC;
+        s16 unkD0, unkD2, unkD4, unkD6, unkD8, unkDA;
+        s16 unkDC, unkDE, unkE0, unkE2, unkE4, unkE6;
+    } Entry;
+    extern u8 D_80091618[];
+    extern u8 D_80063940[];
+    extern s32 func_800D1548(void);
+    if (func_800D1548() != 0) {
+        u32 base = (u32)D_80091618;
+        Entry *p = (Entry *)(base + (u16)arg0 * 0x1A8);
+        u32 tab = (u32)D_80063940;
+        u8 *src = (u8 *)(tab + (u16)arg1 * 0x3C);
+        u32 value = src[0xB];
+        p->unkBE = 0xFA;
+        p->unk9E = value | 0x80;
+        p->unkC4 = 0;
+        p->unkC8 = 0;
+        p->unkCC = 0;
+        p->unkD0 = 0;
+        p->unkD2 = 0x80;
+        p->unkD4 = 0;
+        p->unkD6 = 0;
+        p->unkD8 = 0x80;
+        p->unkDA = 0x80;
+        p->unkDC = 0x80;
+        p->unkDE = 0x80;
+        p->unkE0 = 0x80;
+        p->unkE2 = 0x80;
+        p->unkE4 = 0x80;
+        p->unkE6 = p->unk9E >> 1;
+    } else {
+        u32 base = (u32)D_80091618;
+        Entry *p = (Entry *)(base + (u16)arg0 * 0x1A8);
+        u32 tab = (u32)D_80063940;
+        u8 *src = (u8 *)(tab + (u16)arg1 * 0x3C);
+        u32 value = src[0xB];
+        p->unkBE = 0xFA;
+        p->unkC8 = 0;
+        p->unkCC = 0;
+        p->unkD0 = 0;
+        p->unkD2 = 0;
+        p->unkD4 = 100;
+        p->unkD6 = 100;
+        p->unkD8 = 0;
+        p->unkDA = 0;
+        p->unkDC = 0;
+        p->unkDE = 0;
+        p->unkE0 = 0;
+        p->unkE2 = 0;
+        p->unk9E = value | 0x80;
+        p->unkE4 = 200;
+        p->unkE6 = p->unk9E >> 1;
+    }
+}
 
 void func_800A74C0(u16 a, u16 b)
 {
