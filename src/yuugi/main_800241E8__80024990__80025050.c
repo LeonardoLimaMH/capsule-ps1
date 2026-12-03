@@ -66,6 +66,65 @@ u8 *func_800254A0(void)
     return (u8 *)reset;
 }
 
-INCLUDE_ASM("asm/yuugi/nonmatchings/main_800241E8__80024990__80025050", func_80025514);
+static inline void aplicar_deslocamento_25514(u8 *posicao, u8 *deslocamento)
+{
+    s32 x = *(s32 *)(posicao + 0x44);
+    s32 dx = *(s32 *)(deslocamento + 0x20);
+    s32 z = *(s32 *)(posicao + 0x4C);
+    s32 dz = *(s32 *)(deslocamento + 0x28);
+
+    *(s32 *)(posicao + 0x44) = x + dx;
+    *(s32 *)(posicao + 0x4C) = z + dz;
+}
+
+void func_80025514(u8 *o)
+{
+    extern u8 D_80069AD4[];
+    extern u8 D_80069E4C[];
+    extern u8 D_80085428[];
+    extern s32 D_8006AF70[];
+
+    u8 *p = D_80069AD4;
+    s32 *offset;
+
+    if (*(s32 *)(p + 0x178) != 5) {
+        return;
+    }
+    if (D_80085428[0] != 1) {
+        aplicar_deslocamento_25514(p, D_80069E4C);
+        return;
+    }
+    if (*(s32 *)(o + 0x54) != 0) {
+        aplicar_deslocamento_25514(p, D_80069E4C);
+        return;
+    }
+
+    offset = D_8006AF70;
+    if (offset[0] == 0 && offset[2] == 0) {
+        offset[0] = 0;
+        offset[1] = 0;
+        offset[2] = 0;
+        aplicar_deslocamento_25514(p, D_80069E4C);
+    } else {
+        register u8 *base asm("v1");
+
+        volatile s32 *pending = D_8006AF70;
+        s32 dx, dz;
+        s32 x, z;
+
+        dx = pending[0];
+        dz = pending[2];
+        pending[0] = 0;
+        pending[1] = 0;
+        pending[2] = 0;
+        base = D_80069AD4;
+        x = *(s32 *)(base + 0x44);
+        z = *(s32 *)(base + 0x4C);
+        x += dx;
+        z += dz;
+        *(s32 *)(base + 0x44) = x;
+        *(s32 *)(base + 0x4C) = z;
+    }
+}
 
 INCLUDE_ASM("asm/yuugi/nonmatchings/main_800241E8__80024990__80025050", func_800255FC);
