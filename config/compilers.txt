@@ -72,7 +72,6 @@ src/slpm/sdk_libspu_s_sva.c 2.8.1-psx
 src/chess/chess_800BB8BC.c 2.8.1-psx
 src/chess/chess_800C22A0.c 2.8.1-psx
 src/chess/chess_800FFE6C.c 2.8.1-psx
-src/raise/raise_8009B088.c 2.8.1-psx
 src/raise/raise_8009D27C.c 2.8.1-psx
 src/raise/raise_800B15CC.c 2.8.1-psx
 src/raise/raise_800BF800.c 2.8.1-psx
@@ -643,3 +642,4 @@ src/yuugi/main_800241E8__80024990.c 2.7.2-cdk
 src/yuugi/main_800241E8__80024990__80025050.c 2.7.2-cdk
 src/yuugi/main_80033C10__80037244.c 2.7.2-cdk
 src/raise/raise.c 2.7.2-cdk
+src/raise/raise_8009B088.c 2.7.2-cdk
