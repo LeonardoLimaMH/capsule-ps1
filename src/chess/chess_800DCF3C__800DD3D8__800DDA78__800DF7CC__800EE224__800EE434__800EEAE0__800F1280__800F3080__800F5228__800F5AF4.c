@@ -27,63 +27,147 @@ typedef struct {
     u8 pad14[0x28];
 } S_800DD_Tab8;
 
-#define F5B_ALLOC(size, init) do { \
-    register u8 *base asm("a1") = *g; \
-    register u8 *next asm("a2") = 0; \
-    drawn = *(u8 **)(base + 0x1090); \
-    if (drawn != 0 && (u32)(drawn + (size)) <= (u32)(base + 0x4594)) \
-        next = drawn + (size); \
-    *(u8 **)(base + 0x1090) = next; \
-    init(drawn); \
-    drawn[4] = color[0]; \
-    drawn[5] = color[1]; \
-    drawn[6] = color[2]; \
-    SetSemiTrans(drawn, obj[0x43]); \
-} while (0)
-#define F5B_FLAT() do { \
-    F5B_ALLOC(0x14, SetPolyF3); \
-    *(s16 *)(drawn + 8) = x; \
-    *(s16 *)(drawn + 0xA) = y; \
-    *(s16 *)(drawn + 0xC) = px; \
-    *(s16 *)(drawn + 0xE) = py; \
-    *(s16 *)(drawn + 0x10) = work.tx; \
-    *(s16 *)(drawn + 0x12) = work.ty; \
-} while (0)
-#define F5B_TEXTURE() do { \
-    u8 *drawn; \
-    F5B_ALLOC(0x20, SetPolyFT3); \
-    *(s16 *)(drawn + 8) = x; \
-    *(s16 *)(drawn + 0xA) = y; \
-    *(s16 *)(drawn + 0x10) = px; \
-    *(s16 *)(drawn + 0x12) = py; \
-    *(s16 *)(drawn + 0x18) = work.tx; \
-    *(s16 *)(drawn + 0x1A) = work.ty; \
-    *(s16 *)(drawn + 0x16) = *(u16 *)(obj + 0x3E); \
-    { \
-        register u16 clut asm("v1"); \
-        register s32 tex_u asm("t0"); \
-        register s32 tex_v asm("t1"); \
-        clut = *(u16 *)(obj + 0x40); \
-        tex_u = (u8)work.u; \
-        drawn[0xC] = tex_u; \
-        tex_v = (u8)work.v; \
-        drawn[0xD] = tex_v; \
-        tex_u = work.u; \
-        drawn[0x14] = tex_u + 0x40; \
-        tex_v = (u8)work.v; \
-        drawn[0x15] = tex_v; \
-        tex_u = (u8)work.u; \
-        drawn[0x1C] = tex_u; \
-        *(s16 *)(drawn + 0xE) = clut; \
-        tex_v = work.v; \
-        drawn[0x1D] = tex_v + 0x40; \
+typedef struct { s16 vx, vy, vz, pad; } F5_SVEC;
+typedef struct { s16 vx, vy; } F5_DV;
+typedef union { s32 l; F5_DV d; } F5_U;
+extern u8 *D_8008ED68[];
+extern u8 D_80119710[], D_800906A0[];
+extern void func_8002CEC0();
+extern s32 RotTransPers(), rcos(), rsin();
+extern void SetPolyFT3(), SetPolyF3(), SetSemiTrans(), AddPrim();
+
+#define F5_ALLOC(sz) { \
+    u8 *base; \
+    u8 *nx = 0; \
+    prim = *(u8 **)(*g + 0x1090); \
+    base = *g; \
+    if (prim != 0 && prim + (sz) <= base + 0x4594) nx = prim + (sz); \
+    *(u8 **)(base + 0x1090) = nx; \
+}
+#define F5_TRI() { \
+    if (*(s16 *)(obj + 0x3E) != -1) { \
+        F5_ALLOC(0x20); \
+        SetPolyFT3(prim); \
+        prim[4] = color[0]; \
+        prim[5] = color[1]; \
+        prim[6] = color[2]; \
+        SetSemiTrans(prim, obj[0x43]); \
+        *(s16 *)(prim + 0x8) = x; \
+        *(s16 *)(prim + 0xA) = y; \
+        *(s16 *)(prim + 0x10) = px; \
+        *(s16 *)(prim + 0x12) = py; \
+        *(s16 *)(prim + 0x18) = tx; \
+        *(s16 *)(prim + 0x1A) = ty; \
+        *(s16 *)(prim + 0x16) = *(u16 *)(obj + 0x3E); \
+        poly = prim; \
+        *(s16 *)(poly + 0xE) = *(u16 *)(obj + 0x40); \
+        poly[0xC] = u; \
+        poly[0xD] = v; \
+        poly[0x14] = u + 0x40; \
+        poly[0x15] = v; \
+        poly[0x1C] = u; \
+        poly[0x1D] = v + 0x40; \
+        AddPrim(*g + 0x70 + depth * 4, poly); \
+    } else { \
+        F5_ALLOC(0x14); \
+        SetPolyF3(prim); \
+        prim[4] = color[0]; \
+        prim[5] = color[1]; \
+        prim[6] = color[2]; \
+        SetSemiTrans(prim, obj[0x43]); \
+        poly = prim; \
+        *(s16 *)(poly + 0x8) = x; \
+        *(s16 *)(poly + 0xA) = y; \
+        *(s16 *)(poly + 0xC) = px; \
+        *(s16 *)(poly + 0xE) = py; \
+        *(s16 *)(poly + 0x10) = tx; \
+        *(s16 *)(poly + 0x12) = ty; \
+        AddPrim(*g + 0x70 + depth * 4, poly); \
     } \
-    output = drawn; \
-} while (0)
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC__800EE224__800EE434__800EEAE0__800F1280__800F3080__800F5228__800F5AF4", func_800F5AF4);
-#undef F5B_ALLOC
-#undef F5B_FLAT
-#undef F5B_TEXTURE
+}
+
+void func_800F5AF4(u8 *arg0) {
+    register u8 *obj asm("s1") = arg0;
+    F5_SVEC vec;
+    F5_U ring[32];
+    s32 screen;
+    s32 p, flag;
+    s32 u, v, row, latitude, tx, ty;
+    register u8 *color asm("s3");
+    s32 rows, columns, b;
+    s32 j;
+    s32 angle;
+    s32 depth;
+    register s32 x asm("s5");
+    register s32 y asm("s6");
+    register s32 px asm("s2");
+    register s32 py asm("s4");
+    s32 a;
+    register u8 *prim asm("s0");
+    register u8 *poly asm("a1");
+    u8 **g;
+
+    color = obj + 0x30;
+    u = (obj[0x42] & 1) << 6;
+    v = (obj[0x42] >> 1) << 6;
+    g = D_8008ED68;
+    if (D_80119710[0x3D] == 0) {
+        func_8002CEC0(D_800906A0);
+        D_80119710[0x3D] = 1;
+    }
+    vec.vx = *(u16 *)(obj + 0x28);
+    vec.vy = *(u16 *)(obj + 0x2A) - *(u16 *)(obj + 0x34);
+    vec.vz = *(u16 *)(obj + 0x2C);
+    RotTransPers(&vec, &screen, &p, &flag);
+    tx = ((s16 *)&screen)[0];
+    ty = ((s16 *)&screen)[1];
+    rows = obj[0x36];
+    row = 1;
+    if (rows != 0) {
+        do {
+            latitude = 0x400 - (*(s16 *)(obj + 0x38) + (*(s16 *)(obj + 0x3A) - *(s16 *)(obj + 0x38)) * row / rows);
+            columns = obj[0x37];
+            for (j = 0; j <= columns; j++) {
+                angle = *(s16 *)(obj + 0x3C) + ((j << 12) + (row << 11)) / columns;
+                a = rcos(angle);
+                b = rcos(latitude);
+                vec.vx = *(u16 *)(obj + 0x28) + *(u16 *)(obj + 0x34) * a / 4096 * b / 4096;
+                vec.vy = *(u16 *)(obj + 0x2A) - *(u16 *)(obj + 0x34) * rsin(latitude) / 4096;
+                a = rsin(angle);
+                b = rcos(latitude);
+                vec.vz = *(u16 *)(obj + 0x2C) + *(u16 *)(obj + 0x34) * a / 4096 * b / 4096;
+                depth = RotTransPers(&vec, &screen, &p, &flag);
+                x = ((s16 *)&screen)[0];
+                y = ((s16 *)&screen)[1];
+                if (row == 1) {
+                    if (j != 0 && *(s16 *)(obj + 0x38) == 0) {
+                        px = ring[j - 1].d.vx;
+                        py = ring[j - 1].d.vy;
+                        F5_TRI();
+                    }
+                } else {
+                    if (j != obj[0x37]) {
+                        px = ring[j].d.vx;
+                        py = ring[j].d.vy;
+                        tx = ring[j + 1].d.vx;
+                        ty = ring[j + 1].d.vy;
+                        F5_TRI();
+                    }
+                    if (j != 0) {
+                        px = ring[j].d.vx;
+                        py = ring[j].d.vy;
+                        tx = ring[j - 1].d.vx;
+                        ty = ring[j - 1].d.vy;
+                        F5_TRI();
+                    }
+                }
+                ring[j].l = screen;
+                columns = obj[0x37];
+            }
+            rows = obj[0x36];
+        } while (++row <= rows);
+    }
+}
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC__800EE224__800EE434__800EEAE0__800F1280__800F3080__800F5228__800F5AF4", func_800F6320);
 
