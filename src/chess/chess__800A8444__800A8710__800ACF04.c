@@ -452,7 +452,43 @@ void func_800ADBE4(u8 *arg0) {
     } while (row < 13);
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__800A8444__800A8710__800ACF04", func_800ADD70);
+s32 func_800ADD70(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5) {
+    extern u8 D_801010B0[];
+    u32 (*board)[13] = *(u32 (**)[13])(D_801010B0 + arg0[9] * 0x34);
+    u32 row = (u8)arg2;
+    s32 direction;
+    s32 result = 0;
+
+    if (arg4 < row && ((board[row - 1][(u8)arg3] >> 6) & 0x1FFF)) {
+        direction = 2;
+    } else if (row < arg4 && ((board[row + 1][(u8)arg3] >> 6) & 0x1FFF)) {
+        direction = 6;
+    } else if (arg5 < (u8)arg3 && ((board[(u8)arg2][(u8)arg3 - 1] >> 6) & 0x1FFF)) {
+        direction = 4;
+    } else if ((u8)arg3 < arg5 && ((board[(u8)arg2][(u8)arg3 + 1] >> 6) & 0x1FFF)) {
+        direction = 0;
+    } else {
+        return 0;
+    }
+
+    direction += 8;
+    direction -= (arg0 + arg1)[0x605] & 0xFE;
+    switch (direction % 8) {
+    case 0:
+        result = 0x1000;
+        break;
+    case 2:
+        result = 0x8000;
+        break;
+    case 4:
+        result = 0x4000;
+        break;
+    case 6:
+        result = 0x2000;
+        break;
+    }
+    return result;
+}
 
 void func_800ADF5C(u8 *arg0, s32 arg1) {
     typedef struct {
