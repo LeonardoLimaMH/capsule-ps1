@@ -44,7 +44,202 @@ typedef struct {
     u16 unkDE;
     u16 unkE0;
 } ED_8009C324;
-INCLUDE_ASM("asm/etc/nonmatchings/etc__8009BD30", func_8009C324);
+void func_8009C324(s16 x, s16 y, s16 ot)
+{
+  extern ED_8009C324 D_8008ED68[];
+  extern u16 D_8008EE44[];
+  extern s32 D_800B3B24[];
+  extern s32 D_800B3B28[];
+  extern s32 rsin(s32);
+  extern s32 rcos(s32);
+  extern void PushMatrix(void);
+  extern void PopMatrix(void);
+  extern void SetPolyG4(void *);
+  extern void SetSemiTrans(void *, s32);
+  extern u16 GetTPage(s32, s32, s32, s32);
+  extern void AddPrim(void *, void *);
+  extern void func_80018610(s32, s32);
+  DV2 q[4];
+  s16 ang[8][2];
+  s16 X[8][4][2];
+  s16 Y[8][4][2];
+  s16 c[4];
+  s32 col;
+  s32 g;
+  s32 b;
+  s32 i;
+  s32 j;
+  s32 k;
+  s16 a;
+  s32 v;
+  s32 m;
+  ED_8009C324 *ed;
+  register u8 *w asm("v1");
+  u8 *p;
+  u8 *next;
+  u16 tp;
+  u8 *new_var;
+  x += 0xA0;
+  y += 0x78;
+  col = 0xC0;
+  g = 0x90;
+  b = 0xFF;
+  ed = D_8008ED68;
+  a = D_800B3B24[0] * 4;
+  if (ed->unkDC == 7)
+  {
+    m = D_800B3B28[0] * D_800B3B28[0];
+    v = 0x1000;
+    if (m < 0x1001)
+    {
+      v = m;
+    }
+    c[0] = v;
+    v = ((s16) v) * 2;
+    m = 0x1000;
+    if (v < 0x1001)
+    {
+      m = v;
+    }
+    c[1] = m;
+    c[3] = m;
+    c[2] = m;
+  }
+  else
+  {
+    s32 t2 = D_800B3B24[0] * 16;
+    c[3] = 0x1400;
+    t2 %= 0x1010;
+    m = t2;
+    c[0] = m;
+    c[1] = m + 0x200;
+    m += 0x400;
+    c[2] = m;
+  }
+  for (i = 0; i < 8; i++)
+  {
+    ang[i][0] = ((a + (i * 0x200)) - 0x60) % 0x1000;
+    ang[i][1] = ((a + (i * 0x200)) + 0x60) % 0x1000;
+    for (j = 0; j < 2; j++)
+    {
+      for (k = 0; k < 4; k++)
+      {
+        X[i][k][j] = (((c[k] * 220) / 4096) * rsin(ang[i][j])) / 4096;
+        Y[i][k][j] = (((c[k] * 220) / 4096) * rcos(ang[i][j])) / 4096;
+      }
+    }
+  }
+
+  PushMatrix();
+  for (i = 0; i < 8; i++)
+  {
+    for (j = 0; j < 4; )
+    {
+      if (j == 0)
+      {
+        q[0].x = x;
+        q[0].y = y;
+        q[1] = q[0];
+      }
+      else
+      {
+        q[0].x = x + X[i][j - 1][0];
+        q[0].y = y + Y[i][j - 1][0];
+        q[1].x = x + X[i][j - 1][1];
+        q[1].y = y + Y[i][j - 1][1];
+      }
+      q[2].x = x + X[i][j][0];
+      q[2].y = y + Y[i][j][0];
+      q[3].x = x + X[i][j][1];
+      q[3].y = y + Y[i][j][1];
+      w = ed->w;
+      p = *((u8 **) (w + 0x1090));
+      next = 0;
+      new_var = w;
+      if (p != 0)
+      {
+        u8 *end = p + 0x24;
+        if ((u32)(new_var + 0x4594) >= (u32)end)
+        {
+          next = end;
+        }
+      }
+      *((u8 **) (new_var + 0x1090)) = next;
+      SetPolyG4(p);
+      SetSemiTrans(p, 1);
+      tp = GetTPage(0, 1, 0, 0);
+      p[4] = 0;
+      p[5] = g;
+      p[6] = b;
+      p[0xC] = 0;
+      p[0xD] = g;
+      p[0xE] = b;
+      p[0x14] = 0;
+      p[0x15] = g;
+      p[0x16] = b;
+      p[0x1C] = 0;
+      p[0x1D] = g;
+      p[0x1E] = b;
+      if (j == 1)
+      {
+        if ((*D_8008EE44) == 7)
+        {
+          p[0x14] = 0;
+          p[0x15] = 0;
+          p[0x16] = 0;
+          p[0x1C] = 0;
+          p[0x1D] = 0;
+          p[0x1E] = 0;
+        }
+        else
+        {
+          p[0x14] = col;
+          p[0x15] = col;
+          p[0x16] = col;
+          p[0x1C] = col;
+          p[0x1D] = col;
+          p[0x1E] = col;
+        }
+      }
+      if (j == 2)
+      {
+        p[4] = col;
+        p[5] = col;
+        p[6] = col;
+        p[0xC] = col;
+        p[0xD] = col;
+        p[0xE] = col;
+      }
+      {
+        register u8 *p2 asm("a1");
+        register s32 off asm("a0");
+        *((s16 *) (p + 0x8)) = q[0].x;
+        *((s16 *) (p + 0xA)) = q[0].y;
+        *((s16 *) (p + 0x10)) = q[1].x;
+        *((s16 *) (p + 0x12)) = q[1].y;
+        *((s16 *) (p + 0x18)) = q[2].x;
+        *((s16 *) (p + 0x1A)) = q[2].y;
+        j++;
+        p2 = p;
+        off = ot * 4 + 0x70;
+        *((s16 *) (p2 + 0x20)) = q[3].x;
+        *((s16 *) (p2 + 0x22)) = q[3].y;
+        AddPrim(ed->w + off, p2);
+      }
+      func_80018610(tp, ot);
+    }
+  }
+
+  PopMatrix();
+  if ((D_8008ED68->unkDC == 7) && (D_8008ED68->unkE0 != 0))
+  {
+    D_800B3B28[0]++;
+  }
+  else
+  {
+    D_800B3B24[0]++;
+  }
+}
 
 extern u8 D_80085428[];
 extern u16 D_8008EE44[];
