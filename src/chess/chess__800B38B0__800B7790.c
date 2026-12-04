@@ -142,7 +142,73 @@ void func_800B8310(u8 *p) {
     }
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__800B38B0__800B7790", func_800B8478);
+void func_800B8478(u8 *arg0) {
+    extern u16 D_8008EE50[];
+    extern s32 func_800A1278(u8 *, u32, s32);
+    extern s32 func_800A835C(u8 *, s32);
+    extern s32 func_800220D4(u8 *, s32, s32, s32);
+    extern void func_800220B8(void *);
+    extern void func_80012604(s32);
+    extern void func_80012628(void);
+    extern void func_8001264C(s32);
+    extern void func_800125D8(void);
+    u8 *base = arg0 + 0x5D0;
+    s32 team = base[0x5FA];
+    s32 mode = base[0x716];
+    s32 piece = (base + team)[0x5FB];
+    u8 *unit = base + (team * 0x2E8 + 0x18) + piece * 0x7C;
+
+    switch (*D_8008EE50) {
+    case 0:
+        base[0x610] = 0;
+        if (func_800A1278(arg0, base[0x5FA], mode) != 0) {
+            goto update;
+        }
+        func_8001264C(2);
+        return;
+
+    case 1:
+        if (func_800220D4(arg0, 1, base[0x5FA], 0) != 0) {
+            goto advance;
+        }
+        return;
+
+    case 2:
+        if (func_800A1278(arg0, 1 - base[0x5FA], mode) == 0) {
+            goto advance;
+        }
+update:
+        func_800220B8(arg0);
+        func_80012628();
+        return;
+
+advance:
+        func_8001264C(4);
+        return;
+
+    case 3:
+        if (func_800220D4(arg0, 1, 1 - base[0x5FA], 0) != 0) {
+            func_80012628();
+        }
+        return;
+
+    case 4:
+        unit[0x17] = 1;
+        unit[0x25] = func_800A835C(arg0, team);
+        func_80012628();
+        return;
+
+    case 5:
+        if (unit[0x22] == unit[0x17]) {
+            if (mode != 3) {
+                func_80012604(0xD);
+                return;
+            }
+            func_800125D8();
+        }
+        return;
+    }
+}
 
 extern void func_800A84A0(void *, s32, s32, s32);
 extern void func_800125AC(s32);

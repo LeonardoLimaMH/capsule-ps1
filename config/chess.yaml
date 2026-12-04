@@ -78,6 +78,8 @@ segments:
       - [0x924, rodata]
       - [0x9D0, .rodata, chess__800B38B0]
       - [0x9F0, rodata]
+      - [0xA70, .rodata, chess__800B38B0__800B7790]
+      - [0xA88, rodata]
       - [0xAC0, .rodata, chess__800B9248__800B9684]
       - [0xAD4, rodata]
       - [0xAD8, .rodata, chess__800B9248__800B97B4]
