@@ -127,7 +127,42 @@ s32 func_800D2B34(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800D1018__800D1B98__800D2894", func_800D2BB8);
+s32 func_800D2BB8(s32 arg0) {
+    extern u8 D_80063940[], D_80091618[];
+    register s32 k asm("a0") = func_800B1260(arg0);
+    Slot_80091618 *slots = (Slot_80091618 *)D_80091618;
+    u32 id;
+    register s32 r asm("v0");
+    if (slots[(u16)k].unk_90 != 0) k = func_800B12D8(arg0);
+    {
+        register u32 index asm("v0") = (u16)k;
+        if (slots[index].unk_10 != 0) return 0;
+    }
+    {
+        u32 index = (u16)func_800B1260(arg0);
+        r = 0;
+        if (index != 0xFFFF) {
+            register Slot_80091618 *slot asm("v0") = &slots[index];
+            u32 mon = *(u16 *)slot;
+            r = 0;
+            if (mon != 0xFFFF) {
+                u8 *base = D_80063940;
+                u8 *q = mon * 0x3C + base;
+                r = (*(u32 *)(q + 0x18) & 3) == 2;
+            }
+        }
+    }
+    if (r) return 1;
+    id = (u16)func_800B1260(arg0);
+    if (id == 0xFFFF || (id = *(u16 *)(D_80091618 + id * 0x1A8)) == 0xFFFF) {
+        r = 0;
+    } else {
+        u8 *base = D_80063940;
+        u8 *q = id * 0x3C + base;
+        r = (*(u32 *)(q + 0x18) & 3) == 1;
+    }
+    return r << 1;
+}
 
 s32 func_800D2D6C(s32 arg0) {
     extern u8 D_80063940[];
