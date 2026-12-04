@@ -68,7 +68,81 @@ INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC", func_800E01D8);
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC", func_800E0360);
+s32 func_800E0360(s32 unused_arg0, s32 unused_arg1, u8 *arg2) {
+    extern u8 D_80119710[];
+    extern u8 D_8008ED68[];
+    extern void func_800E01D8(void *);
+    extern void func_800161C4(void *);
+    u8 *tempo;
+    u8 *estado;
+    s32 fase;
+    u8 *origem;
+    register s32 proxima asm("v0");
+    u8 *obj;
+    s32 quadro;
+    s32 aleatorio;
+    s32 metade;
+
+    tempo = D_80119710;
+    estado = D_8008ED68;
+    fase = M2C_FIELD(estado, u16 *, 0xEC);
+    origem = M2C_FIELD(arg2, u8 **, 0x70);
+
+    switch (fase) {
+    case 0:
+        arg2[0x17] = 0x88;
+        arg2[0x23] = 1;
+        proxima = M2C_FIELD(estado, u16 *, 0xEC);
+        M2C_FIELD(estado, u8 **, 0x9F8) = origem;
+        goto avanca;
+    case 1:
+        func_80034AB0(0x78);
+        goto recarrega;
+    case 2:
+        quadro = M2C_FIELD(tempo, s32 *, 4);
+        if ((quadro / 6) * 6 == quadro - 1) {
+            obj = (u8 *)func_80015B3C(func_800E01D8, func_800161C4, 1);
+            func_80019F30(0x70013, 0x5C);
+            func_80015EF8(obj);
+            M2C_FIELD(obj, s32 *, 0x18) = func_80019F30(0x60013, 0xE);
+            M2C_FIELD(obj, u16 *, 0x46) = M2C_FIELD(origem, u16 *, 0x46);
+            metade = M2C_FIELD(estado, s32 *, 0x10C) / 2;
+            M2C_FIELD(obj, u16 *, 0x4A) = M2C_FIELD(origem, u16 *, 0x4A) - metade;
+            M2C_FIELD(obj, u16 *, 0x4E) = M2C_FIELD(origem, u16 *, 0x4E);
+            aleatorio = func_800202A4(0x33);
+            {
+                register s32 x asm("v1") = M2C_FIELD(obj, u16 *, 0x46);
+                x -= 0x19;
+                x += aleatorio;
+                M2C_FIELD(obj, u16 *, 0x46) = x;
+            }
+            M2C_FIELD(obj, u16 *, 0x44) = func_800202A4(0x10000);
+        }
+        if (M2C_FIELD(tempo, s32 *, 4) < 0x3C) {
+            return 0;
+        }
+recarrega:
+        proxima = M2C_FIELD(estado, u16 *, 0xEC);
+avanca:
+        do {
+            M2C_FIELD(tempo, s32 *, 4) = 0;
+        } while (0);
+        M2C_FIELD(estado, u16 *, 0xEC) = proxima + 1;
+        break;
+    case 3: {
+        register s32 quadroFinal asm("v0") = M2C_FIELD(tempo, s32 *, 4);
+        quadroFinal = quadroFinal < 0x3C;
+        if (quadroFinal) {
+            return 0;
+        }
+    }
+    case 0x63:
+        return 1;
+    default:
+        return 0;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess_800DCF3C__800DD3D8__800DDA78__800DF7CC", func_800E0538);
 
