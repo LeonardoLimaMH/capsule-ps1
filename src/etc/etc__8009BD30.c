@@ -34,7 +34,152 @@ static inline u8 bdd8_scale(s32 c, s32 v) {
     if (x < 0) x += 0xFF;
     return (u32)x >> 8;
 }
-INCLUDE_ASM("asm/etc/nonmatchings/etc__8009BD30", func_8009BDD8);
+void func_8009BDD8(s16 h0, s32 base, s16 ot)
+{
+    extern Z12 D_80097838;
+    extern u8 D_80097844[], D_80097845[], D_80097846[];
+    extern u8 D_8008ED68[];
+    extern s32 D_800B3B24[];
+    extern void PushMatrix(void);
+    extern void PopMatrix(void);
+    extern void SetPolyG4(void *);
+    extern void SetSemiTrans(void *, s32);
+    extern u16 GetTPage(s32, s32, s32, s32);
+    extern void AddPrim(void *, void *);
+    extern void func_80018610(s32, s32);
+    s16 q[8];
+    s16 X[3][2];
+    s16 Y[3];
+    u16 A[3];
+    Z12 Z;
+    s32 i, j, k;
+    s32 v3, a2;
+    s16 a0;
+    s16 top;
+    register s32 cr asm("s7");
+    register s32 cg asm("s6");
+    register s32 cb asm("s5");
+    s16 b = base;
+    s32 e;
+    s32 d;
+    s16 t2;
+    u8 *red = D_80097844;
+    u8 *green = D_80097845;
+    u8 *blue = D_80097846;
+    u8 **ws = (u8 **)D_8008ED68;
+
+    Z = D_80097838;
+    top = -0x78;
+    Y[0] = Y[1] = Y[2] = top;
+    A[0] = A[1] = A[2] = 0;
+    v3 = *D_800B3B24 * 3;
+    a2 = v3 << 1;
+    a0 = v3 << 1;
+    e = b + 0x78;
+    if (a0 < b + 0x778) {
+        d = a0 - 0x700;
+        Y[0] = base - a2 + 0x700;
+        A[1] = A[2] = ((e - d) << 8) / 0x4AB;
+    }
+    if (a0 < 0x700) {
+        Y[0] = base;
+        A[0] = ((0x700 - a0) << 8) / 0x4AB;
+    }
+    if (a0 < b + 0x2CD) {
+        Y[2] = base - a2 + 0x255;
+        A[2] = 0x100;
+        A[1] = ((a0 - b - 0x78) << 8) / 0x255;
+    }
+    if (a0 < 0x255) {
+        Y[2] = base;
+        A[0] = A[2] = (a0 << 8) / 0x255;
+    }
+    if (a0 < e) {
+        Y[1] = base - a2;
+        A[1] = 0;
+    }
+    PushMatrix();
+    t2 = base;
+    for (i = 0; i < 3; i++) {
+        for (j = 0; j < 3; j++) {
+            for (k = 0; k < 2; k++) {
+                X[j][k] = h0 - ((Y[j] - t2) * (Z.v[i][k] - h0)) / (top - t2);
+            }
+        }
+        j = 0;
+        do {
+            cr = *red;
+            cg = *green;
+        } while (0);
+        cb = *blue;
+        for (; j < 2;) {
+            u8 *w;
+            u8 *p;
+            u8 *next;
+            u16 tp;
+            s32 r, g, bl;
+            s32 t0, t1, t2c;
+            s32 u0, u1, u2c;
+
+            next = 0;
+            q[0] = X[j][0] + 0xA0;
+            q[1] = Y[j] + 0x78;
+            q[2] = X[j][1] + 0xA0;
+            q[3] = Y[j] + 0x78;
+            q[4] = X[2][0] + 0xA0;
+            q[5] = Y[2] + 0x78;
+            q[6] = X[2][1] + 0xA0;
+            q[7] = Y[2] + 0x78;
+            p = *(u8 **)(*ws + 0x1090);
+            w = *ws;
+            if (p != 0) {
+                u8 *end = p + 0x24;
+                if ((u32)(w + 0x4594) >= (u32)end) {
+                    next = end;
+                }
+            }
+            *(u8 **)(w + 0x1090) = next;
+            SetPolyG4(p);
+            SetSemiTrans(p, 1);
+            tp = GetTPage(0, 1, 0, 0);
+            t0 = cr * A[j];
+            if (t0 < 0) t0 += 0xFF;
+            r = (u32)t0 >> 8;
+            t1 = cg * A[j];
+            if (t1 < 0) t1 += 0xFF;
+            g = (u32)t1 >> 8;
+            t2c = cb * A[j];
+            if (t2c < 0) t2c += 0xFF;
+            bl = (u32)t2c >> 8;
+            p[4] = r; p[5] = g; p[6] = bl;
+            p[0xC] = r; p[0xD] = g; p[0xE] = bl;
+            u0 = cr * A[2];
+            if (u0 < 0) u0 += 0xFF;
+            r = (u32)u0 >> 8;
+            u1 = cg * A[2];
+            if (u1 < 0) u1 += 0xFF;
+            g = (u32)u1 >> 8;
+            u2c = cb * A[2];
+            if (u2c < 0) u2c += 0xFF;
+            bl = (u32)u2c >> 8;
+            p[0x14] = r; p[0x15] = g; p[0x16] = bl;
+            p[0x1C] = r; p[0x1D] = g; p[0x1E] = bl;
+            {
+register u8 *p2 asm("a1");
+register s32 off asm("a0");
+*(s16 *)(p + 0x8) = q[0]; *(s16 *)(p + 0xA) = q[1]; *(s16 *)(p + 0x10) = q[2]; *(s16 *)(p + 0x12) = q[3]; *(s16 *)(p + 0x18) = q[4];
+j++;
+p2 = p;
+off = ot * 4 + 0x70;
+*(s16 *)(p2 + 0x1A) = q[5]; *(s16 *)(p2 + 0x20) = q[6]; *(s16 *)(p2 + 0x22) = q[7];
+AddPrim(*ws + off, p2);
+            }
+            func_80018610(tp, ot);
+        }
+    }
+    PopMatrix();
+    (*D_800B3B24)++;
+}
 
 typedef struct { s16 x, y; } DV2;
 typedef struct {
