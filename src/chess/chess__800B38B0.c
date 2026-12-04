@@ -641,7 +641,74 @@ void func_800B5C4C(u8 *arg0, u8 *arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__800B38B0", func_800B5DA0);
+void func_800B5DA0(u8 *arg0, u8 *arg1, s32 arg2) {
+    extern struct { s32 f0; u8 pad[0x30]; } D_801010B0[];
+    extern s32 func_800B74BC(void *, void *, s32, s32, u32, s32);
+    extern s32 func_800B75C4(void *, s32, s32, s32, s32);
+    struct S { u8 pad0[2]; u8 f2; u8 f3; u8 pad4[4]; struct { u8 a; u8 b; } e[15]; u8 f26; u8 f27; };
+    struct S *p = (struct S *)(arg0 + 0x6E0);
+    s32 limit = arg1[0x11];
+    u32 (*board)[13];
+    s32 r0 = arg1[0x15];
+    s32 c0 = arg1[0x16];
+    s32 i = 0;
+
+    board = (u32 (*)[13])D_801010B0[arg0[9]].f0;
+
+    do {
+        s32 r = r0;
+        s32 c = c0;
+        s32 height = board[r][c] >> 19;
+        s32 j = 0;
+        u32 (*row)[13];
+
+        p->f26 = 0;
+        height &= 7;
+        if (limit != 0) {
+            row = &board[r];
+            do {
+                register u32 shifted asm("v0");
+                register s32 nextHeight asm("v1");
+                s32 rise;
+
+                switch (i) {
+                case 0:
+                    row--;
+                    r--;
+                    break;
+                case 1:
+                    c++;
+                    break;
+                case 2:
+                    row++;
+                    r++;
+                    break;
+                case 3:
+                    c--;
+                    break;
+                }
+                if (func_800B74BC(p, board, c, r, (u8)arg2, 1) == 0) {
+                    break;
+                }
+                shifted = (*row)[c] >> 19;
+                nextHeight = shifted & 7;
+                rise = nextHeight - height;
+                height = nextHeight;
+                if (rise > 0) {
+                    j += rise;
+                    if (j >= limit) {
+                        break;
+                    }
+                }
+                if (func_800B75C4(p, c, r, j, 1) != 0) {
+                    return;
+                }
+                j++;
+            } while (j < limit);
+        }
+        i++;
+    } while (i < 4);
+}
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess__800B38B0", func_800B5F8C);
 
