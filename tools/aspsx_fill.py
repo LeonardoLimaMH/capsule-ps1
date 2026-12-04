@@ -20,6 +20,8 @@ import re
 import sys
 
 STORE = re.compile(r"^\s*(sw|sh|sb)\s+(\$\w+),\s*([A-Za-z_.$][\w.$]*(?:[+-]\d+)?)(?:\((\$\w+)\))?\s*$")
+# `la $r,SIM` (lui+addiu com -G0) antes de um salto cujo slot ficou com nop
+LA = re.compile(r"^\s*la\s+(\$\w+),\s*([A-Za-z_.$][\w.$]*(?:[+-]\d+)?)\s*$")
 SPADJ = re.compile(r"^\s*addu\s+\$sp,\$sp,\d+\s*$")
 JR = re.compile(r"^\s*j\s+\$31\s*$")
 # qualquer salto ou desvio cujo delay slot ficou com nop (o store não escreve registrador,
@@ -62,6 +64,24 @@ def fill(lines, sp=False):
                 if base:
                     out[i] += f"\n\taddu\t$at,$at,{base}"
                 out[j + 1] = f"\t{op}\t{reg},%lo({sym})($at)\n\t.set\tat"
+                i = j + 2
+                continue
+        m = LA.match(out[i])
+        if m:
+            # o mesmo ASPSX faz isso com o `la`: lui $r / jal f / addiu $r,$r,%lo(SIM).
+            # Só se o salto não lê $r (o desvio é avaliado antes do delay slot).
+            reg, sym = m.groups()
+            j = i + 1
+            label = False
+            while j < len(out) and not is_insn(out[j]):
+                lm = re.match(r"^\s*(\$L\w+):", out[j])
+                label |= bool(lm) and lm.group(1) in referenced
+                j += 1
+            ops = out[j].split(None, 1)[1] if j < len(out) and len(out[j].split(None, 1)) > 1 else ""
+            if (not label and j + 1 < len(out) and JAL.match(out[j]) and NOP.match(out[j + 1])
+                    and not re.search(re.escape(reg) + r"(?!\d)", ops)):
+                out[i] = f"\tlui\t{reg},%hi({sym})"
+                out[j + 1] = f"\taddiu\t{reg},{reg},%lo({sym})"
                 i = j + 2
                 continue
         m = SPADJ.match(out[i]) if sp else None
