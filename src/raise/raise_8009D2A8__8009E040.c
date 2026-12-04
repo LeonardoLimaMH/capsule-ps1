@@ -198,7 +198,51 @@ void func_8009E568(void) {
     func_800BBC28(1);
 }
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_8009D2A8__8009E040", func_8009E598);
+s32 func_8009E598(void) {
+    extern s16 D_800ED88E[];
+    struct Ent_E598 {
+        u8 pad[0x12];
+        u16 unk12;
+        u16 unk14[3];
+        u16 pad1A;
+        s32 unk1C[3][3];
+        u8 tail[0x1A8 - 0x40];
+    };
+    s32 temp_v0;
+    s32 i;
+    register s32 pos asm("v0");
+    u8 (*base)[];
+    temp_v0 = func_8009ED54();
+    if (temp_v0 == -1) {
+        if (*D_800ED88E == 0) {
+            i = 0;
+            ((struct Ent_E598 *)(D_80091618 + *D_8006AF80 * 0x1A8))->unk12 = 0;
+            do {
+                base = &D_80091618;
+                ((struct Ent_E598 *)(*base + *D_8006AF80 * 0x1A8))->unk14[i] = 0xFFFF;
+                pos = *D_8006AF80 * 0x1A8;
+                pos = i * 12 + pos;
+                pos = pos + (s32)*base;
+                ((struct Ent_E598 *)pos)->unk1C[0][0] = -1;
+                pos = *D_8006AF80 * 0x1A8;
+                pos = i * 12 + pos;
+                pos = pos + (s32)*base;
+                ((struct Ent_E598 *)pos)->unk1C[0][1] = -1;
+                pos = *D_8006AF80 * 0x1A8;
+                pos = i * 12 + pos;
+                pos = pos + (s32)*base;
+                ((struct Ent_E598 *)pos)->unk1C[0][2] = -1;
+                i++;
+            } while (i < 3);
+        } else {
+            *D_800ED88E = 1;
+        }
+        func_800A0014(0, 0, 0);
+        func_800A04B8();
+        func_800CC3E4();
+    }
+    return temp_v0;
+}
 
 void func_8009E72C(void) {
     func_8009F3D4();
