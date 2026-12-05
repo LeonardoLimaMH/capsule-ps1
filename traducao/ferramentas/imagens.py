@@ -358,6 +358,9 @@ def relayout(b, arq, pags, rl, problemas, nome):
     # reserva antes os pedaços maiores (encaixe melhor nas prateleiras)
     def _estilo(g):
         return (g.get("escala", 1), g.get("gap", 2), g.get("fonte", "grande"), g.get("grosso", 1))
+
+    def _chave(t, g, H):
+        return (t, _estilo(g), H, g.get("fundo_peca"))
     pedidos = {}
     for pal in rl["palavras"]:
         g = {**rl, **pal}
@@ -366,7 +369,7 @@ def relayout(b, arq, pags, rl, problemas, nome):
         H = max([g.get("altura", 0)] + [len(m) for m in ms])
         alvo = [p for p in _partes_da_entrada(arq, pal["ent"]) if p["img"] in livres]
         for t, m in zip(segs, ms):
-            pedidos.setdefault((t, _estilo(g), H), (m, alvo[0]["img"] if alvo else None, g))
+            pedidos.setdefault(_chave(t, g, H), (m, alvo[0]["img"] if alvo else None, g))
     for chave, (m, pg0, g) in sorted(pedidos.items(), key=lambda kv: -len(kv[1][0][0])):
         if pg0 is None:
             continue
@@ -386,6 +389,10 @@ def relayout(b, arq, pags, rl, problemas, nome):
         pg_r, (u0, v0) = lugar
         cores = g.get("cores", {})
         y0 = (H - th) // 2
+        if g.get("fundo_peca") is not None:   # peça com fundo próprio (botões)
+            for yy in range(H):
+                for xx in range(tw):
+                    por_pixel(pags[pg_r], u0 + xx, v0 + yy, g["fundo_peca"])
         for yy in range(th):
             for xx in range(tw):
                 val = m[yy][xx]
@@ -419,7 +426,7 @@ def relayout(b, arq, pags, rl, problemas, nome):
         usados = []
         for (t, xs, m), p in zip(desenhos, alvo):
             th, tw = len(m), len(m[0])
-            chave = (t, estilo, H)
+            chave = _chave(t, g, H)
             if chave not in feitos:
                 problemas.append(f"{nome}: sem espaço para '{t}' ({tw}x{H})")
                 break

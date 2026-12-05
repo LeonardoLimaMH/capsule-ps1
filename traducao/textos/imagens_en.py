@@ -180,6 +180,21 @@ IMAGENS = {
         G(pagina=(576, 256, 0), rets=[[(0, 64, 128, 16), (0, 80, 128, 16)]], texto="Give your monster a nickname!", cores="auto"),
     ],
     "CONT.CVT": [
+        # atlas da gerência (320,0): títulos e botões (os botões têm fundo cinza 8 na própria peça)
+        G(relayout=dict(limpar=[((320, 0, 0), r) for r in
+                                [(0, 0, 128, 32), (0, 48, 128, 32), (0, 32, 88, 16), (104, 32, 24, 16), (0, 80, 32, 16)]],
+                        fundo=0, gap=1, altura=14, espaco=5, cores=MENU, palavras=[
+            dict(ent=0, segmentos=["Collection"]),
+            *[dict(ent=k, segmentos=["View", "Pieces"]) for k in (1, 5, 6, 7)],
+            *[dict(ent=k, segmentos=["View", "Monsters"]) for k in (2, 8, 9)],
+            *[dict(ent=k, segmentos=["My", "Eggs"]) for k in (3, 10, 11)],
+            *[dict(ent=k, segmentos=["Monster", "Zoo"]) for k in (4, 12, 13, 14)],
+            dict(ent=104, segmentos=["Monster", "No."]),
+            dict(ent=15, segmentos=["Delete Piece"], fundo_peca=8),
+            dict(ent=16, segmentos=["Other ", "Pieces"], fundo_peca=8, espaco=0),
+            dict(ent=17, segmentos=["Quit"], fundo_peca=8),
+            dict(ent=18, segmentos=["Make ", "Piece"], fundo_peca=8, espaco=0),
+            dict(ent=19, segmentos=["View ", "Others"], fundo_peca=8, espaco=0)])),
         # painéis do monstro (576,0 + 608,0 e 640,0 + 672,0)
         G(pagina=(576, 0, 0), rets=[[(0, 4, 35, 13)]], texto='Name', alinhar='esquerda', margem=1, cores=MENU),
         G(pagina=(576, 0, 0), rets=[[(0, 20, 35, 14)]], texto='Species', fonte='pequena', gap=1, alinhar='esquerda', margem=0, cores=MENU),
