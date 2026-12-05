@@ -1,0 +1,25 @@
+# Correções manuais da classificação do extrair.py: arquivo:simbolo<TAB>texto|nao_texto<TAB>motivo
+raise:D_800F0788	nao_texto	tabela de números
+raise:D_800F07A8	nao_texto	tabela de números
+raise:D_800F05AC	texto	ajuda de botões
+raise:D_800F05E8	texto	ajuda de botões
+yuugi:D_80070494	nao_texto	tabela
+yuugi:D_800704A4	nao_texto	tabela
+yuugi:D_800704AC	nao_texto	tabela
+yuugi:D_80070524	nao_texto	tabela
+yuugi:D_8007054C	nao_texto	tabela
+yuugi:D_8007055C	nao_texto	tabela
+yuugi:D_80070564	nao_texto	tabela
+yuugi:D_8007058C	nao_texto	tabela
+yuugi:D_80010524	nao_texto	tabela
+etc:D_800AEFB4	texto	copyright (não traduzir)
+etc:D_800AEFC8	texto	copyright (não traduzir)
+etc:D_800B3840	texto	copyright (não traduzir)
+etc:D_800B28A0+2	texto	nomes do elenco (créditos)
+etc:D_800B2848	texto	opção de vantagem
+etc:D_800B28E4	texto	nome de campo
+etc:D_800B2E88	texto	créditos
+etc:D_800AEE7C+3C	texto	continuação de fala
+yuugi:D_80065390+D8	nao_texto	tabela
+yuugi:D_80065390+F0	nao_texto	tabela
+slpm:D_801212E4+100	nao_texto	tabela
