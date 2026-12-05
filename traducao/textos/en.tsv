@@ -1,4 +1,59 @@
 id	texto	nota
+yuugi:800638E4	Got an egg!<FIM>	YUUGI
+yuugi:80063900	 egg will be<N>discarded. OK?	YUUGI
+yuugi:80063928	 egg discarded.<FIM>	YUUGI
+yuugi:80065164	<@0>White{537}<@6>Orange{537}<@12>Yellow{537}<@18>Blue{537}<@24>Green{537}<@30>Spotted{537}<@36>Striped{537}<@42>Star{537}<@48>Flower{537}<@54>Tiger{537}<@60>Mask{537}<@66>Festive{537}<@72>Happy{537}<@78>Lucky{537}<@84>Special{537}	YUUGI
+yuugi:80065218	<ED>You're carrying too many eggs.<N>Discard one of them?	YUUGI
+yuugi:800652CC	<VOZ:8022><E1><F1:0><ED>Congrats! All monsters registered!<FIM>	YUUGI
+yuugi:8006D60C	Aqua<@5>Bird<@10>Rept.<@15>Plant<@20>Beast<@25>Bug<@30>Demi<@35>Ghost<@40>Dragn<@45>None	YUUGI
+yuugi:8006D688	Attack<@7>Defense<@14>Movement<@22>(Atk)<@25>(Eff)<@28>(Pas)	YUUGI
+yuugi:8006D6C8	System<@4>Breed<@8>Battle<@12>Data	YUUGI
+yuugi:8006D75C	On	YUUGI
+yuugi:8006D764	Off	YUUGI
+yuugi:8006D770	Save	YUUGI
+yuugi:8006D778	Load	YUUGI
+yuugi:8006D790	None	YUUGI
+yuugi:8006D794	File	YUUGI
+yuugi:8006D79C	Pcs:	YUUGI
+yuugi:8006D7A8	Play time<@9>:	YUUGI
+yuugi:8006D7D0	Unsaved data will be lost.	YUUGI
+yuugi:8006D7F0		YUUGI
+yuugi:8006D7F8	Is that OK?	YUUGI
+yuugi:8006D808	Overwrite the save data.	YUUGI
+yuugi:8006D824	   Now: <@7>...	YUUGI
+yuugi:8006D83C	Please wait a moment.	YUUGI
+yuugi:8006D854	Now formatting...	YUUGI
+yuugi:8006D870	 complete.	YUUGI
+yuugi:8006D880	Press the {226} button.	YUUGI
+yuugi:8006D89C	Checking Memory Card...	YUUGI
+yuugi:8006D8BC	This Memory Card	YUUGI
+yuugi:8006D8D0	Memory Card	YUUGI
+yuugi:8006D8E0	is not formatted.	YUUGI
+yuugi:8006D8FC	Format it?	YUUGI
+yuugi:8006D914	Save data is corrupted.	YUUGI
+yuugi:8006D934	has been swapped.	YUUGI
+yuugi:8006D94C	is missing.	YUUGI
+yuugi:8006D958	is full.	YUUGI
+yuugi:8006D968	failed.	YUUGI
+yuugi:8006D97C	No data found.	YUUGI
+yuugi:8006D990	An error occurred.	YUUGI
+yuugi:8006D9A8	Format complete.	YUUGI
+yuugi:8006D9C4	It is already formatted.	YUUGI
+yuugi:8006D9E0	Can't format.	YUUGI
+yuugi:8006D9F8	.	YUUGI
+yuugi:8006DA00	.	YUUGI
+yuugi:8006DA08	Not enough free blocks.	YUUGI
+yuugi:8006DA24	Memory Card	YUUGI
+yuugi:8006DA38	being checked.	YUUGI
+yuugi:8006DA48	Memory Card<@8>: saving	YUUGI
+yuugi:8006DA68	Memory Card<@8>:	YUUGI
+yuugi:8006DA7C	Loading...	YUUGI
+yuugi:8006DA8C	Formatting...	YUUGI
+yuugi:8006DAA0	Memory Card	YUUGI
+yuugi:8006DAB4	Memory Card	YUUGI
+yuugi:8006DAC8	Memory Card	YUUGI
+yuugi:8006DADC	Memory Card	YUUGI
+yuugi:8006DAF0	Memory Card	YUUGI
 etc:800AD596	Impressive. I never thought you'd grow this strong. But I won't lose next time.	rótulo ETC
 etc:800AD5FC	I'll be back with stronger monsters! Stay sharp, or your friends might beat you!	rótulo ETC
 etc:800AD65E	<P><VOZ:8320><E1><ED>See ya! Until next time!<FIM>	diálogo ETC
@@ -365,6 +420,7 @@ etc:800B3A34	Sorry, the basic set	rótulo ETC
 etc:800B3A4C	can't trade pieces.	rótulo ETC
 etc:800B3A68	Raise your own monsters	rótulo ETC
 etc:800B3A84	and try again!	rótulo ETC
+raise:800E8A9C	Garden	rótulo RAISE
 raise:800E8AAE	<F1:0><ED>The egg is hatching!<FIM>	sistema RAISE
 raise:800E8ACE	<F1:0><ED>A monster was born! Let's give it a nickname!<FIM>	sistema RAISE
 raise:800E8B12	<F1:0><ED> woke up!<FIM>	sistema RAISE
@@ -668,6 +724,10 @@ raise:800EBC88	<VOZ:8315><E1><F1:0><ED>They get along well.<FIM>	conselho RAISE
 raise:800EBCAC	<VOZ:8316><E1><F1:0><ED>It seems to have gotten sick. Let it rest a bit.<FIM>	conselho RAISE
 raise:800EBCF0	<VOZ:8317><E1><F1:0><ED>It seems to have recovered.<FIM>	conselho RAISE
 raise:800EBD18	<VOZ:8318><E1><F1:0><ED>Whoa. A monster in garden {0} is calling.<FIM>	conselho RAISE
+raise:800F0590	{224}Pick  {226}OK  {229}Back	rótulo RAISE
+raise:800F05AC	{237}{238}Pick  {226}OK  {229}Back	rótulo RAISE
+raise:800F05C8	{237}{238}Pick {226}OK {229}Cancel	rótulo RAISE
+raise:800F05E8	{236}{235}Pick  {226}OK  {229}Back	rótulo RAISE
 chess:80100CE0	Give up?	CHESS
 chess:80100D58	No targets, so the skill can't be used.	CHESS
 chess:80100D88	No squares to pick; skill can't be used.	CHESS
@@ -819,9 +879,9 @@ yuugi:80065074	Demonis	monstro
 yuugi:800650B0	Spinner	monstro
 yuugi:800650EC	Kuttsu	monstro
 yuugi:80065128	Zorc	monstro
-yuugi:8006D670	Guts Type	tipo_monstro
-yuugi:8006D678	Smart Type	tipo_monstro
-yuugi:8006D680	Cool Type	tipo_monstro
+yuugi:8006D670	Guts	tipo_monstro
+yuugi:8006D678	Smart	tipo_monstro
+yuugi:8006D680	Cool	tipo_monstro
 yuugi:8006388C	Yes	sim_nao
 yuugi:80063890	No	sim_nao
 etc:800B2DC4	Fine	estado
@@ -829,7 +889,7 @@ etc:800B2DC8	Hungry	estado
 etc:800B2DCC	Sleepy	estado
 etc:800B2DD0	Asleep	estado
 etc:800B2DD4	Sick	estado
-etc:800B2DD8	Ran Off	estado
+etc:800B2DD8	Gone	estado
 chess:80100F40	Gold Capsule	rotulo_u8
 yuugi:8006B2A4	Payback	técnica
 yuugi:8006B2BC	When hit, it may get angry and strike back.	descrição de técnica

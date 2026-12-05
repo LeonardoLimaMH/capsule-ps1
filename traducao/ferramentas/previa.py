@@ -68,7 +68,7 @@ def main():
             idx = (int(r["endereco"], 16) - idioma.DESC_BASE) // idioma.DESC_PASSO
             k = (d / BASE[arq][1]).read_bytes()[o + idx]
             codes = codes[:k] + [0xFFF0] + codes[k:]
-        pequena = "fonte=pequena" in r.get("desenho", "")
+        pequena = "fonte=pequena" in r.get("desenho", "") or (r["arquivo"], r["endereco"]) in idioma.PEQUENA_END
         passo = 10 if pequena else 14
         linhas, cur, k = [[]], None, 0
         while k < len(codes):

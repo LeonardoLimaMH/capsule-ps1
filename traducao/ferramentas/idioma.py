@@ -25,9 +25,13 @@ MANTIDOS = {0, 221, 238, 802, 803, 804} | set(range(194, 204))
 MOVEIS = {224, 226, 227, 228, 229, 234, 235, 236, 237, 658}
 # glifos que o código escreve com número fixo, montando texto: RAISE func_800D1CC4 (mensagem FFFA, monstro fugiu
 # de casa) põe "あーっ！" = 2, 0xA6, 0x23, 0xDB antes do nome. Na fonte traduzida esses índices recebem um par fixo.
-FIXOS = {2: "Oh", 0xA6: ", ", 0x23: "no", 0xDB: "! "}
+# CHESS func_8009F98C escreve "アップ" (0x53 0x74 0x88) e "ダウン" (0x71 0x57 0xA2) no texto de estado.
+# YUUGI func_80022F80/func_80023050 copiam a cor do ovo até achar 0x219 (卵): na tradução é um marcador vazio.
+# None = célula vazia (sem par).
+FIXOS = {2: "Oh", 0xA6: ", ", 0x23: "no", 0xDB: "! ",
+         0x53: "UP", 0x74: None, 0x88: None, 0x71: "DO", 0x57: "WN", 0xA2: None, 0x219: None}
 POOL_U8 = [i for i in range(1, 256) if i not in MANTIDOS and i not in FIXOS]   # alcançáveis por textos u8
-POOL = [i for i in range(256, 810) if i not in MANTIDOS]        # o resto (só textos u16)
+POOL = [i for i in range(256, 810) if i not in MANTIDOS and i not in FIXOS]   # o resto (só textos u16)
 PAGINAS_G = [320, 352, 384, 416, 448, 480, 512, 544, 576, 608]  # FIRST.CVT, fonte grande (81 glifos por página)
 PAGINAS_P = [640, 672]                                          # fonte pequena (144 por página)
 
@@ -54,10 +58,14 @@ JANELA_TABELAS = {"D_80101818", "D_80101B66", "D_80101B88", "D_80101B8C", "D_801
 # no original é zero; o inserir confere. D_800B241C: nomes de monstro do ETC, registros de 10 unidades,
 # desenhados com 9 células (func_800A4AC8 -> func_8001F1A8(..., 1, 9, 2)).
 CAPACIDADE_TABELA = {("etc", "D_800B241C"): 9}
+# por endereço: tribos do YUUGI (D_8006D60C, 10 itens de 5 unidades; a planilha só vê 48, as 2 seguintes são zero)
+CAPACIDADE_END = {("yuugi", "8006D60C"): 50}
+# desenhados com a fonte pequena sem a planilha saber: tribos (func_8001F7A4 -> func_8001EC74, 10 px)
+PEQUENA_END = {("yuugi", "8006D60C")}
 
 
 def capacidade(r):
-    cap = int(r["unidades"])
+    cap = max(int(r["unidades"]), CAPACIDADE_END.get((r["arquivo"], r["endereco"]), 0))
     for t in _tabelas(r):
         cap = max(cap, CAPACIDADE_TABELA.get((r["arquivo"], t), 0))
     return cap
@@ -217,7 +225,7 @@ class Fonte:
 
     def __init__(self):
         self.grande = {"  ": 0}
-        self.grande.update({par: i for i, par in FIXOS.items()})
+        self.grande.update({(par if par is not None else f"#vazio{i}"): i for i, par in FIXOS.items()})
         self.pequena = {" ": 0}
         self.usos = {}
 
@@ -280,7 +288,12 @@ class Fonte:
             if i == 0:
                 continue
             k = i % 81
-            pix = original(int(s[1:])) if s.startswith("#") else fonte_latina.celula_grande(s)
+            if s.startswith("#vazio"):
+                pix = [[0] * 14 for _ in range(14)]
+            elif s.startswith("#"):
+                pix = original(int(s[1:]))
+            else:
+                pix = fonte_latina.celula_grande(s)
             por(PAGINAS_G[i // 81], (k % 9) * 14, (k // 9) * 14, pix)
         for s, i in self.pequena.items():
             if i == 0:
@@ -299,7 +312,7 @@ DESC_BASE, DESC_PASSO, DESC_LARGURA = 0x8006B2BC, 0x58, 19
 def preparar(r, texto):
     """Linha da planilha + texto traduzido -> (células antes de alocar os índices, extra).
     extra = {"quebra": (arquivo, offset, valor)} quando é preciso gravar outro byte junto (descrição de técnica)."""
-    pequena = "fonte=pequena" in r.get("desenho", "")
+    pequena = "fonte=pequena" in r.get("desenho", "") or (r["arquivo"], r["endereco"]) in PEQUENA_END
     itens = tokens(texto, pequena)
     if r["tipo"] == "tecnica_desc":
         q = quebrar(itens, DESC_LARGURA, 9)
