@@ -195,6 +195,309 @@ etc:800B18EC	Covered in hard scales. It has the special power to change its type
 etc:800B1960	A monster that can spin super fast. Long ago it often got dizzy doing it.<FIM>	perfil de monstro
 etc:800B19BC	A giant shoe monster. It has wings, so it's said to be a bird, but what it really is is unknown.<FIM>	perfil de monstro
 etc:800B1A10	Lord of Zorc Castle and evil king of darkness. It ruthlessly attacks humans who stray into its castle.<FIM>	perfil de monstro
+raise:800E8AAE	<F1:0><ED>The egg is hatching!<FIM>	sistema RAISE
+raise:800E8ACE	<F1:0><ED>A monster was born! Let's give it a nickname!<FIM>	sistema RAISE
+raise:800E8B12	<F1:0><ED> woke up!<FIM>	sistema RAISE
+raise:800E8B32	<F1:0><ED>Let's build a garden to raise monsters!<FIM>	sistema RAISE
+raise:800E8B62	<F1:0><ED> fell asleep.<FIM>	sistema RAISE
+raise:800E8B7A	<F1:0><ED> leveled up!<FIM>	sistema RAISE
+raise:800E8B9E	<F1:1><ED> lost a level...<FIM>	sistema RAISE
+raise:800E8BCA	<F1:0><ED> is evolving!<FIM>	sistema RAISE
+raise:800E8BE6	<F1:0><ED> is devolving...<FIM>	sistema RAISE
+raise:800E8C02	<F1:0><ED> is acting<N>strange...<FIM>	sistema RAISE
+raise:800E8C1E	<F1:0><ED>Gardens merged! Gardens can only be merged 3 times, so be careful.<FIM>	sistema RAISE
+raise:800E8C7E	<F1:0><ED>Gardens separated.<FIM>	sistema RAISE
+raise:800E8CA2	<F1:0><ED>Parts swapped.<FIM>	sistema RAISE
+raise:800E8CC2	<F1:1><ED>{2}{166}{35}{219}<N> ran away!<FIM>	sistema RAISE
+raise:800E8CEE	<F1:1><ED> got sick!<FIM>	sistema RAISE
+raise:800E8D12	<F1:0><ED>It started to rain.<FIM>	sistema RAISE
+raise:800E8D2E	<F1:0><ED>The rain stopped.<FIM>	sistema RAISE
+raise:800E8D46	<F1:0><ED>Thunder!<FIM>	sistema RAISE
+raise:800E8D66	<F1:1><ED>It started to hail!<FIM>	sistema RAISE
+raise:800E8D86	<F1:1><ED>Earthquake!<FIM>	sistema RAISE
+raise:800E8D9A	<F1:1><ED>A huge earthquake! All the garden parts will break!<FIM>	sistema RAISE
+raise:800E8DEA	<F1:1><ED>A shooting star!<FIM>	sistema RAISE
+raise:800E8E06	<F1:1><ED>An aurora!<FIM>	sistema RAISE
+raise:800E8E26	<F1:1><ED>What's that...? A UFO?<FIM>	sistema RAISE
+raise:800E8E4A	<F1:1><ED>A tornado!<FIM>	sistema RAISE
+raise:800E8E6A	<F1:0><ED>What pretty fireworks!<FIM>	sistema RAISE
+raise:800E8E86	<F1:0><ED>They're getting along.<FIM>	sistema RAISE
+raise:800E8EA2	<F1:1><ED>Oh! It laid an egg!<FIM>	sistema RAISE
+raise:800E8EC6	<F1:1><ED>They started fighting!<FIM>	sistema RAISE
+raise:800E8EEA	<F1:1><ED>The monster was defeated! We'll have to rebuild the garden.<FIM>	sistema RAISE
+raise:800E8F32	<F1:0><ED> is what<N>it evolved into!<FIM>	sistema RAISE
+raise:800E8F4E	<F1:1><ED> is what<N>it devolved into...<FIM>	sistema RAISE
+raise:800E8F6E	<F1:1><ED> is what<N>it turned into!<FIM>	sistema RAISE
+raise:800E8F8E	<F1:0><ED>It started to snow.<FIM>	sistema RAISE
+raise:800E8FAA	<F1:0><ED>The snow stopped.<FIM>	sistema RAISE
+raise:800E8FC2	<F1:0><ED> didn't evolve.<FIM>	sistema RAISE
+raise:800E8FE2	<F1:0><ED>The hail stopped.<FIM>	sistema RAISE
+raise:800E8FFE	<F1:0><ED> is ignoring<N>you.<FIM>	sistema RAISE
+raise:800E901A	<F1:0><ED> egg<N>obtained!<FIM>	sistema RAISE
+raise:800E90D8	<VOZ:805B><E1><F1:0><ED>It's full of energy!<FIM>	conselho RAISE
+raise:800E90F4	<VOZ:805C><E1><F1:0><ED>It's feeling better now!<FIM>	conselho RAISE
+raise:800E9114	<VOZ:805D><E1><F1:0><ED>It seems kind of down.<FIM>	conselho RAISE
+raise:800E9138	<VOZ:805E><E1><F1:0><ED>It looks like it's in a good mood.<FIM>	conselho RAISE
+raise:800E915C	<VOZ:805F><E1><F1:0><ED>Looks like its mood got better.<FIM>	conselho RAISE
+raise:800E9188	<VOZ:8060><E1><F1:0><ED>It seems to be in a bad mood.<FIM>	conselho RAISE
+raise:800E91AC	<VOZ:8061><E1><F1:0><ED>It looks bored.<FIM>	conselho RAISE
+raise:800E91C8	<VOZ:8062><E1><F1:0><ED>Maybe it's hungry?<FIM>	conselho RAISE
+raise:800E91F8	<VOZ:8063><E1><F1:0><ED>Isn't it eating a bit too much?<FIM>	conselho RAISE
+raise:800E922C	<VOZ:8064><E1><F1:0><ED>Maybe you're spoiling it a little.<FIM>	conselho RAISE
+raise:800E9258	<VOZ:8065><E1><F1:0><ED>Being too strict is kind of mean.<FIM>	conselho RAISE
+raise:800E9284	<VOZ:8066><E1><F1:0><ED>It should get more exercise.<FIM>	conselho RAISE
+raise:800E92B0	<VOZ:8067><E1><F1:0><ED>It's getting stronger.<FIM>	conselho RAISE
+raise:800E92D8	<VOZ:8068><E1><F1:0><ED>It's gotten a lot stronger!<FIM>	conselho RAISE
+raise:800E9300	<VOZ:8069><E1><F1:0><ED>It's getting a little chubby.<FIM>	conselho RAISE
+raise:800E9324	<VOZ:806A><E1><F1:0><ED>Isn't it too fat?<FIM>	conselho RAISE
+raise:800E9348	<VOZ:806B><E1><F1:0><ED>It's getting a little thin.<FIM>	conselho RAISE
+raise:800E936C	<VOZ:806C><E1><F1:0><ED>Isn't it too skinny?<FIM>	conselho RAISE
+raise:800E9390	<VOZ:806D><E1><F1:0><ED>It should study more.<FIM>	conselho RAISE
+raise:800E93BC	<VOZ:806E><E1><F1:0><ED>It looks smart.<FIM>	conselho RAISE
+raise:800E93DC	<VOZ:806F><E1><F1:0><ED>It looks gentle.<FIM>	conselho RAISE
+raise:800E93FC	<VOZ:8070><E1><F1:0><ED>It looks fierce.<FIM>	conselho RAISE
+raise:800E9418	<VOZ:8071><E1><F1:0><ED>It looks tough and patient.<FIM>	conselho RAISE
+raise:800E9438	<VOZ:8072><E1><F1:0><ED>It looks kind of weak.<FIM>	conselho RAISE
+raise:800E9454	<VOZ:8073><E1><F1:0><ED>It's so restless.<FIM>	conselho RAISE
+raise:800E9474	<VOZ:8074><E1><F1:0><ED>It's nice and calm.<FIM>	conselho RAISE
+raise:800E9494	<VOZ:8075><E1><F1:0><ED>It looks a little shy.<FIM>	conselho RAISE
+raise:800E94B8	<VOZ:8076><E1><F1:0><ED>It seems really friendly.<FIM>	conselho RAISE
+raise:800E94E0	<VOZ:8077><E1><F1:0><ED>They don't seem to get along.<FIM>	conselho RAISE
+raise:800E9504	<VOZ:8078><E1><F1:0><ED>They seem to get along well.<FIM>	conselho RAISE
+raise:800E9528	<VOZ:8079><E1><F1:0><ED>Looks like it got sick. Let's let it rest a bit.<FIM>	conselho RAISE
+raise:800E9570	<VOZ:807A><E1><F1:0><ED>Looks like it's all better!<FIM>	conselho RAISE
+raise:800E9598	<VOZ:807B><E1><F1:0><ED>Huh? A monster in garden {0} is calling.<FIM>	conselho RAISE
+raise:800E965C	<VOZ:811A><E1><F1:0><ED>It's full of pep!<FIM>	conselho RAISE
+raise:800E9678	<VOZ:811B><E1><F1:0><ED>It perked right up!<FIM>	conselho RAISE
+raise:800E9698	<VOZ:811C><E1><F1:0><ED>Looks kinda down, huh.<FIM>	conselho RAISE
+raise:800E96BC	<VOZ:811D><E1><F1:0><ED>Seems like it's in a good mood.<FIM>	conselho RAISE
+raise:800E96E0	<VOZ:811E><E1><F1:0><ED>It's in a great mood!<FIM>	conselho RAISE
+raise:800E9700	<VOZ:811F><E1><F1:0><ED>Looks like it's in a bad mood.<FIM>	conselho RAISE
+raise:800E9728	<VOZ:8120><E1><F1:0><ED>It looks bored.<FIM>	conselho RAISE
+raise:800E9744	<VOZ:8121><E1><F1:0><ED>Ain't it hungry?<FIM>	conselho RAISE
+raise:800E976C	<VOZ:8122><E1><F1:0><ED>Ain't it eatin' too much?<FIM>	conselho RAISE
+raise:800E979C	<VOZ:8123><E1><F1:0><ED>Maybe ya spoil it too much.<FIM>	conselho RAISE
+raise:800E97C8	<VOZ:8124><E1><F1:0><ED>Maybe ya were too strict.<FIM>	conselho RAISE
+raise:800E97F0	<VOZ:8125><E1><F1:0><ED>It oughta exercise more.<FIM>	conselho RAISE
+raise:800E981C	<VOZ:8126><E1><F1:0><ED>It's gettin' tougher.<FIM>	conselho RAISE
+raise:800E9844	<VOZ:8127><E1><F1:0><ED>It got real tough, huh!<FIM>	conselho RAISE
+raise:800E9874	<VOZ:8128><E1><F1:0><ED>Ain't it gettin' chubby?<FIM>	conselho RAISE
+raise:800E989C	<VOZ:8129><E1><F1:0><ED>Ain't it too fat?<FIM>	conselho RAISE
+raise:800E98C0	<VOZ:812A><E1><F1:0><ED>It's a little skinny.<FIM>	conselho RAISE
+raise:800E98E4	<VOZ:812B><E1><F1:0><ED>Ain't it too skinny?<FIM>	conselho RAISE
+raise:800E990C	<VOZ:812C><E1><F1:0><ED>It oughta study more.<FIM>	conselho RAISE
+raise:800E9938	<VOZ:812D><E1><F1:0><ED>Looks like a smart one.<FIM>	conselho RAISE
+raise:800E9958	<VOZ:812E><E1><F1:0><ED>Pretty gentle little guy.<FIM>	conselho RAISE
+raise:800E9984	<VOZ:812F><E1><F1:0><ED>This one's kinda scary.<FIM>	conselho RAISE
+raise:800E99AC	<VOZ:8130><E1><F1:0><ED>Looks like it's got guts!<FIM>	conselho RAISE
+raise:800E99D0	<VOZ:8131><E1><F1:0><ED>Looks like a wimp.<FIM>	conselho RAISE
+raise:800E99EC	<VOZ:8132><E1><F1:0><ED>It can't sit still.<FIM>	conselho RAISE
+raise:800E9A0C	<VOZ:8133><E1><F1:0><ED>It's real calm.<FIM>	conselho RAISE
+raise:800E9A2C	<VOZ:8134><E1><F1:0><ED>Looks like it's blushin'.<FIM>	conselho RAISE
+raise:800E9A50	<VOZ:8135><E1><F1:0><ED>A friendly little guy.<FIM>	conselho RAISE
+raise:800E9A74	<VOZ:8136><E1><F1:0><ED>They don't get along.<FIM>	conselho RAISE
+raise:800E9A94	<VOZ:8137><E1><F1:0><ED>They get along great.<FIM>	conselho RAISE
+raise:800E9AB4	<VOZ:8138><E1><F1:0><ED>It got sick. Maybe ya pushed it too hard.<FIM>	conselho RAISE
+raise:800E9AF4	<VOZ:8139><E1><F1:0><ED>Looks like it's better now.<FIM>	conselho RAISE
+raise:800E9B1C	<VOZ:813A><E1><F1:0><ED>Oh? A monster in garden {0} is callin'.<FIM>	conselho RAISE
+raise:800E9BE0	<VOZ:80BB><E1><F1:0><ED>It's so lively!<FIM>	conselho RAISE
+raise:800E9C00	<VOZ:80BC><E1><F1:0><ED>It's feeling better!<FIM>	conselho RAISE
+raise:800E9C20	<VOZ:80BD><E1><F1:0><ED>It seems kind of down.<FIM>	conselho RAISE
+raise:800E9C44	<VOZ:80BE><E1><F1:0><ED>It looks happy.<FIM>	conselho RAISE
+raise:800E9C64	<VOZ:80BF><E1><F1:0><ED>Its mood seems better now.<FIM>	conselho RAISE
+raise:800E9C8C	<VOZ:80C0><E1><F1:0><ED>It's sulking about something.<FIM>	conselho RAISE
+raise:800E9CB4	<VOZ:80C1><E1><F1:0><ED>It looks bored.<FIM>	conselho RAISE
+raise:800E9CD0	<VOZ:80C2><E1><F1:0><ED>Isn't it hungry?<FIM>	conselho RAISE
+raise:800E9D00	<VOZ:80C3><E1><F1:0><ED>Isn't it eating too much?<FIM>	conselho RAISE
+raise:800E9D2C	<VOZ:80C4><E1><F1:0><ED>Maybe you're spoiling it.<FIM>	conselho RAISE
+raise:800E9D58	<VOZ:80C5><E1><F1:0><ED>Aren't you being too strict?<FIM>	conselho RAISE
+raise:800E9D84	<VOZ:80C6><E1><F1:0><ED>It should get more exercise.<FIM>	conselho RAISE
+raise:800E9DB0	<VOZ:80C7><E1><F1:0><ED>It's getting stronger.<FIM>	conselho RAISE
+raise:800E9DD8	<VOZ:80C8><E1><F1:0><ED>It's gotten so strong!<FIM>	conselho RAISE
+raise:800E9E04	<VOZ:80C9><E1><F1:0><ED>Isn't it getting chubby?<FIM>	conselho RAISE
+raise:800E9E2C	<VOZ:80CA><E1><F1:0><ED>Isn't it too fat?<FIM>	conselho RAISE
+raise:800E9E50	<VOZ:80CB><E1><F1:0><ED>It's getting thinner.<FIM>	conselho RAISE
+raise:800E9E78	<VOZ:80CC><E1><F1:0><ED>Isn't it too skinny?<FIM>	conselho RAISE
+raise:800E9EA0	<VOZ:80CD><E1><F1:0><ED>It should study more.<FIM>	conselho RAISE
+raise:800E9ECC	<VOZ:80CE><E1><F1:0><ED>It looks smart.<FIM>	conselho RAISE
+raise:800E9EE8	<VOZ:80CF><E1><F1:0><ED>It looks gentle.<FIM>	conselho RAISE
+raise:800E9F08	<VOZ:80D0><E1><F1:0><ED>It looks fierce.<FIM>	conselho RAISE
+raise:800E9F28	<VOZ:80D1><E1><F1:0><ED>It looks patient.<FIM>	conselho RAISE
+raise:800E9F48	<VOZ:80D2><E1><F1:0><ED>It looks weak.<FIM>	conselho RAISE
+raise:800E9F64	<VOZ:80D3><E1><F1:0><ED>It's so restless.<FIM>	conselho RAISE
+raise:800E9F8C	<VOZ:80D4><E1><F1:0><ED>It's very calm.<FIM>	conselho RAISE
+raise:800E9FAC	<VOZ:80D5><E1><F1:0><ED>It looks shy.<FIM>	conselho RAISE
+raise:800E9FD0	<VOZ:80D6><E1><F1:0><ED>It's so friendly.<FIM>	conselho RAISE
+raise:800E9FF4	<VOZ:80D7><E1><F1:0><ED>They don't get along.<FIM>	conselho RAISE
+raise:800EA014	<VOZ:80D8><E1><F1:0><ED>They seem to get along.<FIM>	conselho RAISE
+raise:800EA034	<VOZ:80D9><E1><F1:0><ED>Looks like it got sick. Let's let it rest.<FIM>	conselho RAISE
+raise:800EA080	<VOZ:80DA><E1><F1:0><ED>Looks like it's better now.<FIM>	conselho RAISE
+raise:800EA0A4	<VOZ:80DB><E1><F1:0><ED>Oh? A monster in garden {0} is calling.<FIM>	conselho RAISE
+raise:800EA16C	<VOZ:8179><E1><F1:0><ED>It's got lots of energy!<FIM>	conselho RAISE
+raise:800EA188	<VOZ:817A><E1><F1:0><ED>It got its energy back!<FIM>	conselho RAISE
+raise:800EA1A8	<VOZ:817B><E1><F1:0><ED>Looks like it's feeling down.<FIM>	conselho RAISE
+raise:800EA1D0	<VOZ:817C><E1><F1:0><ED>Looks like it's in a good mood.<FIM>	conselho RAISE
+raise:800EA1F4	<VOZ:817D><E1><F1:0><ED>Its mood got way better!<FIM>	conselho RAISE
+raise:800EA220	<VOZ:817E><E1><F1:0><ED>It's in a bad mood.<FIM>	conselho RAISE
+raise:800EA244	<VOZ:817F><E1><F1:0><ED>It looks bored.<FIM>	conselho RAISE
+raise:800EA268	<VOZ:8180><E1><F1:0><ED>Isn't it hungry?<FIM>	conselho RAISE
+raise:800EA290	<VOZ:8181><E1><F1:0><ED>Isn't it eating too much?<FIM>	conselho RAISE
+raise:800EA2C0	<VOZ:8182><E1><F1:0><ED>Hey, you're spoiling it!<FIM>	conselho RAISE
+raise:800EA2EC	<VOZ:8183><E1><F1:0><ED>Aren't you too strict?<FIM>	conselho RAISE
+raise:800EA314	<VOZ:8184><E1><F1:0><ED>It should exercise more!<FIM>	conselho RAISE
+raise:800EA340	<VOZ:8185><E1><F1:0><ED>It's getting tougher.<FIM>	conselho RAISE
+raise:800EA368	<VOZ:8186><E1><F1:0><ED>It got way tougher!<FIM>	conselho RAISE
+raise:800EA390	<VOZ:8187><E1><F1:0><ED>It's kinda chubby.<FIM>	conselho RAISE
+raise:800EA3AC	<VOZ:8188><E1><F1:0><ED>Hey, it's way too fat!<FIM>	conselho RAISE
+raise:800EA3D0	<VOZ:8189><E1><F1:0><ED>It's getting skinny!<FIM>	conselho RAISE
+raise:800EA3F8	<VOZ:818A><E1><F1:0><ED>Isn't it too skinny?<FIM>	conselho RAISE
+raise:800EA41C	<VOZ:818B><E1><F1:0><ED>It should study more.<FIM>	conselho RAISE
+raise:800EA448	<VOZ:818C><E1><F1:0><ED>It looks smart!<FIM>	conselho RAISE
+raise:800EA464	<VOZ:818D><E1><F1:0><ED>It looks gentle!<FIM>	conselho RAISE
+raise:800EA488	<VOZ:818E><E1><F1:0><ED>It looks fierce!<FIM>	conselho RAISE
+raise:800EA4A8	<VOZ:818F><E1><F1:0><ED>It looks tough!<FIM>	conselho RAISE
+raise:800EA4CC	<VOZ:8190><E1><F1:0><ED>It looks like a wimp!<FIM>	conselho RAISE
+raise:800EA4EC	<VOZ:8191><E1><F1:0><ED>It can't sit still!<FIM>	conselho RAISE
+raise:800EA510	<VOZ:8192><E1><F1:0><ED>It's calm.<FIM>	conselho RAISE
+raise:800EA530	<VOZ:8193><E1><F1:0><ED>Looks like it's shy!<FIM>	conselho RAISE
+raise:800EA558	<VOZ:8194><E1><F1:0><ED>It's really friendly!<FIM>	conselho RAISE
+raise:800EA580	<VOZ:8195><E1><F1:0><ED>They don't get along!<FIM>	conselho RAISE
+raise:800EA5A4	<VOZ:8196><E1><F1:0><ED>They get along great!<FIM>	conselho RAISE
+raise:800EA5C8	<VOZ:8197><E1><F1:0><ED>It got sick! It's your fault, you know!<FIM>	conselho RAISE
+raise:800EA610	<VOZ:8198><E1><F1:0><ED>Looks like it's better!<FIM>	conselho RAISE
+raise:800EA638	<VOZ:8199><E1><F1:0><ED>Hm? A monster in garden {0} is calling!<FIM>	conselho RAISE
+raise:800EA700	<VOZ:823A><E1><F1:0><ED>It's full of energy.<FIM>	conselho RAISE
+raise:800EA720	<VOZ:823B><E1><F1:0><ED>It's feeling better now.<FIM>	conselho RAISE
+raise:800EA744	<VOZ:823C><E1><F1:0><ED>It seems a little down.<FIM>	conselho RAISE
+raise:800EA768	<VOZ:823D><E1><F1:0><ED>It seems to be in a good mood.<FIM>	conselho RAISE
+raise:800EA78C	<VOZ:823E><E1><F1:0><ED>Its mood seems to have improved.<FIM>	conselho RAISE
+raise:800EA7B8	<VOZ:823F><E1><F1:0><ED>It seems to be in a bad mood.<FIM>	conselho RAISE
+raise:800EA7E0	<VOZ:8240><E1><F1:0><ED>It looks bored.<FIM>	conselho RAISE
+raise:800EA800	<VOZ:8241><E1><F1:0><ED>Isn't it hungry?<FIM>	conselho RAISE
+raise:800EA830	<VOZ:8242><E1><F1:0><ED>Aren't you feeding it a bit too much?<FIM>	conselho RAISE
+raise:800EA868	<VOZ:8243><E1><F1:0><ED>Aren't you spoiling it a bit?<FIM>	conselho RAISE
+raise:800EA89C	<VOZ:8244><E1><F1:0><ED>Aren't you being a bit strict?<FIM>	conselho RAISE
+raise:800EA8C4	<VOZ:8245><E1><F1:0><ED>It should get more exercise.<FIM>	conselho RAISE
+raise:800EA8F4	<VOZ:8246><E1><F1:0><ED>It's getting stronger.<FIM>	conselho RAISE
+raise:800EA920	<VOZ:8247><E1><F1:0><ED>It's gotten much stronger.<FIM>	conselho RAISE
+raise:800EA94C	<VOZ:8248><E1><F1:0><ED>It's a little on the chubby side.<FIM>	conselho RAISE
+raise:800EA974	<VOZ:8249><E1><F1:0><ED>Isn't it too fat?<FIM>	conselho RAISE
+raise:800EA99C	<VOZ:824A><E1><F1:0><ED>It's a little on the thin side.<FIM>	conselho RAISE
+raise:800EA9C4	<VOZ:824B><E1><F1:0><ED>Isn't it too thin?<FIM>	conselho RAISE
+raise:800EA9EC	<VOZ:824C><E1><F1:0><ED>It should study more.<FIM>	conselho RAISE
+raise:800EAA1C	<VOZ:824D><E1><F1:0><ED>It looks clever.<FIM>	conselho RAISE
+raise:800EAA38	<VOZ:824E><E1><F1:0><ED>It looks gentle.<FIM>	conselho RAISE
+raise:800EAA5C	<VOZ:824F><E1><F1:0><ED>It looks fierce.<FIM>	conselho RAISE
+raise:800EAA7C	<VOZ:8250><E1><F1:0><ED>It looks patient.<FIM>	conselho RAISE
+raise:800EAAA0	<VOZ:8251><E1><F1:0><ED>It looks frail.<FIM>	conselho RAISE
+raise:800EAAC0	<VOZ:8252><E1><F1:0><ED>It's rather restless.<FIM>	conselho RAISE
+raise:800EAAE8	<VOZ:8253><E1><F1:0><ED>It's quite calm.<FIM>	conselho RAISE
+raise:800EAB08	<VOZ:8254><E1><F1:0><ED>It seems a bit shy.<FIM>	conselho RAISE
+raise:800EAB30	<VOZ:8255><E1><F1:0><ED>It seems very friendly.<FIM>	conselho RAISE
+raise:800EAB58	<VOZ:8256><E1><F1:0><ED>They don't seem to get along.<FIM>	conselho RAISE
+raise:800EAB7C	<VOZ:8257><E1><F1:0><ED>They seem to get along well.<FIM>	conselho RAISE
+raise:800EABA0	<VOZ:8258><E1><F1:0><ED>It seems to have gotten sick. Let's let it rest a little.<FIM>	conselho RAISE
+raise:800EABF0	<VOZ:8259><E1><F1:0><ED>It seems to have recovered.<FIM>	conselho RAISE
+raise:800EAC18	<VOZ:825A><E1><F1:0><ED>Oh? A monster in garden {0} is calling.<FIM>	conselho RAISE
+raise:800EACDC	<VOZ:8299><E1><F1:0><ED>Full of vigor, eh.<FIM>	conselho RAISE
+raise:800EACFC	<VOZ:829A><E1><F1:0><ED>Ho ho... It's feeling better.<FIM>	conselho RAISE
+raise:800EAD20	<VOZ:829B><E1><F1:0><ED>It seems a bit down.<FIM>	conselho RAISE
+raise:800EAD48	<VOZ:829C><E1><F1:0><ED>Ho ho... It seems in good spirits.<FIM>	conselho RAISE
+raise:800EAD74	<VOZ:829D><E1><F1:0><ED>Its mood seems to have improved.<FIM>	conselho RAISE
+raise:800EADA0	<VOZ:829E><E1><F1:0><ED>It seems to be in a bad mood.<FIM>	conselho RAISE
+raise:800EADC8	<VOZ:829F><E1><F1:0><ED>It looks bored.<FIM>	conselho RAISE
+raise:800EADE8	<VOZ:82A0><E1><F1:0><ED>It seems hungry, eh?<FIM>	conselho RAISE
+raise:800EAE14	<VOZ:82A1><E1><F1:0><ED>Isn't it eating a bit much?<FIM>	conselho RAISE
+raise:800EAE48	<VOZ:82A2><E1><F1:0><ED>You may be spoiling it a bit.<FIM>	conselho RAISE
+raise:800EAE7C	<VOZ:82A3><E1><F1:0><ED>Being too strict is unkind, you know.<FIM>	conselho RAISE
+raise:800EAEA8	<VOZ:82A4><E1><F1:0><ED>It should get more exercise.<FIM>	conselho RAISE
+raise:800EAED4	<VOZ:82A5><E1><F1:0><ED>It's getting sturdier.<FIM>	conselho RAISE
+raise:800EAEFC	<VOZ:82A6><E1><F1:0><ED>Ho ho... It's gotten much sturdier.<FIM>	conselho RAISE
+raise:800EAF2C	<VOZ:82A7><E1><F1:0><ED>It's a bit plump, eh.<FIM>	conselho RAISE
+raise:800EAF54	<VOZ:82A8><E1><F1:0><ED>Isn't it too plump?<FIM>	conselho RAISE
+raise:800EAF78	<VOZ:82A9><E1><F1:0><ED>It's a bit thin, eh.<FIM>	conselho RAISE
+raise:800EAFA0	<VOZ:82AA><E1><F1:0><ED>Isn't it too thin?<FIM>	conselho RAISE
+raise:800EAFC4	<VOZ:82AB><E1><F1:0><ED>It should study more.<FIM>	conselho RAISE
+raise:800EAFF0	<VOZ:82AC><E1><F1:0><ED>Ho ho... It looks wise.<FIM>	conselho RAISE
+raise:800EB014	<VOZ:82AD><E1><F1:0><ED>It looks gentle.<FIM>	conselho RAISE
+raise:800EB038	<VOZ:82AE><E1><F1:0><ED>Ho ho... It looks rather scary.<FIM>	conselho RAISE
+raise:800EB064	<VOZ:82AF><E1><F1:0><ED>It looks patient.<FIM>	conselho RAISE
+raise:800EB088	<VOZ:82B0><E1><F1:0><ED>It looks feeble.<FIM>	conselho RAISE
+raise:800EB0A8	<VOZ:82B1><E1><F1:0><ED>It's restless, eh.<FIM>	conselho RAISE
+raise:800EB0C8	<VOZ:82B2><E1><F1:0><ED>It's nice and calm.<FIM>	conselho RAISE
+raise:800EB0E8	<VOZ:82B3><E1><F1:0><ED>Ho ho... It seems shy.<FIM>	conselho RAISE
+raise:800EB114	<VOZ:82B4><E1><F1:0><ED>It seems very friendly.<FIM>	conselho RAISE
+raise:800EB13C	<VOZ:82B5><E1><F1:0><ED>They don't seem to get along.<FIM>	conselho RAISE
+raise:800EB160	<VOZ:82B6><E1><F1:0><ED>They seem to get along well.<FIM>	conselho RAISE
+raise:800EB184	<VOZ:82B7><E1><F1:0><ED>It seems to have gotten sick. You'd best let it rest.<FIM>	conselho RAISE
+raise:800EB1D0	<VOZ:82B8><E1><F1:0><ED>It seems to have recovered.<FIM>	conselho RAISE
+raise:800EB1F8	<VOZ:82B9><E1><F1:0><ED>Ho? A monster in garden {0} is calling.<FIM>	conselho RAISE
+raise:800EB2BC	<VOZ:81D8><E1><F1:0><ED>It's full of energy.<FIM>	conselho RAISE
+raise:800EB2D8	<VOZ:81D9><E1><F1:0><ED>It's recovered its energy.<FIM>	conselho RAISE
+raise:800EB2F8	<VOZ:81DA><E1><F1:0><ED>It seems weak.<FIM>	conselho RAISE
+raise:800EB31C	<VOZ:81DB><E1><F1:0><ED>It seems to be in a good mood.<FIM>	conselho RAISE
+raise:800EB340	<VOZ:81DC><E1><F1:0><ED>Its mood seems to have improved.<FIM>	conselho RAISE
+raise:800EB368	<VOZ:81DD><E1><F1:0><ED>It seems to be in a bad mood.<FIM>	conselho RAISE
+raise:800EB38C	<VOZ:81DE><E1><F1:0><ED>It looks bored.<FIM>	conselho RAISE
+raise:800EB3A8	<VOZ:81DF><E1><F1:0><ED>Isn't it hungry?<FIM>	conselho RAISE
+raise:800EB3D4	<VOZ:81E0><E1><F1:0><ED>Isn't it eating too much?<FIM>	conselho RAISE
+raise:800EB408	<VOZ:81E1><E1><F1:0><ED>You seem to have spoiled it.<FIM>	conselho RAISE
+raise:800EB438	<VOZ:81E2><E1><F1:0><ED>Being too strict has its own problems.<FIM>	conselho RAISE
+raise:800EB46C	<VOZ:81E3><E1><F1:0><ED>It needs more exercise.<FIM>	conselho RAISE
+raise:800EB498	<VOZ:81E4><E1><F1:0><ED>It's getting stronger.<FIM>	conselho RAISE
+raise:800EB4C0	<VOZ:81E5><E1><F1:0><ED>It's grown much stronger.<FIM>	conselho RAISE
+raise:800EB4E8	<VOZ:81E6><E1><F1:0><ED>It's a little fat.<FIM>	conselho RAISE
+raise:800EB50C	<VOZ:81E7><E1><F1:0><ED>Isn't it too fat?<FIM>	conselho RAISE
+raise:800EB534	<VOZ:81E8><E1><F1:0><ED>It's a little thin.<FIM>	conselho RAISE
+raise:800EB558	<VOZ:81E9><E1><F1:0><ED>Isn't it too thin?<FIM>	conselho RAISE
+raise:800EB580	<VOZ:81EA><E1><F1:0><ED>It needs more study.<FIM>	conselho RAISE
+raise:800EB5AC	<VOZ:81EB><E1><F1:0><ED>It looks intelligent.<FIM>	conselho RAISE
+raise:800EB5C8	<VOZ:81EC><E1><F1:0><ED>It looks docile.<FIM>	conselho RAISE
+raise:800EB5E8	<VOZ:81ED><E1><F1:0><ED>It looks savage.<FIM>	conselho RAISE
+raise:800EB604	<VOZ:81EE><E1><F1:0><ED>It looks resilient.<FIM>	conselho RAISE
+raise:800EB624	<VOZ:81EF><E1><F1:0><ED>It looks weak.<FIM>	conselho RAISE
+raise:800EB640	<VOZ:81F0><E1><F1:0><ED>It's restless.<FIM>	conselho RAISE
+raise:800EB660	<VOZ:81F1><E1><F1:0><ED>It's calm.<FIM>	conselho RAISE
+raise:800EB680	<VOZ:81F2><E1><F1:0><ED>It seems embarrassed.<FIM>	conselho RAISE
+raise:800EB6A4	<VOZ:81F3><E1><F1:0><ED>It seems friendly.<FIM>	conselho RAISE
+raise:800EB6C8	<VOZ:81F4><E1><F1:0><ED>They're not compatible.<FIM>	conselho RAISE
+raise:800EB6EC	<VOZ:81F5><E1><F1:0><ED>They're compatible.<FIM>	conselho RAISE
+raise:800EB710	<VOZ:81F6><E1><F1:0><ED>It got sick. Your raising must be the problem.<FIM>	conselho RAISE
+raise:800EB758	<VOZ:81F7><E1><F1:0><ED>It seems to have recovered.<FIM>	conselho RAISE
+raise:800EB780	<VOZ:81F8><E1><F1:0><ED>...Hm? A monster in garden {0} is calling.<FIM>	conselho RAISE
+raise:800EB84C	<VOZ:82F8><E1><F1:0><ED>It's full of energy.<FIM>	conselho RAISE
+raise:800EB868	<VOZ:82F9><E1><F1:0><ED>It's feeling better.<FIM>	conselho RAISE
+raise:800EB888	<VOZ:82FA><E1><F1:0><ED>It seems down.<FIM>	conselho RAISE
+raise:800EB8AC	<VOZ:82FB><E1><F1:0><ED>It seems to be in a good mood.<FIM>	conselho RAISE
+raise:800EB8D0	<VOZ:82FC><E1><F1:0><ED>Its mood has gotten better.<FIM>	conselho RAISE
+raise:800EB8FC	<VOZ:82FD><E1><F1:0><ED>It seems to be in a bad mood.<FIM>	conselho RAISE
+raise:800EB920	<VOZ:82FE><E1><F1:0><ED>It looks bored.<FIM>	conselho RAISE
+raise:800EB93C	<VOZ:82FF><E1><F1:0><ED>Isn't it hungry?<FIM>	conselho RAISE
+raise:800EB968	<VOZ:8300><E1><F1:0><ED>Isn't it eating too much?<FIM>	conselho RAISE
+raise:800EB998	<VOZ:8301><E1><F1:0><ED>Being nice isn't everything.<FIM>	conselho RAISE
+raise:800EB9D0	<VOZ:8302><E1><F1:0><ED>Being too strict isn't good either.<FIM>	conselho RAISE
+raise:800EBA04	<VOZ:8303><E1><F1:0><ED>It needs more exercise.<FIM>	conselho RAISE
+raise:800EBA30	<VOZ:8304><E1><F1:0><ED>It's getting stronger.<FIM>	conselho RAISE
+raise:800EBA58	<VOZ:8305><E1><F1:0><ED>It's gotten a lot stronger.<FIM>	conselho RAISE
+raise:800EBA80	<VOZ:8306><E1><F1:0><ED>It's a little chubby.<FIM>	conselho RAISE
+raise:800EBAA4	<VOZ:8307><E1><F1:0><ED>Isn't it too fat?<FIM>	conselho RAISE
+raise:800EBACC	<VOZ:8308><E1><F1:0><ED>It's a little thin.<FIM>	conselho RAISE
+raise:800EBAF0	<VOZ:8309><E1><F1:0><ED>Isn't it too thin?<FIM>	conselho RAISE
+raise:800EBB18	<VOZ:830A><E1><F1:0><ED>It needs more study.<FIM>	conselho RAISE
+raise:800EBB44	<VOZ:830B><E1><F1:0><ED>It looks smart.<FIM>	conselho RAISE
+raise:800EBB60	<VOZ:830C><E1><F1:0><ED>It looks gentle.<FIM>	conselho RAISE
+raise:800EBB80	<VOZ:830D><E1><F1:0><ED>It looks fierce.<FIM>	conselho RAISE
+raise:800EBB9C	<VOZ:830E><E1><F1:0><ED>It looks patient.<FIM>	conselho RAISE
+raise:800EBBBC	<VOZ:830F><E1><F1:0><ED>It looks weak.<FIM>	conselho RAISE
+raise:800EBBD8	<VOZ:8310><E1><F1:0><ED>It's restless.<FIM>	conselho RAISE
+raise:800EBBF8	<VOZ:8311><E1><F1:0><ED>It's calm.<FIM>	conselho RAISE
+raise:800EBC18	<VOZ:8312><E1><F1:0><ED>It seems shy.<FIM>	conselho RAISE
+raise:800EBC3C	<VOZ:8313><E1><F1:0><ED>It seems friendly.<FIM>	conselho RAISE
+raise:800EBC64	<VOZ:8314><E1><F1:0><ED>They don't get along.<FIM>	conselho RAISE
+raise:800EBC88	<VOZ:8315><E1><F1:0><ED>They get along well.<FIM>	conselho RAISE
+raise:800EBCAC	<VOZ:8316><E1><F1:0><ED>It seems to have gotten sick. Let it rest a bit.<FIM>	conselho RAISE
+raise:800EBCF0	<VOZ:8317><E1><F1:0><ED>It seems to have recovered.<FIM>	conselho RAISE
+raise:800EBD18	<VOZ:8318><E1><F1:0><ED>Whoa. A monster in garden {0} is calling.<FIM>	conselho RAISE
 yuugi:80063940	Luckykee	monstro
 yuugi:8006397C	Snip King	monstro
 yuugi:800639B8	Happippy	monstro

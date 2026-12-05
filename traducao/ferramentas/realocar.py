@@ -23,6 +23,11 @@ def movel(r):
     return r["tipo"] == "msg" and r["bits"] == "16" and usos and all(u.startswith("tabela ") for u in usos)
 
 
+# RAISE func_800D1CC4: 1ª unidade das mensagens do sistema (D_800E9038) diz como montar o texto:
+# FFF8 = texto puro; FFF7 = nome/espécie/número + texto (a partir de <ED>); FFFA = "あーっ！" + nome + resto.
+CABECALHOS = (0xFFF7, 0xFFF8, 0xFFFA)
+
+
 def realocar(buf, itens, avisos):
     """itens: [(linha, códigos)] traduzidos de um arquivo, que não precisam caber no lugar original.
     Grava no `buf` e devolve os itens que não puderam ser realocados (ficam para o fluxo normal)."""
@@ -30,10 +35,17 @@ def realocar(buf, itens, avisos):
         return []
     base = int(itens[0][0]["endereco"], 16) - int(itens[0][0]["offset"], 16)
     words = _palavras(buf)
-    ini = {}
+    ws = set(words)
+    ini, orig = {}, {}
     for r, codes in itens:
         a = int(r["endereco"], 16)
-        ini[a] = (r, codes, a + 2 * int(r["unidades"]))
+        fim = a + 2 * int(r["unidades"])
+        cab = struct.unpack_from("<H", buf, a - 2 - base)[0] if a - 2 - base >= 0 else None
+        if a not in ws and (a - 2) in ws and cab in CABECALHOS:
+            # mensagem do sistema do RAISE: a tabela aponta para o cabeçalho (FFF7/FFF8/FFFA) antes do texto
+            orig[a - 2] = codes
+            a, codes = a - 2, [cab] + list(codes)
+        ini[a] = (r, codes, fim)
     refs, dentro = {}, set()
     lo, hi = min(ini), max(v[2] for v in ini.values())
     for k, w in enumerate(words):
@@ -47,7 +59,7 @@ def realocar(buf, itens, avisos):
         if a in refs and not any(a < d < fim for d in dentro):
             ok.append((a, fim, r, codes))
         else:
-            resto.append((r, codes))
+            resto.append((r, orig.get(a, codes)))
     while ok:
         regioes = []
         for a, fim, _, _ in ok:
@@ -70,7 +82,7 @@ def realocar(buf, itens, avisos):
             break
         # o que não coube fica no lugar original (o fluxo normal avisa se não couber lá) e tenta de novo
         pior = max(falhou, key=lambda a: len(ini[a][1]) * 2 - (ini[a][2] - a))
-        resto.append((ini[pior][0], ini[pior][1]))
+        resto.append((ini[pior][0], orig.get(pior, ini[pior][1])))
         ok = [t for t in ok if t[0] != pior]
     if not ok:
         return resto
@@ -85,6 +97,8 @@ def realocar(buf, itens, avisos):
 
 
 CHSRF_BASE = 0x80120000
+# YUUGI.EXE D_80065310[0..7] (offset no arquivo, quantidade): endereço da tabela de ponteiros de cada CHSRF
+CHSRF_TABELAS_YUUGI = (0x55B10, 8)
 
 
 def chsrf_tabela(buf):
@@ -113,9 +127,13 @@ def novo_lugar(r, original, novo):
         return off
     a = int(r["endereco"], 16)
     base = a - off
-    for k, w in enumerate(_palavras(original)):
+    ws = _palavras(original)
+    for k, w in enumerate(ws):
         if w == a:
             return struct.unpack_from("<I", novo, 4 * k)[0] - base
+    for k, w in enumerate(ws):                 # mensagem com cabeçalho (RAISE): a tabela aponta 2 bytes antes
+        if w == a - 2:
+            return struct.unpack_from("<I", novo, 4 * k)[0] + 2 - base
     return off
 
 

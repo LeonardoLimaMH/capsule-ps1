@@ -37,6 +37,44 @@ for _n in range(1, 9):
 FONTE = ("disc/MASTER/CDROM/FIRST.CVT", "MASTER/CDROM/FIRST.CVT", 0x80110000)
 
 
+# RAISE func_800C0898: na mensagem 32 de cada personagem c (tabela D_80065310[16 + c]) o código escreve o dígito
+# do canteiro (0xC3 + n) na posição D_80078BF0[c] (u8 no YUUGI). Na tradução a posição é a do {0} depois de <ED>.
+DIGITO_TABELAS = (0x55B10 + 16 * 4, 8, 32)
+DIGITO_POS = 0x80078BF0 - 0x8000F800
+
+
+def digito_raise(prontos, dados, problemas):
+    y = dados["yuugi"]
+    o, n, k = DIGITO_TABELAS
+    alvo = {}
+    for c, tab in enumerate(struct.unpack_from("<%dI" % n, y, o)):
+        alvo[tab] = c
+    linhas = {}
+    for r, cels in prontos:
+        if r["arquivo"] == "raise":
+            linhas[int(r["endereco"], 16)] = (r, cels)
+    if not linhas:
+        return
+    r0 = next(iter(linhas.values()))[0]
+    base = int(r0["endereco"], 16) - int(r0["offset"], 16)
+    buf = dados["raise"]
+    for tab, c in alvo.items():
+        msg = struct.unpack_from("<I", buf, tab + 4 * k - base)[0]
+        if msg not in linhas:
+            continue
+        r, cels = linhas[msg]
+        try:
+            ed = cels.index(0xFFED)
+            pos = next(i for i in range(ed + 1, len(cels)) if cels[i] == 0 and type(cels[i]) is int)
+        except (ValueError, StopIteration):
+            problemas.append(f"{r['id']}: falta o lugar do dígito ({{0}} depois de <ED>)")
+            continue
+        if pos > 255:
+            problemas.append(f"{r['id']}: dígito na posição {pos} (máximo 255)")
+            continue
+        y[DIGITO_POS + c] = pos
+
+
 def sha1(b):
     return hashlib.sha1(b).hexdigest()
 
@@ -127,9 +165,15 @@ def main():
             print(f"fonte: {npar} pares de letras (fonte grande), {nlet} letras (fonte pequena)")
         except idioma.Erro as e:
             sys.exit(f"ERRO na fonte: {e}")
+        digito_raise(prontos, dados, problemas)
         prontos = [(r, fnt.codigos(c)) for r, c in prontos]
         # falas CHSRF: regrava o arquivo inteiro com os tamanhos novos
         avisos = []
+        # o YUUGI.EXE guarda o endereço da tabela de ponteiros de cada CHSRF (D_80065310[0..7]): se a tabela
+        # mudar de lugar, o ponteiro do YUUGI tem que acompanhar
+        yo, yn = realocar.CHSRF_TABELAS_YUUGI
+        tabelas = list(struct.unpack_from("<%dI" % yn, dados["yuugi"], yo))
+        novas_tab = list(tabelas)
         for k in [k for k in BASE if k.startswith("chsrf")]:
             novas = {int(r["offset"], 16): c for r, c in prontos if r["arquivo"] == k}
             if not novas:
@@ -137,9 +181,15 @@ def main():
             novo, _ = realocar.chsrf(bytes(dados[k]), novas)
             if len(novo) > realocar.CHSRF_MAX:
                 problemas.append(f"{k}: {len(novo)} bytes, cabem {realocar.CHSRF_MAX} (buffer de carga)")
-            else:
-                dados[k] = bytearray(novo)
-                escritos += len(novas)
+                continue
+            velha = realocar.CHSRF_BASE + realocar.chsrf_tabela(bytes(dados[k]))[1]
+            if tabelas.count(velha) != 1:
+                problemas.append(f"{k}: tabela 0x{velha:08X} não achada (uma vez) em D_80065310 do YUUGI")
+                continue
+            novas_tab[tabelas.index(velha)] = realocar.CHSRF_BASE + realocar.chsrf_tabela(novo)[1]
+            dados[k] = bytearray(novo)
+            escritos += len(novas)
+        struct.pack_into("<%dI" % yn, dados["yuugi"], yo, *novas_tab)
         prontos = [(r, c) for r, c in prontos if not r["arquivo"].startswith("chsrf")]
         # mensagens alcançadas só por tabelas de ponteiros: redistribui no espaço somado das originais
         resto = []

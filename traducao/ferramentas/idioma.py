@@ -20,7 +20,10 @@ import glifos
 
 # glifos que o código desenha por número fixo: dígitos 0xC2+n (194..203), ☆ 0xDD (221), ↓ 0xEE (238), mãos 802..804
 MANTIDOS = {0, 221, 238, 802, 803, 804} | set(range(194, 204))
-POOL_U8 = [i for i in range(1, 256) if i not in MANTIDOS]      # alcançáveis por textos u8
+# glifos que o código escreve com número fixo, montando texto: RAISE func_800D1CC4 (mensagem FFFA, monstro fugiu
+# de casa) põe "あーっ！" = 2, 0xA6, 0x23, 0xDB antes do nome. Na fonte traduzida esses índices recebem um par fixo.
+FIXOS = {2: "Oh", 0xA6: ", ", 0x23: "no", 0xDB: "! "}
+POOL_U8 = [i for i in range(1, 256) if i not in MANTIDOS and i not in FIXOS]   # alcançáveis por textos u8
 POOL = [i for i in range(256, 810) if i not in MANTIDOS]        # o resto (só textos u16)
 PAGINAS_G = [320, 352, 384, 416, 448, 480, 512, 544, 576, 608]  # FIRST.CVT, fonte grande (81 glifos por página)
 PAGINAS_P = [640, 672]                                          # fonte pequena (144 por página)
@@ -53,7 +56,7 @@ def tokens(texto, pequena=False):
             codes = glifos.encode(parte)
             if parte.startswith("{"):
                 for c in codes:
-                    if c not in MANTIDOS:
+                    if c not in MANTIDOS and c not in FIXOS:
                         raise Erro(f"{parte}: glifo {c} pode ter sido trocado na fonte traduzida")
                 out += codes
             else:
@@ -170,6 +173,7 @@ class Fonte:
 
     def __init__(self):
         self.grande = {"  ": 0}
+        self.grande.update({par: i for i, par in FIXOS.items()})
         self.pequena = {" ": 0}
         self.usos = {}
 
@@ -363,7 +367,9 @@ def resolver(listas, voltas=4):
 
             def custo(par):
                 g = ("g", par)
-                if par == "  " or fixos[g] or uso[g] > 0:
+                if par == "  ":
+                    return 0.02          # célula vazia inteira: prefere o meio espaço <FFEF> (0.01)
+                if fixos[g] or uso[g] > 0:
                     return 0
                 return 1
             seg = _segmentar(t, custo)
