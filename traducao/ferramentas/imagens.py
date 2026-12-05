@@ -338,7 +338,17 @@ def relayout(b, arq, pags, rl, problemas, nome):
                 por_pixel(pags[r], u + xx, v + yy, fundo)
         livres.setdefault(r, []).append(dict(u=u, v=v, w=w, h=h, linhas=[], topo=v + 1))
         mexidas.add(r)
+    limpas = set(livres)
     vazio = {r: (fs[0]["u"], fs[0]["v"]) for r, fs in livres.items()}   # o canto (u, v) fica sempre vazio
+    # `extra`: áreas já vazias (e sem uso) de outras páginas, para os pedaços que não cabem
+    for pg, (u, v, w, h) in rl.get("extra", []):
+        r = arq.pagina_em(*pg)
+        livres.setdefault(r, []).append(dict(u=u, v=v, w=w, h=h, linhas=[], topo=v + 1))
+        mexidas.add(r)
+    lugar_img = {r: (x, y) for r, fl, x, y, w, h, t, d in arq.imagens()}
+    # `esconder` {(x, y) da página: (u, v) de um pixel transparente}: partes da frase em páginas que não dá
+    # para editar (residentes, de outro arquivo) passam a mostrar só esse pixel
+    esconder = {r: uv for r, xy in lugar_img.items() for k, uv in rl.get("esconder", {}).items() if xy == tuple(k)}
 
     def reservar(f, tw, th):
         """Prateleiras: tenta as linhas já abertas (altura suficiente e sobra de largura); senão abre outra."""
@@ -367,7 +377,7 @@ def relayout(b, arq, pags, rl, problemas, nome):
         segs = [s if isinstance(s, str) else s[0] for s in (pal.get("segmentos") or [pal["texto"]])]
         ms = [texto(t, *_estilo(g), aparar=False) for t in segs]
         H = max([g.get("altura", 0)] + [len(m) for m in ms])
-        alvo = [p for p in _partes_da_entrada(arq, pal["ent"]) if p["img"] in livres]
+        alvo = [p for p in _partes_da_entrada(arq, pal["ent"]) if p["img"] in limpas]
         for t, m in zip(segs, ms):
             pedidos.setdefault(_chave(t, g, H), (m, alvo[0]["img"] if alvo else None, g))
     for chave, (m, pg0, g) in sorted(pedidos.items(), key=lambda kv: -len(kv[1][0][0])):
@@ -403,7 +413,8 @@ def relayout(b, arq, pags, rl, problemas, nome):
     for pal in rl["palavras"]:
         g = {**rl, **pal}
         partes = _partes_da_entrada(arq, pal["ent"])
-        alvo = sorted([p for p in partes if p["img"] in livres], key=lambda p: (p["y"], p["x"]))
+        alvo = sorted([p for p in partes if p["img"] in limpas], key=lambda p: (p["y"], p["x"]))
+        ocultas = [p for p in partes if p["img"] in esconder]
         if not alvo:
             problemas.append(f"{nome}: entrada {pal['ent']} não usa as páginas limpas")
             continue
@@ -420,8 +431,8 @@ def relayout(b, arq, pags, rl, problemas, nome):
         H = max([g.get("altura", 0)] + [len(m) for _, _, m in desenhos])
         espaco = g.get("espaco", 4)
         total = sum(len(m[0]) for _, _, m in desenhos) + espaco * (len(desenhos) - 1)
-        x_ini = min(q["x"] for q in alvo)
-        x_fim = max(q["x"] + q["w"] for q in alvo)
+        x_ini = min(q["x"] for q in alvo + ocultas)
+        x_fim = max(q["x"] + q["w"] for q in alvo + ocultas)
         x = g.get("x", (x_ini + x_fim) // 2 - total // 2 if g.get("alinhar", "centro") == "centro" else x_ini)
         usados = []
         for (t, xs, m), p in zip(desenhos, alvo):
@@ -431,8 +442,9 @@ def relayout(b, arq, pags, rl, problemas, nome):
                 problemas.append(f"{nome}: sem espaço para '{t}' ({tw}x{H})")
                 break
             pg_r, u0, v0 = feitos[chave]
-            if pg_r != p["img"]:
-                problemas.append(f"{nome}: '{t}' ficou noutra página")
+            if pg_r != p["img"]:   # pedaço noutra página: a parte passa a apontar para ela (registro e lugar na VRAM)
+                struct.pack_into("<I", b, p["o"] + 4, pg_r + arq.base)
+                struct.pack_into("<HH", b, p["o"] + 24, *lugar_img[pg_r])
             px = x if xs is None else xs
             y = p["y"] + (p["h"] - H) // 2
             struct.pack_into("<hh", b, p["o"], px, y)
@@ -440,6 +452,9 @@ def relayout(b, arq, pags, rl, problemas, nome):
             struct.pack_into("<HH", b, p["o"] + 20, tw, H)
             usados.append(p["o"])
             x = px + tw + espaco
+        for q in ocultas:
+            struct.pack_into("<HH", b, q["o"] + 14, *esconder[q["img"]])
+            struct.pack_into("<HH", b, q["o"] + 20, 1, 1)
         for q in partes:
             if q["o"] in usados:
                 continue

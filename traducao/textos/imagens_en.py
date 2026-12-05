@@ -260,6 +260,29 @@ IMAGENS = {
             dict(ent=70, texto="Erebos River"), dict(ent=71, texto="Nemea Desert"),
             dict(ent=72, texto="Bridge of Valor"), dict(ent=73, texto="Last Fortress")], cores=CLARO)),
         G(pagina=(864, 128, 0), rets=[[(0, 96, 96, 24)]], texto="Zork Castle", fundo=0),
+        # títulos e botões (atlas 928,128); as partes na página residente 960,0 do FIRST ficam transparentes
+        G(relayout=dict(limpar=[((928, 128, 0), r) for r in
+                                [(0, 0, 128, 48), (0, 48, 32, 16), (16, 64, 48, 16), (80, 64, 48, 16),
+                                 (16, 80, 32, 16), (104, 96, 24, 16), (96, 112, 32, 16)]],
+                        extra=[((896, 0, 0), (80, 64, 48, 64)), ((896, 128, 0), (64, 112, 64, 16)), ((608, 128, 0), (64, 64, 64, 64))],
+                        esconder={(960, 0): (0, 0)}, outra_pagina=True,
+                        fundo=0, gap=1, altura=14, cores=CLARO, palavras=[
+            dict(ent=7, texto="Choose your opponent!"),
+            dict(ent=10, texto="Field Select"),
+            dict(ent=17, texto="Side/Turn Select"),
+            dict(ent=29, texto="Side Select"),
+            *[dict(ent=k, texto="Side Select") for k in range(82, 90)],
+            dict(ent=23, texto="Side"),
+            *[dict(ent=k, texto="First") for k in (22, 25, 26, 27, 28)],
+            *[dict(ent=k, texto="Turn Order") for k in range(90, 95)],
+            dict(ent=24, segmentos=["Turn Order", "Roulette"], espaco=3),
+            dict(ent=62, segmentos=["Gold Capsule", "Roulette"], espaco=3),
+            dict(ent=34, texto="Choose your pieces!"),
+            dict(ent=43, texto="Basic Set"),
+            dict(ent=44, texto="Collection")])),
+        # "あと N コ" (faltam N peças): "Left:" antes do número
+        G(pagina=(928, 128, 0), rets=[[(32, 112, 48, 16)]], texto="Left:", fonte="pequena", gap=1, fundo=0,
+          alinhar="esquerda", margem=2, cores={0xA: 0xC, 2: 0xF, 3: 0xF, 5: 0xE, 7: 0xD}),
         # modos (864,0): "フリー対戦" e "2P対戦" dividem a peça "対戦"
         G(pagina=(864, 0, 0), rets=[[(0, 64, 96, 16)]], texto="Campaign", fundo=0),
         G(pagina=(864, 0, 0), rets=[[(0, 80, 48, 16)]], texto="Free", fundo=0, alinhar="direita", margem=2),
