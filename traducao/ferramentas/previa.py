@@ -14,6 +14,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import cvt  # noqa: E402
 import idioma  # noqa: E402
+import realocar  # noqa: E402
 from inserir import BASE, FONTE  # noqa: E402
 
 COR = {0xA: (24, 24, 40)}
@@ -52,6 +53,12 @@ def main():
         r = rows[i]
         buf = (d / BASE[r["arquivo"]][1]).read_bytes()
         off, cap = int(r["offset"], 16), int(r["unidades"])
+        if r["bits"] == "16" and (r["tipo"] == "msg" or r["arquivo"].startswith("chsrf")):   # pode ter sido realocada: segue o ponteiro, lê até <FIM>
+            off = realocar.novo_lugar(r, pathlib.Path(BASE[r["arquivo"]][0]).read_bytes(), buf)
+            cap = 0
+            while 2 * (cap + 1) + off <= len(buf) and struct.unpack_from("<H", buf, off + 2 * cap)[0] != 0xFFEE:
+                cap += 1
+            cap += 1
         if r["bits"] == "8":
             codes = list(buf[off:off + cap])
         else:
@@ -76,10 +83,14 @@ def main():
             elif c == 0xFFEB:
                 linhas.append(None)
                 linhas.append([])
+            elif c == 0xFFEF:              # meio espaço (7 px)
+                linhas[-1].append(-1)
+            elif c in (0xFFE2, 0xFFE3, 0xFFE4, 0xFFF2, 0xFFF3):
+                k += 1
             elif c < 0xFF00:
                 linhas[-1].append(c)
             k += 1
-        w = max([len(x) for x in linhas if x] + [1]) * passo
+        w = max([sum(passo // 2 if c < 0 else passo for c in x) for x in linhas if x] + [1])
         h = len(linhas) * (passo + 4)
         im = Image.new("RGB", ((w + 8) * S, (h + 20) * S), (52, 70, 128))
         ImageDraw.Draw(im).text((4, 2), f"{i}  ({r['tipo']}, {cap} unid.)", fill=(255, 255, 160))
@@ -88,13 +99,16 @@ def main():
             if ln is None:
                 ImageDraw.Draw(im).line((0, y * S - 2, im.width, y * S - 2), fill=(200, 120, 120))
                 continue
-            for j, c in enumerate(ln):
-                if c == 0:
+            px = 0
+            for c in ln:
+                px += passo // 2 if c < 0 else passo
+                if c <= 0:
                     continue
+                x = px - passo
                 for rr, row in enumerate(glifo(c, pequena)):
                     for cc, v in enumerate(row):
                         if v:
-                            x0, y0 = (4 + j * passo + cc) * S, (y + rr) * S
+                            x0, y0 = (4 + x + cc) * S, (y + rr) * S
                             im.paste(COR.get(v, (255, 0, 255)), (x0, y0, x0 + S, y0 + S))
             y += passo + 4
         blocos.append(im)

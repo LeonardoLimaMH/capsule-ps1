@@ -76,13 +76,15 @@ def tokens(texto, pequena=False):
     return out
 
 
-def quebrar(itens, largura, linhas):
+def quebrar(itens, largura, linhas, pagina=True):
     """Quebra automática: cada linha cabe em `largura` células (2 letras por célula). Respeita <N>/<P> já
     escritos; quando passa de `linhas` linhas na janela, a quebra vira <P> (página nova)."""
     out, na, ln = [], 0, 1
 
     def nova_linha():
         nonlocal na, ln
+        if ln >= linhas and not pagina:
+            raise Erro(f"passa de {linhas} linhas de {largura} células (esta janela não tem página nova)")
         if ln >= linhas:
             out.append(("c", [0xFFEB]))
             ln = 1
@@ -261,7 +263,7 @@ def preparar(r, texto):
         return tudo, {"quebra": (DESC_TABELA[0], DESC_TABELA[1] + idx, k)}
     jan = _janela(r)
     if jan and not pequena:
-        itens = quebrar(itens, *jan)
+        itens = quebrar(itens, *jan, pagina=na_janela(r))
     return celulas(itens, pequena, palavra=not pequena and na_janela(r)), None
 
 

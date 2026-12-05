@@ -87,21 +87,43 @@ def realocar(buf, itens, avisos):
 CHSRF_BASE = 0x80120000
 
 
-def chsrf(original, linhas_codigos):
-    """Regrava um CHSRF com as falas novas {offset no arquivo: códigos}.
-    Formato: u32 (número do personagem) + mensagens (cada uma começa alinhada a 4) + tabela com o ponteiro
-    absoluto (base 0x80120000) de cada mensagem + 2 palavras finais. A tabela é refeita com os endereços novos."""
-    u = struct.unpack("<%dH" % (len(original) // 2), original[:len(original) // 2 * 2])
+def chsrf_tabela(buf):
+    """(u16 do arquivo, offset da tabela, [offset de cada mensagem]) de um CHSRF."""
+    u = struct.unpack("<%dH" % (len(buf) // 2), buf[:len(buf) // 2 * 2])
     ultimo = max(2 * i + 2 for i, x in enumerate(u) if x == 0xFFEE)
     tab = (ultimo + 3) & ~3
     ptrs = []
-    while tab + 4 * len(ptrs) + 4 <= len(original):
-        p = struct.unpack_from("<I", original, tab + 4 * len(ptrs))[0]
+    while tab + 4 * len(ptrs) + 4 <= len(buf):
+        p = struct.unpack_from("<I", buf, tab + 4 * len(ptrs))[0]
         if not CHSRF_BASE <= p < CHSRF_BASE + tab:
             break
         ptrs.append(p - CHSRF_BASE)
     if not ptrs or ptrs[0] != 4:
         raise ValueError("CHSRF com formato inesperado (tabela de ponteiros)")
+    return u, tab, ptrs
+
+
+def novo_lugar(r, original, novo):
+    """Offset atual (no arquivo traduzido) de um texto que pode ter sido realocado; None se não mudou de regra."""
+    off = int(r["offset"], 16)
+    if r["arquivo"].startswith("chsrf"):
+        velhos = chsrf_tabela(original)[2]
+        return chsrf_tabela(novo)[2][velhos.index(off)] if off in velhos else off
+    if not movel(r):
+        return off
+    a = int(r["endereco"], 16)
+    base = a - off
+    for k, w in enumerate(_palavras(original)):
+        if w == a:
+            return struct.unpack_from("<I", novo, 4 * k)[0] - base
+    return off
+
+
+def chsrf(original, linhas_codigos):
+    """Regrava um CHSRF com as falas novas {offset no arquivo: códigos}.
+    Formato: u32 (número do personagem) + mensagens (cada uma começa alinhada a 4) + tabela com o ponteiro
+    absoluto (base 0x80120000) de cada mensagem + 2 palavras finais. A tabela é refeita com os endereços novos."""
+    u, tab, ptrs = chsrf_tabela(original)
     cauda = original[tab + 4 * len(ptrs):]
     out = bytearray(original[:4])
     novos = []
