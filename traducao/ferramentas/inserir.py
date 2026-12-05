@@ -267,17 +267,28 @@ def main():
         if esp.exists():
             ns = {}
             exec(compile(esp.read_text(encoding="utf-8"), str(esp), "exec"), ns)
-            probs = []
+            probs, mapa = [], {}
+            cdrom = root / "disc" / "MASTER" / "CDROM"
+            # 1ª passada: os arquivos com grupos próprios montam o mapa de páginas traduzidas
             for nome, grupos in ns["IMAGENS"].items():
-                rel = f"MASTER/CDROM/{nome}"
-                fonte_img = saida / rel if nome == "FIRST.CVT" else root / "disc" / rel
-                velho = fonte_img.read_bytes()
-                novo = imagens.aplicar(velho, grupos, probs, nome)
+                imagens.aplicar((cdrom / nome).read_bytes(), grupos, probs, nome, mapa)
+            # 2ª passada: todo CVT recebe os seus grupos e as páginas iguais às traduzidas em outros arquivos
+            for arq_cvt in sorted(cdrom.glob("*.CVT")):
+                nome, rel = arq_cvt.name, f"MASTER/CDROM/{arq_cvt.name}"
+                velho = (saida / rel).read_bytes() if (saida / rel).exists() else arq_cvt.read_bytes()
+                try:
+                    novo = imagens.aplicar(velho, ns["IMAGENS"].get(nome, []), probs, nome, mapa)
+                except (struct.error, IndexError, KeyError) as e:
+                    novo = velho
+                    if nome in ns["IMAGENS"]:
+                        probs.append(f"{nome}: {e}")
+                if novo == velho:
+                    continue
                 (saida / rel).parent.mkdir(parents=True, exist_ok=True)
                 (saida / rel).write_bytes(novo)
-                orig = (root / "disc" / rel).read_bytes()
+                orig = arq_cvt.read_bytes()
                 aviso = "" if len(novo) <= len(orig) else "  AVISO: maior que o original"
-                print(f"  [IMAGEM] {rel:24} {len(grupos)} palavras, {len(orig)} -> {len(novo)} bytes{aviso}")
+                print(f"  [IMAGEM] {rel:24} {len(orig)} -> {len(novo)} bytes{aviso}")
             for p in probs:
                 print("  PROBLEMA", p)
             problemas += probs

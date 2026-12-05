@@ -62,11 +62,12 @@ class Arquivo:
         return {r: bytearray(d) for r, fl, x, y, w, h, t, d in self.imagens()
                 if not fl & 0x600 and (w, h) == (128, 128)}
 
-    def pagina_em(self, x, y):
+    def pagina_em(self, x, y, n=None):
+        """Registro da página em (x, y); `n` escolhe entre vários registros no mesmo lugar (0 = o primeiro)."""
         rs = [r for r, fl, px, py, w, h, t, d in self.imagens() if (px, py) == (x, y) and not fl & 0x600]
-        if len(rs) != 1:
+        if n is None and len(rs) != 1 or n is not None and n >= len(rs):
             raise KeyError(f"página {x},{y}: {len(rs)} registros")
-        return rs[0]
+        return rs[n or 0]
 
     def partes(self):
         b, base = self.b, self.base
@@ -132,24 +133,88 @@ def por_pixel(p, x, y, val):
     p[q] = (p[q] & 0x0F) | (val << 4) if x & 1 else (p[q] & 0xF0) | val
 
 
-def texto(t, escala=1):
-    """Matriz (lista de linhas) com o texto na fonte grande: 7 px por letra, 14 de altura (vezes `escala`)."""
-    if len(t) % 2:
-        t += " "
-    cels = [fonte_latina.celula_grande(t[i:i + 2]) for i in range(0, len(t), 2)]
-    m = [sum((c[r] for c in cels), []) for r in range(14)]
-    # tira colunas vazias das pontas
-    cols = [j for j in range(len(m[0])) if any(m[r][j] for r in range(14))]
-    if cols:
-        m = [row[cols[0]:cols[-1] + 1] for row in m]
+def texto(t, escala=1, gap=2, fonte="grande"):
+    """Matriz (lista de linhas) com o texto em espaçamento proporcional: cada letra ocupa a sua largura mais `gap`
+    colunas (espaço = 3). Fonte grande: 14 linhas; pequena: 10. O contorno e o degradê saem de
+    `fonte_latina.estilizar`, como na fonte do jogo."""
+    tab, alt, lin0 = (fonte_latina.GRANDE, 14, 1) if fonte == "grande" else (fonte_latina.PEQUENA, 10, 0)
+    cols = []  # colunas do traço (listas de 0/1 com `alt` linhas)
+    for k, ch in enumerate(t):
+        if ch == " ":
+            cols += [[0] * alt for _ in range(3 + gap)]
+            continue
+        top, rows = tab[ch]   # letras acentuadas: ainda não (fase 7)
+        w = max(len(r) for r in rows)
+        bloco = [[0] * alt for _ in range(w)]
+        for i, r in enumerate(rows):
+            for j, x in enumerate(r):
+                if x == "#":
+                    bloco[j][lin0 + top + i] = 1
+        if cols and k and t[k - 1] != " ":
+            cols += [[0] * alt for _ in range(gap)]
+        cols += bloco
+    if not cols:
+        return [[0]]
+    cols = [[0] * alt] + cols + [[0] * alt]   # margem para o contorno
+    m = [[cols[c][r] for c in range(len(cols))] for r in range(alt)]
+    m = fonte_latina.estilizar(m)
+    while len(m) > 1 and not any(m[0]):
+        m = m[1:]
+    while len(m) > 1 and not any(m[-1]):
+        m = m[:-1]
     if escala > 1:
         m = [[v for v in row for _ in range(escala)] for row in m for _ in range(escala)]
     return m
 
 
+def vertical(t, fonte="grande", passo=None):
+    """Letras empilhadas (uma por linha, centralizadas), para rótulos verticais."""
+    ms = [texto(ch, fonte=fonte) for ch in t]
+    w = max(len(m[0]) for m in ms)
+    passo = passo or max(len(m) for m in ms) - 1
+    out = [[0] * w for _ in range(passo * (len(ms) - 1) + len(ms[-1]))]
+    for k, m in enumerate(ms):
+        x0 = (w - len(m[0])) // 2
+        for r, row in enumerate(m):
+            for c, v in enumerate(row):
+                if v:
+                    out[k * passo + r][x0 + c] = v
+    return out
+
+
+def largura(t, **k):
+    """Largura em pixels do texto desenhado (com o contorno)."""
+    return len(texto(t, **k)[0]) if t.strip() else 0
+
+
+def cores_auto(p, rets, fundo):
+    """Cores do texto original no retângulo: contorno = a cor mais comum encostada no fundo; preenchimento = as
+    outras, da mais comum para a menos comum. Devolve o mapa {valor da fonte: índice}."""
+    from collections import Counter
+    px = {}
+    for u, v, w, h in rets:
+        for y in range(h):
+            for x in range(w):
+                px[(u + x, v + y)] = pixel(p, u + x, v + y)
+    borda, resto = Counter(), Counter()
+    for (x, y), c in px.items():
+        if c == fundo:
+            continue
+        viz = [px.get((x + dx, y + dy), fundo) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+        (borda if fundo in viz else resto)[c] += 1
+    if not borda:
+        return {}
+    contorno = borda.most_common(1)[0][0]
+    resto.pop(contorno, None)
+    ch = [c for c, _ in resto.most_common(3)] or [contorno]
+    c1, c2, c3 = (ch + ch + ch)[:3]
+    return {0xA: contorno, 3: c1, 5: c1, 2: c2, 7: c3}
+
+
 def aplicar_grupo(pags, g, problemas, nome):
     """g = dict(pag=offset do registro, rets=[[(u, v, w, h), ...] por linha da tela], texto=str ou [str por linha],
-    escala=1, alinhar='centro'|'esquerda', fundo=índice ou None (= o mais comum na borda), cores={})."""
+    escala=1, alinhar='centro'|'esquerda'|'direita', margem=0, dy=0, fundo=índice ou None (= o mais comum na borda),
+    cores={valor da fonte: índice})."""
     p = pags[g["pag"]]
     linhas = g["rets"]
     textos = g["texto"] if isinstance(g["texto"], list) else [g["texto"]]
@@ -164,14 +229,20 @@ def aplicar_grupo(pags, g, problemas, nome):
         fundo = g.get("fundo")
         if fundo is None:
             fundo = max(set(borda), key=borda.count)
-        m = texto(t, g.get("escala", 1)) if t else [[0]]
+        if g.get("vertical"):
+            m = vertical(t, g.get("fonte", "grande"), g.get("passo"))
+        else:
+            m = texto(t, g.get("escala", 1), g.get("gap", 2), g.get("fonte", "grande")) if t else [[0]]
         th, tw = len(m), len(m[0])
         if tw > W or th > H:
             problemas.append(f"{nome}: '{t}' tem {tw}x{th} px, cabem {W}x{H}")
             continue
-        x0 = (W - tw) // 2 if g.get("alinhar", "centro") == "centro" else g.get("margem", 1)
+        al = g.get("alinhar", "centro")
+        x0 = (W - tw) // 2 if al == "centro" else W - tw - g.get("margem", 0) if al == "direita" else g.get("margem", 0)
         y0 = (H - th + 1) // 2 + g.get("dy", 0)
         cores = g.get("cores", {})
+        if cores == "auto":
+            cores = cores_auto(p, rets, fundo)
         cx = 0
         for u, v, w, h in rets:
             for yy in range(h):
@@ -182,10 +253,37 @@ def aplicar_grupo(pags, g, problemas, nome):
             cx += w
 
 
-def aplicar(dados, grupos, problemas, nome):
-    """Aplica os grupos de um arquivo. Cada grupo usa `pagina=(x, y)` (registro único) ou `pag=offset`."""
+def mover(dados, arq, sprite, pos, problemas, nome):
+    """Muda a posição (x, y) de uma parte de sprite: sprite=(entrada da seção 5, parte)."""
+    e, i = sprite
+    ents = arq.secao(5)
+    if e >= len(ents):
+        problemas.append(f"{nome}: sprite {sprite} não existe")
+        return
+    n, _, pp = struct.unpack_from("<III", arq.b, ents[e])
+    if i >= n:
+        problemas.append(f"{nome}: sprite {sprite} não existe")
+        return
+    x, y = pos
+    struct.pack_into("<hh", dados, pp - arq.base + 36 * i, x, y)
+
+
+def aplicar(dados, grupos, problemas, nome, mapa=None):
+    """Aplica os grupos de um arquivo. Cada grupo usa `pagina=(x, y)` ou `(x, y, n)` (n-ésimo registro nesse lugar);
+    um grupo `sprite=(entrada, parte), pos=(x, y)` só muda a posição de uma parte.
+    `mapa` {pixels originais: pixels novos} traduz também as páginas iguais às já editadas (de qualquer arquivo);
+    as páginas editadas aqui entram nele. Devolve os bytes novos."""
     arq = Arquivo(dados)
+    movidos = [g for g in grupos if "sprite" in g]
+    if movidos:
+        b = bytearray(dados)
+        for g in movidos:
+            mover(b, arq, g["sprite"], g["pos"], problemas, nome)
+        arq = Arquivo(b)
+        dados = bytes(b)
+    grupos = [g for g in grupos if "sprite" not in g]
     pags = arq.paginas()
+    orig = {r: bytes(p) for r, p in pags.items()}
     mexidas = set()
     for k, g in enumerate(grupos):
         g = dict(g)
@@ -197,4 +295,14 @@ def aplicar(dados, grupos, problemas, nome):
                 continue
         aplicar_grupo(pags, g, problemas, f"{nome}#{k}")
         mexidas.add(g["pag"])
+    if mapa is not None:
+        for r in mexidas:
+            velho, novo = orig[r], bytes(pags[r])
+            if mapa.get(velho, novo) != novo:
+                problemas.append(f"{nome}: página {r:#x} já foi traduzida de outro jeito em outro arquivo")
+            mapa[velho] = novo
+        for r, p in orig.items():
+            if r not in mexidas and p in mapa:
+                pags[r][:] = mapa[p]
+                mexidas.add(r)
     return arq.regravar({r: pags[r] for r in mexidas}) if mexidas else bytes(dados)
