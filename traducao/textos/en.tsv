@@ -434,7 +434,7 @@ raise:800E8C02	<F1:0><ED> is acting<N>strange...<FIM>	sistema RAISE
 raise:800E8C1E	<F1:0><ED>Gardens merged! Gardens can only be merged 3 times, so be careful.<FIM>	sistema RAISE
 raise:800E8C7E	<F1:0><ED>Gardens separated.<FIM>	sistema RAISE
 raise:800E8CA2	<F1:0><ED>Parts swapped.<FIM>	sistema RAISE
-raise:800E8CC2	<F1:1><ED>{2}{166}{35}{219}<N> ran away!<FIM>	sistema RAISE
+raise:800E8CC2	<F1:1><ED>{0}{0}{0}{0}<N> ran away!<FIM>	sistema RAISE
 raise:800E8CEE	<F1:1><ED> got sick!<FIM>	sistema RAISE
 raise:800E8D12	<F1:0><ED>It started to rain.<FIM>	sistema RAISE
 raise:800E8D2E	<F1:0><ED>The rain stopped.<FIM>	sistema RAISE

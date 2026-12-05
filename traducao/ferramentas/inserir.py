@@ -167,6 +167,7 @@ def main():
         except idioma.Erro as e:
             sys.exit(f"ERRO na fonte: {e}")
         digito_raise(prontos, dados, problemas)
+        idioma.patch_codigo(fnt, dados, problemas)
         prontos = [(r, fnt.codigos(c)) for r, c in prontos]
         # falas CHSRF: regrava o arquivo inteiro com os tamanhos novos
         avisos = []

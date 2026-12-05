@@ -23,13 +23,21 @@ MANTIDOS = {0, 221, 238, 802, 803, 804} | set(range(194, 204))
 # símbolos de botão/seta (♧ ○ △ □ × ％ → ← ↑) e o ©: nenhum código usa esses números, então quando a tradução
 # usa {n} o desenho original é copiado para uma vaga livre da fonte (não ocupa índice fixo)
 MOVEIS = {224, 226, 227, 228, 229, 234, 235, 236, 237, 658}
-# glifos que o código escreve com número fixo, montando texto: RAISE func_800D1CC4 (mensagem FFFA, monstro fugiu
-# de casa) põe "あーっ！" = 2, 0xA6, 0x23, 0xDB antes do nome. Na fonte traduzida esses índices recebem um par fixo.
-# CHESS func_8009F98C escreve "アップ" (0x53 0x74 0x88) e "ダウン" (0x71 0x57 0xA2) no texto de estado.
 # YUUGI func_80022F80/func_80023050 copiam a cor do ovo até achar 0x219 (卵): na tradução é um marcador vazio.
-# None = célula vazia (sem par).
-FIXOS = {2: "Oh", 0xA6: ", ", 0x23: "no", 0xDB: "! ",
-         0x53: "UP", 0x74: None, 0x88: None, 0x71: "DO", 0x57: "WN", 0xA2: None, 0x219: None}
+FIXOS = {0x219: None}
+# glifos que o código escreve com número fixo (addiu $v0, $zero, n; sh $v0): no build traduzido o número da
+# instrução é trocado pelo índice do par (None = célula vazia, índice 0). (arquivo, offset no arquivo, n, par)
+#  - RAISE func_800D1CC4, mensagem FFFA (monstro fugiu): "あーっ！" antes do nome -> "Oh, no! "
+#  - CHESS func_8009F98C, estado do atributo: "アップ"/"ダウン" e "中、あと N ターン" -> "UP"/"DOWN" e "for N turns"
+CODIGO_FIXO = [
+    ("raise", 0x3A5A0, 0x02, "Oh"), ("raise", 0x3A5AC, 0xA6, ", "),
+    ("raise", 0x3A5BC, 0x23, "no"), ("raise", 0x3A5CC, 0xDB, "! "),
+    ("chess", 0x83C8, 0x53, " U"), ("chess", 0x83D4, 0x74, "P "), ("chess", 0x83E0, 0x88, None),
+    ("chess", 0x83E4, 0x71, " D"), ("chess", 0x83F0, 0x57, "OW"), ("chess", 0x83F8, 0xA2, "N "),
+    ("chess", 0x840C, 0x2A3, None), ("chess", 0x8418, 0xD2, " f"), ("chess", 0x8420, 0x02, "or"),
+    ("chess", 0x8428, 0x28, None),
+    ("chess", 0x8440, 0x70, " t"), ("chess", 0x8448, 0xA6, "ur"), ("chess", 0x8450, 0xA2, "ns"),
+]
 POOL_U8 = [i for i in range(1, 256) if i not in MANTIDOS and i not in FIXOS]   # alcançáveis por textos u8
 POOL = [i for i in range(256, 810) if i not in MANTIDOS and i not in FIXOS]   # o resto (só textos u16)
 PAGINAS_G = [320, 352, 384, 416, 448, 480, 512, 544, 576, 608]  # FIRST.CVT, fonte grande (81 glifos por página)
@@ -228,6 +236,7 @@ class Fonte:
         self.grande.update({(par if par is not None else f"#vazio{i}"): i for i, par in FIXOS.items()})
         self.pequena = {" ": 0}
         self.usos = {}
+        self.registrar([("g", par) for _, _, _, par in CODIGO_FIXO if par], False)
 
     def registrar(self, cels, u8):
         for c in cels:
@@ -455,3 +464,14 @@ def resolver(listas, voltas=4):
             else:
                 novo.append(c)
         listas[li][:] = novo
+
+
+def patch_codigo(fnt, dados, problemas):
+    """Troca o número das instruções de CODIGO_FIXO pelo índice do par na fonte traduzida."""
+    import struct
+    for arq, off, n, par in CODIGO_FIXO:
+        w = struct.unpack_from("<I", dados[arq], off)[0]
+        if w != 0x24020000 | n:
+            problemas.append(f"{arq}:{off:X}: esperava addiu $v0, $zero, {n:#x}, achei {w:08X}")
+            continue
+        struct.pack_into("<I", dados[arq], off, 0x24020000 | (fnt.grande[par] if par else 0))
