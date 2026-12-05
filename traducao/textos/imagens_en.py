@@ -55,6 +55,30 @@ JARDIM = [
     G(pagina=(448, 256, 0), rets=[[(96, 80, 16, 16)]], texto="", fundo=0, cores=MENU),
 ]
 
+# tela de salvar/carregar (OPT_DT): os sprites montam as frases com letras das páginas residentes do FIRST
+# (928,0, 960,0, 992,0). Os pedaços em inglês vão para áreas vazias dessas páginas (grupo `pecas` no FIRST) e
+# as partes dos sprites passam a apontar para eles (grupo `frase` no OPT_DT); as letras japonesas ficam onde estão.
+_PC = dict(cores=CLARO, gap=1)
+P_ESCOLHA = dict(texto="Choose a file to", pagina=(992, 0), u=1, v=114, **_PC)
+P_SALVAR = dict(texto="save!", pagina=(928, 0), u=43, v=116, **_PC)
+P_CARREGAR = dict(texto="load!", pagina=(928, 0), u=70, v=116, **_PC)
+P_MONSTROS = dict(texto="Monsters", pagina=(928, 0), u=43, v=104, **_PC)
+P_SLOT = dict(texto="Slot", pagina=(928, 0), u=95, v=116, **_PC)
+_TRANSP = {(960, 0): (0, 0), (992, 0): (0, 127), (928, 0): (0, 0)}
+_SE, _RO, _TSU, _TO = (992, 0, 80, 16, 16), (960, 0, 32, 64), (992, 0, 48, 96), (992, 0, 96, 0)
+
+
+def _fr(**k):
+    return G(frase=dict(transparente=_TRANSP, **k))
+
+
+def _monstros_e_slot(ent, dig_x0, dig_x1):
+    """"1P モンスター | スロット1" -> "1P Monsters | Slot 1" (o dígito de cada lado é distinguido pela posição)."""
+    return [_fr(ent=ent, usar=[(960, 0, 64, 64)], pecas=[P_MONSTROS], x=42,
+                esconder=[(960, 0, 16, 64), (992, 0, 80, 16, 32), (960, 0, 32, 16)]),
+            _fr(ent=ent, usar=[_SE], pecas=[P_SLOT], esconder=[_RO, _TSU, _TO],
+                depois=[(992, 0, 112, dig_x0, 16, dig_x1)])]
+
 
 IMAGENS = {
     "MODE.CVT": [
@@ -69,10 +93,25 @@ IMAGENS = {
     # página residente 992,0 (igual no CHESS_A): "ヒント" -> "Hint" em 0..32 (o ト em 32..40 fica, pode servir a
     # outro texto do código; o sprite do botão passa a recortar só 32 px); "注意" -> "Note"
     "FIRST.CVT": [
+        G(pecas=[P_ESCOLHA, P_SALVAR, P_CARREGAR, P_MONSTROS, P_SLOT]),
+        # "はい"/"いいえ" (960,0): botões inteiros, trocados no lugar
+        G(pagina=(960, 0), rets=[[(19, 83, 26, 10)]], texto="Yes", fonte="pequena", gap=1, fundo=6,
+          cores={0xA: 0xC, 2: 1, 3: 1, 5: 1, 7: 0xA}),
+        G(pagina=(960, 0), rets=[[(51, 83, 26, 10)]], texto="No", fonte="pequena", gap=1, fundo=6,
+          cores={0xA: 0xC, 2: 1, 3: 1, 5: 1, 7: 0xA}),
         G(pagina=(992, 0), rets=[[(0, 96, 32, 16)]], texto="Hint", fundo=0),
         G(pagina=(992, 0), rets=[[(80, 96, 48, 24)]], texto="Note", grosso=2, gap=1, fundo=0),
     ],
     "CHESS.CVT": [G(sprite=(5, 2), pos=(16, 8), tam=(32, 16))],
+    "OPT_DT.CVT": [
+        _fr(ent=11, usar=[(960, 0, 16, 16, 96), (960, 0, 16, 32, 96)], pecas=[P_ESCOLHA, P_SALVAR],
+            esconder=[(960, 0, 16, 48, 32)]),
+        _fr(ent=12, usar=[(960, 0, 32, 64), (960, 0, 32, 16)], pecas=[P_ESCOLHA, P_CARREGAR],
+            esconder=[(960, 0, 48, 64), (960, 0, 64, 16), (960, 0, 16, 32), (960, 0, 16, 48)]),
+        *_monstros_e_slot(34, 0, 208), *_monstros_e_slot(35, 16, 208),
+        *[_fr(ent=k, usar=[_SE], pecas=[P_SLOT], esconder=[_RO, _TSU, _TO], depois=[(992, 0, 112)])
+          for k in range(36, 46)],
+    ],
     "CHESS_A.CVT": [
         G(sprite=(5, 2), pos=(16, 8), tam=(32, 16)),
         # "ターン" (736,384, desenhado pelo código): vermelho com contorno branco, em anéis

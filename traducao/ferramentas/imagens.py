@@ -472,23 +472,108 @@ def relayout(b, arq, pags, rl, problemas, nome):
     return mexidas
 
 
+def peca(pc):
+    """Pedaço de texto cortado na altura real das letras: devolve (matriz, linhas cortadas em cima). A linha de base
+    é a mesma de `texto(aparar=False)`, então pedaços diferentes ficam alinhados."""
+    m = texto(pc["texto"], pc.get("escala", 1), pc.get("gap", 1), pc.get("fonte", "grande"), pc.get("grosso", 1),
+              aparar=False)
+    linhas = [i for i, r in enumerate(m) if any(r)]
+    return m[linhas[0]:linhas[-1] + 1], linhas[0]
+
+
+def desenhar_pecas(arq, pags, pecas, problemas, nome):
+    """Desenha pedaços (dict(texto, pagina=(x, y), u, v, cores, ...)) em áreas vazias; devolve as páginas mexidas.
+    Serve para a página residente do FIRST, que os sprites de outros arquivos passam a usar (grupo `frase`)."""
+    mexidas = set()
+    for pc in pecas:
+        r = arq.pagina_em(*pc["pagina"])
+        m, _ = peca(pc)
+        cores = pc.get("cores", {})
+        for yy, row in enumerate(m):
+            for xx, val in enumerate(row):
+                if pixel(pags[r], pc["u"] + xx, pc["v"] + yy):
+                    problemas.append(f"{nome}: '{pc['texto']}' cobre pixel usado em {pc['pagina']} "
+                                     f"({pc['u'] + xx}, {pc['v'] + yy})")
+                    break
+                if val:
+                    por_pixel(pags[r], pc["u"] + xx, pc["v"] + yy, cores.get(val, val))
+            else:
+                continue
+            break
+        mexidas.add(r)
+    return mexidas
+
+
+def frase(b, arq, fr, problemas, nome):
+    """Reaponta partes de uma entrada para pedaços já desenhados (`desenhar_pecas`), em qualquer página.
+    fr = dict(ent, usar=[chave], pecas=[pedaço], esconder=[chave], depois=[chave], x=None, espaco=4,
+    transparente={(x, y): (u, v)}). Chave = (x, y, u, v) ou (x, y, u, v, w) da página e do recorte da parte.
+    `usar` recebe os pedaços em ordem; `depois` (ex.: um dígito) vem logo após; `esconder` vira um pixel vazio."""
+    lugar = {r: (x, y) for r, fl, x, y, w, h, t, d in arq.imagens()}
+    registro = {}
+    for r, xy in lugar.items():
+        registro.setdefault(xy, r)
+    partes = _partes_da_entrada(arq, fr["ent"])
+
+    def achar(ch):
+        for p in partes:
+            k = lugar.get(p["img"], (None, None)) + (p["u"], p["v"], p["w"], p["x"])
+            if k[:len(ch)] == tuple(ch):
+                return p
+        problemas.append(f"{nome}: entrada {fr['ent']} sem a parte {ch}")
+        return None
+    usar = [achar(k) for k in fr["usar"]]
+    esconder = [achar(k) for k in fr.get("esconder", [])]
+    depois = [achar(k) for k in fr.get("depois", [])]
+    if None in usar + esconder + depois:
+        return
+    espaco = fr.get("espaco", 4)
+    pcs = [peca(pc) for pc in fr["pecas"]]
+    total = sum(len(m[0]) for m, _ in pcs) + espaco * (len(pcs) - 1)
+    total += sum(espaco // 2 + p["w"] for p in depois)
+    todas = usar + esconder + depois
+    x_ini, x_fim = min(p["x"] for p in todas), max(p["x"] + p["w"] for p in todas)
+    x = fr.get("x", (x_ini + x_fim) // 2 - total // 2)
+    y0 = usar[0]["y"] + (usar[0]["h"] - 14) // 2
+    for p, pc, (m, dy) in zip(usar, fr["pecas"], pcs):
+        struct.pack_into("<hh", b, p["o"], x, y0 + dy)
+        struct.pack_into("<I", b, p["o"] + 4, registro[tuple(pc["pagina"])] + arq.base)
+        struct.pack_into("<HH", b, p["o"] + 14, pc["u"], pc["v"])
+        struct.pack_into("<HH", b, p["o"] + 20, len(m[0]), len(m))
+        struct.pack_into("<HH", b, p["o"] + 24, *pc["pagina"])
+        x += len(m[0]) + espaco
+    x -= espaco - espaco // 2
+    for p in depois:
+        struct.pack_into("<hh", b, p["o"], x, p["y"])
+        x += p["w"]
+    for p in esconder:
+        struct.pack_into("<HH", b, p["o"] + 14, *fr["transparente"][lugar[p["img"]]])
+        struct.pack_into("<HH", b, p["o"] + 20, 1, 1)
+
+
 def aplicar(dados, grupos, problemas, nome, mapa=None):
     """Aplica os grupos de um arquivo. Cada grupo usa `pagina=(x, y)` ou `(x, y, n)` (n-ésimo registro nesse lugar);
     um grupo `sprite=(entrada, parte), pos=(x, y)` só muda a posição de uma parte.
     `mapa` {pixels originais: pixels novos} traduz também as páginas iguais às já editadas (de qualquer arquivo);
     as páginas editadas aqui entram nele. Devolve os bytes novos."""
     arq = Arquivo(dados)
-    movidos = [g for g in grupos if "sprite" in g]
+    movidos = [g for g in grupos if "sprite" in g or "frase" in g]
     if movidos:
         b = bytearray(dados)
         for g in movidos:
-            mover(b, arq, g["sprite"], g["pos"], problemas, nome, g.get("tam"))
+            if "frase" in g:
+                frase(b, arq, g["frase"], problemas, nome)
+            else:
+                mover(b, arq, g["sprite"], g["pos"], problemas, nome, g.get("tam"))
         arq = Arquivo(b)
         dados = bytes(b)
-    grupos = [g for g in grupos if "sprite" not in g]
+    grupos = [g for g in grupos if "sprite" not in g and "frase" not in g]
     pags = arq.paginas()
     orig = {r: bytes(p) for r, p in pags.items()}
     mexidas = set()
+    for g in [g for g in grupos if "pecas" in g]:
+        mexidas |= desenhar_pecas(arq, pags, g["pecas"], problemas, nome)
+    grupos = [g for g in grupos if "pecas" not in g]
     rls = [g["relayout"] for g in grupos if "relayout" in g]
     so_aqui = set()   # páginas com re-layout: dependem dos sprites deste arquivo, não se propagam
     if rls:
