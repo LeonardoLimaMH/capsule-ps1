@@ -11,6 +11,8 @@ MENU = {0xA: 0xC, 2: 1, 3: 2, 5: 3, 7: 6}
 # atributos do criadouro (928,256): branco com contorno 7 e amarelo com contorno 0xF, ambos com sombra 8
 BRANCO = {0xA: 7, 2: 1, 3: 2, 5: 3, 7: 4}
 AMARELO = {0xA: 0xF, 2: 0xD, 3: 9, 5: 0xA, 7: 0xC}
+# rótulo apagado (não selecionado) da gerência de monstros
+APAGADO = {0xA: 0xC, 2: 9, 3: 5, 5: 5, 7: 9}
 TITULO = {0xA: 0xF, 2: 3, 3: 6, 5: 6, 7: 0xC}
 
 
@@ -148,6 +150,63 @@ IMAGENS = {
         G(pagina=(960, 256, 0), rets=[[(39, 100, 38, 14)]], texto='Mood', alinhar="esquerda", margem=1, cores=MENU),
         # pedido do apelido (576,256): duas tiras de 128 px lado a lado
         G(pagina=(576, 256, 0), rets=[[(0, 64, 128, 16), (0, 80, 128, 16)]], texto="Give your monster a nickname!", cores="auto"),
+    ],
+    "CONT.CVT": [
+        # painéis do monstro (576,0 + 608,0 e 640,0 + 672,0)
+        G(pagina=(576, 0, 0), rets=[[(0, 4, 35, 13)]], texto='Name', alinhar='esquerda', margem=1, cores=MENU),
+        G(pagina=(576, 0, 0), rets=[[(0, 20, 35, 14)]], texto='Species', fonte='pequena', gap=1, alinhar='esquerda', margem=0, cores=MENU),
+        G(pagina=(576, 0, 0), rets=[[(0, 35, 35, 14)]], texto='Tribe', alinhar='esquerda', margem=1, cores=MENU),
+        G(pagina=(576, 0, 0), rets=[[(91, 31, 29, 18)]], texto='Type', alinhar='esquerda', margem=1, cores=MENU),
+        G(pagina=(640, 0, 0), rets=[[(0, 4, 35, 13)]], texto='Name', alinhar='esquerda', margem=1, cores=MENU),
+        G(pagina=(640, 0, 0), rets=[[(0, 20, 35, 14)]], texto='Species', fonte='pequena', gap=1, alinhar='esquerda', margem=0, cores=MENU),
+        G(pagina=(640, 0, 0), rets=[[(0, 35, 35, 14)]], texto='Tribe', alinhar='esquerda', margem=1, cores=MENU),
+        G(pagina=(640, 0, 0), rets=[[(91, 31, 29, 18)]], texto='Type', alinhar='esquerda', margem=1, cores=MENU),
+        G(pagina=(576, 0, 0), rets=[[(0, 49, 38, 14)]], texto='Age', alinhar='esquerda', margem=1, cores=MENU),
+        G(pagina=(576, 0, 0), rets=[[(63, 49, 10, 14)]], texto='d', cores=MENU),
+        G(pagina=(576, 0, 0), rets=[[(79, 49, 32, 14)]], texto='State', gap=1, alinhar='esquerda', margem=0, cores=MENU),
+        G(pagina=(576, 0, 0), rets=[[(63, 68, 37, 14)]], texto='Power', alinhar='esquerda', margem=1, cores=MENU),
+        G(pagina=(576, 0, 0), rets=[[(61, 88, 39, 14)]], texto='Speed', alinhar='esquerda', margem=1, cores=MENU),
+        G(pagina=(576, 0, 0), rets=[[(63, 109, 37, 14)]], texto='Body', alinhar='esquerda', margem=1, cores=MENU),
+        G(pagina=(608, 0, 0), rets=[[(3, 13, 34, 14)]], texto='Brain', alinhar='esquerda', margem=1, cores=MENU),
+        G(pagina=(608, 0, 0), rets=[[(3, 34, 34, 14)]], texto='Belly', alinhar='esquerda', margem=1, cores=MENU),
+        G(pagina=(608, 0, 0), rets=[[(1, 55, 36, 14)]], texto='Mood', alinhar='esquerda', margem=1, cores=MENU),
+        G(pagina=(640, 0, 0), rets=[[(0, 48, 35, 14)]], texto='Skill', alinhar='esquerda', margem=1, cores=MENU),
+        G(pagina=(640, 0, 0), rets=[[(67, 64, 38, 14)]], texto='HP', alinhar='esquerda', margem=1, cores=MENU),
+        G(pagina=(640, 0, 0), rets=[[(67, 79, 38, 14)]], texto='Attack', gap=1, alinhar='esquerda', margem=1, cores=MENU),
+        G(pagina=(640, 0, 0), rets=[[(67, 95, 38, 14)]], texto='Defense', fonte='pequena', gap=1, alinhar='esquerda', margem=1, cores=MENU),
+        # "いどう" fica entre o fim da 640,0 e o começo da 672,0: a palavra vai inteira na primeira parte
+        G(pagina=(640, 0, 0), rets=[[(67, 112, 38, 16)]], texto='Move', alinhar='esquerda', margem=1, dy=-2, cores=MENU),
+        G(pagina=(672, 0, 0), rets=[[(62, 0, 36, 8)]], texto='', cores=MENU),
+        # rótulos brancos (768,0)
+        G(pagina=(768, 0, 0), rets=[[(86, 0, 40, 16)]], texto='Tribe', fundo=0, alinhar='esquerda', cores='auto'),
+        G(pagina=(768, 0, 0), rets=[[(86, 16, 40, 16)]], texto='Type', fundo=0, alinhar='esquerda', cores='auto'),
+        # "はこにわN": a imagem inteira (N = 1) e, para 2..6, as primeiras 40 colunas + uma célula com o fim e o número
+        G(pagina=(352, 0, 0), rets=[[(8, 2, 32, 10)]], texto='Garden', fonte='pequena', gap=1, alinhar='esquerda', margem=0, fundo=8, cores=MENU),
+        G(pagina=(352, 0, 0), rets=[[(40, 1, 4, 12)]], texto='', fundo=8, cores=MENU),
+        G(pagina=(352, 0, 0), rets=[[(44, 1, 12, 12)]], texto='1', fundo=8, cores=MENU),
+        G(pagina=(352, 0, 0), rets=[[(72, 2, 32, 10)]], texto='Garden', fonte='pequena', gap=1, alinhar='esquerda', margem=0, fundo=8, cores=APAGADO),
+        G(pagina=(352, 0, 0), rets=[[(104, 1, 4, 12)]], texto='', fundo=8, cores=APAGADO),
+        G(pagina=(352, 0, 0), rets=[[(108, 1, 12, 12)]], texto='1', fundo=8, cores=APAGADO),
+        G(pagina=(352, 0, 0), rets=[[(0, 17, 4, 12)]], texto='', fundo=8, cores=MENU),
+        G(pagina=(352, 0, 0), rets=[[(4, 17, 12, 12)]], texto='2', fundo=8, cores=MENU),
+        G(pagina=(352, 0, 0), rets=[[(24, 17, 4, 12)]], texto='', fundo=8, cores=MENU),
+        G(pagina=(352, 0, 0), rets=[[(28, 17, 12, 12)]], texto='3', fundo=8, cores=MENU),
+        G(pagina=(352, 0, 0), rets=[[(0, 33, 4, 12)]], texto='', fundo=8, cores=MENU),
+        G(pagina=(352, 0, 0), rets=[[(4, 33, 12, 12)]], texto='4', fundo=8, cores=MENU),
+        G(pagina=(352, 0, 0), rets=[[(24, 33, 4, 12)]], texto='', fundo=8, cores=MENU),
+        G(pagina=(352, 0, 0), rets=[[(28, 33, 12, 12)]], texto='5', fundo=8, cores=MENU),
+        G(pagina=(352, 0, 0), rets=[[(0, 49, 4, 12)]], texto='', fundo=8, cores=MENU),
+        G(pagina=(352, 0, 0), rets=[[(4, 49, 12, 12)]], texto='6', fundo=8, cores=MENU),
+        G(pagina=(352, 0, 0), rets=[[(48, 17, 4, 12)]], texto='', fundo=8, cores=APAGADO),
+        G(pagina=(352, 0, 0), rets=[[(52, 17, 12, 12)]], texto='2', fundo=8, cores=APAGADO),
+        G(pagina=(352, 0, 0), rets=[[(72, 17, 4, 12)]], texto='', fundo=8, cores=APAGADO),
+        G(pagina=(352, 0, 0), rets=[[(76, 17, 12, 12)]], texto='3', fundo=8, cores=APAGADO),
+        G(pagina=(352, 0, 0), rets=[[(48, 33, 4, 12)]], texto='', fundo=8, cores=APAGADO),
+        G(pagina=(352, 0, 0), rets=[[(52, 33, 12, 12)]], texto='4', fundo=8, cores=APAGADO),
+        G(pagina=(352, 0, 0), rets=[[(72, 33, 4, 12)]], texto='', fundo=8, cores=APAGADO),
+        G(pagina=(352, 0, 0), rets=[[(76, 33, 12, 12)]], texto='5', fundo=8, cores=APAGADO),
+        G(pagina=(352, 0, 0), rets=[[(48, 49, 4, 12)]], texto='', fundo=8, cores=APAGADO),
+        G(pagina=(352, 0, 0), rets=[[(52, 49, 12, 12)]], texto='6', fundo=8, cores=APAGADO),
     ],
     "OPENING.CVT": [
         # rótulos pequenos do menu do título (contorno 0xF, preenchimento 6)
