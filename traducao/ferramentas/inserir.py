@@ -124,6 +124,7 @@ def main():
 
     # 2. grava os textos nas cópias dos arquivos
     dados = {k: bytearray((root / src).read_bytes()) for k, (src, _) in BASE.items()}
+    originais = {k: bytes(v) for k, v in dados.items()}
     escritos, problemas = 0, []
     fnt = idioma.Fonte() if a.idioma != "jp" else None
     prontos = []  # (linha, células)
@@ -203,6 +204,13 @@ def main():
             print("  AVISO", av)
     for r, codes in prontos:
         cap, off, buf = int(r["unidades"]), int(r["offset"], 16), dados[r["arquivo"]]
+        extra = idioma.capacidade(r)
+        if extra > cap:
+            w = 1 if r["bits"] == "8" else 2
+            if any(originais[r["arquivo"]][off + w * cap:off + w * extra]):
+                problemas.append(f"{r['id']}: espaço extra ({extra} unidades) não está vazio no original")
+            else:
+                cap = extra
         if len(codes) > cap:
             problemas.append(f"{r['id']}: {len(codes)} unidades, cabem {cap}")
             continue

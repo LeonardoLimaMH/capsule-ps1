@@ -20,6 +20,9 @@ import glifos
 
 # glifos que o código desenha por número fixo: dígitos 0xC2+n (194..203), ☆ 0xDD (221), ↓ 0xEE (238), mãos 802..804
 MANTIDOS = {0, 221, 238, 802, 803, 804} | set(range(194, 204))
+# símbolos de botão/seta (♧ ○ △ □ × ％ → ← ↑) e o ©: nenhum código usa esses números, então quando a tradução
+# usa {n} o desenho original é copiado para uma vaga livre da fonte (não ocupa índice fixo)
+MOVEIS = {224, 226, 227, 228, 229, 234, 235, 236, 237, 658}
 # glifos que o código escreve com número fixo, montando texto: RAISE func_800D1CC4 (mensagem FFFA, monstro fugiu
 # de casa) põe "あーっ！" = 2, 0xA6, 0x23, 0xDB antes do nome. Na fonte traduzida esses índices recebem um par fixo.
 FIXOS = {2: "Oh", 0xA6: ", ", 0x23: "no", 0xDB: "! "}
@@ -47,6 +50,19 @@ JANELA_TABELAS = {"D_80101818", "D_80101B66", "D_80101B88", "D_80101B8C", "D_801
                   "D_800AD58C", "D_800AD8F8", "D_800ADBF4", "D_800ADED4", "D_800AEE7C"}
 
 
+# espaço real de cada texto de algumas tabelas (a planilha só conhece o tamanho do japonês). O resto do registro
+# no original é zero; o inserir confere. D_800B241C: nomes de monstro do ETC, registros de 10 unidades,
+# desenhados com 9 células (func_800A4AC8 -> func_8001F1A8(..., 1, 9, 2)).
+CAPACIDADE_TABELA = {("etc", "D_800B241C"): 9}
+
+
+def capacidade(r):
+    cap = int(r["unidades"])
+    for t in _tabelas(r):
+        cap = max(cap, CAPACIDADE_TABELA.get((r["arquivo"], t), 0))
+    return cap
+
+
 def _tabelas(r):
     return {u.strip()[7:] for u in r["uso"].split(",") if u.strip().startswith("tabela ")}
 
@@ -70,6 +86,9 @@ def tokens(texto, pequena=False):
             continue
         if _TAG.fullmatch(parte):
             codes = glifos.encode(parte)
+            if parte.startswith("{") and codes[0] in MOVEIS:
+                out.append(("m", codes[0]))
+                continue
             if parte.startswith("{"):
                 for c in codes:
                     if c not in MANTIDOS and c not in FIXOS:
@@ -113,6 +132,9 @@ def quebrar(itens, largura, linhas, pagina=True):
         na = 0
 
     for it in itens:
+        orig = it
+        if isinstance(it, tuple) and it[0] == "m":
+            it = 0x10000                     # glifo copiado: ocupa uma célula
         if isinstance(it, tuple):
             if it[1] == [0xFFF0]:
                 na, ln = 0, ln + 1
@@ -123,7 +145,7 @@ def quebrar(itens, largura, linhas, pagina=True):
         if isinstance(it, int):
             if na + 1 > largura:
                 nova_linha()
-            out.append(it)
+            out.append(it if it != 0x10000 else orig)
             na += 1
             continue
         cap = (largura - na) * 2
@@ -167,6 +189,8 @@ def celulas(itens, pequena=False, palavra=False):
             if len(out) > it[1]:
                 raise Erro(f"texto passa da posição <@{it[1]}> ({len(out)} unidades)")
             out += [0] * (it[1] - len(out))
+        elif isinstance(it, tuple) and it[0] == "m":
+            out.append(("g", f"#{it[1]}"))            # glifo original copiado (MOVEIS)
         elif isinstance(it, tuple):
             out += it[1]
         elif isinstance(it, int):
@@ -246,11 +270,18 @@ class Fonte:
                     else:
                         buf[q] = (buf[q] & 0xF0) | v
 
+        def original(n):
+            buf, k = originais[PAGINAS_G[n // 81]], n % 81
+            gx, gy = (k % 9) * 14, (k // 9) * 14
+            return [[(buf[(gy + r) * 64 + (gx + c) // 2] >> (4 * ((gx + c) & 1))) & 15 for c in range(14)]
+                    for r in range(14)]
+
         for s, i in self.grande.items():
             if i == 0:
                 continue
             k = i % 81
-            por(PAGINAS_G[i // 81], (k % 9) * 14, (k // 9) * 14, fonte_latina.celula_grande(s))
+            pix = original(int(s[1:])) if s.startswith("#") else fonte_latina.celula_grande(s)
+            por(PAGINAS_G[i // 81], (k % 9) * 14, (k // 9) * 14, pix)
         for s, i in self.pequena.items():
             if i == 0:
                 continue

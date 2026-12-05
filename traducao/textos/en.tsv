@@ -1,4 +1,6 @@
 id	texto	nota
+etc:800AD596	Impressive. I never thought you'd grow this strong. But I won't lose next time.	rótulo ETC
+etc:800AD5FC	I'll be back with stronger monsters! Stay sharp, or your friends might beat you!	rótulo ETC
 etc:800AD65E	<P><VOZ:8320><E1><ED>See ya! Until next time!<FIM>	diálogo ETC
 etc:800AD694	<VOZ:8022><E1><F1:0><ED>You want to play against me? Sure! Let's do it!<FIM>	diálogo ETC
 etc:800AD6D0	<VOZ:8023><E1><F1:0><ED>You raise monsters too, huh? Let's have a match with my monsters!<FIM>	diálogo ETC
@@ -11,6 +13,7 @@ etc:800AD80C	<VOZ:8029><E1><F1:0><ED>Okay, let's play on this field.<FIM>	diálo
 etc:800AD83C	<VOZ:802A><E1><F1:0><ED>I raised them with lots of care. Do your best, everyone!<FIM>	diálogo ETC
 etc:800AD87C	<VOZ:802B><E1><F1:0><ED>Another round? Alright! I won't lose this time either!<FIM>	diálogo ETC
 etc:800AD8B8	<VOZ:802C><E1><F1:0><ED>I'm not sure I can win next time. Let's play again!<FIM>	diálogo ETC
+etc:800AD8F8	<VOZ:804E><E1><F1:0><ED>Yay! I win!	rótulo ETC
 etc:800AD95C	<VOZ:80E1><E1><F1:0><ED>Sure thing! Yours truly'll take ya on!<FIM>	diálogo ETC
 etc:800AD990	<VOZ:80E2><E1><F1:0><ED>Whoa! You beat Yugi?! Alright, now you're gonna face me!<FIM>	diálogo ETC
 etc:800AD9E0	<VOZ:80E3><E1><F1:0><ED>This side's my base!<FIM>	diálogo ETC
@@ -22,6 +25,7 @@ etc:800ADAEC	<VOZ:80E8><E1><F1:0><ED>This field's fine, right?<FIM>	diálogo ETC
 etc:800ADB1C	<VOZ:80E9><E1><F1:0><ED>Look! My Capsule Monsters! Man, they're so cool!<FIM>	diálogo ETC
 etc:800ADB64	<VOZ:80EA><E1><F1:0><ED>Oh, I like your guts! C'mon! I'll give ya a workout!<FIM>	diálogo ETC
 etc:800ADBAC	<VOZ:80EB><E1><F1:0><ED>What, giving up already? Show a little more guts!<FIM>	diálogo ETC
+etc:800ADBF4	<VOZ:810D><E1><F1:0><ED>Heh! That's how it's done!	rótulo ETC
 etc:800ADC5C	<VOZ:8082><E1><F1:0><ED>You're my opponent? Okay, I won't lose!<FIM>	diálogo ETC
 etc:800ADC94	<VOZ:8083><E1><F1:0><ED>Joey's got no chance! I'll take you on. And don't go easy on me!<FIM>	diálogo ETC
 etc:800ADCE8	<VOZ:8084><E1><F1:0><ED>I'll take this base.<FIM>	diálogo ETC
@@ -33,6 +37,7 @@ etc:800ADDE4	<VOZ:8089><E1><F1:0><ED>We'll use this field!<FIM>	diálogo ETC
 etc:800ADE08	<VOZ:808A><E1><F1:0><ED>Hehe, cute, aren't they? But they're strong!<FIM>	diálogo ETC
 etc:800ADE44	<VOZ:808B><E1><F1:0><ED>Another challenge? Sure! I'm on a roll right now!<FIM>	diálogo ETC
 etc:800ADE8C	<VOZ:808C><E1><F1:0><ED>Hehe, admit defeat? Don't underestimate me just 'cause I'm a girl!<FIM>	diálogo ETC
+etc:800ADED4	<VOZ:80AE><E1><F1:0><ED>Too bad! I'm good at this game!	rótulo ETC
 etc:800ADF4C	<VOZ:8140><E1><F1:0><ED>Heh heh... Think you can beat me, the Capsule Monster champ?<FIM>	diálogo ETC
 etc:800ADF90	<VOZ:8141><E1><F1:0><ED>Beating those guys is nothing to brag about! Come on! I'll show you who's number one!<FIM>	diálogo ETC
 etc:800ADFF0	<VOZ:8142><E1><F1:0><ED>This side's my base! Any complaints?<FIM>	diálogo ETC
@@ -92,6 +97,12 @@ etc:800AEDAC	<VOZ:82C6><E1><F1:0><ED>Let's use this field.<FIM>	diálogo ETC
 etc:800AEDD8	<VOZ:82C7><E1><ED>These are my monsters. I won't hold back.<FIM>	diálogo ETC
 etc:800AEE10	<VOZ:82C8><E1><ED>Okay! I accept your challenge!<FIM>	diálogo ETC
 etc:800AEE3C	<VOZ:82C9><E1><ED>Heh, too bad. I'll look forward to our next meeting.<FIM>	diálogo ETC
+etc:800AEE7C	<VOZ:82EB><E1><F1:0><ED>Seems you were a letdown.<N>"GAME	rótulo ETC
+etc:800AEEB8	 OVER!" for you.	rótulo ETC
+etc:800AEF08	Raise monsters in a garden.<@18>Fight in Monster Battle.<@36>Make pieces or visit the ZOO.<@54>Change game settings.	rótulo ETC
+etc:800AEFB4	{658}K.Takahashi/	rótulo ETC
+etc:800AEFC8	Shueisha, from	rótulo ETC
+etc:800AEFD8	Jump	rótulo ETC
 etc:800AF1E8	Its papa is a sea monk and its mama a giant octopus. Its link to Happippy is unknown. Gets gloomy when hungry.<FIM>	perfil de monstro
 etc:800AF25C	The king of crabs. Doesn't get along with Fiddler King. Starts dancing whenever it's free. A happy sort.<FIM>	perfil de monstro
 etc:800AF2B0	An octopus-sausage monster. Its link to Luckykee is unknown. A stylish type who loves its trademark hat.<FIM>	perfil de monstro
@@ -195,6 +206,165 @@ etc:800B18EC	Covered in hard scales. It has the special power to change its type
 etc:800B1960	A monster that can spin super fast. Long ago it often got dizzy doing it.<FIM>	perfil de monstro
 etc:800B19BC	A giant shoe monster. It has wings, so it's said to be a bird, but what it really is is unknown.<FIM>	perfil de monstro
 etc:800B1A10	Lord of Zorc Castle and evil king of darkness. It ruthlessly attacks humans who stray into its castle.<FIM>	perfil de monstro
+etc:800B1C10	Luckykee	nome de monstro (ETC)
+etc:800B1C24	Snip King	nome de monstro (ETC)
+etc:800B1C38	Happippy	nome de monstro (ETC)
+etc:800B1C4C	Squid Ninja	nome de monstro (ETC)
+etc:800B1C60	Mystical Elf	nome de monstro (ETC)
+etc:800B1C74	Fiddler King	nome de monstro (ETC)
+etc:800B1C88	Hunter Whale	nome de monstro (ETC)
+etc:800B1C9C	Marinac	nome de monstro (ETC)
+etc:800B1CB0	Starfish Masa	nome de monstro (ETC)
+etc:800B1CC4	Sweeta	nome de monstro (ETC)
+etc:800B1CD8	Peep Bomb	nome de monstro (ETC)
+etc:800B1CEC	Melora	nome de monstro (ETC)
+etc:800B1D00	Humpdan	nome de monstro (ETC)
+etc:800B1D14	Taihorn	nome de monstro (ETC)
+etc:800B1D28	Hat Pigeon	nome de monstro (ETC)
+etc:800B1D3C	Toppo	nome de monstro (ETC)
+etc:800B1D50	Chirpchirp	nome de monstro (ETC)
+etc:800B1D64	Pippy	nome de monstro (ETC)
+etc:800B1D78	Sudaren	nome de monstro (ETC)
+etc:800B1D8C	Birdgun	nome de monstro (ETC)
+etc:800B1DA0	Big Crow	nome de monstro (ETC)
+etc:800B1DB4	Pinker	nome de monstro (ETC)
+etc:800B1DC8	Wiseman	nome de monstro (ETC)
+etc:800B1DDC	Sonic Eye	nome de monstro (ETC)
+etc:800B1DF0	Flash Eye	nome de monstro (ETC)
+etc:800B1E04	Gamekotts	nome de monstro (ETC)
+etc:800B1E2C	Skullpy	nome de monstro (ETC)
+etc:800B1E40	Red Head	nome de monstro (ETC)
+etc:800B1E54	Dinosaur Wing	nome de monstro (ETC)
+etc:800B1E68	Gambo	nome de monstro (ETC)
+etc:800B1E7C	Zott	nome de monstro (ETC)
+etc:800B1E90	Stripeleon	nome de monstro (ETC)
+etc:800B1EA4	Runner Lizard	nome de monstro (ETC)
+etc:800B1EB8	Kametal	nome de monstro (ETC)
+etc:800B1ECC	Cobrada	nome de monstro (ETC)
+etc:800B1EE0	Blue Head	nome de monstro (ETC)
+etc:800B1EF4	Kappaman	nome de monstro (ETC)
+etc:800B1F08	Thorn	nome de monstro (ETC)
+etc:800B1F1C	Bambooman	nome de monstro (ETC)
+etc:800B1F30	Mandragon	nome de monstro (ETC)
+etc:800B1F44	Carrot Dragon	nome de monstro (ETC)
+etc:800B1F58	Eyemouse	nome de monstro (ETC)
+etc:800B1F6C	Rollizzly	nome de monstro (ETC)
+etc:800B1F80	Flowerman	nome de monstro (ETC)
+etc:800B1F94	Nameyochiko	nome de monstro (ETC)
+etc:800B1FA8	Tri-Beans	nome de monstro (ETC)
+etc:800B1FBC	Smiley	nome de monstro (ETC)
+etc:800B1FD0	Trap Plant	nome de monstro (ETC)
+etc:800B1FE4	Yasshy	nome de monstro (ETC)
+etc:800B1FF8	Swapillow	nome de monstro (ETC)
+etc:800B200C	Rocky	nome de monstro (ETC)
+etc:800B2020	Lop	nome de monstro (ETC)
+etc:800B2034	Moglin	nome de monstro (ETC)
+etc:800B2048	Brain Slime	nome de monstro (ETC)
+etc:800B205C	Namahagen	nome de monstro (ETC)
+etc:800B2070	Nyantama	nome de monstro (ETC)
+etc:800B2084	Batty	nome de monstro (ETC)
+etc:800B2098	Mimi	nome de monstro (ETC)
+etc:800B20AC	Calico Nyantama	nome de monstro (ETC)
+etc:800B20C0	Armer	nome de monstro (ETC)
+etc:800B20D4	Hagen X	nome de monstro (ETC)
+etc:800B20E8	Powarin	nome de monstro (ETC)
+etc:800B20FC	Megaton	nome de monstro (ETC)
+etc:800B2110	Boilman	nome de monstro (ETC)
+etc:800B2124	Pirorin	nome de monstro (ETC)
+etc:800B2138	Gigaton	nome de monstro (ETC)
+etc:800B214C	Armasaurus	nome de monstro (ETC)
+etc:800B2160	Beeton	nome de monstro (ETC)
+etc:800B2174	Mu	nome de monstro (ETC)
+etc:800B2188	Mosquid	nome de monstro (ETC)
+etc:800B219C	Red Scorpy	nome de monstro (ETC)
+etc:800B21B0	Blue Scissor	nome de monstro (ETC)
+etc:800B21C4	Fleatan	nome de monstro (ETC)
+etc:800B21D8	Hyper Scissors	nome de monstro (ETC)
+etc:800B21EC	Hyper Beetle	nome de monstro (ETC)
+etc:800B2200	Tama Dad	nome de monstro (ETC)
+etc:800B2214	Tama Gramps	nome de monstro (ETC)
+etc:800B2228	Questy	nome de monstro (ETC)
+etc:800B223C	Cyclops	nome de monstro (ETC)
+etc:800B2250	Great Paper	nome de monstro (ETC)
+etc:800B2264	Bigfoot	nome de monstro (ETC)
+etc:800B2278	Hanyachan	nome de monstro (ETC)
+etc:800B228C	Yeti	nome de monstro (ETC)
+etc:800B22A0	Headzacker	nome de monstro (ETC)
+etc:800B22B4	Skull Servant	nome de monstro (ETC)
+etc:800B22C8	Aldora	nome de monstro (ETC)
+etc:800B22DC	Tutankham	nome de monstro (ETC)
+etc:800B22F0	Dokular	nome de monstro (ETC)
+etc:800B2318	Drabon	nome de monstro (ETC)
+etc:800B232C	Guard Dragon	nome de monstro (ETC)
+etc:800B2340	Dark Dragon	nome de monstro (ETC)
+etc:800B2354	Blue-Eyes Dragon	nome de monstro (ETC)
+etc:800B2368	Slime	nome de monstro (ETC)
+etc:800B237C	Eyeball	nome de monstro (ETC)
+etc:800B2390	Ironoid	nome de monstro (ETC)
+etc:800B23A4	Lovey	nome de monstro (ETC)
+etc:800B23B8	Tarorin	nome de monstro (ETC)
+etc:800B23CC	Demonis	nome de monstro (ETC)
+etc:800B23E0	Spinner	nome de monstro (ETC)
+etc:800B23F4	Kuttsu	nome de monstro (ETC)
+etc:800B2408	Zorc	nome de monstro (ETC)
+etc:800B2758	Win your way through CPU foes.<@18>Battle as 1P vs CPU.<@36>Battle as 1P vs 2P.	rótulo ETC
+etc:800B27C4	Start<@4>Settings	rótulo ETC
+etc:800B27DC	1P Stand<@6>2P Stand<@12>Messages<@18>Handicap<@24>Special Sq.<@30>Pass<@36>Hints<@42>Auto Place<@48>Finish	rótulo ETC
+etc:800B2848	1P Adv.<@5>Normal<@10>2P Adv.	rótulo ETC
+etc:800B2868	Never<@4>Once<@8>Twice<@12>3 times<@16>4 times<@20>5 times<@24>No limit	rótulo ETC
+etc:800B28A2	Yugi  <@3>  Joey  <@7>  Téa   <@11> Mokuba <@15> Bakura <@19>Grandpa <@23> Kaiba  <@27>  Yami	rótulo ETC
+etc:800B294C	New Game	rótulo ETC
+etc:800B2958	Continue	rótulo ETC
+etc:800B2970	{236}{235}Pick	rótulo ETC
+etc:800B2978	{226}OK	rótulo ETC
+etc:800B2980	{229}Back	rótulo ETC
+etc:800B2988	Field #	rótulo ETC
+etc:800B2998	Press {226} to start	rótulo ETC
+etc:800B29B0	Press {226} to stop!	rótulo ETC
+etc:800B29C8	Is this OK?	rótulo ETC
+etc:800B29DC	Yes	rótulo ETC
+etc:800B29E0	No	rótulo ETC
+etc:800B29E8	Continue?	rótulo ETC
+etc:800B29FC	- Collected pieces can't be	rótulo ETC
+etc:800B2A20	used unless you load data	rótulo ETC
+etc:800B2A40	from a card.	rótulo ETC
+etc:800B2A4C	- Without loading, you can	rótulo ETC
+etc:800B2A70	still play with the basic	rótulo ETC
+etc:800B2A90	set, but can't trade.	rótulo ETC
+etc:800B2AA8	Load your collection?	rótulo ETC
+etc:800B2AC8	Save your progress	rótulo ETC
+etc:800B2ADC	so far?	rótulo ETC
+etc:800B2AEC	- If you quit 2P battle without	rótulo ETC
+etc:800B2B10	saving, new pieces/eggs are lost.	rótulo ETC
+etc:800B2B34	- Saving to a file other than the	rótulo ETC
+etc:800B2B58	one you loaded overwrites all	rótulo ETC
+etc:800B2B7C	Battle Mode data.	rótulo ETC
+etc:800B2CFC	Delete this piece.	rótulo ETC
+etc:800B2D10	Turn monster	rótulo ETC
+etc:800B2D20	into a piece.	rótulo ETC
+etc:800B2D30	Is that OK?	rótulo ETC
+etc:800B2D40	Piece deleted.	rótulo ETC
+etc:800B2D54	Piece created.	rótulo ETC
+etc:800B2D68	Collection is full!	rótulo ETC
+etc:800B2D84	Discard a piece?	rótulo ETC
+etc:800B2D9C	Yes	rótulo ETC
+etc:800B2DA0	No	rótulo ETC
+etc:800B2DA8	Button to go back	rótulo ETC
+etc:800B2DBC	Skill:	rótulo ETC
+etc:800B3828	{658}1998 KONAMI	rótulo ETC
+etc:800B3840	{658}1998 K.Takahashi/Shueisha	rótulo ETC
+etc:800B39CC	P's piece:	rótulo ETC
+etc:800B39D8	Trade?	rótulo ETC
+etc:800B39EC	CPU's piece:	rótulo ETC
+etc:800B39FC	Yes	rótulo ETC
+etc:800B3A00	No	rótulo ETC
+etc:800B3A08	These two:	rótulo ETC
+etc:800B3A14	Cancel the	rótulo ETC
+etc:800B3A20	trade?	rótulo ETC
+etc:800B3A34	Sorry, the basic set	rótulo ETC
+etc:800B3A4C	can't trade pieces.	rótulo ETC
+etc:800B3A68	Raise your own monsters	rótulo ETC
+etc:800B3A84	and try again!	rótulo ETC
 raise:800E8AAE	<F1:0><ED>The egg is hatching!<FIM>	sistema RAISE
 raise:800E8ACE	<F1:0><ED>A monster was born! Let's give it a nickname!<FIM>	sistema RAISE
 raise:800E8B12	<F1:0><ED> woke up!<FIM>	sistema RAISE
