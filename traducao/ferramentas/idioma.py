@@ -1,0 +1,219 @@
+"""Codificação dos textos traduzidos (alfabeto latino) e geração da fonte da versão traduzida.
+
+Como funciona, sem mexer no código do jogo:
+- o jogo avança 14 px por glifo (fonte grande). Cada glifo novo traz DUAS letras de 7 px ("pares"). Assim, um texto
+  latino ocupa metade das células, e um campo de 8 unidades comporta 16 letras;
+- os pares usados pela tradução recebem índices de glifo que eram de kana/kanji (inúteis na versão traduzida);
+- os textos u8 (nomes de monstros etc.) só alcançam os índices 1..255; seus pares ficam nos índices de kana (1..165);
+- na fonte pequena (rara) vai uma letra por célula;
+- quebra de linha automática pela largura da janela (em células) e páginas novas quando passam as linhas da janela.
+
+Glifos que continuam como no original (podem ser usados no texto traduzido): espaço (0), ー 〜, A-Z e 0-9 de largura
+cheia (168..203), símbolos (204..242: ☆ ♡ → ← ↑ ↓ ...), mãos (802..804). Kana e kanji não: os glifos deles podem ter
+sido trocados pelos pares.
+"""
+import re
+
+import fonte_latina
+import glifos
+
+POOL_U8 = list(range(1, 166))                                   # kana
+POOL = list(range(243, 802)) + list(range(805, 810))            # kanji (fora as mãos 802..804)
+MANTIDOS = set(range(166, 243)) | {0, 802, 803, 804}
+PAGINAS_G = [320, 352, 384, 416, 448, 480, 512, 544, 576, 608]  # FIRST.CVT, fonte grande (81 glifos por página)
+PAGINAS_P = [640, 672]                                          # fonte pequena (144 por página)
+
+# janelas de mensagem: (arquivo, tipo) -> (células por linha, linhas por página); medidas no texto japonês
+JANELAS = {("chsrf", "fala"): (17, 3), ("etc", "msg"): (21, 3), ("raise", "msg"): (16, 3), ("chess", "msg"): (21, 3),
+           ("yuugi", "msg"): (15, 2)}
+
+LATINO = set(fonte_latina.CARACTERES)
+_TAG = re.compile(r"<[^<>]+>|\{\d+\}")
+QUEBRAS = (0xFFF0, 0xFFEB)
+
+
+class Erro(ValueError):
+    pass
+
+
+def _janela(r):
+    arq = "chsrf" if r["arquivo"].startswith("chsrf") else r["arquivo"]
+    return JANELAS.get((arq, r["tipo"]))
+
+
+def tokens(texto, pequena=False):
+    """Texto traduzido -> lista de itens: int (código de controle/glifo mantido), str (letras latinas de uma linha)."""
+    out = []
+    for parte in re.split(r"(<[^<>]+>|\{\d+\})", texto):
+        if not parte:
+            continue
+        if _TAG.fullmatch(parte):
+            codes = glifos.encode(parte)
+            for c in codes if parte.startswith("{") else ():
+                if c not in MANTIDOS:
+                    raise Erro(f"{parte}: glifo {c} pode ter sido trocado na fonte traduzida")
+            out += codes
+            continue
+        buf = ""
+        for ch in parte:
+            if ch in LATINO:
+                buf += ch
+                continue
+            if buf:
+                out.append(buf)
+                buf = ""
+            c = glifos.encode(ch)[0] if ch in glifos.REVERSO else None
+            if c is None or c not in MANTIDOS:
+                raise Erro(f"caractere {ch!r} não existe na fonte latina")
+            out.append(c)
+        if buf:
+            out.append(buf)
+    return out
+
+
+def quebrar(itens, largura, linhas):
+    """Quebra automática: cada linha cabe em `largura` células (2 letras por célula). Respeita <N>/<P> já
+    escritos; quando passa de `linhas` linhas na janela, a quebra vira <P> (página nova)."""
+    out, na, ln = [], 0, 1
+
+    def nova_linha():
+        nonlocal na, ln
+        if ln >= linhas:
+            out.append(0xFFEB)
+            ln = 1
+        else:
+            out.append(0xFFF0)
+            ln += 1
+        na = 0
+
+    for it in itens:
+        if isinstance(it, int):
+            if it == 0xFFF0:
+                out.append(it)
+                na, ln = 0, ln + 1
+            elif it == 0xFFEB:
+                out.append(it)
+                na, ln = 0, 1
+            elif it >= 0xFF00:
+                out.append(it)
+            else:
+                if na + 1 > largura:
+                    nova_linha()
+                out.append(it)
+                na += 1
+            continue
+        cap = (largura - na) * 2
+        atual = None
+        for w in it.split(" "):
+            tent = w if atual is None else atual + " " + w
+            if len(tent) <= cap:
+                atual = tent
+                continue
+            if atual:
+                out.append(atual)
+            if atual or na:
+                nova_linha()
+            cap = largura * 2
+            while len(w) > cap:                 # palavra maior que a linha inteira: corta
+                out.append(w[:cap])
+                nova_linha()
+                w = w[cap:]
+            atual = w
+        if atual:
+            out.append(atual)
+            na += (len(atual) + 1) // 2
+    return out
+
+
+def celulas(itens, pequena=False):
+    """Divide cada pedaço latino em células: pares de letras (grande) ou letras (pequena)."""
+    out = []
+    for it in itens:
+        if isinstance(it, int):
+            out.append(it)
+        elif pequena:
+            out += [("p", ch) for ch in it]
+        else:
+            s = it + " " * (len(it) % 2)
+            out += [("g", s[i:i + 2]) for i in range(0, len(s), 2)]
+    return out
+
+
+class Fonte:
+    """Distribui os pares/letras pelos índices livres e gera as páginas da fonte."""
+
+    def __init__(self):
+        self.grande = {"  ": 0}
+        self.pequena = {" ": 0}
+        self.usos = {}
+
+    def registrar(self, cels, u8):
+        for c in cels:
+            if isinstance(c, tuple):
+                k = self.usos.setdefault(c, [0, False])
+                k[0] += 1
+                k[1] |= u8
+
+    def alocar(self):
+        livres_u8, livres = list(POOL_U8), list(POOL)
+        livres_p = list(range(1, 166))
+        itens = sorted(self.usos.items(), key=lambda kv: (not kv[1][1], -kv[1][0], kv[0]))
+        for (tipo, s), (n, u8) in itens:
+            if tipo == "p":
+                if s in self.pequena:
+                    continue
+                if not livres_p:
+                    raise Erro("faltam índices na fonte pequena")
+                self.pequena[s] = livres_p.pop(0)
+                continue
+            if s in self.grande:
+                continue
+            if u8:
+                if not livres_u8:
+                    raise Erro(f"faltam índices u8 para o par {s!r} ({len(self.grande)} pares)")
+                self.grande[s] = livres_u8.pop(0)
+            else:
+                fonte = livres or livres_u8
+                if not fonte:
+                    raise Erro(f"faltam índices para o par {s!r} ({len(self.grande)} pares)")
+                self.grande[s] = fonte.pop(0)
+        return len(self.grande) - 1, len(self.pequena) - 1
+
+    def codigos(self, cels):
+        return [c if isinstance(c, int) else (self.grande if c[0] == "g" else self.pequena)[c[1]] for c in cels]
+
+    def paginas(self, originais):
+        """{(x, 384): pixels} das páginas com os glifos novos, a partir das páginas originais {x: pixels}."""
+        pags = {x: bytearray(originais[x]) for x in PAGINAS_G + PAGINAS_P}
+
+        def por(x, gx, gy, pix):
+            buf = pags[x]
+            for r, row in enumerate(pix):
+                for c, v in enumerate(row):
+                    q = (gy + r) * 64 + (gx + c) // 2
+                    if (gx + c) & 1:
+                        buf[q] = (buf[q] & 0x0F) | (v << 4)
+                    else:
+                        buf[q] = (buf[q] & 0xF0) | v
+
+        for s, i in self.grande.items():
+            if i == 0:
+                continue
+            k = i % 81
+            por(PAGINAS_G[i // 81], (k % 9) * 14, (k // 9) * 14, fonte_latina.celula_grande(s))
+        for s, i in self.pequena.items():
+            if i == 0:
+                continue
+            k = i % 144
+            por(PAGINAS_P[i // 144], (k % 12) * 10, (k // 12) * 10, fonte_latina.celula_pequena(s))
+        return {(x, 384): bytes(v) for x, v in pags.items()}
+
+
+def preparar(r, texto):
+    """Linha da planilha + texto traduzido -> células (antes de alocar os índices)."""
+    pequena = "fonte=pequena" in r.get("desenho", "")
+    itens = tokens(texto, pequena)
+    jan = _janela(r)
+    if jan and not pequena:
+        itens = quebrar(itens, *jan)
+    return celulas(itens, pequena)

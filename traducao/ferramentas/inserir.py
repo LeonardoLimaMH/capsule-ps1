@@ -8,8 +8,9 @@ Entrada:
 Base: build/*.exe do `make` (idênticos ao disco) e disc/MASTER/PSF/CHSRF*.BIN.
 Saída: build/lang-<idioma>/ com a mesma estrutura de pastas do disco.
 
-Nesta fase o texto novo tem de caber no espaço do original (sobra é preenchida com 0). Mudar tamanhos,
-endereços e a fonte é das fases 3 e 4.
+Idioma latino (en, pt...): o texto traduzido vira células de duas letras (idioma.py), com quebra de linha
+automática; os pares ganham índices de glifo de kana/kanji e a fonte nova vai para o FIRST.CVT da saída.
+O texto ainda tem de caber no espaço do original (em células; sobra = 0). Mudar endereços é da fase 4.
 
 Uso: python3 traducao/ferramentas/inserir.py --idioma jp [--verificar]
   --verificar: (jp) confere que cada texto volta aos mesmos códigos e que os arquivos saem idênticos ao disco.
@@ -23,12 +24,16 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import glifos  # noqa: E402
+import idioma  # noqa: E402
+import cvt  # noqa: E402
+import fonte  # noqa: E402
 
 BASE = {"yuugi": ("build/yuugi.exe", "YUUGI.EXE"), "slpm": ("build/slpm.exe", "SLPM_860.96"),
         "etc": ("build/etc.exe", "MASTER/PSF/ETC.BIN"), "raise": ("build/raise.exe", "MASTER/PSF/RAISE.BIN"),
         "chess": ("build/chess.exe", "MASTER/PSF/CHESS.BIN")}
 for _n in range(1, 9):
     BASE[f"chsrf{_n}"] = (f"disc/MASTER/PSF/CHSRF{_n}.BIN", f"MASTER/PSF/CHSRF{_n}.BIN")
+FONTE = ("disc/MASTER/CDROM/FIRST.CVT", "MASTER/CDROM/FIRST.CVT", 0x80110000)
 
 
 def sha1(b):
@@ -45,6 +50,7 @@ def main():
     ap.add_argument("--idioma", default="jp")
     ap.add_argument("--textos", default="traducao/work/textos_jp.tsv")
     ap.add_argument("--saida")
+    ap.add_argument("--traducao", help="tsv da tradução (padrão: traducao/textos/<idioma>.tsv)")
     ap.add_argument("--verificar", action="store_true")
     a = ap.parse_args()
     root = pathlib.Path(a.root).resolve()
@@ -53,7 +59,7 @@ def main():
 
     trad = {}
     if a.idioma != "jp":
-        f = root / "traducao/textos" / f"{a.idioma}.tsv"
+        f = root / (a.traducao or f"traducao/textos/{a.idioma}.tsv")
         if f.exists():
             for r in carregar(f):
                 if r.get("texto"):
@@ -80,16 +86,35 @@ def main():
     # 2. grava os textos nas cópias dos arquivos
     dados = {k: bytearray((root / src).read_bytes()) for k, (src, _) in BASE.items()}
     escritos, problemas = 0, []
+    fnt = idioma.Fonte() if a.idioma != "jp" else None
+    prontos = []  # (linha, células)
     for r in rows:
         novo = trad.get(r["id"])
+        if fnt is not None:
+            if novo is None:
+                continue                     # sem tradução: o arquivo já tem o original
+            try:
+                cels = idioma.preparar(r, novo)
+            except (idioma.Erro, glifos.ErroTexto) as e:
+                problemas.append(f"{r['id']}: {e}")
+                continue
+            fnt.registrar(cels, r["bits"] == "8")
+            prontos.append((r, cels))
+            continue
         if r["confianca"] != "alta" and novo is None:
             continue
-        texto = novo if novo is not None else r["jp"]
         try:
-            codes = glifos.encode(texto)
+            prontos.append((r, glifos.encode(novo if novo is not None else r["jp"])))
         except glifos.ErroTexto as e:
             problemas.append(f"{r['id']}: {e}")
-            continue
+    if fnt is not None:
+        try:
+            npar, nlet = fnt.alocar()
+            print(f"fonte: {npar} pares de letras (fonte grande), {nlet} letras (fonte pequena)")
+        except idioma.Erro as e:
+            sys.exit(f"ERRO na fonte: {e}")
+        prontos = [(r, fnt.codigos(c)) for r, c in prontos]
+    for r, codes in prontos:
         cap, off, buf = int(r["unidades"]), int(r["offset"], 16), dados[r["arquivo"]]
         if len(codes) > cap:
             problemas.append(f"{r['id']}: {len(codes)} unidades, cabem {cap}")
@@ -97,7 +122,7 @@ def main():
         codes = codes + [0] * (cap - len(codes))
         if r["bits"] == "8":
             if max(codes) > 0xFF:
-                problemas.append(f"{r['id']}: texto u8 só aceita kana, A-Z, dígitos e símbolos")
+                problemas.append(f"{r['id']}: texto u8 só aceita índices até 255")
                 continue
             buf[off:off + cap] = bytes(codes)
         else:
@@ -106,6 +131,14 @@ def main():
     print(f"textos gravados: {escritos} ({len(trad)} traduzidos)")
     for p in problemas[:20]:
         print("  PROBLEMA", p)
+    if len(problemas) > 20:
+        print(f"  ... e mais {len(problemas) - 20}")
+    if fnt is not None:
+        trocados = set(fnt.grande.values()) - {0}
+        sobra = [r["id"] for r in rows if r["confianca"] == "alta" and r["id"] not in trad
+                 and trocados & {int(x, 16) for x in r["codigos"].split()}]
+        if sobra:
+            print(f"  AVISO: {len(sobra)} textos ainda em japonês usam glifos trocados pela fonte latina")
 
     # 3. saída e comparação com o disco original
     iguais = True
@@ -117,6 +150,17 @@ def main():
         same = sha1(dados[k]) == sha1(orig)
         iguais &= same
         print(f"  {'[IGUAL]' if same else '[MUDOU]'} {dst:24} sha1={sha1(dados[k])}")
+    if fnt is not None:
+        src, dst, base = FONTE
+        orig = (root / src).read_bytes()
+        arq = cvt.CVT(orig, base)
+        pags = {x: arq.imagem(x, 384) for x in idioma.PAGINAS_G + idioma.PAGINAS_P}
+        novo = arq.regravar(fnt.paginas(pags))
+        out = saida / dst
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(novo)
+        aviso = "" if len(novo) <= len(orig) else "  AVISO: maior que o original"
+        print(f"  [FONTE] {dst:24} {len(orig)} -> {len(novo)} bytes{aviso}")
     if a.verificar and (erros or problemas or not iguais):
         sys.exit("verificação falhou")
     if a.verificar:

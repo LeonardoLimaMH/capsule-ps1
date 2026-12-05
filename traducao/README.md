@@ -21,7 +21,7 @@ Regras:
 | 0 | Preparação: branch e pasta separados, estrutura `traducao/` | feita |
 | 1 | Inventário: tabela de glifos completa e extração de todo o texto para planilha | feita (ver abaixo) |
 | 2 | Ida e volta: reinserir o japonês sem mudanças e o jogo sair idêntico; opção de idioma no build | feita (ver abaixo) |
-| 3 | Fonte latina: minúsculas, acentos, largura variável, quebra de linha automática | próxima |
+| 3 | Fonte latina: minúsculas, acentos, letras estreitas, quebra de linha automática | feita (ver abaixo) |
 | 4 | Tradução em inglês, por blocos (ETC, RAISE, CHSRF/CHESS, nomes) com glossário | |
 | 5 | Imagens com texto (CVT) e nome do save no cartão de memória | |
 | 6 | Disco, patch (xdelta/PPF) e testes no emulador | |
@@ -40,6 +40,10 @@ Regras:
 | `revisao.tsv` | correções manuais da classificação texto / não texto |
 | `contexto.py` | mostra cada glifo dentro das frases (para conferir kanji) |
 | `fonte.py` | lê as páginas da fonte dos `.CVT` e gera folhas PNG numeradas (precisa de Pillow) |
+| `fonte_latina.py` | desenho da fonte latina (próprio do projeto): letras, acentos do PT, pontuação; gera as células |
+| `idioma.py` | texto traduzido -> células de duas letras, quebra de linha, escolha dos índices, páginas da fonte |
+| `cvt.py` | lê e regrava arquivos `.CVT`; compressor LZ compatível com o do jogo (`func_8001A8C0`) |
+| `previa.py` | desenha textos como o jogo, a partir dos arquivos gerados (confere sem emulador; precisa de Pillow) |
 
 Uso, na raiz do worktree:
 
@@ -49,6 +53,8 @@ Uso, na raiz do worktree:
 python3 traducao/ferramentas/extrair.py            # -> traducao/work/textos_jp.tsv
 python3 traducao/ferramentas/contexto.py traducao/work/textos_jp.tsv 349 350
 python3 traducao/ferramentas/fonte.py disc/MASTER/CDROM/FIRST.CVT --de 243 --ate 322 --saida traducao/work/f.png
+python3 traducao/ferramentas/inserir.py --idioma en --traducao traducao/work/en_teste.tsv --saida build/lang-teste
+python3 traducao/ferramentas/previa.py --dir build/lang-teste --ids etc:800B294C chsrf1:8011A05C --saida traducao/work/p.png
 ```
 
 ## Fase 1: o que descobrimos
@@ -138,6 +144,50 @@ O que isso permite nas próximas fases:
   `n` no C deste branch.
 - **Campos fixos** (nome do monstro com 8 letras, técnica com 8, descrição com 32): ou a tradução cabe,
   ou é preciso uma tabela maior em outro lugar.
+
+## Fase 3: fonte latina
+
+O jogo desenha cada glifo numa célula fixa e avança sempre o mesmo tanto (14 px na fonte grande, 10 px na
+pequena), em várias funções (`func_8001E4A4` das janelas de mensagem, `func_8001F1A8` dos rótulos e outras em
+ETC/RAISE/CHESS). Mudar esse avanço exigiria mexer no código do YUUGI.EXE, e os overlays usam endereços fixos dele.
+
+Solução, **sem mudar nenhum código do jogo**:
+
+- **Duas letras por glifo.** Cada glifo novo da fonte grande traz duas letras de meia largura (7 px: traço de até
+  5 px e contorno). O texto latino ocupa metade das células, e todo campo de tamanho fixo comporta o dobro de letras
+  (nome de monstro com 8 unidades: 16 letras; descrição de técnica com 32: 64 letras).
+- **Índices de kana e kanji.** Os pares usados na tradução ocupam os índices de kana (1..165) e de kanji (243..809, menos as
+  mãos 802..804), que não servem na versão traduzida. Os textos u8 (nomes de monstros, tipos, estados) só alcançam
+  1..255, e por isso os pares deles vão primeiro para os índices de kana. Ficam como no original o espaço, ー 〜, A–Z e 0–9
+  de largura cheia (o jogo desenha números com 194..203), os símbolos ☆ ♡ → ← ↓ etc. e as mãos. Esses podem ser
+  usados no texto traduzido.
+- **Capacidade.** Medida num texto em inglês de 60 mil letras: cerca de 600 pares diferentes, para 729 índices
+  livres. No teste deste branch, 18 textos usaram 139 pares.
+- **Fonte.** O desenho é próprio, não foi copiado de outra fonte: minúsculas, maiúsculas, dígitos, pontuação e
+  acentos do português (á à â ã é ê í ó ô õ ú ç e as maiúsculas). O contorno e o degradê imitam a fonte original.
+  Na fonte pequena (rara: só dois rótulos conhecidos) vai uma letra por célula.
+- **FIRST.CVT novo.** As páginas mudadas são comprimidas de novo, e todos os ponteiros internos do arquivo são
+  corrigidos. O nosso compressor gera arquivos menores que o original (93.340 -> 84.884 bytes no teste), então a
+  fonte não ocupa mais memória.
+- **Quebra de linha automática.** Usa a largura de cada tipo de janela, medida no texto japonês (falas CHSRF: 17
+  células, 3 linhas; mensagens do ETC: 21×3; RAISE: 16×3; CHESS: 21×3). Um `<N>` escrito à mão é respeitado. Quando
+  o texto passa das linhas da janela, a quebra vira `<P>` (página nova).
+
+No arquivo de tradução se escreve texto normal, com os códigos entre `<>` iguais aos da planilha, por exemplo
+`<VOZ:802F><E1><F1:0><ED>Alright! My turn!<FIM>`.
+
+Resultado do teste (18 textos de tipos diferentes; `previa.py` desenha a partir dos arquivos gerados):
+- nomes de monstros, técnicas, menus e falas curtas foram gravados;
+- quatro falas e mensagens longas não couberam no espaço original. Para isso, a fase 4 vai mover essas mensagens
+  para espaço livre e trocar o ponteiro, como previsto na fase 2;
+- o build japonês continua idêntico: 5 SHA-1 e os 13 arquivos.
+
+Limites conhecidos:
+- **Glifos trocados.** Um texto que ficar em japonês na versão traduzida pode mostrar letras no lugar de kana ou kanji, porque os glifos foram
+  trocados. O `inserir.py` avisa quantos são. Na tradução completa, isso deve chegar a zero.
+- **Código do jogo.** Se o código desenhar algum kana ou kanji por número fixo, fora dos textos, isso só aparece
+  no teste em emulador (fase 6).
+- **Tamanho no disco.** O tamanho do FIRST.CVT no disco muda. Montar o disco é a fase 6.
 
 ## Planilha (`traducao/work/textos_jp.tsv`)
 
