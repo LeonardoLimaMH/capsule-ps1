@@ -133,7 +133,16 @@ def por_pixel(p, x, y, val):
     p[q] = (p[q] & 0x0F) | (val << 4) if x & 1 else (p[q] & 0xF0) | val
 
 
-def texto(t, escala=1, gap=2, fonte="grande", grosso=1, aneis=None):
+# sinais que só as imagens usam (a fonte do jogo não precisa deles)
+EXTRA = {
+    "grande": {"[": (1, ["###", "#..", "#..", "#..", "#..", "#..", "#..", "#..", "#..", "#..", "###"]),
+               "]": (1, ["###", "..#", "..#", "..#", "..#", "..#", "..#", "..#", "..#", "..#", "###"])},
+    "pequena": {"[": (1, ["##", "#.", "#.", "#.", "#.", "#.", "##"]),
+                "]": (1, ["##", ".#", ".#", ".#", ".#", ".#", "##"])},
+}
+
+
+def texto(t, escala=1, gap=2, fonte="grande", grosso=1, aneis=None, aparar=True):
     """Matriz (lista de linhas) com o texto em espaçamento proporcional: cada letra ocupa a sua largura mais `gap`
     colunas (espaço = 3). Fonte grande: 14 linhas; pequena: 10. O contorno e o degradê saem de
     `fonte_latina.estilizar`, como na fonte do jogo."""
@@ -143,7 +152,7 @@ def texto(t, escala=1, gap=2, fonte="grande", grosso=1, aneis=None):
         if ch == " ":
             cols += [[0] * alt for _ in range(3 + gap)]
             continue
-        top, rows = tab[ch]   # letras acentuadas: ainda não (fase 7)
+        top, rows = tab[ch] if ch in tab else EXTRA[fonte][ch]   # letras acentuadas: ainda não (fase 7)
         w = max(len(r) for r in rows)
         bloco = [[0] * alt for _ in range(w)]
         for i, r in enumerate(rows):
@@ -180,9 +189,9 @@ def texto(t, escala=1, gap=2, fonte="grande", grosso=1, aneis=None):
         m = [[aneis[dist[y][x]] if dist[y][x] is not None else 0 for x in range(W)] for y in range(H)]
     else:
         m = fonte_latina.estilizar(m)
-    while len(m) > 1 and not any(m[0]):
+    while aparar and len(m) > 1 and not any(m[0]):
         m = m[1:]
-    while len(m) > 1 and not any(m[-1]):
+    while aparar and len(m) > 1 and not any(m[-1]):
         m = m[:-1]
     if escala > 1:
         m = [[v for v in row for _ in range(escala)] for row in m for _ in range(escala)]
@@ -327,65 +336,113 @@ def relayout(b, arq, pags, rl, problemas, nome):
         for yy in range(h):
             for xx in range(w):
                 por_pixel(pags[r], u + xx, v + yy, fundo)
-        livres.setdefault(r, []).append(dict(u=u, v=v, w=w, h=h, cx=u + 1, cy=v + 1, linha=0))
+        livres.setdefault(r, []).append(dict(u=u, v=v, w=w, h=h, linhas=[], topo=v + 1))
         mexidas.add(r)
-    vazio = {r: (fs[0]["u"], fs[0]["v"]) for r, fs in livres.items()}   # o canto (u, v) fica sempre vazio   # pixel transparente de cada página
+    vazio = {r: (fs[0]["u"], fs[0]["v"]) for r, fs in livres.items()}   # o canto (u, v) fica sempre vazio
 
     def reservar(f, tw, th):
-        """Prateleiras: palavras lado a lado; quando não cabe, desce uma linha."""
-        if f["cx"] + tw > f["u"] + f["w"]:
-            f["cx"], f["cy"], f["linha"] = f["u"] + 1, f["cy"] + f["linha"] + 1, 0
-        if f["cx"] + tw > f["u"] + f["w"] or f["cy"] + th > f["v"] + f["h"]:
+        """Prateleiras: tenta as linhas já abertas (altura suficiente e sobra de largura); senão abre outra."""
+        for ln in f["linhas"]:
+            if ln["h"] >= th and ln["x"] + tw <= f["u"] + f["w"]:
+                pos = (ln["x"], ln["y"])
+                ln["x"] += tw + 1
+                return pos
+        if f["topo"] + th > f["v"] + f["h"] or f["u"] + 1 + tw > f["u"] + f["w"]:
             return None
-        pos = (f["cx"], f["cy"])
-        f["cx"] += tw + 1
-        f["linha"] = max(f["linha"], th)
-        return pos
+        ln = dict(y=f["topo"], h=th, x=f["u"] + 1 + tw + 1)
+        f["linhas"].append(ln)
+        f["topo"] += th + 1
+        return (f["u"] + 1, ln["y"])
+    feitos = {}   # pedaço já desenhado -> (página, u, v, w, h): frases diferentes podem dividir o mesmo pedaço
+
+    # reserva antes os pedaços maiores (encaixe melhor nas prateleiras)
+    def _estilo(g):
+        return (g.get("escala", 1), g.get("gap", 2), g.get("fonte", "grande"), g.get("grosso", 1))
+    pedidos = {}
     for pal in rl["palavras"]:
         g = {**rl, **pal}
-        partes = _partes_da_entrada(arq, pal["ent"])
-        alvo = [p for p in partes if p["img"] in livres]
-        if not alvo:
-            problemas.append(f"{nome}: entrada {pal['ent']} não usa as páginas limpas")
+        segs = [s if isinstance(s, str) else s[0] for s in (pal.get("segmentos") or [pal["texto"]])]
+        ms = [texto(t, *_estilo(g), aparar=False) for t in segs]
+        H = max([g.get("altura", 0)] + [len(m) for m in ms])
+        alvo = [p for p in _partes_da_entrada(arq, pal["ent"]) if p["img"] in livres]
+        for t, m in zip(segs, ms):
+            pedidos.setdefault((t, _estilo(g), H), (m, alvo[0]["img"] if alvo else None, g))
+    for chave, (m, pg0, g) in sorted(pedidos.items(), key=lambda kv: -len(kv[1][0][0])):
+        if pg0 is None:
             continue
-        m = texto(pal["texto"], g.get("escala", 1), g.get("gap", 2), g.get("fonte", "grande"), g.get("grosso", 1))
         th, tw = len(m), len(m[0])
-        H = max(g.get("altura", 0), th)
+        H = chave[2]
         lugar = None
-        for p in alvo:
-            for f in livres[p["img"]]:
+        for pg_r in [pg0] + ([r for r in livres if r != pg0] if g.get("outra_pagina") else []):
+            for f in livres[pg_r]:
                 pos = reservar(f, tw, H)
                 if pos:
-                    lugar = (p, pos)
+                    lugar = (pg_r, pos)
                     break
             if lugar:
                 break
         if not lugar:
-            problemas.append(f"{nome}: sem espaço para '{pal['texto']}' ({tw}x{H})")
-            continue
-        p, (u0, v0) = lugar
+            continue   # o aviso sai abaixo, na frase que usa o pedaço
+        pg_r, (u0, v0) = lugar
         cores = g.get("cores", {})
         y0 = (H - th) // 2
         for yy in range(th):
             for xx in range(tw):
                 val = m[yy][xx]
                 if val:
-                    por_pixel(pags[p["img"]], u0 + xx, v0 + y0 + yy, cores.get(val, val))
-        # posição na tela: centro da palavra original (ou x dado), mesma linha de base
-        x_ini = min(q["x"] for q in partes)
-        x_fim = max(q["x"] + q["w"] for q in partes)
-        x = g.get("x", (x_ini + x_fim) // 2 - tw // 2 if g.get("alinhar", "centro") == "centro" else x_ini)
-        y = p["y"] + (p["h"] - H) // 2
-        struct.pack_into("<hh", b, p["o"], x, y)
-        struct.pack_into("<HH", b, p["o"] + 14, u0, v0)
-        struct.pack_into("<HH", b, p["o"] + 20, tw, H)
+                    por_pixel(pags[pg_r], u0 + xx, v0 + y0 + yy, cores.get(val, val))
+        feitos[chave] = (pg_r, u0, v0)
+
+    for pal in rl["palavras"]:
+        g = {**rl, **pal}
+        partes = _partes_da_entrada(arq, pal["ent"])
+        alvo = sorted([p for p in partes if p["img"] in livres], key=lambda p: (p["y"], p["x"]))
+        if not alvo:
+            problemas.append(f"{nome}: entrada {pal['ent']} não usa as páginas limpas")
+            continue
+        segs = pal.get("segmentos") or [pal["texto"]]
+        segs = [s if isinstance(s, tuple) else (s, None) for s in segs]
+        if len(segs) > len(alvo):
+            problemas.append(f"{nome}: entrada {pal['ent']} tem {len(alvo)} partes para {len(segs)} pedaços")
+            continue
+        estilo = (g.get("escala", 1), g.get("gap", 2), g.get("fonte", "grande"), g.get("grosso", 1))
+        desenhos = []
+        for t, xs in segs:
+            m = texto(t, *estilo, aparar=False)
+            desenhos.append((t, xs, m))
+        H = max([g.get("altura", 0)] + [len(m) for _, _, m in desenhos])
+        espaco = g.get("espaco", 4)
+        total = sum(len(m[0]) for _, _, m in desenhos) + espaco * (len(desenhos) - 1)
+        x_ini = min(q["x"] for q in alvo)
+        x_fim = max(q["x"] + q["w"] for q in alvo)
+        x = g.get("x", (x_ini + x_fim) // 2 - total // 2 if g.get("alinhar", "centro") == "centro" else x_ini)
+        usados = []
+        for (t, xs, m), p in zip(desenhos, alvo):
+            th, tw = len(m), len(m[0])
+            chave = (t, estilo, H)
+            if chave not in feitos:
+                problemas.append(f"{nome}: sem espaço para '{t}' ({tw}x{H})")
+                break
+            pg_r, u0, v0 = feitos[chave]
+            if pg_r != p["img"]:
+                problemas.append(f"{nome}: '{t}' ficou noutra página")
+            px = x if xs is None else xs
+            y = p["y"] + (p["h"] - H) // 2
+            struct.pack_into("<hh", b, p["o"], px, y)
+            struct.pack_into("<HH", b, p["o"] + 14, u0, v0)
+            struct.pack_into("<HH", b, p["o"] + 20, tw, H)
+            usados.append(p["o"])
+            x = px + tw + espaco
         for q in partes:
-            if q is p:
+            if q["o"] in usados:
                 continue
-            vr = q["img"] if q["img"] in vazio else p["img"]
             if q["img"] not in vazio:
-                problemas.append(f"{nome}: parte de outra página na entrada {pal['ent']}")
-            struct.pack_into("<HH", b, q["o"] + 14, *vazio[vr])
+                if q in alvo:
+                    problemas.append(f"{nome}: parte sem página limpa na entrada {pal['ent']}")
+                continue
+            if q not in alvo:
+                continue
+            struct.pack_into("<HH", b, q["o"] + 14, *vazio[q["img"]])
             struct.pack_into("<HH", b, q["o"] + 20, 1, 1)
     return mexidas
 
@@ -408,10 +465,12 @@ def aplicar(dados, grupos, problemas, nome, mapa=None):
     orig = {r: bytes(p) for r, p in pags.items()}
     mexidas = set()
     rls = [g["relayout"] for g in grupos if "relayout" in g]
+    so_aqui = set()   # páginas com re-layout: dependem dos sprites deste arquivo, não se propagam
     if rls:
         b = bytearray(dados)
         for rl in rls:
-            mexidas |= relayout(b, arq, pags, rl, problemas, nome)
+            so_aqui |= relayout(b, arq, pags, rl, problemas, nome)
+        mexidas |= so_aqui
         dados = bytes(b)
         novo_arq = Arquivo(b)
         novo_arq.b = bytes(b)
@@ -432,13 +491,13 @@ def aplicar(dados, grupos, problemas, nome, mapa=None):
         aplicar_grupo(pags, g, problemas, f"{nome}#{k}")
         mexidas.add(g["pag"])
     if mapa is not None:
-        for r in mexidas:
+        for r in mexidas - so_aqui:
             velho, novo = orig[r], bytes(pags[r])
             if mapa.get(velho, novo) != novo:
                 problemas.append(f"{nome}: página {r:#x} já foi traduzida de outro jeito em outro arquivo")
             mapa[velho] = novo
         for r, p in orig.items():
-            if r not in mexidas and p in mapa:
+            if r not in mexidas and p in mapa:   # (as páginas com re-layout já estão em `mexidas`)
                 pags[r][:] = mapa[p]
                 mexidas.add(r)
     return arq.regravar({r: pags[r] for r in mexidas}) if mexidas else bytes(dados)

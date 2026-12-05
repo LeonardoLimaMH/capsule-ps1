@@ -275,7 +275,8 @@ def main():
             # 2ª passada: todo CVT recebe os seus grupos e as páginas iguais às traduzidas em outros arquivos
             for arq_cvt in sorted(cdrom.glob("*.CVT")):
                 nome, rel = arq_cvt.name, f"MASTER/CDROM/{arq_cvt.name}"
-                velho = (saida / rel).read_bytes() if (saida / rel).exists() else arq_cvt.read_bytes()
+                # o FIRST.CVT já foi regravado acima (fonte); os outros partem sempre do disco original
+                velho = (saida / rel).read_bytes() if rel == dst else arq_cvt.read_bytes()
                 try:
                     novo = imagens.aplicar(velho, ns["IMAGENS"].get(nome, []), probs, nome, mapa)
                 except (struct.error, IndexError, KeyError) as e:

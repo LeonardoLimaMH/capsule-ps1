@@ -33,6 +33,29 @@ def _botao(ent, partes, a):
     return [G(sprite=(ent, pa), pos=(x + w1 - 48, -8)), G(sprite=(ent, pc), pos=(x + w1 + gap, -8))]
 
 
+# frases do jardim (atlas 448,256): RAISE, RAISE3 e RAISE_A têm as mesmas entradas de sprite
+JARDIM = [
+    # pedaços repetidos são desenhados uma vez só
+    G(relayout=dict(limpar=[((448, 256, 0), r) for r in
+                            [(0, 0, 128, 48), (0, 112, 128, 16), (0, 80, 64, 16), (0, 48, 32, 16), (0, 64, 32, 16)]],
+                    fundo=0, gap=1, altura=14, cores=MENU, palavras=[
+        dict(ent=178, segmentos=["Choose", "an egg to raise!"]),
+        dict(ent=130, segmentos=[("Garden", 21), ("[", 61), ("]: pick a base!", 84)]),
+        dict(ent=230, segmentos=["Choose", "a garden to", "merge!"]),
+        dict(ent=240, segmentos=["Choose", "a garden to", "swap!"]),
+        dict(ent=234, segmentos=["Merge", "with", "this garden."]),
+        dict(ent=237, segmentos=["Release", "this garden."]),
+        dict(ent=241, segmentos=["Swap", "this garden."]),
+        dict(ent=144, segmentos=[("-", 50), (":", 76), "place!"]),
+        dict(ent=229, segmentos=["Garden", "Merge"], alinhar="esquerda"),
+        dict(ent=239, segmentos=["Garden", "Swap"], alinhar="esquerda")])),
+    G(pagina=(448, 256, 0), rets=[[(32, 48, 32, 16)]], texto="Yes", cores="auto"),
+    G(pagina=(448, 256, 0), rets=[[(64, 48, 32, 16)]], texto="No", cores="auto"),
+    G(pagina=(448, 256, 0), rets=[[(64, 80, 32, 16)]], texto="Left:", fonte="pequena", gap=1, fundo=0, cores=MENU),
+    G(pagina=(448, 256, 0), rets=[[(96, 80, 16, 16)]], texto="", fundo=0, cores=MENU),
+]
+
+
 IMAGENS = {
     "MODE.CVT": [
         G(pagina=(896, 128), rets=[[(72, 64, 48, 16), (72, 80, 48, 16)]], texto="Breed Mode"),
@@ -85,6 +108,8 @@ IMAGENS = {
         G(pagina=(864, 128, 0), rets=[[(0, 112, 120, 16), (88, 96, 40, 16)]], texto="Choose an egg to discard!",
           fundo=0, cores="auto"),
     ],
+    "RAISE.CVT": JARDIM,
+    "RAISE3.CVT": JARDIM,
     "RAISE_A.CVT": [
         # menus do criadouro e listas de itens (letras claras, fundo azul)
         G(pagina=(672, 256, 0), rets=[[(0, 16, 40, 16)]], texto='Food', fundo=0, alinhar="esquerda", cores=MENU),
@@ -150,6 +175,7 @@ IMAGENS = {
         G(pagina=(960, 256, 0), rets=[[(39, 65, 38, 14)]], texto='Brain', alinhar="esquerda", margem=1, cores=MENU),
         G(pagina=(960, 256, 0), rets=[[(39, 83, 38, 14)]], texto='Belly', alinhar="esquerda", margem=1, cores=MENU),
         G(pagina=(960, 256, 0), rets=[[(39, 100, 38, 14)]], texto='Mood', alinhar="esquerda", margem=1, cores=MENU),
+        *JARDIM,
         # pedido do apelido (576,256): duas tiras de 128 px lado a lado
         G(pagina=(576, 256, 0), rets=[[(0, 64, 128, 16), (0, 80, 128, 16)]], texto="Give your monster a nickname!", cores="auto"),
     ],
