@@ -18,10 +18,10 @@ Regras:
 
 - **Plano:** inglês primeiro, depois português, entregue como patch (ou mod) aplicado sobre o disco original do
   usuário. A tradução é adaptada (mesmo sentido, cabendo no espaço, sem quebrar o jogo).
-- **Feito:** fases 0 a 4 (todo o texto em inglês) e quase toda a fase 5 (imagens com texto e título do save).
-- **Em andamento:** fim da fase 5. Os itens que faltam estão em "Fase 5 → Pendente".
-- **Próximo passo:** fase 6, que é montar o disco, gerar o patch e jogar no emulador conferindo tela por tela.
-  Muitos pontos das fases 4 e 5 só se confirmam assim.
+- **Feito:** fases 0 a 5 (todo o texto em inglês e as imagens com texto). Ficou de fora só o que precisa de código
+  ("Fase 5 → Pendente").
+- **Em andamento:** fase 6. O BIN/CUE de teste já sai com `disco.py`; agora é jogar no emulador e conferir tela
+  por tela. Muitos pontos das fases 4 e 5 só se confirmam assim.
 - **Garantia:** o build japonês continua idêntico ao original (5 SHA-1 e ida e volta byte a byte), conferido a cada
   commit.
 
@@ -34,8 +34,8 @@ Regras:
 | 2 | Ida e volta: reinserir o japonês sem mudanças e o jogo sair idêntico; opção de idioma no build | feita (ver abaixo) |
 | 3 | Fonte latina: minúsculas, acentos, letras estreitas, quebra de linha automática | feita (ver abaixo) |
 | 4 | Tradução em inglês, por blocos (ETC, RAISE, CHSRF/CHESS, nomes) com glossário | feita (ver abaixo) |
-| 5 | Imagens com texto (CVT) e nome do save no cartão de memória | quase feita: falta o que precisa de código (ver abaixo) |
-| 6 | Disco, patch (xdelta/PPF) e testes no emulador | a fazer |
+| 5 | Imagens com texto (CVT) e nome do save no cartão de memória | feita (falta o que precisa de código, ver abaixo) |
+| 6 | Disco, patch (xdelta/PPF) e testes no emulador | em andamento: BIN/CUE de teste pronto |
 | 7 | Português (reaproveita tudo) | a fazer |
 
 ## Ferramentas (`traducao/ferramentas/`)
@@ -57,6 +57,7 @@ Regras:
 | `previa.py` | desenha textos como o jogo, a partir dos arquivos gerados (confere sem emulador; precisa de Pillow) |
 | `realocar.py` | redistribui mensagens no espaço somado das originais e corrige os ponteiros (fase 4) |
 | `imagens.py` | lê páginas e sprites dos `.CVT`, desenha texto em imagem e reaponta sprites (fase 5) |
+| `disco.py` | monta o BIN/CUE traduzido a partir do BIN original (fase 6) |
 | `../textos/imagens_en.py` | o que muda em cada imagem na versão em inglês (só texto em inglês e coordenadas) |
 
 Uso, na raiz do worktree:
@@ -315,16 +316,17 @@ Os colchetes `[` `]` existem só nas imagens, porque a fonte do jogo está cheia
 | END (e END1, END2, ENDING) | "BRAVO!" (uma letra por posição, com brilho) |
 | FIRST (residente) | Hint, Note, Yes, No, e os pedaços da tela de salvar/carregar |
 | OPT_DT | Choose a file to save!/load!, 1P/2P Monsters, Slot 1/2 |
+| CHRSLCT (8 bpp) | Choose your character! (fundo xadrez refeito), Name:, Blood:, botões Kana/ABC/Back |
 
 ### Pendente
 
 Coisas que precisam de código, ou de saber o que o código desenha:
-- **Teclados de nome em kana** (CHRSLCT e as páginas かな/カナ do RAISE): a entrada de nome usa kana. Para letras
-  latinas é preciso mudar a tabela de caracteres do teclado no código.
+- **Teclados de nome em kana** (CHRSLCT e o apelido no RAISE, tabela em `RAISE.BIN` 0x58BA0): no inglês, um
+  kana digitado aparece como um par de letras latinas, porque os glifos foram trocados. No CHRSLCT, o modo "ABC"
+  (英数) dá letras de largura cheia, que continuam na fonte. Trocar as teclas exige mudar a tabela no código.
 - **Células do FIRST desenhadas pelo código**, que nenhum sprite usa: オプション, ロード, モード, 選択 (960,0) e
   ト1/スタ2, ッ, P (992,0). Ficaram como estão até se descobrir onde aparecem (fase 6). O ト ao lado de "Hint" foi
   mantido por isso.
-- **CHRSLCT:** não tem páginas de texto em 4 bpp; ainda falta conferir as de 8 bpp.
 
 Conferir no emulador (fase 6):
 - as áreas "vazias e sem uso" que receberam texto não podem ser desenhadas pelo código:
@@ -334,7 +336,20 @@ Conferir no emulador (fase 6):
 - "Left:" antes do número no CH_SEL (posição do dígito estimada);
 - o tamanho dos `.CVT` mudou (todos ficaram menores) e o disco precisa ser remontado.
 
-## Fase 6 (próxima) e fase 7
+## Fase 6 (em andamento) e fase 7
+
+BIN/CUE de teste (o BIN original é do usuário; o resultado fica fora do git):
+
+```sh
+./run.sh make -f traducao/Makefile IDIOMA=en
+python3 traducao/ferramentas/disco.py --original "<jogo original>.bin" --build build/lang-en --saida "<saida>.bin"
+```
+
+O `disco.py` regrava cada arquivo mudado no mesmo LBA quando ele cabe nos setores originais; quando não cabe,
+o arquivo vai para o fim do disco. Ele corrige o diretório ISO9660, o tamanho do volume e a **tabela de carga do
+YUUGI.EXE** ({destino, tamanho, LBA, modo}), por onde o jogo carrega quase tudo, e recalcula EDC/ECC (ECMA-130).
+O cálculo foi conferido contra setores originais. No primeiro build, os 31 arquivos couberam no mesmo lugar e a
+imagem lida de volta confere com o build.
 
 - **Fase 6:** montar a imagem do disco com os arquivos de `build/lang-en/` (o tamanho dos arquivos muda, então os
   LBAs mudam), gerar o patch (xdelta e/ou PPF) e jogar no emulador conferindo cada tela. Pontos a conferir: os
