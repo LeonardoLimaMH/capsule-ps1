@@ -34,7 +34,7 @@ if _k.exists():
 
 # caractere -> glifo usado ao codificar. Quando o mesmo caractere existe em dois glifos, vale o mais usado
 # no jogo (e nunca um glifo dos créditos); o outro aparece no texto como {n}.
-PREFERIDO = {"発": 293, "変": 620, "間": 612, "手": 541, "良": 608, "☆": 221, "針": 809}
+PREFERIDO = {"変": 620, "間": 612, "手": 541, "良": 608, "☆": 221, "針": 809}
 
 
 def char_raw(c):

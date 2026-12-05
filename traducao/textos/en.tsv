@@ -1,0 +1,322 @@
+id	texto	nota
+yuugi:80063940	Luckykee	monstro
+yuugi:8006397C	Snip King	monstro
+yuugi:800639B8	Happippy	monstro
+yuugi:800639F4	Squid Ninja	monstro
+yuugi:80063A30	Mystical Elf	monstro
+yuugi:80063A6C	Fiddler King	monstro
+yuugi:80063AA8	Hunter Whale	monstro
+yuugi:80063AE4	Marinac	monstro
+yuugi:80063B20	Starfish Masa	monstro
+yuugi:80063B5C	Sweeta	monstro
+yuugi:80063B98	Peep Bomb	monstro
+yuugi:80063BD4	Melora	monstro
+yuugi:80063C10	Humpdan	monstro
+yuugi:80063C4C	Taihorn	monstro
+yuugi:80063C88	Hat Pigeon	monstro
+yuugi:80063CC4	Toppo	monstro
+yuugi:80063D00	Chirpchirp	monstro
+yuugi:80063D3C	Pippy	monstro
+yuugi:80063D78	Sudaren	monstro
+yuugi:80063DB4	Birdgun	monstro
+yuugi:80063DF0	Big Crow	monstro
+yuugi:80063E2C	Pinker	monstro
+yuugi:80063E68	Wiseman	monstro
+yuugi:80063EA4	Sonic Eye	monstro
+yuugi:80063EE0	Flash Eye	monstro
+yuugi:80063F1C	Gamekotts	monstro
+yuugi:80063F58	Zoydo M	monstro
+yuugi:80063F94	Skullpy	monstro
+yuugi:80063FD0	Red Head	monstro
+yuugi:8006400C	Dinosaur Wing	monstro
+yuugi:80064048	Gambo	monstro
+yuugi:80064084	Zott	monstro
+yuugi:800640C0	Stripeleon	monstro
+yuugi:800640FC	Runner Lizard	monstro
+yuugi:80064138	Kametal	monstro
+yuugi:80064174	Cobrada	monstro
+yuugi:800641B0	Blue Head	monstro
+yuugi:800641EC	Kappaman	monstro
+yuugi:80064228	Thorn	monstro
+yuugi:80064264	Bambooman	monstro
+yuugi:800642A0	Mandragon	monstro
+yuugi:800642DC	Carrot Dragon	monstro
+yuugi:80064318	Eyemouse	monstro
+yuugi:80064354	Rollizzly	monstro
+yuugi:80064390	Flowerman	monstro
+yuugi:800643CC	Nameyochiko	monstro
+yuugi:80064408	Tri-Beans	monstro
+yuugi:80064444	Smiley	monstro
+yuugi:80064480	Trap Plant	monstro
+yuugi:800644BC	Yasshy	monstro
+yuugi:800644F8	Swapillow	monstro
+yuugi:80064534	Rocky	monstro
+yuugi:80064570	Lop	monstro
+yuugi:800645AC	Moglin	monstro
+yuugi:800645E8	Brain Slime	monstro
+yuugi:80064624	Namahagen	monstro
+yuugi:80064660	Nyantama	monstro
+yuugi:8006469C	Batty	monstro
+yuugi:800646D8	Mimi	monstro
+yuugi:80064714	Calico Nyantama	monstro
+yuugi:80064750	Armer	monstro
+yuugi:8006478C	Hagen X	monstro
+yuugi:800647C8	Powarin	monstro
+yuugi:80064804	Megaton	monstro
+yuugi:80064840	Boilman	monstro
+yuugi:8006487C	Pirorin	monstro
+yuugi:800648B8	Gigaton	monstro
+yuugi:800648F4	Armasaurus	monstro
+yuugi:80064930	Beeton	monstro
+yuugi:8006496C	Mu	monstro
+yuugi:800649A8	Mosquid	monstro
+yuugi:800649E4	Red Scorpy	monstro
+yuugi:80064A20	Blue Scissor	monstro
+yuugi:80064A5C	Fleatan	monstro
+yuugi:80064A98	Hyper Scissors	monstro
+yuugi:80064AD4	Hyper Beetle	monstro
+yuugi:80064B10	Tama Dad	monstro
+yuugi:80064B4C	Tama Gramps	monstro
+yuugi:80064B88	Questy	monstro
+yuugi:80064BC4	Cyclops	monstro
+yuugi:80064C00	Great Paper	monstro
+yuugi:80064C3C	Bigfoot	monstro
+yuugi:80064C78	Hanyachan	monstro
+yuugi:80064CB4	Yeti	monstro
+yuugi:80064CF0	Headzacker	monstro
+yuugi:80064D2C	Skull Servant	monstro
+yuugi:80064D68	Aldora	monstro
+yuugi:80064DA4	Tutankham	monstro
+yuugi:80064DE0	Dokular	monstro
+yuugi:80064E1C	Ororon	monstro
+yuugi:80064E58	Drabon	monstro
+yuugi:80064E94	Guard Dragon	monstro
+yuugi:80064ED0	Dark Dragon	monstro
+yuugi:80064F0C	Blue-Eyes Dragon	monstro
+yuugi:80064F48	Slime	monstro
+yuugi:80064F84	Eyeball	monstro
+yuugi:80064FC0	Ironoid	monstro
+yuugi:80064FFC	Lovey	monstro
+yuugi:80065038	Tarorin	monstro
+yuugi:80065074	Demonis	monstro
+yuugi:800650B0	Spinner	monstro
+yuugi:800650EC	Kuttsu	monstro
+yuugi:80065128	Zorc	monstro
+yuugi:8006D670	Guts Type	tipo_monstro
+yuugi:8006D678	Smart Type	tipo_monstro
+yuugi:8006D680	Cool Type	tipo_monstro
+yuugi:8006388C	Yes	sim_nao
+yuugi:80063890	No	sim_nao
+etc:800B2DC4	Fine	estado
+etc:800B2DC8	Hungry	estado
+etc:800B2DCC	Sleepy	estado
+etc:800B2DD0	Asleep	estado
+etc:800B2DD4	Sick	estado
+etc:800B2DD8	Ran Off	estado
+chess:80100F40	Gold Capsule	rotulo_u8
+yuugi:8006B2A4	Payback	técnica
+yuugi:8006B2BC	When hit, it may get angry and strike back.	descrição de técnica
+yuugi:8006B2FC	Weird Dance	técnica
+yuugi:8006B314	Attacks with a weird dance. Only usable on water.	descrição de técnica
+yuugi:8006B354	Pool Party	técnica
+yuugi:8006B36C	Makes a twister that floods nearby squares for a while.	descrição de técnica
+yuugi:8006B3AC	Water Hide	técnica
+yuugi:8006B3C4	When hit on water, it may dive under to dodge.	descrição de técnica
+yuugi:8006B404	Prayer	técnica
+yuugi:8006B41C	A prayer for peace lowers all enemies' attack for a while.	descrição de técnica
+yuugi:8006B45C	Geyser	técnica
+yuugi:8006B474	Launches an enemy on a geyser to some other square.	descrição de técnica
+yuugi:8006B4B4	Tasty Water	técnica
+yuugi:8006B4CC	Tasty water restores an ally's HP by 100%.	descrição de técnica
+yuugi:8006B50C	Thunderfall	técnica
+yuugi:8006B524	Calls down lightning on all nearby enemies.	descrição de técnica
+yuugi:8006B564	Eye Beam	técnica
+yuugi:8006B57C	Fires beams from its eyes at a distant enemy.	descrição de técnica
+yuugi:8006B5BC	Water Gun	técnica
+yuugi:8006B5D4	When hit on water, always fires back with a water gun.	descrição de técnica
+yuugi:8006B614	Self-Destruct	técnica
+yuugi:8006B62C	Blows up to badly hurt nearby enemies, but drops to 1 HP.	descrição de técnica
+yuugi:8006B66C	Love Tonic	técnica
+yuugi:8006B684	Drinks a love tonic to restore lots of HP.	descrição de técnica
+yuugi:8006B6C4	Shell Helmet	técnica
+yuugi:8006B6DC	Hides in its shell to raise defense for a while.	descrição de técnica
+yuugi:8006B71C	Cannon	técnica
+yuugi:8006B734	Fires a cannon at far enemies. The farther, the harder.	descrição de técnica
+yuugi:8006B774	Sonic Wave	técnica
+yuugi:8006B78C	Fires a vacuum wave at a distant enemy.	descrição de técnica
+yuugi:8006B7CC	Nose Balloon	técnica
+yuugi:8006B7E4	Floats on a balloon to a faraway square.	descrição de técnica
+yuugi:8006B824	Chomp	técnica
+yuugi:8006B83C	When hit, it may bite back with its big mouth.	descrição de técnica
+yuugi:8006B87C	Snooze Bubble	técnica
+yuugi:8006B894	Drifts on a bubble to a faraway square.	descrição de técnica
+yuugi:8006B8D4	Fluff Up	técnica
+yuugi:8006B8EC	Puffs up its feathers to restore its HP.	descrição de técnica
+yuugi:8006B92C	Gale Beak Slash	técnica
+yuugi:8006B944	Moves diagonally, pecking enemies with its sharp beak.	descrição de técnica
+yuugi:8006B984	Talon Grab	técnica
+yuugi:8006B99C	Grabs an ally with its big feet and carries it nearby.	descrição de técnica
+yuugi:8006B9DC	Scout	técnica
+yuugi:8006B9F4	Surveys the field to find special squares.	descrição de técnica
+yuugi:8006BA34	Hypnosis	técnica
+yuugi:8006BA4C	May put an enemy to sleep so it can't move for a while.	descrição de técnica
+yuugi:8006BA8C	Sonic Turn	técnica
+yuugi:8006BAA4	So fast it can move again after acting.	descrição de técnica
+yuugi:8006BAE4	Flash Dive	técnica
+yuugi:8006BAFC	Dives beak-first at an enemy on lower ground.	descrição de técnica
+yuugi:8006BB3C	Shell Frisbee	técnica
+yuugi:8006BB54	Throws its shell at a distant enemy.	descrição de técnica
+yuugi:8006BB94	Zoydo Gas	técnica
+yuugi:8006BBAC	Spews poison gas to lower an enemy's movement.	descrição de técnica
+yuugi:8006BBEC	Boomerang	técnica
+yuugi:8006BC04	Throws its spiked shell at a far enemy.	descrição de técnica
+yuugi:8006BC44	Fireball	técnica
+yuugi:8006BC5C	Spits a fireball at a distant enemy.	descrição de técnica
+yuugi:8006BC9C	Fire Breath	técnica
+yuugi:8006BCB4	Breathes long flames that hurt everyone in range.	descrição de técnica
+yuugi:8006BCF4	Blowaway	técnica
+yuugi:8006BD0C	A strong punch that knocks the enemy back.	descrição de técnica
+yuugi:8006BD4C	Smash Away	técnica
+yuugi:8006BD64	A huge punch that sends the enemy flying back.	descrição de técnica
+yuugi:8006BDA4	Big Lick	técnica
+yuugi:8006BDBC	Licks the enemy all over with its long tongue.	descrição de técnica
+yuugi:8006BDFC	Dash	técnica
+yuugi:8006BE14	Dashes to a faraway square.	descrição de técnica
+yuugi:8006BE54	Roadblock	técnica
+yuugi:8006BE6C	Blocks a square so no one can pass for a while.	descrição de técnica
+yuugi:8006BEAC	On Guard	técnica
+yuugi:8006BEC4	Senses attacks fast and may strike back first.	descrição de técnica
+yuugi:8006BF04	Ice Breath	técnica
+yuugi:8006BF1C	Breathes ice at a far enemy.	descrição de técnica
+yuugi:8006BF5C	Bullet Train	técnica
+yuugi:8006BF74	Speeds up to travel far.	descrição de técnica
+yuugi:8006BFB4	Tackle	técnica
+yuugi:8006BFCC	Tackles an enemy and knocks it away.	descrição de técnica
+yuugi:8006C00C	Firecracker	técnica
+yuugi:8006C024	Explodes to hurt everyone nearby, but loses half its HP.	descrição de técnica
+yuugi:8006C064	Natural High	técnica
+yuugi:8006C07C	Gets pumped when hit, raising attack for a while.	descrição de técnica
+yuugi:8006C0BC	Reel In	técnica
+yuugi:8006C0D4	Moves the Gold Capsule anywhere inside your base.	descrição de técnica
+yuugi:8006C114	Miracle Eye	técnica
+yuugi:8006C12C	Sharp eyes spot special squares on the field.	descrição de técnica
+yuugi:8006C16C	Slurp!	técnica
+yuugi:8006C184	Drains the enemy's HP to restore its own.	descrição de técnica
+yuugi:8006C1C4	Teleport	técnica
+yuugi:8006C1DC	Teleports anywhere inside your own base.	descrição de técnica
+yuugi:8006C21C	Fwoosh!	técnica
+yuugi:8006C234	Breathes fire on a nearby enemy.	descrição de técnica
+yuugi:8006C274	Seeding	técnica
+yuugi:8006C28C	When beaten, revives where it sowed seeds, with half HP.	descrição de técnica
+yuugi:8006C2CC	Paralyze	técnica
+yuugi:8006C2E4	Its smell may numb an enemy so it can't move a while.	descrição de técnica
+yuugi:8006C324	Bloodsuck	técnica
+yuugi:8006C33C	Sucks an enemy's blood to steal its abilities.	descrição de técnica
+yuugi:8006C37C	Coconut Juice	técnica
+yuugi:8006C394	Drinks coconut juice to restore HP.	descrição de técnica
+yuugi:8006C3D4	No Entry	técnica
+yuugi:8006C3EC	Grows a tree so no one can enter that square a while.	descrição de técnica
+yuugi:8006C42C	Revenge	técnica
+yuugi:8006C444	When hit, always strikes back with a quick punch.	descrição de técnica
+yuugi:8006C484	Bunny Kick	técnica
+yuugi:8006C49C	A flying kick at a distant enemy.	descrição de técnica
+yuugi:8006C4DC	Protect	técnica
+yuugi:8006C4F4	Guards its head, halving damage from higher enemies.	descrição de técnica
+yuugi:8006C534	First Strike	técnica
+yuugi:8006C54C	Predicts attacks and may counter before being hit.	descrição de técnica
+yuugi:8006C58C	Glare	técnica
+yuugi:8006C5A4	A strange glare may freeze nearby enemies in place.	descrição de técnica
+yuugi:8006C5E4	Toot Toot	técnica
+yuugi:8006C5FC	A stinky toot lowers enemy defense for a while.	descrição de técnica
+yuugi:8006C63C	Weird Waves	técnica
+yuugi:8006C654	Strange sound waves may stop an enemy for a while.	descrição de técnica
+yuugi:8006C694	Tail Slap	técnica
+yuugi:8006C6AC	Slaps the enemy with its tail.	descrição de técnica
+yuugi:8006C6EC	Counter	técnica
+yuugi:8006C704	When hit, it may strike back with a stinky toot.	descrição de técnica
+yuugi:8006C744	Roll Over	técnica
+yuugi:8006C75C	Curls up and tackles a distant enemy.	descrição de técnica
+yuugi:8006C79C	Booster	técnica
+yuugi:8006C7B4	Uses its booster to travel far.	descrição de técnica
+yuugi:8006C7F4	Powarin Food	técnica
+yuugi:8006C80C	Pulls food from its pocket to heal a nearby ally.	descrição de técnica
+yuugi:8006C84C	Snort Hurricane	técnica
+yuugi:8006C864	Snorts at an enemy and blows it back a little.	descrição de técnica
+yuugi:8006C8A4	Hip Attack	técnica
+yuugi:8006C8BC	Sits on the enemy. If it works, it's a one-hit KO.	descrição de técnica
+yuugi:8006C8FC	Heavy Soul	técnica
+yuugi:8006C914	Throws fireballs with its ears at a distant enemy.	descrição de técnica
+yuugi:8006C954	Giga Thunder	técnica
+yuugi:8006C96C	Strikes everyone above it with lightning.	descrição de técnica
+yuugi:8006C9AC	Arma Attack	técnica
+yuugi:8006C9C4	Curls up and rolls into a far enemy.	descrição de técnica
+yuugi:8006CA04	Curl Up	técnica
+yuugi:8006CA1C	Curls into a ball to raise defense for a while.	descrição de técnica
+yuugi:8006CA5C	Endure	técnica
+yuugi:8006CA74	Grits its teeth and may halve the damage taken.	descrição de técnica
+yuugi:8006CAB4	Rock'n'Roll	técnica
+yuugi:8006CACC	Rocks out, raising attack of everyone nearby a while.	descrição de técnica
+yuugi:8006CB0C	Poison Sting	técnica
+yuugi:8006CB24	Stings a distant enemy. Sometimes a one-hit KO.	descrição de técnica
+yuugi:8006CB64	Crack Repair	técnica
+yuugi:8006CB7C	Restores HP to your team's Gold Capsule.	descrição de técnica
+yuugi:8006CBBC	Skewer	técnica
+yuugi:8006CBD4	When hit from above, strikes back with a long needle.	descrição de técnica
+yuugi:8006CC14	Scissor Lift	técnica
+yuugi:8006CC2C	Flips the enemy next to it and swaps places.	descrição de técnica
+yuugi:8006CC6C	Horn Attack	técnica
+yuugi:8006CC84	Swoops down to gore a far enemy with its horn.	descrição de técnica
+yuugi:8006CCC4	Pitter Punch	técnica
+yuugi:8006CCDC	Punches several times, depending on its mood.	descrição de técnica
+yuugi:8006CD1C	Power Attack	técnica
+yuugi:8006CD34	Spins and punches several times, depending on mood.	descrição de técnica
+yuugi:8006CD74	? Box	técnica
+yuugi:8006CD8C	No one knows what will happen.	descrição de técnica
+yuugi:8006CDCC	Blaster	técnica
+yuugi:8006CDE4	A piercing beam hits everyone in a straight line.	descrição de técnica
+yuugi:8006CE24	Close Call	técnica
+yuugi:8006CE3C	May block enemy attacks with its shield.	descrição de técnica
+yuugi:8006CE7C	Muscle Punch	técnica
+yuugi:8006CE94	Hits the enemy with a mighty punch.	descrição de técnica
+yuugi:8006CED4	Lost Bearings	técnica
+yuugi:8006CEEC	Gets lost and may not move where you tell it.	descrição de técnica
+yuugi:8006CF2C	Hammer Punch	técnica
+yuugi:8006CF44	Focuses its mind and lands a tremendous punch.	descrição de técnica
+yuugi:8006CF84	Crunch	técnica
+yuugi:8006CF9C	Bites with huge jaws. Sometimes a one-hit KO.	descrição de técnica
+yuugi:8006CFDC	Death Ray	técnica
+yuugi:8006CFF4	A death spell may erase a distant enemy in one hit.	descrição de técnica
+yuugi:8006D034	Hellfire	técnica
+yuugi:8006D04C	Hurls flames of hell at a distant enemy.	descrição de técnica
+yuugi:8006D08C	Death Press	técnica
+yuugi:8006D0A4	Shoves the enemy. Use it at the field's edge and...?	descrição de técnica
+yuugi:8006D0E4	Create Zombie	técnica
+yuugi:8006D0FC	Revives one fallen ally at random.	descrição de técnica
+yuugi:8006D13C	Shadow Clone	técnica
+yuugi:8006D154	May hide in its own shadow to dodge attacks.	descrição de técnica
+yuugi:8006D194	Drabomber	técnica
+yuugi:8006D1AC	Launches fireworks that hurt everyone around.	descrição de técnica
+yuugi:8006D1EC	Acid Breath	técnica
+yuugi:8006D204	Spews gas to lower enemy defense for a while.	descrição de técnica
+yuugi:8006D244	Flame Breath	técnica
+yuugi:8006D25C	Mighty flaming breath hurts all in that direction.	descrição de técnica
+yuugi:8006D29C	Burnout	técnica
+yuugi:8006D2B4	Engulfs a distant enemy in a pillar of flame.	descrição de técnica
+yuugi:8006D2F4	Quick Escape	técnica
+yuugi:8006D30C	May jump high to dodge an enemy's attack.	descrição de técnica
+yuugi:8006D34C	Evil Eyes	técnica
+yuugi:8006D364	A strange gaze lowers nearby enemies' movement.	descrição de técnica
+yuugi:8006D3A4	Charge	técnica
+yuugi:8006D3BC	Rams enemies with its sharp horn as it moves.	descrição de técnica
+yuugi:8006D3FC	Love Attack	técnica
+yuugi:8006D414	Love hearts lower nearby enemies' attack a while.	descrição de técnica
+yuugi:8006D454	Snowball Fight	técnica
+yuugi:8006D46C	Throws snowballs at a distant enemy.	descrição de técnica
+yuugi:8006D4AC	Demonis Change	técnica
+yuugi:8006D4C4	Its type shifts: Smart, Guts, then Cool.	descrição de técnica
+yuugi:8006D504	Speed Spin	técnica
+yuugi:8006D51C	Spins super fast to hit enemies around it.	descrição de técnica
+yuugi:8006D55C	Stomp	técnica
+yuugi:8006D574	Grows huge and stomps on nearby enemies.	descrição de técnica
+yuugi:8006D5B4	Catastrophe	técnica
+yuugi:8006D5CC	A mighty flame vortex burns away enemies around it.	descrição de técnica

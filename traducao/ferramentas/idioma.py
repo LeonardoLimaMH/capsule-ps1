@@ -8,18 +8,20 @@ Como funciona, sem mexer no código do jogo:
 - na fonte pequena (rara) vai uma letra por célula;
 - quebra de linha automática pela largura da janela (em células) e páginas novas quando passam as linhas da janela.
 
-Glifos que continuam como no original (podem ser usados no texto traduzido): espaço (0), ー 〜, A-Z e 0-9 de largura
-cheia (168..203), símbolos (204..242: ☆ ♡ → ← ↑ ↓ ...), mãos (802..804). Kana e kanji não: os glifos deles podem ter
-sido trocados pelos pares.
+Glifos que continuam como no original (podem ser usados no texto traduzido): espaço (0), 0-9 de largura cheia
+(194..203; o jogo desenha números com eles), ☆ (221) e ↓ (238), que o código desenha por número, e as mãos (802..804).
+Todo o resto (kana, ー 〜, A-Z de largura cheia, símbolos, kanji) pode ter sido trocado pelos pares.
+Textos u8 têm só 1..255; para caberem, o alinhamento das palavras é escolhido para reaproveitar pares (escolher_u8).
 """
 import re
 
 import fonte_latina
 import glifos
 
-POOL_U8 = list(range(1, 166))                                   # kana
-POOL = list(range(243, 802)) + list(range(805, 810))            # kanji (fora as mãos 802..804)
-MANTIDOS = set(range(166, 243)) | {0, 802, 803, 804}
+# glifos que o código desenha por número fixo: dígitos 0xC2+n (194..203), ☆ 0xDD (221), ↓ 0xEE (238), mãos 802..804
+MANTIDOS = {0, 221, 238, 802, 803, 804} | set(range(194, 204))
+POOL_U8 = [i for i in range(1, 256) if i not in MANTIDOS]      # alcançáveis por textos u8
+POOL = [i for i in range(256, 810) if i not in MANTIDOS]        # o resto (só textos u16)
 PAGINAS_G = [320, 352, 384, 416, 448, 480, 512, 544, 576, 608]  # FIRST.CVT, fonte grande (81 glifos por página)
 PAGINAS_P = [640, 672]                                          # fonte pequena (144 por página)
 
@@ -209,11 +211,80 @@ class Fonte:
         return {(x, 384): bytes(v) for x, v in pags.items()}
 
 
+# descrição das técnicas (YUUGI D_8006B2A4[i] + 0x18, u16[32]): func_800A7754 desenha as 32 células e pula de linha
+# na célula D_800B2DF4[i] (tabela u8 no ETC.BIN, offset 0x1B5F4). No japonês a 1ª linha tem até 19 células.
+DESC_TABELA = ("etc", 0x1B5F4)
+DESC_BASE, DESC_PASSO, DESC_LARGURA = 0x8006B2BC, 0x58, 19
+
+
 def preparar(r, texto):
-    """Linha da planilha + texto traduzido -> células (antes de alocar os índices)."""
+    """Linha da planilha + texto traduzido -> (células antes de alocar os índices, extra).
+    extra = {"quebra": (arquivo, offset, valor)} quando é preciso gravar outro byte junto (descrição de técnica)."""
     pequena = "fonte=pequena" in r.get("desenho", "")
     itens = tokens(texto, pequena)
+    if r["tipo"] == "tecnica_desc":
+        q = quebrar(itens, DESC_LARGURA, 9)
+        partes = [[]]
+        for it in q:
+            if it == 0xFFF0:
+                partes.append([])
+            else:
+                partes[-1].append(it)
+        if len(partes) > 2:
+            raise Erro("descrição de técnica com mais de 2 linhas de 19 células")
+        cels = [celulas(p) for p in partes]
+        k = len(cels[0])
+        tudo = cels[0] + (cels[1] if len(cels) > 1 else [])
+        idx = (int(r["endereco"], 16) - DESC_BASE) // DESC_PASSO
+        return tudo, {"quebra": (DESC_TABELA[0], DESC_TABELA[1] + idx, k)}
     jan = _janela(r)
     if jan and not pequena:
         itens = quebrar(itens, *jan)
-    return celulas(itens, pequena)
+    return celulas(itens, pequena), None
+
+
+def variantes_u8(texto, cap):
+    """Formas de dividir um texto u8 (sem códigos) em células: em cada espaço entre palavras, o espaço vai dentro
+    de um par ou a palavra seguinte começa numa célula nova (com uma célula de espaço se preciso)."""
+    import itertools
+    itens = tokens(texto)
+    if len(itens) != 1 or not isinstance(itens[0], str):
+        return [celulas(itens)]
+    ws = itens[0].split(" ")
+    out = []
+    for mask in itertools.product([0, 1], repeat=min(len(ws) - 1, 6)):
+        mask = list(mask) + [0] * (len(ws) - 1 - len(mask))
+        cels, cur = [], ws[0]
+        for m, w in zip(mask, ws[1:]):
+            if m == 0:
+                cur += " " + w
+            else:
+                cels += celulas([cur])
+                if len(cur) % 2 == 0:
+                    cels.append(("g", "  "))
+                cur = w
+        cels += celulas([cur])
+        if cels not in out:
+            out.append(cels)
+    cabem = [c for c in out if len(c) <= cap]
+    return cabem or [min(out, key=len)]
+
+
+def escolher_u8(cands):
+    """cands: lista de listas de variantes. Escolhe uma variante de cada para usar o mínimo de pares diferentes."""
+    from collections import Counter
+    esc = [min(v, key=len) for v in cands]
+    cnt = Counter(p for c in esc for p in set(c))
+    for _ in range(10):
+        mud = 0
+        for i, v in enumerate(cands):
+            for p in set(esc[i]):
+                cnt[p] -= 1
+            melhor = min(v, key=lambda c: (sum(1 for p in set(c) if cnt[p] <= 0), len(c)))
+            mud += melhor != esc[i]
+            esc[i] = melhor
+            for p in set(melhor):
+                cnt[p] += 1
+        if not mud:
+            break
+    return esc

@@ -27,6 +27,7 @@ import glifos  # noqa: E402
 import idioma  # noqa: E402
 import cvt  # noqa: E402
 import fonte  # noqa: E402
+import realocar  # noqa: E402
 
 BASE = {"yuugi": ("build/yuugi.exe", "YUUGI.EXE"), "slpm": ("build/slpm.exe", "SLPM_860.96"),
         "etc": ("build/etc.exe", "MASTER/PSF/ETC.BIN"), "raise": ("build/raise.exe", "MASTER/PSF/RAISE.BIN"),
@@ -88,17 +89,24 @@ def main():
     escritos, problemas = 0, []
     fnt = idioma.Fonte() if a.idioma != "jp" else None
     prontos = []  # (linha, células)
+    u8 = []  # (linha, variantes de células) dos textos u8: escolhidas juntas para economizar pares
     for r in rows:
         novo = trad.get(r["id"])
         if fnt is not None:
             if novo is None:
                 continue                     # sem tradução: o arquivo já tem o original
             try:
-                cels = idioma.preparar(r, novo)
+                cels, extra = idioma.preparar(r, novo)
             except (idioma.Erro, glifos.ErroTexto) as e:
                 problemas.append(f"{r['id']}: {e}")
                 continue
-            fnt.registrar(cels, r["bits"] == "8")
+            if extra and "quebra" in extra:
+                arq, o, v = extra["quebra"]
+                dados[arq][o] = v
+            if r["bits"] == "8":
+                u8.append((r, idioma.variantes_u8(novo, int(r["unidades"]))))
+                continue
+            fnt.registrar(cels, False)
             prontos.append((r, cels))
             continue
         if r["confianca"] != "alta" and novo is None:
@@ -108,12 +116,38 @@ def main():
         except glifos.ErroTexto as e:
             problemas.append(f"{r['id']}: {e}")
     if fnt is not None:
+        for (r, _), cels in zip(u8, idioma.escolher_u8([v for _, v in u8])):
+            fnt.registrar(cels, True)
+            prontos.append((r, cels))
         try:
             npar, nlet = fnt.alocar()
             print(f"fonte: {npar} pares de letras (fonte grande), {nlet} letras (fonte pequena)")
         except idioma.Erro as e:
             sys.exit(f"ERRO na fonte: {e}")
         prontos = [(r, fnt.codigos(c)) for r, c in prontos]
+        # falas CHSRF: regrava o arquivo inteiro com os tamanhos novos
+        avisos = []
+        for k in [k for k in BASE if k.startswith("chsrf")]:
+            novas = {int(r["offset"], 16): c for r, c in prontos if r["arquivo"] == k}
+            if not novas:
+                continue
+            novo, _ = realocar.chsrf(bytes(dados[k]), novas)
+            if len(novo) > realocar.CHSRF_MAX:
+                problemas.append(f"{k}: {len(novo)} bytes, cabem {realocar.CHSRF_MAX} (buffer de carga)")
+            else:
+                dados[k] = bytearray(novo)
+                escritos += len(novas)
+        prontos = [(r, c) for r, c in prontos if not r["arquivo"].startswith("chsrf")]
+        # mensagens alcançadas só por tabelas de ponteiros: redistribui no espaço somado das originais
+        resto = []
+        for k in BASE:
+            mov = [(r, c) for r, c in prontos if r["arquivo"] == k and realocar.movel(r)]
+            sobra = realocar.realocar(dados[k], mov, avisos)
+            escritos += len(mov) - len(sobra)
+            resto += sobra
+        prontos = [(r, c) for r, c in prontos if not realocar.movel(r)] + resto
+        for av in avisos:
+            print("  AVISO", av)
     for r, codes in prontos:
         cap, off, buf = int(r["unidades"]), int(r["offset"], 16), dados[r["arquivo"]]
         if len(codes) > cap:

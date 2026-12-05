@@ -56,6 +56,11 @@ def main():
             codes = list(buf[off:off + cap])
         else:
             codes = list(struct.unpack_from("<%dH" % cap, buf, off))
+        if r["tipo"] == "tecnica_desc":   # o jogo quebra a linha na célula indicada pela tabela do ETC
+            arq, o = idioma.DESC_TABELA
+            idx = (int(r["endereco"], 16) - idioma.DESC_BASE) // idioma.DESC_PASSO
+            k = (d / BASE[arq][1]).read_bytes()[o + idx]
+            codes = codes[:k] + [0xFFF0] + codes[k:]
         pequena = "fonte=pequena" in r.get("desenho", "")
         passo = 10 if pequena else 14
         linhas, cur, k = [[]], None, 0
