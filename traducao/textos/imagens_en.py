@@ -66,7 +66,24 @@ IMAGENS = {
         G(pagina=(960, 128), rets=[[(80, 0, 48, 16), (80, 16, 32, 16)]], texto="Free Battle"),
         G(pagina=(960, 128), rets=[[(80, 32, 48, 16), (80, 48, 16, 16)]], texto="2P Battle"),
     ],
+    # página residente 992,0 (igual no CHESS_A): "ヒント" -> "Hint" em 0..32 (o ト em 32..40 fica, pode servir a
+    # outro texto do código; o sprite do botão passa a recortar só 32 px); "注意" -> "Note"
+    "FIRST.CVT": [
+        G(pagina=(992, 0), rets=[[(0, 96, 32, 16)]], texto="Hint", fundo=0),
+        G(pagina=(992, 0), rets=[[(80, 96, 48, 24)]], texto="Note", grosso=2, gap=1, fundo=0),
+    ],
+    "CHESS.CVT": [G(sprite=(5, 2), pos=(16, 8), tam=(32, 16))],
     "CHESS_A.CVT": [
+        G(sprite=(5, 2), pos=(16, 8), tam=(32, 16)),
+        # "ターン" (736,384, desenhado pelo código): vermelho com contorno branco, em anéis
+        G(pagina=(736, 384), rets=[[(0, 72, 40, 16)]], texto="Turn", gap=1, fundo=0, aneis=[1, 6, 0xA, 0xF], cores={}),
+        # botão "コマ配置" (atlas 928,128): a frase vai para uma área vazia da 896,128
+        G(relayout=dict(limpar=[((928, 128, 0), r) for r in [(48, 32, 32, 16), (112, 32, 16, 16), (0, 48, 16, 16)]],
+                        extra=[((896, 128, 0), (0, 96, 128, 32))], outra_pagina=True,
+                        fundo=0, gap=1, altura=14, cores=CLARO, palavras=[dict(ent=0, texto="Set Pieces")])),
+        # "次のコマ" dentro da caixinha entre as setas
+        G(pagina=(928, 128), rets=[[(81, 66, 37, 11)]], texto="Next", fonte="pequena", gap=1, fundo=8,
+          cores={0xA: 0xC, 2: 1, 3: 2, 5: 3, 7: 7}),
         # menus da batalha (página 320,256: letras claras com contorno, fundo azul)
         G(pagina=(320, 256, 0), rets=[[(0, 0, 32, 16)]], texto="Undo", fundo=0, alinhar="esquerda", cores=MENU),
         G(pagina=(320, 256, 0), rets=[[(0, 16, 40, 16)]], texto="Resign", fundo=0, alinhar="esquerda", cores=MENU),

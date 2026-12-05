@@ -291,8 +291,9 @@ def aplicar_grupo(pags, g, problemas, nome):
             cx += w
 
 
-def mover(dados, arq, sprite, pos, problemas, nome):
-    """Muda a posição (x, y) de uma parte de sprite: sprite=(entrada da seção 5, parte)."""
+def mover(dados, arq, sprite, pos, problemas, nome, tam=None):
+    """Muda a posição (x, y) de uma parte de sprite: sprite=(entrada da seção 5, parte); `tam`=(w, h) muda também
+    o tamanho do recorte."""
     e, i = sprite
     ents = arq.secao(5)
     if e >= len(ents):
@@ -304,6 +305,8 @@ def mover(dados, arq, sprite, pos, problemas, nome):
         return
     x, y = pos
     struct.pack_into("<hh", dados, pp - arq.base + 36 * i, x, y)
+    if tam:
+        struct.pack_into("<HH", dados, pp - arq.base + 36 * i + 20, *tam)
 
 
 PARTE = 36   # tamanho de uma parte de sprite
@@ -479,7 +482,7 @@ def aplicar(dados, grupos, problemas, nome, mapa=None):
     if movidos:
         b = bytearray(dados)
         for g in movidos:
-            mover(b, arq, g["sprite"], g["pos"], problemas, nome)
+            mover(b, arq, g["sprite"], g["pos"], problemas, nome, g.get("tam"))
         arq = Arquivo(b)
         dados = bytes(b)
     grupos = [g for g in grupos if "sprite" not in g]
