@@ -36,7 +36,7 @@ rodada integra e publica, e o sync fica para a próxima rodada em que estiverem 
 | `apply_candidate.py`, `dedupe.py`, `fix_typedef.py`, `fix_conflict.py` | passos do integrate.sh |
 | `publish.sh` | limpa equiv/, README de progresso, commit, push (`push.sh`, chave do `.env`) e ByteMatch |
 | `sync_down.sh` | roda na distro do app: guarda o WIP dos agentes num stash e iguala o código ao main |
-| `app_check.sh` | roda na distro do app: pede ao app para medir de novo o projeto (fork/check) |
+| `app_check.sh` | roda na distro do app: pede ao app para medir de novo o projeto (fork/check), confere o banco contra o report.json e atualiza os nomes do foco (`focus_sync.py`) |
 
 Cada candidato é tentado como está, com nogp (`config/nogp.<alvo>.txt`) e com nogp + 2.7.2-cdk; o que não entra
 no arquivo (ex.: switch num arquivo que já tem .rodata próprio) é tentado numa TU própria.
