@@ -13,6 +13,8 @@ BRANCO = {0xA: 7, 2: 1, 3: 2, 5: 3, 7: 4}
 AMARELO = {0xA: 0xF, 2: 0xD, 3: 9, 5: 0xA, 7: 0xC}
 # rótulo apagado (não selecionado) da gerência de monstros
 APAGADO = {0xA: 0xC, 2: 9, 3: 5, 5: 5, 7: 9}
+# brilho das letras do final (do traço para fora)
+BRILHO = [0xF, 1, 5, 9, 0xA, 0xD]
 TITULO = {0xA: 0xF, 2: 3, 3: 6, 5: 6, 7: 0xC}
 
 
@@ -207,6 +209,28 @@ IMAGENS = {
         G(pagina=(352, 0, 0), rets=[[(76, 33, 12, 12)]], texto='5', fundo=8, cores=APAGADO),
         G(pagina=(352, 0, 0), rets=[[(48, 49, 4, 12)]], texto='', fundo=8, cores=APAGADO),
         G(pagina=(352, 0, 0), rets=[[(52, 49, 12, 12)]], texto='6', fundo=8, cores=APAGADO),
+    ],
+    "CH_SEL.CVT": [
+        # nomes dos campos: tiras de kanji compartilhadas (832,0 e 832,128) -> cada nome numa tira própria
+        G(relayout=dict(limpar=[((832, 0, 0), (0, 0, 128, 128)), ((832, 128, 0), (0, 0, 128, 128))], fundo=0,
+                        altura=16, palavras=[
+            dict(ent=64, texto="Crisis Hill"), dict(ent=65, texto="Sky Garden"), dict(ent=66, texto="Ruins of Doma"),
+            dict(ent=67, texto="Border"), dict(ent=68, texto="Gorgona Valley"), dict(ent=69, texto="Cyrene Forest"),
+            dict(ent=70, texto="Erebos River"), dict(ent=71, texto="Nemea Desert"),
+            dict(ent=72, texto="Bridge of Valor"), dict(ent=73, texto="Last Fortress")], cores=CLARO)),
+        G(pagina=(864, 128, 0), rets=[[(0, 96, 96, 24)]], texto="Zork Castle", fundo=0),
+        # modos (864,0): "フリー対戦" e "2P対戦" dividem a peça "対戦"
+        G(pagina=(864, 0, 0), rets=[[(0, 64, 96, 16)]], texto="Campaign", fundo=0),
+        G(pagina=(864, 0, 0), rets=[[(0, 80, 48, 16)]], texto="Free", fundo=0, alinhar="direita", margem=2),
+        G(pagina=(864, 0, 0), rets=[[(48, 80, 32, 16)]], texto="Battle", gap=1, fundo=0, alinhar="esquerda", margem=1),
+        G(pagina=(864, 0, 0), rets=[[(80, 80, 32, 16)]], texto="2P", fundo=0, alinhar="direita", margem=2),
+    ],
+    "END.CVT": [
+        # "おめでとう!" -> "BRAVO!": uma letra por posição (a animação levanta uma de cada vez); brilho em anéis
+        *[G(pagina=(480, 256), rets=[r], texto=t, fundo=0, grosso=3, gap=0, aneis=BRILHO, cores={}, dy=dy)
+          for r, t, dy in [([(0, 0, 48, 40)], "B", 0), ([(48, 0, 48, 40)], "R", 0),
+                           ([(96, 0, 24, 40), (0, 40, 24, 40)], "A", 0), ([(24, 40, 40, 40)], "V", 0),
+                           ([(64, 40, 48, 48)], "O", -4), ([(0, 80, 24, 48)], "!", -4)]],
     ],
     "OPENING.CVT": [
         # rótulos pequenos do menu do título (contorno 0xF, preenchimento 6)

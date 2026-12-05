@@ -133,7 +133,7 @@ def por_pixel(p, x, y, val):
     p[q] = (p[q] & 0x0F) | (val << 4) if x & 1 else (p[q] & 0xF0) | val
 
 
-def texto(t, escala=1, gap=2, fonte="grande"):
+def texto(t, escala=1, gap=2, fonte="grande", grosso=1, aneis=None):
     """Matriz (lista de linhas) com o texto em espaçamento proporcional: cada letra ocupa a sua largura mais `gap`
     colunas (espaço = 3). Fonte grande: 14 linhas; pequena: 10. O contorno e o degradê saem de
     `fonte_latina.estilizar`, como na fonte do jogo."""
@@ -155,9 +155,31 @@ def texto(t, escala=1, gap=2, fonte="grande"):
         cols += bloco
     if not cols:
         return [[0]]
+    if grosso > 1:   # traço mais grosso: amplia o desenho antes do contorno
+        cols = [[v for v in c for _ in range(grosso)] for c in cols for _ in range(grosso)]
+        alt *= grosso
     cols = [[0] * alt] + cols + [[0] * alt]   # margem para o contorno
     m = [[cols[c][r] for c in range(len(cols))] for r in range(alt)]
-    m = fonte_latina.estilizar(m)
+    if aneis:   # brilho em anéis: o traço recebe aneis[0], cada distância d (em pixels) recebe aneis[d]
+        n = len(aneis) - 1
+        m = [[0] * n + row + [0] * n for row in m]
+        m = [[0] * len(m[0]) for _ in range(n)] + m + [[0] * len(m[0]) for _ in range(n)]
+        H, W = len(m), len(m[0])
+        dist = [[0 if m[y][x] else None for x in range(W)] for y in range(H)]
+        borda = [(y, x) for y in range(H) for x in range(W) if m[y][x]]
+        for d in range(1, n + 1):
+            novo = []
+            for y, x in borda:
+                for dy in (-1, 0, 1):
+                    for dx in (-1, 0, 1):
+                        yy, xx = y + dy, x + dx
+                        if 0 <= yy < H and 0 <= xx < W and dist[yy][xx] is None:
+                            dist[yy][xx] = d
+                            novo.append((yy, xx))
+            borda = novo
+        m = [[aneis[dist[y][x]] if dist[y][x] is not None else 0 for x in range(W)] for y in range(H)]
+    else:
+        m = fonte_latina.estilizar(m)
     while len(m) > 1 and not any(m[0]):
         m = m[1:]
     while len(m) > 1 and not any(m[-1]):
@@ -232,7 +254,8 @@ def aplicar_grupo(pags, g, problemas, nome):
         if g.get("vertical"):
             m = vertical(t, g.get("fonte", "grande"), g.get("passo"))
         else:
-            m = texto(t, g.get("escala", 1), g.get("gap", 2), g.get("fonte", "grande")) if t else [[0]]
+            m = texto(t, g.get("escala", 1), g.get("gap", 2), g.get("fonte", "grande"), g.get("grosso", 1),
+                      g.get("aneis")) if t else [[0]]
         if g.get("sombra") is not None:   # sombra 1 px para baixo e para a direita (valor 16 no mapa)
             m = [row + [0] for row in m] + [[0] * (len(m[0]) + 1)]
             m = [[m[y][x] or (16 if y and x and m[y - 1][x - 1] and m[y - 1][x - 1] != 16 else 0)
@@ -274,6 +297,99 @@ def mover(dados, arq, sprite, pos, problemas, nome):
     struct.pack_into("<hh", dados, pp - arq.base + 36 * i, x, y)
 
 
+PARTE = 36   # tamanho de uma parte de sprite
+
+
+def _partes_da_entrada(arq, ent):
+    n, _, pp = struct.unpack_from("<III", arq.b, arq.secao(5)[ent])
+    pp -= arq.base
+    out = []
+    for i in range(n):
+        o = pp + PARTE * i
+        x, y = struct.unpack_from("<hh", arq.b, o)
+        im = struct.unpack_from("<I", arq.b, o + 4)[0] - arq.base
+        u, v, f3, w, h = struct.unpack_from("<HHHHH", arq.b, o + 14)
+        out.append(dict(o=o, x=x, y=y, img=im, u=u, v=v, w=w, h=h))
+    return out
+
+
+def relayout(b, arq, pags, rl, problemas, nome):
+    """Redistribui palavras montadas com pedaços compartilhados (kanji usados por várias palavras).
+    rl = dict(limpar=[((x, y, n), (u, v, w, h)), ...], palavras=[dict(ent=k, texto=..., [opções de aplicar_grupo]),
+    ...], fundo=0, cores=...). Limpa as áreas, escreve cada palavra numa tira livre da página da sua primeira parte
+    e reaponta as partes da entrada: a primeira mostra a palavra inteira (centralizada onde a palavra original
+    estava, ou `x` dado), as outras apontam para um pixel transparente. Devolve os registros de página mexidos."""
+    livres = {}
+    mexidas = set()
+    fundo = rl.get("fundo", 0)
+    for pg, (u, v, w, h) in rl["limpar"]:
+        r = arq.pagina_em(*pg)
+        for yy in range(h):
+            for xx in range(w):
+                por_pixel(pags[r], u + xx, v + yy, fundo)
+        livres.setdefault(r, []).append(dict(u=u, v=v, w=w, h=h, cx=u + 1, cy=v + 1, linha=0))
+        mexidas.add(r)
+    vazio = {r: (fs[0]["u"], fs[0]["v"]) for r, fs in livres.items()}   # o canto (u, v) fica sempre vazio   # pixel transparente de cada página
+
+    def reservar(f, tw, th):
+        """Prateleiras: palavras lado a lado; quando não cabe, desce uma linha."""
+        if f["cx"] + tw > f["u"] + f["w"]:
+            f["cx"], f["cy"], f["linha"] = f["u"] + 1, f["cy"] + f["linha"] + 1, 0
+        if f["cx"] + tw > f["u"] + f["w"] or f["cy"] + th > f["v"] + f["h"]:
+            return None
+        pos = (f["cx"], f["cy"])
+        f["cx"] += tw + 1
+        f["linha"] = max(f["linha"], th)
+        return pos
+    for pal in rl["palavras"]:
+        g = {**rl, **pal}
+        partes = _partes_da_entrada(arq, pal["ent"])
+        alvo = [p for p in partes if p["img"] in livres]
+        if not alvo:
+            problemas.append(f"{nome}: entrada {pal['ent']} não usa as páginas limpas")
+            continue
+        m = texto(pal["texto"], g.get("escala", 1), g.get("gap", 2), g.get("fonte", "grande"), g.get("grosso", 1))
+        th, tw = len(m), len(m[0])
+        H = max(g.get("altura", 0), th)
+        lugar = None
+        for p in alvo:
+            for f in livres[p["img"]]:
+                pos = reservar(f, tw, H)
+                if pos:
+                    lugar = (p, pos)
+                    break
+            if lugar:
+                break
+        if not lugar:
+            problemas.append(f"{nome}: sem espaço para '{pal['texto']}' ({tw}x{H})")
+            continue
+        p, (u0, v0) = lugar
+        cores = g.get("cores", {})
+        y0 = (H - th) // 2
+        for yy in range(th):
+            for xx in range(tw):
+                val = m[yy][xx]
+                if val:
+                    por_pixel(pags[p["img"]], u0 + xx, v0 + y0 + yy, cores.get(val, val))
+        # posição na tela: centro da palavra original (ou x dado), mesma linha de base
+        x_ini = min(q["x"] for q in partes)
+        x_fim = max(q["x"] + q["w"] for q in partes)
+        x = g.get("x", (x_ini + x_fim) // 2 - tw // 2 if g.get("alinhar", "centro") == "centro" else x_ini)
+        y = p["y"] + (p["h"] - H) // 2
+        struct.pack_into("<hh", b, p["o"], x, y)
+        struct.pack_into("<HH", b, p["o"] + 14, u0, v0)
+        struct.pack_into("<HH", b, p["o"] + 20, tw, H)
+        for q in partes:
+            if q is p:
+                continue
+            vr = q["img"] if q["img"] in vazio else p["img"]
+            if q["img"] not in vazio:
+                problemas.append(f"{nome}: parte de outra página na entrada {pal['ent']}")
+            struct.pack_into("<HH", b, q["o"] + 14, *vazio[vr])
+            struct.pack_into("<HH", b, q["o"] + 20, 1, 1)
+    return mexidas
+
+
 def aplicar(dados, grupos, problemas, nome, mapa=None):
     """Aplica os grupos de um arquivo. Cada grupo usa `pagina=(x, y)` ou `(x, y, n)` (n-ésimo registro nesse lugar);
     um grupo `sprite=(entrada, parte), pos=(x, y)` só muda a posição de uma parte.
@@ -291,6 +407,20 @@ def aplicar(dados, grupos, problemas, nome, mapa=None):
     pags = arq.paginas()
     orig = {r: bytes(p) for r, p in pags.items()}
     mexidas = set()
+    rls = [g["relayout"] for g in grupos if "relayout" in g]
+    if rls:
+        b = bytearray(dados)
+        for rl in rls:
+            mexidas |= relayout(b, arq, pags, rl, problemas, nome)
+        dados = bytes(b)
+        novo_arq = Arquivo(b)
+        novo_arq.b = bytes(b)
+        arq = novo_arq
+        pags2 = arq.paginas()   # mesmos offsets: os registros não mudaram de lugar
+        for r in pags:
+            pags2[r][:] = pags[r]
+        pags = pags2
+    grupos = [g for g in grupos if "relayout" not in g]
     for k, g in enumerate(grupos):
         g = dict(g)
         if "pagina" in g:
