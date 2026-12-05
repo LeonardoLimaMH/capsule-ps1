@@ -102,6 +102,25 @@ IMAGENS = {
         G(pagina=(992, 0), rets=[[(0, 96, 32, 16)]], texto="Hint", fundo=0),
         G(pagina=(992, 0), rets=[[(80, 96, 48, 24)]], texto="Note", grosso=2, gap=1, fundo=0),
     ],
+    # tela de escolher o personagem (páginas de 8 bpp sem compressão)
+    "CHRSLCT.CVT": [
+        # título sobre o fundo xadrez (azulejo de 16x16 refeito por baixo)
+        G(faixa8=dict(paginas=[(512, 0), (576, 0), (640, 0)], rect=(0, 16, 320, 32),
+                      padrao=((512, 0), (0, 0, 16, 16)), texto="Choose your character!", gap=1, grosso=2,
+                      aneis=[9, 4, 4], cores={})),
+        # "名前:" e "血液型:" (duas versões da ficha)
+        *[G(faixa8=dict(paginas=[pg], rect=r, texto=t, fonte="pequena", gap=1, fundo=27, alinhar="esquerda",
+                        margem=2, cores={2: 1, 3: 1, 5: 1, 7: 1, 0xA: s}))
+          for pg, r, t, s in [((704, 0), (6, 6, 34, 19), "Name:", 20), ((704, 0), (6, 46, 44, 18), "Blood:", 20),
+                              ((704, 128), (54, 1, 36, 22), "Name:", 24),
+                              ((704, 128), (54, 66, 46, 20), "Blood:", 24)]],
+        # botões do teclado: カナ, 英数 e もどる (o END já está em inglês)
+        *[G(faixa8=dict(paginas=[(640, 128), (704, 128)], rect=r, texto=t, fonte="pequena", gap=1, fundo=17,
+                        cores={2: 1, 3: 1, 5: 1, 7: 1, 0xA: 17}))
+          for r, t in [((72, 92, 22, 12), "Kana"), ((98, 92, 22, 12), "ABC"), ((124, 76, 28, 12), "Back")]],
+        G(faixa8=dict(paginas=[(768, 128)], rect=(4, 20, 28, 12), texto="Back", fonte="pequena", gap=1, fundo=4,
+                      cores={2: 9, 3: 9, 5: 9, 7: 9, 0xA: 4})),
+    ],
     "CHESS.CVT": [G(sprite=(5, 2), pos=(16, 8), tam=(32, 16))],
     "OPT_DT.CVT": [
         _fr(ent=11, usar=[(960, 0, 16, 16, 96), (960, 0, 16, 32, 96)], pecas=[P_ESCOLHA, P_SALVAR],

@@ -551,23 +551,72 @@ def frase(b, arq, fr, problemas, nome):
         struct.pack_into("<HH", b, p["o"] + 20, 1, 1)
 
 
+def faixa8(b, arq, g, problemas, nome):
+    """Texto em páginas de 8 bpp sem compressão (flag 0x200), editadas direto nos bytes do arquivo.
+    g = dict(paginas=[(x, y), ...] lado a lado (128 px cada), rect=(x, y, w, h) nessa faixa, texto, fundo=índice
+    ou padrao=((x, y), (u, v, w, h)) (azulejo repetido que refaz o fundo), cores, alinhar, margem, dy e as opções
+    de `texto`)."""
+    dados = {}
+    for r, fl, x, y, w, h, t, d in arq.imagens():
+        if (x, y) in [tuple(p) for p in g["paginas"]]:
+            if fl & 0x300 != 0x200:
+                problemas.append(f"{nome}: página {(x, y)} não é 8 bpp sem compressão")
+                return
+            dados[(x, y)] = r + 12
+    pags = [dados[tuple(p)] for p in g["paginas"]]
+
+    def ler(x, y):
+        return b[pags[x // 128] + y * 128 + x % 128]
+
+    def gravar(x, y, v):
+        b[pags[x // 128] + y * 128 + x % 128] = v
+    X, Y, W, H = g["rect"]
+    if "padrao" in g:
+        (px, py), (u, v, tw, th) = g["padrao"]
+        o = dados[(px, py)]
+        azulejo = [[b[o + (v + j) * 128 + u + i] for i in range(tw)] for j in range(th)]
+        for yy in range(Y, Y + H):
+            for xx in range(X, X + W):
+                gravar(xx, yy, azulejo[(yy - v) % th][(xx - u) % tw])
+    else:
+        for yy in range(Y, Y + H):
+            for xx in range(X, X + W):
+                gravar(xx, yy, g.get("fundo", 0))
+    m = texto(g["texto"], g.get("escala", 1), g.get("gap", 2), g.get("fonte", "grande"), g.get("grosso", 1),
+              g.get("aneis"))
+    th, tw = len(m), len(m[0])
+    if tw > W or th > H:
+        problemas.append(f"{nome}: '{g['texto']}' tem {tw}x{th} px, cabem {W}x{H}")
+        return
+    al = g.get("alinhar", "centro")
+    x0 = X + ((W - tw) // 2 if al == "centro" else W - tw - g.get("margem", 0) if al == "direita" else g.get("margem", 0))
+    y0 = Y + (H - th) // 2 + g.get("dy", 0)
+    cores = g.get("cores", {})
+    for yy, row in enumerate(m):
+        for xx, val in enumerate(row):
+            if val:
+                gravar(x0 + xx, y0 + yy, cores.get(val, val))
+
+
 def aplicar(dados, grupos, problemas, nome, mapa=None):
     """Aplica os grupos de um arquivo. Cada grupo usa `pagina=(x, y)` ou `(x, y, n)` (n-ésimo registro nesse lugar);
     um grupo `sprite=(entrada, parte), pos=(x, y)` só muda a posição de uma parte.
     `mapa` {pixels originais: pixels novos} traduz também as páginas iguais às já editadas (de qualquer arquivo);
     as páginas editadas aqui entram nele. Devolve os bytes novos."""
     arq = Arquivo(dados)
-    movidos = [g for g in grupos if "sprite" in g or "frase" in g]
+    movidos = [g for g in grupos if "sprite" in g or "frase" in g or "faixa8" in g]
     if movidos:
         b = bytearray(dados)
         for g in movidos:
-            if "frase" in g:
+            if "faixa8" in g:
+                faixa8(b, arq, g["faixa8"], problemas, nome)
+            elif "frase" in g:
                 frase(b, arq, g["frase"], problemas, nome)
             else:
                 mover(b, arq, g["sprite"], g["pos"], problemas, nome, g.get("tam"))
         arq = Arquivo(b)
         dados = bytes(b)
-    grupos = [g for g in grupos if "sprite" not in g and "frase" not in g]
+    grupos = [g for g in grupos if "sprite" not in g and "frase" not in g and "faixa8" not in g]
     pags = arq.paginas()
     orig = {r: bytes(p) for r, p in pags.items()}
     mexidas = set()
