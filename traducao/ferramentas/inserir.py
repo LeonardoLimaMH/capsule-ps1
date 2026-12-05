@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Reinsere o texto (japonês original ou tradução) nos arquivos do jogo gerados pelo build.
+
+Entrada:
+  - traducao/work/textos_jp.tsv (do extrair.py): posição, tamanho e texto original de cada texto;
+  - traducao/textos/<idioma>.tsv (versionado, só o texto traduzido): id<TAB>texto[<TAB>nota].
+    Texto vazio ou id ausente = mantém o original.
+Base: build/*.exe do `make` (idênticos ao disco) e disc/MASTER/PSF/CHSRF*.BIN.
+Saída: build/lang-<idioma>/ com a mesma estrutura de pastas do disco.
+
+Nesta fase o texto novo tem de caber no espaço do original (sobra é preenchida com 0). Mudar tamanhos,
+endereços e a fonte é das fases 3 e 4.
+
+Uso: python3 traducao/ferramentas/inserir.py --idioma jp [--verificar]
+  --verificar: (jp) confere que cada texto volta aos mesmos códigos e que os arquivos saem idênticos ao disco.
+"""
+import argparse
+import csv
+import hashlib
+import pathlib
+import struct
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import glifos  # noqa: E402
+
+BASE = {"yuugi": ("build/yuugi.exe", "YUUGI.EXE"), "slpm": ("build/slpm.exe", "SLPM_860.96"),
+        "etc": ("build/etc.exe", "MASTER/PSF/ETC.BIN"), "raise": ("build/raise.exe", "MASTER/PSF/RAISE.BIN"),
+        "chess": ("build/chess.exe", "MASTER/PSF/CHESS.BIN")}
+for _n in range(1, 9):
+    BASE[f"chsrf{_n}"] = (f"disc/MASTER/PSF/CHSRF{_n}.BIN", f"MASTER/PSF/CHSRF{_n}.BIN")
+
+
+def sha1(b):
+    return hashlib.sha1(b).hexdigest()
+
+
+def carregar(caminho):
+    return list(csv.DictReader(open(caminho, encoding="utf-8", newline=""), delimiter="\t", quoting=csv.QUOTE_NONE))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default=".")
+    ap.add_argument("--idioma", default="jp")
+    ap.add_argument("--textos", default="traducao/work/textos_jp.tsv")
+    ap.add_argument("--saida")
+    ap.add_argument("--verificar", action="store_true")
+    a = ap.parse_args()
+    root = pathlib.Path(a.root).resolve()
+    saida = root / (a.saida or f"build/lang-{a.idioma}")
+    rows = carregar(root / a.textos)
+
+    trad = {}
+    if a.idioma != "jp":
+        f = root / "traducao/textos" / f"{a.idioma}.tsv"
+        if f.exists():
+            for r in carregar(f):
+                if r.get("texto"):
+                    trad[r["id"]] = r["texto"]
+        sem_id = set(trad) - {r["id"] for r in rows}
+        if sem_id:
+            print(f"AVISO: {len(sem_id)} ids da tradução não existem na planilha: {sorted(sem_id)[:5]}")
+
+    # 1. ida e volta do texto: decode(codigos) -> encode == codigos, para todas as linhas
+    erros = []
+    for r in rows:
+        orig = [int(x, 16) for x in r["codigos"].split()]
+        try:
+            volta = glifos.encode(r["jp"])
+        except glifos.ErroTexto as e:
+            erros.append(f"{r['id']}: {e}")
+            continue
+        if volta != orig:
+            erros.append(f"{r['id']}: texto não volta aos mesmos códigos")
+    print(f"ida e volta do texto: {len(rows) - len(erros)}/{len(rows)} linhas exatas")
+    for e in erros[:10]:
+        print("  ERRO", e)
+
+    # 2. grava os textos nas cópias dos arquivos
+    dados = {k: bytearray((root / src).read_bytes()) for k, (src, _) in BASE.items()}
+    escritos, problemas = 0, []
+    for r in rows:
+        novo = trad.get(r["id"])
+        if r["confianca"] != "alta" and novo is None:
+            continue
+        texto = novo if novo is not None else r["jp"]
+        try:
+            codes = glifos.encode(texto)
+        except glifos.ErroTexto as e:
+            problemas.append(f"{r['id']}: {e}")
+            continue
+        cap, off, buf = int(r["unidades"]), int(r["offset"], 16), dados[r["arquivo"]]
+        if len(codes) > cap:
+            problemas.append(f"{r['id']}: {len(codes)} unidades, cabem {cap}")
+            continue
+        codes = codes + [0] * (cap - len(codes))
+        if r["bits"] == "8":
+            if max(codes) > 0xFF:
+                problemas.append(f"{r['id']}: texto u8 só aceita kana, A-Z, dígitos e símbolos")
+                continue
+            buf[off:off + cap] = bytes(codes)
+        else:
+            buf[off:off + 2 * cap] = struct.pack("<%dH" % cap, *codes)
+        escritos += 1
+    print(f"textos gravados: {escritos} ({len(trad)} traduzidos)")
+    for p in problemas[:20]:
+        print("  PROBLEMA", p)
+
+    # 3. saída e comparação com o disco original
+    iguais = True
+    for k, (src, dst) in BASE.items():
+        out = saida / dst
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(bytes(dados[k]))
+        orig = (root / "disc" / dst).read_bytes()
+        same = sha1(dados[k]) == sha1(orig)
+        iguais &= same
+        print(f"  {'[IGUAL]' if same else '[MUDOU]'} {dst:24} sha1={sha1(dados[k])}")
+    if a.verificar and (erros or problemas or not iguais):
+        sys.exit("verificação falhou")
+    if a.verificar:
+        print("verificação OK: o texto extraído volta byte a byte para os arquivos do jogo")
+
+
+if __name__ == "__main__":
+    main()

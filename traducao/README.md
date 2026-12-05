@@ -20,8 +20,8 @@ Regras:
 |---|---|---|
 | 0 | Preparação: branch e pasta separados, estrutura `traducao/` | feita |
 | 1 | Inventário: tabela de glifos completa e extração de todo o texto para planilha | feita (ver abaixo) |
-| 2 | Ida e volta: reinserir o japonês sem mudanças e o jogo sair idêntico; opção de idioma no build | próxima |
-| 3 | Fonte latina: minúsculas, acentos, largura variável, quebra de linha automática | |
+| 2 | Ida e volta: reinserir o japonês sem mudanças e o jogo sair idêntico; opção de idioma no build | feita (ver abaixo) |
+| 3 | Fonte latina: minúsculas, acentos, largura variável, quebra de linha automática | próxima |
 | 4 | Tradução em inglês, por blocos (ETC, RAISE, CHSRF/CHESS, nomes) com glossário | |
 | 5 | Imagens com texto (CVT) e nome do save no cartão de memória | |
 | 6 | Disco, patch (xdelta/PPF) e testes no emulador | |
@@ -34,6 +34,9 @@ Regras:
 | `glifos.py` | tabela índice de glifo → caractere e códigos de controle; `decode()` |
 | `kanji_first.tsv` | transcrição dos kanji (glifos 243..895); coluna 3 = `?` quando há dúvida |
 | `extrair.py` | extrai todo o texto para `traducao/work/textos_jp.tsv` |
+| `codigo.py` | liga cada texto ao código: funções que o usam, tabelas de ponteiros, `n` das chamadas de desenho |
+| `inserir.py` | reinsere o texto (japonês ou tradução) nos arquivos do build -> `build/lang-<idioma>/` |
+| `../Makefile` | build com idioma: `./run.sh make -f traducao/Makefile [IDIOMA=en]` |
 | `revisao.tsv` | correções manuais da classificação texto / não texto |
 | `contexto.py` | mostra cada glifo dentro das frases (para conferir kanji) |
 | `fonte.py` | lê as páginas da fonte dos `.CVT` e gera folhas PNG numeradas (precisa de Pillow) |
@@ -41,6 +44,8 @@ Regras:
 Uso, na raiz do worktree:
 
 ```sh
+./run.sh make -f traducao/Makefile                 # build + reinserção do japonês + verificação byte a byte
+./run.sh make -f traducao/Makefile IDIOMA=en       # build + traducao/textos/en.tsv -> build/lang-en/
 python3 traducao/ferramentas/extrair.py            # -> traducao/work/textos_jp.tsv
 python3 traducao/ferramentas/contexto.py traducao/work/textos_jp.tsv 349 350
 python3 traducao/ferramentas/fonte.py disc/MASTER/CDROM/FIRST.CVT --de 243 --ate 322 --saida traducao/work/f.png
@@ -98,8 +103,44 @@ Formatos encontrados:
 - Alguns rótulos do RAISE ficam dentro de símbolos grandes e saem como `baixa`.
 - Texto desenhado como imagem (títulos, botões) não entra aqui; é a fase 5.
 
+## Fase 2: ida e volta
+
+- `glifos.encode()` é o inverso exato de `decode()`. Caracteres que existem em dois glifos (発, 変, 間...)
+  usam o mais comum, e o outro aparece como `{n}`. Pular (`0xFFFF`) aparece como `<FFFF>`.
+- `inserir.py --idioma jp --verificar` converte o texto da planilha (não os códigos) de volta para bytes
+  e grava nos arquivos do build. Resultado: **6.914/6.914 linhas voltam exatas e os 13 arquivos**
+  (YUUGI.EXE, SLPM, ETC, RAISE, CHESS e CHSRF1..8) **saem idênticos ao disco**.
+- As traduções ficam em `traducao/textos/<idioma>.tsv` (`id`, `texto`, `nota`), versionadas e só com o
+  texto traduzido. Id ausente ou texto vazio = mantém o japonês.
+- O inserir avisa e não grava: caractere que não existe na fonte (por enquanto, minúsculas), texto
+  maior que o espaço original, ou kanji num campo u8.
+- Teste com uma tradução de exemplo: はじめから virou START no ETC.BIN; CONTINUE (8 em 5) e
+  uma frase com minúsculas foram recusados com aviso.
+
+Ligação de cada texto ao código (colunas `uso` e `desenho` da planilha), nos 1.627 textos confiáveis:
+
+| Como o jogo chega ao texto | Textos |
+|---|---|
+| tabela de ponteiros (mensagens) | 731 |
+| arquivos de falas CHSRF (tabela própria) | 376 |
+| tabela de campos fixos (nomes, técnicas, tipos, estados) | 321 |
+| referenciado por função | 124 |
+| desenhado direto por `func_8001F1A8` (com `n` conhecido) | 75 |
+
+Tabelas novas: técnicas (`Mon88`, `0x8006B2A4`, 103 registros de 88 bytes: nome u16[8] + 8 bytes de
+parâmetros + descrição u16[32]).
+
+O que isso permite nas próximas fases:
+
+- **Mensagens** (via ponteiros): podem crescer, porque basta mover o texto para um espaço livre e
+  trocar o ponteiro na tabela.
+- **Rótulos desenhados com `n` fixo**: o tamanho vem do código. Para crescer, é preciso mudar o
+  `n` no C deste branch.
+- **Campos fixos** (nome do monstro com 8 letras, técnica com 8, descrição com 32): ou a tradução cabe,
+  ou é preciso uma tabela maior em outro lugar.
+
 ## Planilha (`traducao/work/textos_jp.tsv`)
 
-Colunas: `id` (arquivo:endereço), `arquivo`, `simbolo`, `endereco`, `tipo`
-(`msg`/`rotulo`/`fala`/`nome_monstro`/...), `confianca`, `bits` (8/16), `unidades` (tamanho
-original), `codigos` (hex), `jp` (texto decodificado), `en`, `pt`, `nota`.
+Colunas: `id` (arquivo:endereço), `arquivo`, `simbolo`, `endereco`, `offset` (no arquivo), `tipo`
+(`msg`/`rotulo`/`fala`/`nome_monstro`/`tecnica_nome`/`tecnica_desc`/...), `confianca`, `bits` (8/16),
+`unidades` (espaço original), `codigos` (hex), `jp` (texto decodificado), `uso`, `desenho`, `en`, `pt`, `nota`.

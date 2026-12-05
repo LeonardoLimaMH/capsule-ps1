@@ -20,6 +20,7 @@ import struct
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import codigo  # noqa: E402
 import glifos  # noqa: E402
 
 BIN = {"yuugi": "YUUGI.EXE", "slpm": "SLPM_860.96", "etc": "MASTER/PSF/ETC.BIN",
@@ -34,6 +35,12 @@ TABELAS_U8 = [
     ("yuugi", 0x8006388C, 4, 4, 2, "sim_nao"),
     ("etc", 0x800B2DC4, 4, 4, 6, "estado"),
     ("chess", 0x80100F40, 8, 8, 1, "rotulo_u8"),
+]
+
+
+# (overlay, endereço, passo, quantidade, [(deslocamento, unidades u16, tipo)]) — campos u16 de tamanho fixo
+TABELAS_U16 = [
+    ("yuugi", 0x8006B2A4, 0x58, 103, [(0, 8, "tecnica_nome"), (24, 32, "tecnica_desc")]),  # Mon88: técnica de cada monstro
 ]
 
 
@@ -198,8 +205,8 @@ def rate_labels(rows, root):
         r["confianca"] = "alta" if ok else "baixa"
 
 
-def row(src, sym, addr, kind, conf, units, codes, width):
-    return {"arquivo": src, "simbolo": sym, "endereco": "%08X" % addr, "tipo": kind, "confianca": conf,
+def row(src, sym, addr, kind, conf, units, codes, width, offset):
+    return {"arquivo": src, "simbolo": sym, "endereco": "%08X" % addr, "offset": "%X" % offset, "tipo": kind, "confianca": conf,
             "unidades": units, "bits": width, "codigos": " ".join("%X" % c for c in codes),
             "jp": glifos.decode(codes)}
 
@@ -220,7 +227,7 @@ def extract(root):
                     if conf is None:
                         continue
                     sym = f"{name}+{pos * 2:X}" if pos else name
-                    rows.append(row(ovl, sym, addr + pos * 2, kind, conf, len(msg), msg, 16))
+                    rows.append(row(ovl, sym, addr + pos * 2, kind, conf, len(msg), msg, 16, off + pos * 2))
                     taken[ovl].update(range(addr + pos * 2, addr + pos * 2 + len(msg) * 2))
     # tabelas u8 conhecidas
     known = collections.defaultdict(set)
@@ -232,10 +239,32 @@ def extract(root):
             a = addr + k * step
             b = data[a - base:a - base + width]
             txt = list(b.split(b"\0")[0])
-            rows.append(row(ovl, f"{kind}[{k}]", a, kind, "alta", width, txt, 8))
-            known[ovl].update(range(a, a + width))
+            rows.append(row(ovl, f"{kind}[{k}]", a, kind, "alta", width, txt, 8, a - base))
+        known[ovl].update(range(addr, addr + step * count))  # a tabela inteira (registros de dados, não texto)
+    for ovl, addr, step, count, fields in TABELAS_U16:
+        data = (root / "disc" / BIN[ovl]).read_bytes()
+        syms = symbols(root, ovl)
+        base = syms[0][2] - syms[0][1]
+        for k in range(count):
+            for d, units, kind in fields:
+                a = addr + k * step + d
+                codes = list(struct.unpack("<%dH" % units, data[a - base:a - base + 2 * units]))
+                while codes and codes[-1] == 0:
+                    codes.pop()
+                rows.append(row(ovl, f"{kind}[{k}]", a, kind, "alta", units, codes, 16, a - base))
+        known[ovl].update(range(addr, addr + step * count))
     # rótulos: nota pela língua (pares de glifos vistos nas mensagens/falas, que são confiáveis)
     rate_labels(rows, root)
+    # quem usa cada texto no código; desenhado por func_8001F1A8 com u16=1 => é texto com certeza
+    usos = codigo.Usos(root)
+    for r in rows:
+        refs, draws = usos.of(r["arquivo"], r["simbolo"])
+        r["uso"] = ", ".join(refs[:4]) + (f" (+{len(refs) - 4})" if len(refs) > 4 else "")
+        r["desenho"] = "; ".join(f"n={n} u16={w} fonte={fo} em {fn}" for n, w, fo, fn in draws[:3])
+        if "+" in r["simbolo"] and r["desenho"]:
+            r["desenho"] = "símbolo base: " + r["desenho"]
+        elif any(w == "1" for _, w, _, _ in draws) and r["bits"] == 16 and r["confianca"] == "baixa":
+            r["confianca"] = "alta"
     # correções manuais (revisao.tsv: id, texto|nao_texto, motivo)
     rev = pathlib.Path(__file__).with_name("revisao.tsv")
     if rev.exists():
@@ -249,7 +278,8 @@ def extract(root):
             if v:
                 r["confianca"] = "alta" if v == "texto" else "baixa"
     # remove u16 que na verdade eram tabelas u8 conhecidas
-    rows = [r for r in rows if r["bits"] == 8 or int(r["endereco"], 16) not in known[r["arquivo"]]]
+    rows = [r for r in rows if not r["simbolo"].startswith("D_") or not known[r["arquivo"]] & set(
+        range(int(r["endereco"], 16), int(r["endereco"], 16) + 2 * int(r["unidades"])))]
     # falas
     for f in sorted((root / "disc/MASTER/PSF").glob("CHSRF*.BIN")):
         b = f.read_bytes()
@@ -257,11 +287,11 @@ def extract(root):
         for pos, msg in split_msgs(codes[2:], 2):
             if msg[-1] == 0xFFEE:
                 rows.append(row(f.stem.lower(), f"{f.stem}+{pos * 2:X}", 0x8011A000 + pos * 2, "fala", "alta",
-                                len(msg), msg, 16))
+                                len(msg), msg, 16, pos * 2))
     return rows
 
 
-COLS = ["id", "arquivo", "simbolo", "endereco", "tipo", "confianca", "bits", "unidades", "codigos", "jp", "en", "pt", "nota"]
+COLS = ["id", "arquivo", "simbolo", "endereco", "offset", "tipo", "confianca", "bits", "unidades", "codigos", "jp", "uso", "desenho", "en", "pt", "nota"]
 
 
 def main():
