@@ -124,6 +124,19 @@ def build_target(t, src, funcs):
     return obj
 
 
+def sdk_flags(src):
+    """As mesmas opções extras que o Makefile (sdkflags_for) dá ao arquivo: -O3 -funsigned-char
+    (config/sdk_o3.txt) e -fno-rerun-cse-after-loop (config/nocse2.txt). Sem elas o objeto-base
+    sai diferente do build e o relatório marca a função como não casada."""
+    rel = src.relative_to(ROOT).as_posix()
+    flags = ""
+    for name, extra in (("sdk_o3.txt", " -O3 -funsigned-char"), ("nocse2.txt", " -fno-rerun-cse-after-loop")):
+        f = ROOT / "config" / name
+        if f.exists() and rel in f.read_text(encoding="utf-8").split():
+            flags += extra
+    return flags
+
+
 def build_base(t, src, comp, g0, sp):
     """Objeto do C do arquivo, com INCLUDE_ASM vazio."""
     import match
@@ -133,7 +146,7 @@ def build_base(t, src, comp, g0, sp):
     if INCREMENTAL and dst.exists() and dst.stat().st_mtime >= newest:
         return dst
     match.CPP_FLAGS = match.CPP_FLAGS.replace("-DOBJDIFF_BASE", "") + " -DOBJDIFF_BASE"
-    obj = match.compile_c(src.relative_to(ROOT).as_posix(), comp, "-O2 -G8", g0, t, sp)
+    obj = match.compile_c(src.relative_to(ROOT).as_posix(), comp, "-O2 -G8" + sdk_flags(src), g0, t, sp)
     dst = OUT / "base" / t / f"{src.stem}.o"
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(obj, dst)
