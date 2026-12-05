@@ -317,7 +317,174 @@ u32 func_800342F4(u8 a0) {
 
 INCLUDE_ASM("asm/yuugi/nonmatchings/main_80033C10", func_800343C4);
 
-INCLUDE_ASM("asm/yuugi/nonmatchings/main_80033C10", func_80034714);
+void func_80034714(u16 id, s16 pan)
+{
+  struct Voz
+  {
+    u8 _p[0x112];
+    u8 f112;
+    u8 _q[0x126 - 0x113];
+    volatile u8 f126;
+    u8 f127[4];
+    u8 _r;
+    u16 f12c[4];
+    u8 _s[12];
+    u8 *tabela;
+  };
+  struct VozNV
+  {
+    u8 _p[0x112];
+    u8 f112;
+    u8 _q[0x126 - 0x113];
+    u8 f126;
+    u8 f127[4];
+    u8 _r;
+    u16 f12c[4];
+    u8 _s[12];
+    u8 *tabela;
+  };
+  extern u8 D_800922F0[];
+  extern void func_80037404();
+  extern void SpuGetVoiceEnvelope();
+  extern void SpuSetKey();
+  extern void func_800343C4();
+  s16 env[4];
+  s16 e2[4];
+  u8 c;
+  s16 found;
+  s32 mask;
+  register u32 grp asm("v0");
+  s32 i;
+  s32 cnt;
+  s32 k;
+  unsigned long vid;
+  s32 ch;
+  u8 j;
+  u8 c2;
+  c = ((struct Voz *) D_800922F0)->f112;
+  if ((((c == 0x40) || (c == 0x52)) || (c == 0x42)) || (c == 0x4A))
+  {
+    return;
+  }
+  if (id & 0x8000)
+  {
+    func_80037404(id, 0);
+    return;
+  }
+  grp = (((struct Voz *) D_800922F0)->tabela + (id * 16))[3] & 0xF;
+  found = 0;
+  if (grp != 0)
+  {
+    u32 a0 = grp;
+    u32 m = 0;
+    u32 b = 1;
+    for (i = 0; i < 4; i++)
+    {
+      SpuGetVoiceEnvelope(i + 0x14, env);
+      if ((((((struct Voz *) D_800922F0)->tabela + (((struct Voz *) D_800922F0)->f12c[i] * 16))[3] & 0xF) == a0) && (env[0] != 0))
+      {
+        m |= b;
+      }
+      b <<= 1;
+    }
+
+    if (m != 0)
+    {
+      SpuSetKey(0, m << 20);
+    }
+    mask = m;
+    if (mask != 0)
+    {
+      for (j = 0; j < 4; j++, mask >>= 1)
+      {
+        if (mask & 1)
+        {
+          u8 cc; u32 ii;
+          ii = id;
+          ((struct Voz *) D_800922F0)->f126 = j;
+          cc = ((struct Voz *) D_800922F0)->f126;
+          /* barreira: o sll do pan fica depois do lbu e vai para o delay slot do j, como no original */
+          __asm__ volatile ("" : "+r"(ii));
+          func_800343C4(ii, cc, pan);
+          return;
+        }
+      }
+
+    }
+  }
+  if ((((struct Voz *) D_800922F0)->tabela + (id * 16))[3] & 0xF0)
+  {
+    j = 0;
+    c2 = 0;
+    for (k = 0; k < 4; k++, j++)
+    {
+      SpuGetVoiceEnvelope(k + 0x14, e2);
+      if (e2[0] != 0)
+      {
+        vid = ((struct Voz *) D_800922F0)->f12c[j];
+        if (vid == id)
+        {
+          c2++;
+          if (c2 == ((((struct Voz *) D_800922F0)->tabela + (vid * 16))[3] >> 4))
+          {
+            ((struct Voz *) D_800922F0)->f126 = j;
+            func_800343C4(id, ((struct Voz *) D_800922F0)->f126, pan);
+            return;
+          }
+        }
+      }
+    }
+
+  }
+  mask = 1 << ((struct VozNV *) D_800922F0)->f126;
+  k = 0;
+  if (found)
+  {
+    return;
+  }
+  do
+  {
+    SpuGetVoiceEnvelope(((struct Voz *) D_800922F0)->f126 + 0x14, e2);
+    if (e2[0] == 0)
+    {
+      found = 1;
+      func_800343C4(id, ((struct Voz *) D_800922F0)->f126, pan);
+    }
+    mask <<= 1;
+    if (mask & 0x10)
+    {
+      mask = 1;
+    }
+    ((struct Voz *) D_800922F0)->f126 = ((struct Voz *) D_800922F0)->f126 + 1;
+    ((struct Voz *) D_800922F0)->f126 = ((struct Voz *) D_800922F0)->f126 & 3;
+    k += 1;
+  }
+  while ((k < 4) && (!found));
+  if (found)
+  {
+    return;
+  }
+  k = 0;
+  mask = 1 << ((struct Voz *) D_800922F0)->f126;
+  do
+  {
+    ch = ((struct VozNV *) D_800922F0)->f126;
+    if (((struct Voz *) D_800922F0)->f127[ch] <= (((struct Voz *) D_800922F0)->tabela + (id * 16))[2])
+    {
+      found = 1;
+      func_800343C4(id, ch, pan);
+    }
+    mask <<= 1;
+    if (mask & 0x10)
+    {
+      mask = 1;
+    }
+    ((struct Voz *) D_800922F0)->f126 = ((struct Voz *) D_800922F0)->f126 + 1;
+    ((struct Voz *) D_800922F0)->f126 = ((struct Voz *) D_800922F0)->f126 & 3;
+    k++;
+  }
+  while ((k < 4) && (!found));
+}
 
 void func_80034AB0(s32 arg0) {
     func_80034714(arg0 & 0xFFFF, 0);
