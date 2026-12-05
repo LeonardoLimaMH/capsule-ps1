@@ -169,6 +169,9 @@ def main():
         digito_raise(prontos, dados, problemas)
         idioma.patch_codigo(fnt, dados, problemas)
         prontos = [(r, fnt.codigos(c)) for r, c in prontos]
+        _, campos = idioma.tamanhos(prontos, dados, idioma.MEM, problemas)
+        escritos += len(campos)
+        prontos = [(r, c) for r, c in prontos if not (r["arquivo"] == "etc" and r["endereco"] in campos)]
         # falas CHSRF: regrava o arquivo inteiro com os tamanhos novos
         avisos = []
         # o YUUGI.EXE guarda o endereço da tabela de ponteiros de cada CHSRF (D_80065310[0..7]): se a tabela

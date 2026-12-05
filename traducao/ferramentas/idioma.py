@@ -32,12 +32,43 @@ FIXOS = {0x219: None}
 CODIGO_FIXO = [
     ("raise", 0x3A5A0, 0x02, "Oh"), ("raise", 0x3A5AC, 0xA6, ", "),
     ("raise", 0x3A5BC, 0x23, "no"), ("raise", 0x3A5CC, 0xDB, "! "),
-    ("chess", 0x83C8, 0x53, " U"), ("chess", 0x83D4, 0x74, "P "), ("chess", 0x83E0, 0x88, None),
+    # unidades 10..12 da linha: "  UP  " / " DOWN "
+    ("chess", 0x83C8, 0x53, None), ("chess", 0x83D4, 0x74, "UP"), ("chess", 0x83E0, 0x88, None),
     ("chess", 0x83E4, 0x71, " D"), ("chess", 0x83F0, 0x57, "OW"), ("chess", 0x83F8, 0xA2, "N "),
-    ("chess", 0x840C, 0x2A3, None), ("chess", 0x8418, 0xD2, " f"), ("chess", 0x8420, 0x02, "or"),
-    ("chess", 0x8428, 0x28, None),
+    # unidades 13..20: "    for N turns" (N = unidade 17)
+    ("chess", 0x840C, 0x2A3, None), ("chess", 0x8418, 0xD2, None), ("chess", 0x8420, 0x02, "fo"),
+    ("chess", 0x8428, 0x28, "r "),
     ("chess", 0x8440, 0x70, " t"), ("chess", 0x8448, 0xA6, "ur"), ("chess", 0x8450, 0xA2, "ns"),
 ]
+# glifos fixos em dados (u16 fora de qualquer texto da planilha): (arquivo, offset, valor original, par)
+#  - ETC D_800B385C "第" antes do número do campeão (func_800A90DC/func_800A9650): " #"
+DADO_FIXO = [("etc", 0x1C05C, 0x32E, " #")]
+# trocas de instrução no build traduzido: (arquivo, offset, palavra original, palavra nova, motivo)
+CODIGO_TROCA = [
+    # ETC func que desenha o nome do campo (D_800B2BE0): fonte pequena -> grande (2 letras por célula)
+    ("etc", 0x7CE4, 0x00C03821, 0x24070001, "nome do campo na fonte grande"),
+    # CHESS func_800EECC0 "ミス": fonte pequena -> grande ("Miss" = 2 células)
+    ("chess", 0x5782C, 0x00003821, 0x24070001, "Miss na fonte grande"),
+    # RAISE func_800D1CC4 (3 cópias): monstro sem apelido = dígito + "番のモンスター" (8 unidades a partir de
+    # D_800F1CEC). Na tradução: copia 7 unidades a partir de 800F1CEE e o dígito vai para a última ("Monster No.N")
+    ("raise", 0x3A6F0, 0xA4821CEC, 0xA4821CFA, "dígito no fim"),
+    ("raise", 0x3A714, 0x24871CEC, 0x24871CEE, "cópia começa no texto"),
+    ("raise", 0x3A738, 0x28C20008, 0x28C20007, "copia 7 unidades"),
+    ("raise", 0x3A95C, 0xA4821CEC, 0xA4821CFA, "dígito no fim"),
+    ("raise", 0x3A980, 0x24871CEC, 0x24871CEE, "cópia começa no texto"),
+    ("raise", 0x3A9A4, 0x28C20008, 0x28C20007, "copia 7 unidades"),
+    ("raise", 0x3ABB8, 0xA4821CEC, 0xA4821CFA, "dígito no fim"),
+    ("raise", 0x3ABDC, 0x24871CEC, 0x24871CEE, "cópia começa no texto"),
+    ("raise", 0x3AC00, 0x28C20008, 0x28C20007, "copia 7 unidades"),
+]
+# desenhados com a fonte grande sem a planilha saber (ver CODIGO_TROCA)
+GRANDE_END = {("chess", "801021B4")}
+# listas com tabela de tamanhos: endereço do texto -> (endereço da tabela, formato, unidades por item, itens)
+#  - RAISE D_800EFA04: terrenos do canteiro, 4 unidades cada, tamanho em D_800EFA3C (func_800BB814)
+TAMANHOS = {("raise", "800EFA04"): (0x800EFA3C, "<H", 4, 7)}
+# nomes de campo do ETC: ponteiros D_800B2BE0, tamanhos D_800B2BB4 (s32), x D_800B2B9C (s16); textos
+# reempacotados em 0x800B28E0..0x800B294C (sem terminador). O x mantém o centro (célula pequena 10 px -> 14 px)
+CAMPOS_ETC = dict(ptr=0x800B2BE0, tam=0x800B2BB4, x=0x800B2B9C, n=11, area=(0x800B28E0, 0x800B294C))
 POOL_U8 = [i for i in range(1, 256) if i not in MANTIDOS and i not in FIXOS]   # alcançáveis por textos u8
 POOL = [i for i in range(256, 810) if i not in MANTIDOS and i not in FIXOS]   # o resto (só textos u16)
 PAGINAS_G = [320, 352, 384, 416, 448, 480, 512, 544, 576, 608]  # FIRST.CVT, fonte grande (81 glifos por página)
@@ -236,7 +267,7 @@ class Fonte:
         self.grande.update({(par if par is not None else f"#vazio{i}"): i for i, par in FIXOS.items()})
         self.pequena = {" ": 0}
         self.usos = {}
-        self.registrar([("g", par) for _, _, _, par in CODIGO_FIXO if par], False)
+        self.registrar([("g", par) for _, _, _, par in CODIGO_FIXO + DADO_FIXO if par], False)
 
     def registrar(self, cels, u8):
         for c in cels:
@@ -321,7 +352,8 @@ DESC_BASE, DESC_PASSO, DESC_LARGURA = 0x8006B2BC, 0x58, 19
 def preparar(r, texto):
     """Linha da planilha + texto traduzido -> (células antes de alocar os índices, extra).
     extra = {"quebra": (arquivo, offset, valor)} quando é preciso gravar outro byte junto (descrição de técnica)."""
-    pequena = "fonte=pequena" in r.get("desenho", "") or (r["arquivo"], r["endereco"]) in PEQUENA_END
+    pequena = ("fonte=pequena" in r.get("desenho", "") or (r["arquivo"], r["endereco"]) in PEQUENA_END) \
+        and (r["arquivo"], r["endereco"]) not in GRANDE_END
     itens = tokens(texto, pequena)
     if r["tipo"] == "tecnica_desc":
         q = quebrar(itens, DESC_LARGURA, 9)
@@ -467,7 +499,7 @@ def resolver(listas, voltas=4):
 
 
 def patch_codigo(fnt, dados, problemas):
-    """Troca o número das instruções de CODIGO_FIXO pelo índice do par na fonte traduzida."""
+    """Troca o número das instruções de CODIGO_FIXO pelo índice do par, grava DADO_FIXO e CODIGO_TROCA."""
     import struct
     for arq, off, n, par in CODIGO_FIXO:
         w = struct.unpack_from("<I", dados[arq], off)[0]
@@ -475,3 +507,58 @@ def patch_codigo(fnt, dados, problemas):
             problemas.append(f"{arq}:{off:X}: esperava addiu $v0, $zero, {n:#x}, achei {w:08X}")
             continue
         struct.pack_into("<I", dados[arq], off, 0x24020000 | (fnt.grande[par] if par else 0))
+    for arq, off, n, par in DADO_FIXO:
+        v = struct.unpack_from("<H", dados[arq], off)[0]
+        if v != n:
+            problemas.append(f"{arq}:{off:X}: esperava {n:#x}, achei {v:#x}")
+            continue
+        struct.pack_into("<H", dados[arq], off, fnt.grande[par] if par else 0)
+    for arq, off, velha, nova, motivo in CODIGO_TROCA:
+        w = struct.unpack_from("<I", dados[arq], off)[0]
+        if w != velha:
+            problemas.append(f"{arq}:{off:X} ({motivo}): esperava {velha:08X}, achei {w:08X}")
+            continue
+        struct.pack_into("<I", dados[arq], off, nova)
+
+
+MEM = {"yuugi": 0x8000F800, "raise": 0x80097800, "chess": 0x80097800, "etc": 0x80097800}
+
+
+def tamanhos(prontos, dados, base, problemas):
+    """Grava as tabelas de TAMANHOS (células usadas em cada item) e reempacota os nomes de campo do ETC."""
+    import struct
+    por = {(r["arquivo"], r["endereco"]): c for r, c in prontos}
+    for (arq, end), (tab, fmt, passo, n) in TAMANHOS.items():
+        if (arq, end) not in por:
+            continue
+        c = por[(arq, end)]
+        tam = []
+        for k in range(n):
+            item = c[k * passo:(k + 1) * passo]
+            tam.append(max([i + 1 for i, v in enumerate(item) if v], default=0))
+        struct.pack_into("<%d%s" % (n, fmt[1]), dados[arq], tab - base[arq], *tam)
+    cfg, buf, b = CAMPOS_ETC, dados["etc"], base["etc"]
+    ptr = list(struct.unpack_from("<%dI" % cfg["n"], buf, cfg["ptr"] - b))
+    if not all(f"{p:08X}" in {e for a, e in por if a == "etc"} for p in ptr):
+        return [], set()
+    tam = struct.unpack_from("<%di" % cfg["n"], buf, cfg["tam"] - b)
+    xs = struct.unpack_from("<%dh" % cfg["n"], buf, cfg["x"] - b)
+    ini, fim = cfg["area"]
+    pos, novos, nt, nx = ini, [], [], []
+    for p, t, x in zip(ptr, tam, xs):
+        c = [v for v in por[("etc", f"{p:08X}")] if v != 0xFFEE]
+        while c and c[-1] == 0:
+            c.pop()
+        novos.append(pos)
+        nt.append(len(c))
+        nx.append(x + 5 * t - 7 * len(c))
+        buf[pos - b:pos - b + 2 * len(c)] = struct.pack("<%dH" % len(c), *c)
+        pos += 2 * len(c)
+    if pos > fim:
+        problemas.append(f"nomes de campo: {(pos - ini) // 2} unidades, cabem {(fim - ini) // 2}")
+        return [], set()
+    buf[pos - b:fim - b] = bytes(fim - pos)
+    struct.pack_into("<%dI" % cfg["n"], buf, cfg["ptr"] - b, *novos)
+    struct.pack_into("<%di" % cfg["n"], buf, cfg["tam"] - b, *nt)
+    struct.pack_into("<%dh" % cfg["n"], buf, cfg["x"] - b, *nx)
+    return [f"{p:08X}" for p in ptr], {f"{p:08X}" for p in ptr}

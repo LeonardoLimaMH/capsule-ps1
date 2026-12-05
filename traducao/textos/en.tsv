@@ -1,8 +1,8 @@
 id	texto	nota
-yuugi:800638E4	Got an egg!<FIM>	YUUGI
-yuugi:80063900	 egg will be<N>discarded. OK?	YUUGI
-yuugi:80063928	 egg discarded.<FIM>	YUUGI
-yuugi:80065164	<@0>White{537}<@6>Orange{537}<@12>Yellow{537}<@18>Blue{537}<@24>Green{537}<@30>Spotted{537}<@36>Striped{537}<@42>Star{537}<@48>Flower{537}<@54>Tiger{537}<@60>Mask{537}<@66>Festive{537}<@72>Happy{537}<@78>Lucky{537}<@84>Special{537}	YUUGI
+yuugi:800638E4	egg obtained!<FIM>	YUUGI
+yuugi:80063900	egg will be<N>discarded. OK?	YUUGI
+yuugi:80063928	egg discarded.<FIM>	YUUGI
+yuugi:80065164	<@0>White{537}<@6>Amber{537}<@12>Lemon{537}<@18>Azure{537}<@24>Green{537}<@30>Spotted{537}<@36>Striped{537}<@42>Starlit{537}<@48>Blossom{537}<@54>Tiger{537}<@60>Persona{537}<@66>Festive{537}<@72>Happy{537}<@78>Lucky{537}<@84>Special{537}	YUUGI
 yuugi:80065218	<ED>You're carrying too many eggs.<N>Discard one of them?	YUUGI
 yuugi:800652CC	<VOZ:8022><E1><F1:0><ED>Congrats! All monsters registered!<FIM>	YUUGI
 yuugi:8006D60C	Aqua<@5>Bird<@10>Rept.<@15>Plant<@20>Beast<@25>Bug<@30>Demi<@35>Ghost<@40>Dragn<@45>None	YUUGI
@@ -368,6 +368,17 @@ etc:800B27DC	1P Stand<@6>2P Stand<@12>Messages<@18>Handicap<@24>Special Sq.<@30>
 etc:800B2848	1P Adv.<@5>Normal<@10>2P Adv.	rótulo ETC
 etc:800B2868	Never<@4>Once<@8>Twice<@12>3 times<@16>4 times<@20>5 times<@24>No limit	rótulo ETC
 etc:800B28A2	Yugi  <@3>  Joey  <@7>  Téa   <@11> Mokuba <@15> Bakura <@19>Grandpa <@23> Kaiba  <@27>  Yami	rótulo ETC
+etc:800B28E0	Hill	montado pelo código
+etc:800B28E4	Sky Garden	montado pelo código
+etc:800B28F8	Ruins	montado pelo código
+etc:800B2900	Border	montado pelo código
+etc:800B290C	Valley	montado pelo código
+etc:800B2910	Forest	montado pelo código
+etc:800B2914	River	montado pelo código
+etc:800B2918	Desert	montado pelo código
+etc:800B2920	Bridge of Valor	montado pelo código
+etc:800B2930	Last Fortress	montado pelo código
+etc:800B2944	Castle	montado pelo código
 etc:800B294C	New Game	rótulo ETC
 etc:800B2958	Continue	rótulo ETC
 etc:800B2970	{236}{235}Pick	rótulo ETC
@@ -408,6 +419,7 @@ etc:800B2DA8	Button to go back	rótulo ETC
 etc:800B2DBC	Skill:	rótulo ETC
 etc:800B3828	{658}1998 KONAMI	rótulo ETC
 etc:800B3840	{658}1998 K.Takahashi/Shueisha	rótulo ETC
+etc:800B3860	 Monster Battle Champion is you!	montado pelo código
 etc:800B39CC	P's piece:	rótulo ETC
 etc:800B39D8	Trade?	rótulo ETC
 etc:800B39EC	CPU's piece:	rótulo ETC
@@ -459,7 +471,7 @@ raise:800E8FAA	<F1:0><ED>The snow stopped.<FIM>	sistema RAISE
 raise:800E8FC2	<F1:0><ED> didn't evolve.<FIM>	sistema RAISE
 raise:800E8FE2	<F1:0><ED>The hail stopped.<FIM>	sistema RAISE
 raise:800E8FFE	<F1:0><ED> is ignoring<N>you.<FIM>	sistema RAISE
-raise:800E901A	<F1:0><ED> egg<N>obtained!<FIM>	sistema RAISE
+raise:800E901A	<F1:0><ED>egg<N>obtained!<FIM>	sistema RAISE
 raise:800E90D8	<VOZ:805B><E1><F1:0><ED>It's full of energy!<FIM>	conselho RAISE
 raise:800E90F4	<VOZ:805C><E1><F1:0><ED>It's feeling better now!<FIM>	conselho RAISE
 raise:800E9114	<VOZ:805D><E1><F1:0><ED>It seems kind of down.<FIM>	conselho RAISE
@@ -724,11 +736,14 @@ raise:800EBC88	<VOZ:8315><E1><F1:0><ED>They get along well.<FIM>	conselho RAISE
 raise:800EBCAC	<VOZ:8316><E1><F1:0><ED>It seems to have gotten sick. Let it rest a bit.<FIM>	conselho RAISE
 raise:800EBCF0	<VOZ:8317><E1><F1:0><ED>It seems to have recovered.<FIM>	conselho RAISE
 raise:800EBD18	<VOZ:8318><E1><F1:0><ED>Whoa. A monster in garden {0} is calling.<FIM>	conselho RAISE
+raise:800EFA04	Lake<@4>Mountain<@8>Plains<@12>Woods<@16>Desert<@20>Rocky<@24>Ice	montado pelo código
 raise:800F0590	{224}Pick  {226}OK  {229}Back	rótulo RAISE
 raise:800F05AC	{237}{238}Pick  {226}OK  {229}Back	rótulo RAISE
 raise:800F05C8	{237}{238}Pick {226}OK {229}Cancel	rótulo RAISE
 raise:800F05E8	{236}{235}Pick  {226}OK  {229}Back	rótulo RAISE
+raise:800F1CEE	Monster No.	montado pelo código
 chess:80100CE0	Give up?	CHESS
+chess:80100D3C	 couldn't be revived.	montado pelo código
 chess:80100D58	No targets, so the skill can't be used.	CHESS
 chess:80100D88	No squares to pick; skill can't be used.	CHESS
 chess:80100DB4	Nowhere to move.	CHESS
@@ -772,10 +787,15 @@ chess:8010196E	<P><ED>Your piece's HP drops by 10%.<FIM>	CHESS
 chess:8010199C	<ED>Landed on a Move Down square.	CHESS
 chess:801019CA	<P><ED>Your piece's movement drops for a while.<FIM>	CHESS
 chess:80101A08	<ED>No special squares.<FIM>	CHESS
+chess:80101A28	<ED>Special Sq.:<@8>{0}<FIM>	montado pelo código
+chess:80101A4C	<ED>Special Sq.:<@8>{0}{0}<FIM>	montado pelo código
 chess:80101AFC	<E4:1><ED>It's best to pass.<FIM>	CHESS
+chess:80101B1C	<E4:3><ED>Can't act for the next	montado pelo código
+chess:80101B3C	 turns<FIM>	montado pelo código
 chess:80101BB2	Wh-what...? My monsters lost to the likes of you...! But don't forget...	CHESS
 chess:80101C14	Even if you beat me, you can't beat Yugi... the "other Yugi"...	CHESS
 chess:80101C5E	<P><VOZ:8200><E1><ED>Beat the "other Yugi" or you'll never be the best... Fuhahahaha!<FIM>	CHESS
+chess:801021B4	Miss	montado pelo código
 yuugi:80063940	Luckykee	monstro
 yuugi:8006397C	Snip King	monstro
 yuugi:800639B8	Happippy	monstro
