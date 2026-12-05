@@ -213,7 +213,7 @@ def cores_auto(p, rets, fundo):
 
 def aplicar_grupo(pags, g, problemas, nome):
     """g = dict(pag=offset do registro, rets=[[(u, v, w, h), ...] por linha da tela], texto=str ou [str por linha],
-    escala=1, alinhar='centro'|'esquerda'|'direita', margem=0, dy=0, fundo=índice ou None (= o mais comum na borda),
+    escala=1, alinhar='centro'|'esquerda'|'direita', margem=0, dy=0, sombra=índice, fundo=índice ou None (= o mais comum na borda),
     cores={valor da fonte: índice})."""
     p = pags[g["pag"]]
     linhas = g["rets"]
@@ -233,6 +233,10 @@ def aplicar_grupo(pags, g, problemas, nome):
             m = vertical(t, g.get("fonte", "grande"), g.get("passo"))
         else:
             m = texto(t, g.get("escala", 1), g.get("gap", 2), g.get("fonte", "grande")) if t else [[0]]
+        if g.get("sombra") is not None:   # sombra 1 px para baixo e para a direita (valor 16 no mapa)
+            m = [row + [0] for row in m] + [[0] * (len(m[0]) + 1)]
+            m = [[m[y][x] or (16 if y and x and m[y - 1][x - 1] and m[y - 1][x - 1] != 16 else 0)
+                  for x in range(len(m[0]))] for y in range(len(m))]
         th, tw = len(m), len(m[0])
         if tw > W or th > H:
             problemas.append(f"{nome}: '{t}' tem {tw}x{th} px, cabem {W}x{H}")
@@ -243,6 +247,8 @@ def aplicar_grupo(pags, g, problemas, nome):
         cores = g.get("cores", {})
         if cores == "auto":
             cores = cores_auto(p, rets, fundo)
+        if g.get("sombra") is not None:
+            cores = {**cores, 16: g["sombra"]}
         cx = 0
         for u, v, w, h in rets:
             for yy in range(h):

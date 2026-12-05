@@ -8,6 +8,9 @@ CLARO = {2: 1, 3: 1, 5: 3, 7: 6}
 
 # menus da batalha: contorno 0xC, preenchimento claro em degradê
 MENU = {0xA: 0xC, 2: 1, 3: 2, 5: 3, 7: 6}
+# atributos do criadouro (928,256): branco com contorno 7 e amarelo com contorno 0xF, ambos com sombra 8
+BRANCO = {0xA: 7, 2: 1, 3: 2, 5: 3, 7: 4}
+AMARELO = {0xA: 0xF, 2: 0xD, 3: 9, 5: 0xA, 7: 0xC}
 TITULO = {0xA: 0xF, 2: 3, 3: 6, 5: 6, 7: 0xC}
 
 
@@ -77,6 +80,74 @@ IMAGENS = {
         G(pagina=(864, 128, 0), rets=[[(0, 96, 88, 16)]], texto="Got an Egg!", fundo=0, cores="auto"),
         G(pagina=(864, 128, 0), rets=[[(0, 112, 120, 16), (88, 96, 40, 16)]], texto="Choose an egg to discard!",
           fundo=0, cores="auto"),
+    ],
+    "RAISE_A.CVT": [
+        # menus do criadouro e listas de itens (letras claras, fundo azul)
+        G(pagina=(672, 256, 0), rets=[[(0, 16, 40, 16)]], texto='Food', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(672, 256, 0), rets=[[(40, 16, 40, 16)]], texto='Items', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(672, 256, 0), rets=[[(0, 32, 40, 16)]], texto='Music', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(672, 256, 0), rets=[[(40, 32, 40, 16)]], texto='Hand', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(672, 256, 0), rets=[[(0, 48, 40, 16)]], texto='Garden', fundo=0, alinhar="esquerda", cores=MENU, gap=1),
+        G(pagina=(672, 256, 0), rets=[[(40, 48, 40, 16)]], texto='Stats', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(672, 256, 0), rets=[[(0, 64, 40, 16)]], texto='System', fundo=0, alinhar="esquerda", cores=MENU, gap=1),
+        G(pagina=(672, 256, 0), rets=[[(40, 64, 32, 16)]], texto='End', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(672, 256, 0), rets=[[(0, 96, 24, 16)]], texto='Meat', fundo=0, alinhar="esquerda", cores=MENU, gap=1),
+        G(pagina=(672, 256, 0), rets=[[(24, 96, 32, 16)]], texto='Salad', fundo=0, alinhar="esquerda", cores=MENU, gap=1),
+        G(pagina=(672, 256, 0), rets=[[(24, 112, 32, 16)]], texto='Fish', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(672, 256, 0), rets=[[(0, 112, 24, 16)]], texto='Drink', fundo=0, alinhar="esquerda", cores=MENU, fonte='pequena', gap=1),
+        G(pagina=(704, 256, 0), rets=[[(8, 0, 40, 16)]], texto='Rice', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(704, 256, 0), rets=[[(48, 0, 32, 16)]], texto='Milk', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(704, 256, 0), rets=[[(8, 16, 32, 16)]], texto='Candy', fundo=0, alinhar="esquerda", cores=MENU, gap=1),
+        G(pagina=(704, 256, 0), rets=[[(40, 16, 32, 16)]], texto='Ice', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(704, 256, 0), rets=[[(88, 32, 32, 16)]], texto='Make', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(704, 256, 0), rets=[[(64, 64, 48, 16)]], texto='Swap', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(704, 256, 0), rets=[[(64, 80, 48, 16)]], texto='Merge', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(704, 256, 0), rets=[[(88, 48, 32, 16)]], texto='Free', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(704, 256, 0), rets=[[(80, 0, 32, 16)]], texto='Pet', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(704, 256, 0), rets=[[(80, 16, 32, 16)]], texto='Poke', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(704, 256, 0), rets=[[(0, 72, 48, 16)]], texto='Options', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(768, 256, 0), rets=[[(16, 16, 48, 16)]], texto='Dumbbell', fundo=0, alinhar="esquerda", cores=MENU, gap=1),
+        G(pagina=(768, 256, 0), rets=[[(80, 0, 24, 16)]], texto='Book', fundo=0, alinhar="esquerda", cores=MENU, gap=1),
+        G(pagina=(768, 256, 0), rets=[[(64, 16, 32, 16)]], texto='Ball', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(768, 256, 0), rets=[[(16, 32, 48, 16)]], texto='Plush', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(768, 256, 0), rets=[[(64, 32, 32, 16)]], texto='TV', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(768, 256, 0), rets=[[(16, 48, 40, 16)]], texto='Rope', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(768, 256, 0), rets=[[(56, 48, 32, 16)]], texto='Puzzle', fundo=0, alinhar="esquerda", cores=MENU, fonte='pequena', gap=1),
+        G(pagina=(768, 256, 0), rets=[[(88, 48, 40, 16)]], texto='Pops', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(768, 256, 0), rets=[[(96, 32, 32, 16)]], texto='Enka', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(768, 256, 0), rets=[[(0, 64, 40, 16)]], texto='Metal', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(768, 256, 0), rets=[[(0, 80, 48, 16)]], texto='Classic', fundo=0, alinhar="esquerda", cores=MENU),
+        G(pagina=(768, 256, 0), rets=[[(0, 96, 48, 16)]], texto='Lullaby', fundo=0, alinhar="esquerda", cores=MENU),
+        # atributos com UP / DOWN (página 928,256): a palavra encosta à direita, antes do UP/DOWN
+        G(pagina=(928, 256, 0), rets=[[(0, 0, 40, 16)]], texto='Power', fundo=0, alinhar="direita", margem=5, cores=BRANCO, sombra=8),
+        G(pagina=(928, 256, 0), rets=[[(0, 16, 56, 16)]], texto='Speed', fundo=0, alinhar="direita", margem=11, cores=BRANCO, sombra=8),
+        G(pagina=(928, 256, 0), rets=[[(80, 0, 40, 16)]], texto='Body', fundo=0, alinhar="direita", margem=6, cores=BRANCO, sombra=8),
+        G(pagina=(928, 256, 0), rets=[[(40, 32, 40, 16)]], texto='Brain', fundo=0, alinhar="direita", margem=5, cores=BRANCO, sombra=8),
+        G(pagina=(928, 256, 0), rets=[[(0, 48, 40, 16)]], texto='Belly', fundo=0, alinhar="direita", margem=5, cores=BRANCO, sombra=8),
+        G(pagina=(928, 256, 0), rets=[[(0, 64, 56, 16)]], texto='Mood', fundo=0, alinhar="direita", margem=11, cores=BRANCO, sombra=8),
+        G(pagina=(928, 256, 0), rets=[[(40, 0, 40, 16)]], texto='Power', fundo=0, alinhar="direita", margem=3, cores=AMARELO, sombra=8),
+        G(pagina=(928, 256, 0), rets=[[(56, 16, 56, 16)]], texto='Speed', fundo=0, alinhar="direita", margem=9, cores=AMARELO, sombra=8),
+        G(pagina=(928, 256, 0), rets=[[(0, 32, 40, 16)]], texto='Body', fundo=0, alinhar="direita", margem=3, cores=AMARELO, sombra=8),
+        G(pagina=(928, 256, 0), rets=[[(80, 32, 40, 16)]], texto='Brain', fundo=0, alinhar="direita", margem=3, cores=AMARELO, sombra=8),
+        G(pagina=(928, 256, 0), rets=[[(40, 48, 40, 16)]], texto='Belly', fundo=0, alinhar="direita", margem=3, cores=AMARELO, sombra=8),
+        G(pagina=(928, 256, 0), rets=[[(56, 64, 56, 16)]], texto='Mood', fundo=0, alinhar="direita", margem=9, cores=AMARELO, sombra=8),
+        # painel do monstro (páginas 800,256 + 960,256)
+        G(pagina=(800, 256, 0), rets=[[(6, 12, 38, 13)]], texto='Nickname', alinhar="esquerda", margem=0, cores=MENU, fonte='pequena', gap=1),
+        G(pagina=(800, 256, 0), rets=[[(6, 27, 38, 14)]], texto='Species', alinhar="esquerda", margem=0, cores=MENU, gap=1),
+        G(pagina=(800, 256, 0), rets=[[(8, 42, 36, 14)]], texto='Tribe', alinhar="esquerda", margem=1, cores=MENU),
+        G(pagina=(800, 256, 0), rets=[[(99, 43, 22, 12)]], texto='', alinhar="esquerda", margem=1, cores=MENU),
+        G(pagina=(800, 256, 0), rets=[[(8, 62, 39, 13)]], texto='Type', alinhar="esquerda", margem=1, cores=MENU),
+        G(pagina=(800, 256, 0), rets=[[(8, 83, 39, 13)]], texto='Age', alinhar="esquerda", margem=1, cores=MENU),
+        G(pagina=(800, 256, 0), rets=[[(71, 83, 30, 13)]], texto='days', alinhar="esquerda", margem=1, cores=MENU),
+        G(pagina=(800, 256, 0), rets=[[(8, 100, 39, 13)]], texto='State', alinhar="esquerda", margem=1, cores=MENU),
+        G(pagina=(960, 256, 0), rets=[[(39, 11, 38, 14)]], texto='Power', alinhar="esquerda", margem=1, cores=MENU),
+        G(pagina=(960, 256, 0), rets=[[(39, 29, 38, 14)]], texto='Speed', alinhar="esquerda", margem=1, cores=MENU),
+        G(pagina=(960, 256, 0), rets=[[(39, 47, 38, 14)]], texto='Body', alinhar="esquerda", margem=1, cores=MENU),
+        G(pagina=(960, 256, 0), rets=[[(39, 65, 38, 14)]], texto='Brain', alinhar="esquerda", margem=1, cores=MENU),
+        G(pagina=(960, 256, 0), rets=[[(39, 83, 38, 14)]], texto='Belly', alinhar="esquerda", margem=1, cores=MENU),
+        G(pagina=(960, 256, 0), rets=[[(39, 100, 38, 14)]], texto='Mood', alinhar="esquerda", margem=1, cores=MENU),
+        # pedido do apelido (576,256): duas tiras de 128 px lado a lado
+        G(pagina=(576, 256, 0), rets=[[(0, 64, 128, 16), (0, 80, 128, 16)]], texto="Give your monster a nickname!", cores="auto"),
     ],
     "OPENING.CVT": [
         # rótulos pequenos do menu do título (contorno 0xF, preenchimento 6)
