@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Tabela de glifos da fonte do jogo (V_ASC.CVT) e decodificador de texto.
+"""Tabela de glifos da fonte do jogo (FIRST.CVT) e decodificador de texto.
 
 A ordem dos glifos segue a do Shift-JIS, sem ゐゑヰヱ:
   0 espaço, 1..81 hiragana, 82..165 katakana, 166 ー, 167 〜, 168..193 A-Z, 194..203 0-9,
-  204..207 ( ) [ ]. Kanji (243..741) e o resto dos símbolos ainda não estão transcritos (□).
+  204..207 ( ) [ ]. Kanji (243..809) e o resto dos símbolos ainda não estão transcritos (□).
 
 Uso (lê o disco extraído do próprio usuário, não grava nada):
   glyphs.py etc               # rótulos que src/etc/*.c desenha com func_8001F1A8 (endereço e tamanho literais)

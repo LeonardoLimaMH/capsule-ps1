@@ -1,14 +1,14 @@
 # Motor de texto
 
 Resumo: o jogo não desenha texto em Shift-JIS. Todo texto visível é uma sequência de
-**índices de glifo** (números de 0 a ~740) que apontam para uma fonte desenhada à mão,
+**índices de glifo** (números de 0 a 809; 810..971 só nos créditos) que apontam para uma fonte desenhada à mão,
 guardada como textura de 4 bits na VRAM. Cada glifo é um sprite de tamanho fixo.
 
 ## 1. A fonte
 
 | Item | Valor |
 |---|---|
-| Arquivo | `MASTER/CDROM/V_ASC.CVT` (contêiner "KONAMI KCE-SJ PSXCVT Ver4.0") |
+| Arquivo | `MASTER/CDROM/FIRST.CVT` (entrada 0 da tabela de carga, lido no boot em `0x80110000`; contêiner "KONAMI KCE-SJ PSXCVT Ver4.0") |
 | Conteúdo | 12 imagens de 128×128 px, 4 bits por pixel, comprimidas (LZ próprio) |
 | Destino na VRAM | x = 320, 352, ..., 672 (passo 32 halfwords), y = 384 |
 | Paleta (CLUT) | `GetClut(0x3E0, 0x178 + cor)`: x = 992, y = 376 + cor (a cor muda por destaque/seleção) |
@@ -16,8 +16,12 @@ guardada como textura de 4 bits na VRAM. Cada glifo é um sprite de tamanho fixo
 | Fonte pequena | glifo 10×10, 12×12 glifos por página (`D_80078BDC` = 12), tabela de páginas `D_800637A0` |
 
 Páginas: a fonte grande usa as 10 primeiras imagens (x=320..608) e a tabela ainda lista duas
-páginas extras em x=768 e x=800 que o `V_ASC.CVT` não preenche. A fonte pequena usa as imagens de
+páginas extras em x=768 e x=800 que o `FIRST.CVT` não preenche: elas são carregadas pelos `END*.CVT` só nos
+créditos (glifos 810..971: ☆ de 遊☆戯☆王 e nomes da equipe). A fonte pequena usa as imagens de
 x=640 e x=672.
+
+O `V_ASC.CVT` do disco é uma versão antiga da mesma fonte (o começo é igual), mas não está na tabela de
+carga: com ele, vários kanji ficam vazios. A fonte que o jogo usa é a do `FIRST.CVT`.
 
 ### Formato das imagens no CVT (`func_80012C7C`, YUUGI.EXE)
 
@@ -45,8 +49,8 @@ A ordem segue a do Shift-JIS, sem os kana arcaicos (ゐゑヰヱ):
 | 168–193 | **A–Z (só maiúsculas)** |
 | 194–203 | 0–9 |
 | 204–242 | pontuação e símbolos: ( ) [ ] 「 」 、 。 ・ : ; ? ! ‼ ☆ ♡ ♠ ♣ ○ △ □ × ● ▲ ■ ♪ % → ← ↑ ↓ ◎ & + − |
-| 243–741 | kanji (fonte grande, ~500) |
-| 742–809 | **livres** na última página da fonte grande (~68 espaços vazios) |
+| 243–809 | kanji (fonte grande, 567; fora de ordem JIS, na ordem em que aparecem no roteiro; 802–804 são ícones de mão) |
+| 810–971 | só nos créditos (páginas carregadas pelos `END*.CVT`) |
 
 As duas fontes usam o mesmo índice até 242. Depois disso a pequena tem outras coisas (por
 exemplo nomes de tipo de monstro desenhados como palavras de 2 glifos), não os kanji da grande.

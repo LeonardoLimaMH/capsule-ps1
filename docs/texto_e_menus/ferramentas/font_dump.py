@@ -1,5 +1,6 @@
-"""Extrai as páginas da fonte (V_ASC.CVT) para PNG em escala de cinza, só para análise local.
-Uso: python3 font_dump.py <V_ASC.CVT> <dir_saida>"""
+"""Extrai as páginas da fonte (FIRST.CVT; o V_ASC.CVT é uma versão antiga que o jogo não carrega) para PNG em
+escala de cinza, só para análise local.
+Uso: python3 font_dump.py <FIRST.CVT> <dir_saida>"""
 import struct, sys, zlib, pathlib
 
 

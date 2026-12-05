@@ -36,7 +36,7 @@ sobre o disco do usuário, nunca o jogo.
 ### 2. Inventário de textos (extrair → arquivo editável → reinserir)
 
 - Terminar a tabela de glifos: os índices 0–207 já estão mapeados; faltam ~35 símbolos (208–242)
-  e ~500 kanji (243–741). Os kanji são poucos e estão em ordem de uso, então a transcrição manual
+  e 567 kanji (243–809). Os kanji são poucos e estão em ordem de uso, então a transcrição manual
   olhando os PNG da fonte resolve em algumas horas.
 - Escrever um extrator que gere um arquivo por origem (por exemplo `.po` ou CSV), com:
   identificador (endereço/símbolo), contexto (arquivo C e função que desenha), limite atual (o
@@ -59,13 +59,14 @@ A fonte só tem A–Z maiúsculo, dígitos e símbolos. Falta:
 
 Onde colocar:
 
-1. A última página da fonte grande tem ~68 espaços livres (índices 742–809). Cabe tudo, mas esses
-   índices passam de 255 e não servem para os nomes de monstro (`u8`).
+1. A fonte grande não tem índices livres: o `FIRST.CVT` ocupa 0..809 com kana, A–Z, símbolos e kanji
+   (as páginas 10..11, 810..971, só existem durante os créditos).
 2. **Recomendado**: numa versão traduzida, kana e kanji não aparecem mais. Basta redesenhar as
    páginas da fonte reaproveitando os índices de kana (1–165) para minúsculas e acentuadas. Tudo
    fica abaixo de 256 e funciona também nos nomes `u8`. A–Z e 0–9 continuam onde estão.
-3. Redesenhar as duas fontes (14×14 e 10×10) e gravar de volta no `V_ASC.CVT` (sem compressão, ou
-   com um compressor novo para esse LZ).
+3. Redesenhar as duas fontes (14×14 e 10×10) e gravar de volta no `FIRST.CVT` (sem compressão, ou
+   com um compressor novo para esse LZ). O arquivo tem ponteiros absolutos para os próprios registros
+   (base `0x80110000`): se o tamanho de uma imagem mudar, eles precisam ser corrigidos.
 
 ### 4. Largura variável (muito recomendado)
 
@@ -78,7 +79,12 @@ mais longo que o japonês em glifos. Mudança necessária:
   largura do glifo em vez de 14/10 fixos;
 - centralização dos rótulos que hoje usam `n * 14` implícito nas coordenadas.
 
-Como essas funções estão em C, a mudança é pequena e localizada.
+Como essas funções estão em C, a mudança é pequena e localizada. Mas `func_8001E4A4` (janela de mensagens)
+ainda está em asm, e o YUUGI.EXE não pode crescer sem mudar os endereços que os overlays usam.
+
+Alternativa sem mexer no código: cada glifo de 14 px leva **duas letras de 7 px** (os pares de letras
+usados no texto ocupam os índices de kana/kanji). As letras ficam com largura fixa de 7 px, mas cabem
+o dobro de letras em cada linha e em cada campo de tamanho fixo.
 
 ### 5. Tamanhos e espaço na memória
 
@@ -106,7 +112,7 @@ tela a tela de quais imagens têm texto.
 
 ### 7. Disco
 
-- Gerar os arquivos novos (`YUUGI.EXE`, overlays, `CHSRF*`, `V_ASC.CVT`, CVT editados).
+- Gerar os arquivos novos (`YUUGI.EXE`, overlays, `CHSRF*`, `FIRST.CVT`, CVT editados).
 - Remontar a imagem (BIN/CUE, Mode 2/2352, com EDC/ECC) usando uma ferramenta externa, por exemplo
   mkpsxiso. Não copiar código de terceiros com licença incompatível para o repositório.
 - Se algum arquivo mudar de tamanho ou de LBA, regenerar a tabela de carga no YUUGI.EXE a partir
