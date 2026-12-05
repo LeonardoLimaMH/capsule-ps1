@@ -22,7 +22,7 @@ Regras:
 | 1 | Inventário: tabela de glifos completa e extração de todo o texto para planilha | feita (ver abaixo) |
 | 2 | Ida e volta: reinserir o japonês sem mudanças e o jogo sair idêntico; opção de idioma no build | feita (ver abaixo) |
 | 3 | Fonte latina: minúsculas, acentos, letras estreitas, quebra de linha automática | feita (ver abaixo) |
-| 4 | Tradução em inglês, por blocos (ETC, RAISE, CHSRF/CHESS, nomes) com glossário | |
+| 4 | Tradução em inglês, por blocos (ETC, RAISE, CHSRF/CHESS, nomes) com glossário | feita (ver abaixo) |
 | 5 | Imagens com texto (CVT) e nome do save no cartão de memória | |
 | 6 | Disco, patch (xdelta/PPF) e testes no emulador | |
 | 7 | Português (reaproveita tudo) | |
@@ -188,6 +188,63 @@ Limites conhecidos:
 - **Código do jogo.** Se o código desenhar algum kana ou kanji por número fixo, fora dos textos, isso só aparece
   no teste em emulador (fase 6).
 - **Tamanho no disco.** O tamanho do FIRST.CVT no disco muda. Montar o disco é a fase 6.
+
+## Fase 4: tradução em inglês
+
+Texto em `traducao/textos/en.tsv` (1494 textos). A tradução é adaptada: mesmo sentido, cabendo no espaço do jogo.
+Personagens com os nomes da versão ocidental (Yugi, Joey, Téa, Mokuba, Bakura, Grandpa, Kaiba, Yami).
+
+Como o texto foi encaixado:
+- **Mover e trocar ponteiro.** Mensagens alcançadas só por tabela de ponteiros são redistribuídas no espaço somado
+  das originais (`realocar.py`). As falas CHSRF regravam o arquivo inteiro. O YUUGI guarda o endereço da tabela de
+  cada CHSRF (`D_80065310[0..7]`), e o `inserir.py` corrige esse endereço.
+- **Meio espaço.** Na janela de mensagem, `<FFEF>` avança 7 px. `idioma.resolver` escolhe onde usar para repetir
+  mais pares.
+- **Posições fixas.** `<@n>` começa o texto na unidade `n`. Serve para listas com itens de tamanho fixo e para
+  lugares onde o código escreve um número.
+- **Glifos escritos pelo código.** Alguns textos são montados pelo código com glifos de número fixo. No build traduzido
+  são trocados (só no `build/lang-en`; o build japonês não muda):
+  - `idioma.CODIGO_FIXO`: o número da instrução vira o índice do par. RAISE "Oh, no!" (monstro fugiu) e CHESS
+    "UP/DOWN for N turns";
+  - `idioma.DADO_FIXO`: "第" do campeão vira " #";
+  - `idioma.CODIGO_TROCA`: nome do campo (ETC) e "Miss" (CHESS) passam para a fonte grande; "Monster No.N"
+    (RAISE, monstro sem apelido) põe o dígito no fim;
+  - `idioma.TAMANHOS` / `CAMPOS_ETC`: tabelas de tamanho (terrenos do canteiro) e nomes de campo reempacotados com
+    ponteiro, tamanho e x recalculados;
+  - dígito do canteiro nos conselhos do RAISE: posição em `D_80078BF0` do YUUGI.
+- **Cor do ovo.** O código emenda "cor + egg ...". As cores têm número ímpar de letras, para a última célula já trazer
+  o espaço.
+
+Fonte: 794 pares, o limite (os índices de kana e kanji livres). Os textos u8 (nomes de monstros, tipos, estados) usam
+quase todos os 243 índices abaixo de 256. Uma mudança no inglês que crie pares novos precisa economizar em outro
+lugar. Para isso, trocar recuos ou palavras, como foi feito nos créditos.
+
+Ficaram em japonês:
+- dados que não são texto;
+- buffers que o código reescreve inteiros (o estado de atributo do CHESS, as mensagens de ovo e de "não reviveu").
+
+O `inserir.py` avisa que eles usam glifos trocados, mas eles não são desenhados como estão.
+
+Para conferir na fase 6 (emulador):
+- largura das caixas de dica do CHESS (14 células, estimada);
+- espaço entre o número e o texto (dígitos de largura cheia);
+- o tamanho final dos CHSRF no buffer de carga.
+
+Leituras de nomes nos créditos que são palpites (kanji com mais de uma leitura). Conferir antes de publicar:
+- 眞 建平 (Kenpei Shin);
+- 平田 英弘 (Hidehiro Hirata);
+- 里吉 洋樹 (Hiroki Satoyoshi);
+- 古澤 利久 (Toshihisa Furusawa);
+- 宮本 寿一 (Juichi Miyamoto);
+- 継岩 直充 (Naomitsu Tsuguiwa);
+- 八木 良子 (Ryoko Yagi);
+- 武田 冬門 (Fuyuto Takeda);
+- 吉倉 英雄 (Hideo Yoshikura);
+- 近藤 裕 (Yutaka Kondo);
+- 町田 宗治 (Muneharu Machida);
+- 草洲 智子 (Tomoko Kusasu);
+- 角田 勇気 (Yuki Tsunoda);
+- 堀上 敦 (Atsushi Horigami).
 
 ## Planilha (`traducao/work/textos_jp.tsv`)
 
