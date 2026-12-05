@@ -26,6 +26,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import glifos  # noqa: E402
 import idioma  # noqa: E402
 import cvt  # noqa: E402
+import imagens  # noqa: E402
 import fonte  # noqa: E402
 import realocar  # noqa: E402
 
@@ -261,6 +262,25 @@ def main():
         out.write_bytes(novo)
         aviso = "" if len(novo) <= len(orig) else "  AVISO: maior que o original"
         print(f"  [FONTE] {dst:24} {len(orig)} -> {len(novo)} bytes{aviso}")
+        # palavras desenhadas como imagem (fase 5): traducao/textos/imagens_<idioma>.py
+        esp = root / "traducao" / "textos" / f"imagens_{a.idioma}.py"
+        if esp.exists():
+            ns = {}
+            exec(compile(esp.read_text(encoding="utf-8"), str(esp), "exec"), ns)
+            probs = []
+            for nome, grupos in ns["IMAGENS"].items():
+                rel = f"MASTER/CDROM/{nome}"
+                fonte_img = saida / rel if nome == "FIRST.CVT" else root / "disc" / rel
+                velho = fonte_img.read_bytes()
+                novo = imagens.aplicar(velho, grupos, probs, nome)
+                (saida / rel).parent.mkdir(parents=True, exist_ok=True)
+                (saida / rel).write_bytes(novo)
+                orig = (root / "disc" / rel).read_bytes()
+                aviso = "" if len(novo) <= len(orig) else "  AVISO: maior que o original"
+                print(f"  [IMAGEM] {rel:24} {len(grupos)} palavras, {len(orig)} -> {len(novo)} bytes{aviso}")
+            for p in probs:
+                print("  PROBLEMA", p)
+            problemas += probs
     if a.verificar and (erros or problemas or not iguais):
         sys.exit("verificação falhou")
     if a.verificar:
