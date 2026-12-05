@@ -41,8 +41,20 @@ class Erro(ValueError):
     pass
 
 
+# rótulos (sem <FIM>) desenhados pela janela de mensagens: pedaços de mensagens longas (tutorial do CHESS, falas do
+# fim do ETC) separados por códigos que a planilha não conhece (FFE8, FFF9). Ficam no lugar; quebra automática.
+JANELA_TABELAS = {"D_80101818", "D_80101B66", "D_80101B88", "D_80101B8C", "D_80101BA4",
+                  "D_800AD58C", "D_800AD8F8", "D_800ADBF4", "D_800ADED4", "D_800AEE7C"}
+
+
+def _tabelas(r):
+    return {u.strip()[7:] for u in r["uso"].split(",") if u.strip().startswith("tabela ")}
+
+
 def _janela(r):
     arq = "chsrf" if r["arquivo"].startswith("chsrf") else r["arquivo"]
+    if r["tipo"] == "rotulo" and _tabelas(r) & JANELA_TABELAS:
+        return JANELAS.get((arq, "msg"))
     return JANELAS.get((arq, r["tipo"]))
 
 
@@ -51,6 +63,10 @@ def tokens(texto, pequena=False):
     out = []
     for parte in re.split(r"(<[^<>]+>|\{\d+\})", texto):
         if not parte:
+            continue
+        m = re.fullmatch(r"<@(\d+)>", parte)
+        if m:
+            out.append(("pos", int(m.group(1))))    # completa com células vazias até a unidade n
             continue
         if _TAG.fullmatch(parte):
             codes = glifos.encode(parte)
@@ -147,7 +163,11 @@ def celulas(itens, pequena=False, palavra=False):
     vira <FFEF> (meio espaço). O desenho fica igual e os pares se repetem muito mais."""
     out = []
     for it in itens:
-        if isinstance(it, tuple):
+        if isinstance(it, tuple) and it[0] == "pos":
+            if len(out) > it[1]:
+                raise Erro(f"texto passa da posição <@{it[1]}> ({len(out)} unidades)")
+            out += [0] * (it[1] - len(out))
+        elif isinstance(it, tuple):
             out += it[1]
         elif isinstance(it, int):
             out.append(it)
@@ -268,7 +288,10 @@ def preparar(r, texto):
     jan = _janela(r)
     if jan and not pequena:
         itens = quebrar(itens, *jan, pagina=na_janela(r))
-    return celulas(itens, pequena, palavra=not pequena and na_janela(r)), None
+    # <FFEF> gasta uma unidade: só onde o texto pode crescer (realocado ou CHSRF regravado)
+    import realocar
+    livre = realocar.movel(r) or r["arquivo"].startswith("chsrf")
+    return celulas(itens, pequena, palavra=not pequena and na_janela(r) and livre), None
 
 
 def variantes_u8(texto, cap):

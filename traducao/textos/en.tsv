@@ -498,6 +498,54 @@ raise:800EBC88	<VOZ:8315><E1><F1:0><ED>They get along well.<FIM>	conselho RAISE
 raise:800EBCAC	<VOZ:8316><E1><F1:0><ED>It seems to have gotten sick. Let it rest a bit.<FIM>	conselho RAISE
 raise:800EBCF0	<VOZ:8317><E1><F1:0><ED>It seems to have recovered.<FIM>	conselho RAISE
 raise:800EBD18	<VOZ:8318><E1><F1:0><ED>Whoa. A monster in garden {0} is calling.<FIM>	conselho RAISE
+chess:80100CE0	Give up?	CHESS
+chess:80100D58	No targets, so the skill can't be used.	CHESS
+chess:80100D88	No squares to pick; skill can't be used.	CHESS
+chess:80100DB4	Nowhere to move.	CHESS
+chess:80100DCC	Can't move.	CHESS
+chess:80100DDC	Sonic Turn start!<@14>First, take a<@28>normal action.	CHESS
+chess:80100E2C	Can move once more.	CHESS
+chess:80100E44	Choose where<@14>to move.	CHESS
+chess:80100E6C	Pick where the<@14>Capsule goes.	CHESS
+chess:80100E9C	Choose where to<@14>revive an ally.	CHESS
+chess:80100ED4	No allies to<@14>revive!	CHESS
+chess:80100F0C	Gold Capsule	CHESS
+chess:80100F20	Lose if it's destroyed	CHESS
+chess:80100F94	Merge?	CHESS
+chess:801012F4	There are two ways to win in Battle Mode.	CHESS
+chess:80101334	One: defeat all enemy monsters.	CHESS
+chess:80101364	Two: break the enemy's Gold Capsule.	CHESS
+chess:80101390	<P><ED>If your Gold Capsule breaks, you lose even with monsters left, so be careful!<FIM>	CHESS
+chess:801013F8	Win in Battle Mode to swap a piece of yours for an enemy piece. That's a trade.	CHESS
+chess:80101460	If the enemy has a piece you want, try to defeat it!	CHESS
+chess:801014AE	To trade for the monster in the Gold Capsule, break the Gold Capsule.	CHESS
+chess:80101502	<P><ED>Win that battle, and one defeated enemy piece	CHESS
+chess:80101544	<P><ED>can be traded for one of the 6 pieces you used in Battle Mode.<FIM>	CHESS
+chess:8010159C	Each monster tribe moves differently.	CHESS
+chess:801015D2	<P><ED>Try moving pieces to see.<FIM>	CHESS
+chess:80101608	The Gold Capsule can be moved within your base.	CHESS
+chess:80101642	<P><ED>Check your base in the field view (Square button).<FIM>	CHESS
+chess:80101688	Monsters have 3 types: Smart, Guts and Cool.	CHESS
+chess:801016C8	Each has its own matchups.	CHESS
+chess:80101702	Smart beats Guts,	CHESS
+chess:80101732	Guts beats Cool,	CHESS
+chess:80101760	and Cool beats Smart.	CHESS
+chess:80101794	Got it?<FIM>	CHESS
+chess:801017A4	<F1:0><ED>Attacks from higher ground are stronger.<FIM>	CHESS
+chess:801017DC	<F1:0><ED>A piece's facing doesn't matter when attacking.<FIM>	CHESS
+chess:80101820	Climbing steps uses more movement.	CHESS
+chess:8010184A	<P><ED>So it can't move as far. Be careful.<FIM>	CHESS
+chess:801018A4	Landed on an Extra Move square.	CHESS
+chess:801018C6	<P><ED>You can move a piece again.<FIM>	CHESS
+chess:801018FC	Landed on an Egg square.	CHESS
+chess:8010196E	<P><ED>Your piece's HP drops by 10%.<FIM>	CHESS
+chess:8010199C	<ED>Landed on a Move Down square.	CHESS
+chess:801019CA	<P><ED>Your piece's movement drops for a while.<FIM>	CHESS
+chess:80101A08	<ED>No special squares.<FIM>	CHESS
+chess:80101AFC	<E4:1><ED>It's best to pass.<FIM>	CHESS
+chess:80101BB2	Wh-what...? My monsters lost to the likes of you...! But don't forget...	CHESS
+chess:80101C14	Even if you beat me, you can't beat Yugi... the "other Yugi"...	CHESS
+chess:80101C5E	<P><VOZ:8200><E1><ED>Beat the "other Yugi" or you'll never be the best... Fuhahahaha!<FIM>	CHESS
 yuugi:80063940	Luckykee	monstro
 yuugi:8006397C	Snip King	monstro
 yuugi:800639B8	Happippy	monstro
