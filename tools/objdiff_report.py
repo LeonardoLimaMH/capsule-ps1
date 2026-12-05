@@ -60,9 +60,21 @@ def not_c(t):
     return progress.handwritten(t) | progress.psyq_names(t)
 
 
+# definição no estilo K&R: `u16 f(a, b)` e os tipos dos parâmetros nas linhas seguintes, antes da `{`
+KR_START = re.compile(r"^[A-Za-z_][\w \*]*?\b(\w+)\s*\([\w\s,]*\)[ \t]*\n(?:[^;{}()\n]+;[ \t]*\n)+\s*\{", re.M)
+
+
 def tu_functions(text):
+    """Funções do arquivo na ordem em que aparecem (INCLUDE_ASM, definições ANSI e K&R)."""
     import split_tu
-    return [m.group(2) or m.group(3) for m in split_tu.FUNC_START.finditer(text)]
+    found = [(m.start(), m.group(2) or m.group(3)) for m in split_tu.FUNC_START.finditer(text)]
+    found += [(m.start(), m.group(1)) for m in KR_START.finditer(text)]
+    seen, out = set(), []
+    for _, name in sorted(found):
+        if name not in seen:
+            seen.add(name)
+            out.append(name)
+    return out
 
 
 INCREMENTAL = False
