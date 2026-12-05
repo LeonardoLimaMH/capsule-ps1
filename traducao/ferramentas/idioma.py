@@ -51,10 +51,13 @@ def tokens(texto, pequena=False):
             continue
         if _TAG.fullmatch(parte):
             codes = glifos.encode(parte)
-            for c in codes if parte.startswith("{") else ():
-                if c not in MANTIDOS:
-                    raise Erro(f"{parte}: glifo {c} pode ter sido trocado na fonte traduzida")
-            out += codes
+            if parte.startswith("{"):
+                for c in codes:
+                    if c not in MANTIDOS:
+                        raise Erro(f"{parte}: glifo {c} pode ter sido trocado na fonte traduzida")
+                out += codes
+            else:
+                out.append(("c", codes))      # código de controle (com parâmetros): não ocupa célula
             continue
         buf = ""
         for ch in parte:
@@ -81,28 +84,26 @@ def quebrar(itens, largura, linhas):
     def nova_linha():
         nonlocal na, ln
         if ln >= linhas:
-            out.append(0xFFEB)
+            out.append(("c", [0xFFEB]))
             ln = 1
         else:
-            out.append(0xFFF0)
+            out.append(("c", [0xFFF0]))
             ln += 1
         na = 0
 
     for it in itens:
-        if isinstance(it, int):
-            if it == 0xFFF0:
-                out.append(it)
+        if isinstance(it, tuple):
+            if it[1] == [0xFFF0]:
                 na, ln = 0, ln + 1
-            elif it == 0xFFEB:
-                out.append(it)
+            elif it[1] == [0xFFEB]:
                 na, ln = 0, 1
-            elif it >= 0xFF00:
-                out.append(it)
-            else:
-                if na + 1 > largura:
-                    nova_linha()
-                out.append(it)
-                na += 1
+            out.append(it)
+            continue
+        if isinstance(it, int):
+            if na + 1 > largura:
+                nova_linha()
+            out.append(it)
+            na += 1
             continue
         cap = (largura - na) * 2
         atual = None
@@ -127,18 +128,39 @@ def quebrar(itens, largura, linhas):
     return out
 
 
-def celulas(itens, pequena=False):
-    """Divide cada pedaço latino em células: pares de letras (grande) ou letras (pequena)."""
+MEIO_ESPACO = 0xFFEF   # janela de mensagens (func_8001E4A4): avança 7 px sem desenhar
+
+
+def _pares(s):
+    s = s + " " * (len(s) % 2)
+    return [("g", s[i:i + 2]) for i in range(0, len(s), 2)]
+
+
+def celulas(itens, pequena=False, palavra=False):
+    """Divide cada pedaço latino em células: pares de letras (grande) ou letras (pequena).
+    palavra=True (só na janela de mensagens): cada palavra começa numa célula; o espaço depois de palavra par
+    vira <FFEF> (meio espaço). O desenho fica igual e os pares se repetem muito mais."""
     out = []
     for it in itens:
-        if isinstance(it, int):
+        if isinstance(it, tuple):
+            out += it[1]
+        elif isinstance(it, int):
             out.append(it)
         elif pequena:
             out += [("p", ch) for ch in it]
+        elif not palavra:
+            out += _pares(it)
         else:
-            s = it + " " * (len(it) % 2)
-            out += [("g", s[i:i + 2]) for i in range(0, len(s), 2)]
+            out.append(("L", it))     # dividido depois, junto com todos os textos (resolver)
     return out
+
+
+JANELA_CODIGOS = {0xFFE0, 0xFFE1, 0xFFED, 0xFFEB, 0xFFF1, 0xFFF3}
+
+
+def na_janela(r):
+    """Texto desenhado pela janela de mensagens (que entende <FFEF>): tem códigos que só ela trata."""
+    return any(int(c, 16) in JANELA_CODIGOS for c in r["codigos"].split())
 
 
 class Fonte:
@@ -226,7 +248,7 @@ def preparar(r, texto):
         q = quebrar(itens, DESC_LARGURA, 9)
         partes = [[]]
         for it in q:
-            if it == 0xFFF0:
+            if isinstance(it, tuple) and it[1] in ([0xFFF0], [0xFFEB]):
                 partes.append([])
             else:
                 partes[-1].append(it)
@@ -240,7 +262,7 @@ def preparar(r, texto):
     jan = _janela(r)
     if jan and not pequena:
         itens = quebrar(itens, *jan)
-    return celulas(itens, pequena), None
+    return celulas(itens, pequena, palavra=not pequena and na_janela(r)), None
 
 
 def variantes_u8(texto, cap):
@@ -288,3 +310,73 @@ def escolher_u8(cands):
         if not mud:
             break
     return esc
+
+
+def _segmentar(t, custo):
+    """Divide o texto t (janela de mensagens) em pares e meios espaços com o menor custo.
+    custo(par) = custo de usar o par; <FFEF> custa quase nada (só memória)."""
+    n = len(t)
+    INF = float("inf")
+    dp = [INF] * (n + 1)
+    ch = [None] * (n + 1)
+    dp[n] = 0
+    for i in range(n - 1, -1, -1):
+        if t[i] == " " and dp[i + 1] + 0.01 < dp[i]:
+            dp[i], ch[i] = dp[i + 1] + 0.01, ("e",)
+        if i + 1 < n:
+            c = dp[i + 2] + custo(t[i:i + 2])
+            if c < dp[i]:
+                dp[i], ch[i] = c, ("p", t[i:i + 2])
+        else:
+            c = custo(t[i] + " ")
+            if c < dp[i]:
+                dp[i], ch[i] = c, ("p", t[i] + " ")
+    out, i = [], 0
+    while i < n:
+        if ch[i][0] == "e":
+            out.append(MEIO_ESPACO)
+            i += 1
+        else:
+            out.append(("g", ch[i][1]))
+            i += 2 if i + 1 < n else 1
+    return out
+
+
+def resolver(listas, voltas=4):
+    """Troca os pedaços ("L", texto) das listas de células pela divisão que usa menos pares diferentes no total
+    (contando os pares já fixos das outras listas). Altera as listas no lugar."""
+    from collections import Counter
+    fixos = Counter(c for cel in listas for c in cel if isinstance(c, tuple) and c[0] in "gp")
+    pedacos = [(li, k, c[1]) for li, cel in enumerate(listas) for k, c in enumerate(cel)
+               if isinstance(c, tuple) and c[0] == "L"]
+    escolha = {}
+    uso = Counter()
+    for _ in range(voltas):
+        mud = 0
+        for li, k, t in pedacos:
+            antes = escolha.get((li, k))
+            if antes:
+                for c in set(x for x in antes if isinstance(x, tuple)):
+                    uso[c] -= 1
+
+            def custo(par):
+                g = ("g", par)
+                if par == "  " or fixos[g] or uso[g] > 0:
+                    return 0
+                return 1
+            seg = _segmentar(t, custo)
+            for c in set(x for x in seg if isinstance(x, tuple)):
+                uso[c] += 1
+            mud += seg != antes
+            escolha[(li, k)] = seg
+        if not mud:
+            break
+    for li in sorted({li for li, _, _ in pedacos}, reverse=True):
+        cel = listas[li]
+        novo = []
+        for k, c in enumerate(cel):
+            if isinstance(c, tuple) and c[0] == "L":
+                novo += escolha[(li, k)]
+            else:
+                novo.append(c)
+        listas[li][:] = novo

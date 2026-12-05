@@ -106,7 +106,6 @@ def main():
             if r["bits"] == "8":
                 u8.append((r, idioma.variantes_u8(novo, int(r["unidades"]))))
                 continue
-            fnt.registrar(cels, False)
             prontos.append((r, cels))
             continue
         if r["confianca"] != "alta" and novo is None:
@@ -119,6 +118,10 @@ def main():
         for (r, _), cels in zip(u8, idioma.escolher_u8([v for _, v in u8])):
             fnt.registrar(cels, True)
             prontos.append((r, cels))
+        idioma.resolver([c for r, c in prontos])
+        for r, cels in prontos:
+            if r["bits"] != "8":
+                fnt.registrar(cels, False)
         try:
             npar, nlet = fnt.alocar()
             print(f"fonte: {npar} pares de letras (fonte grande), {nlet} letras (fonte pequena)")

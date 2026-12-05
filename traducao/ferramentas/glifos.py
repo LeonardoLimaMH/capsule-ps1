@@ -20,8 +20,12 @@ MAX_GLYPH = 971  # 12 páginas de 81 glifos (fonte grande)
 CREDITOS = range(810, 972)  # páginas 10-11: só existem na VRAM durante os créditos (END*.CVT)
 
 # código -> (marca, quantidade de parâmetros u16 que vêm em seguida)
+# Os códigos com parâmetro seguem a tabela de saltos da janela de mensagens (func_8001E4A4, jtbl_800102BC):
+# E2 = x da linha, E3 = y, E4 = cor, F1/F3 = expressão do rosto, F2 = desloca y; <FFEF> = meio espaço (+7 px).
 CTRL = {0xFFEE: ("<FIM>", 0), 0xFFF0: ("<N>", 0), 0xFFEB: ("<P>", 0), 0xFFFF: ("<FFFF>", 0),
-        0xFFE0: ("<VOZ:{}>", 1), 0xFFE1: ("<E1>", 0), 0xFFF1: ("<F1:{}>", 1), 0xFFED: ("<ED>", 0)}
+        0xFFE0: ("<VOZ:{}>", 1), 0xFFE1: ("<E1>", 0), 0xFFF1: ("<F1:{}>", 1), 0xFFED: ("<ED>", 0),
+        0xFFE2: ("<E2:{}>", 1), 0xFFE3: ("<E3:{}>", 1), 0xFFE4: ("<E4:{}>", 1),
+        0xFFF2: ("<F2:{}>", 1), 0xFFF3: ("<F3:{}>", 1)}
 
 KANJI = {}
 _k = pathlib.Path(__file__).with_name("kanji_first.tsv")
@@ -80,7 +84,7 @@ def decode(codes):
     return "".join(out)
 
 
-_TAG = re.compile(r"<(FIM|N|P|E1|ED|FFFF|VOZ:[0-9A-F]+|F1:[0-9A-F]+|FF[0-9A-F]{2})>|\{(\d+)\}")
+_TAG = re.compile(r"<(FIM|N|P|E1|ED|FFFF|VOZ:[0-9A-F]+|[EF][0-9A-F]:[0-9A-F]+|FF[0-9A-F]{2})>|\{(\d+)\}")
 _NAMES = {"FIM": 0xFFEE, "N": 0xFFF0, "P": 0xFFEB, "E1": 0xFFE1, "ED": 0xFFED, "FFFF": 0xFFFF}
 
 
@@ -102,8 +106,8 @@ def encode(text):
                     out.append(_NAMES[t])
                 elif t.startswith("VOZ:"):
                     out += [0xFFE0, int(t[4:], 16)]
-                elif t.startswith("F1:"):
-                    out += [0xFFF1, int(t[3:], 16)]
+                elif t[2:3] == ":":
+                    out += [0xFF00 | int(t[:2], 16), int(t[3:], 16)]
                 else:
                     out.append(int(t, 16))
             i = m.end()

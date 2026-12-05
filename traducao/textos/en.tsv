@@ -320,3 +320,379 @@ yuugi:8006D55C	Stomp	técnica
 yuugi:8006D574	Grows huge and stomps on nearby enemies.	descrição de técnica
 yuugi:8006D5B4	Catastrophe	técnica
 yuugi:8006D5CC	A mighty flame vortex burns away enemies around it.	descrição de técnica
+chsrf1:8011A004	<VOZ:802D><E1><F1:0><ED>Okay, my setup's all done!<FIM>	fala 1
+chsrf1:8011A028	<VOZ:802E><E1><F1:0><ED>I won't go easy on you! Okay, let's start the game!<FIM>	fala 1
+chsrf1:8011A05C	<VOZ:802F><E1><F1:0><ED>Alright! My turn!<FIM>	fala 1
+chsrf1:8011A080	<VOZ:8030><E1><F1:0><ED>Here I come!<FIM>	fala 1
+chsrf1:8011A09C	<VOZ:8031><E1><F1:0><ED>Okay, your turn.<FIM>	fala 1
+chsrf1:8011A0C0	<VOZ:8031><E1><F1:0><ED>Okay, your turn.<FIM>	fala 1
+chsrf1:8011A0E4	<VOZ:8032><E1><F1:2><ED>Hmm, what should I do...<FIM>	fala 1
+chsrf1:8011A104	<VOZ:8033><E1><F1:2><ED>Oh boy, this is tough.<FIM>	fala 1
+chsrf1:8011A120	<VOZ:8034><E1><F1:2><ED>Let me think a little longer.<FIM>	fala 1
+chsrf1:8011A148	<VOZ:8035><E1><F1:0><ED>Take your time, okay?<FIM>	fala 1
+chsrf1:8011A170	<VOZ:8036><E1><F1:0><ED>What's wrong?<FIM>	fala 1
+chsrf1:8011A18C	<VOZ:8037><E1><F1:0><ED>This one goes over here...<FIM>	fala 1
+chsrf1:8011A1B4	<VOZ:8038><E1><F1:0><ED>L-like this, maybe?<FIM>	fala 1
+chsrf1:8011A1D4	<VOZ:8039><E1><F1:0><ED>My attack! Here I go!<FIM>	fala 1
+chsrf1:8011A1F8	<VOZ:803A><E1><F1:0><ED>I won't lose!<FIM>	fala 1
+chsrf1:8011A214	<VOZ:803B><E1><F1:3><ED>I'm still fine!<FIM>	fala 1
+chsrf1:8011A234	<VOZ:803C><E1><F1:3><ED>Whoa! Hang in there, hang in there!<FIM>	fala 1
+chsrf1:8011A260	<VOZ:803D><E1><F1:0><ED>Alright! Let's go!<FIM>	fala 1
+chsrf1:8011A280	<VOZ:803E><E1><F1:3><ED>Uh-oh, this is bad!<FIM>	fala 1
+chsrf1:8011A29C	<VOZ:803F><E1><F1:0><ED>Heh heh! My monster wins!<FIM>	fala 1
+chsrf1:8011A2D0	<VOZ:8040><E1><F1:0><ED>Nice! Just a little more!<FIM>	fala 1
+chsrf1:8011A2F0	<VOZ:8041><E1><F1:3><ED>Aw, darn. So close!<FIM>	fala 1
+chsrf1:8011A320	<VOZ:8042><E1><F1:3><ED>Wh-what do I do?! It got beaten!<FIM>	fala 1
+chsrf1:8011A354	<VOZ:8043><E1><F1:0><ED>Alright! Go for it!<FIM>	fala 1
+chsrf1:8011A374	<VOZ:8044><E1><F1:0><ED>Waah! It got me!<FIM>	fala 1
+chsrf1:8011A394	<VOZ:8045><E1><F1:0><ED>Yes! Nice!<FIM>	fala 1
+chsrf1:8011A3B0	<VOZ:8046><E1><F1:0><ED>I did it!<FIM>	fala 1
+chsrf1:8011A3C8	<F1:1><FFF6><VOZ:8047><E1><ED>Oh no!<FIM>	fala 1
+chsrf1:8011A3E4	<F1:1><FFF6><VOZ:8048><E1><ED>Whoa! Nice one!<FIM>	fala 1
+chsrf1:8011A408	<VOZ:8049><E1><F1:0><ED>Oh, I see. Not bad.<FIM>	fala 1
+chsrf1:8011A42C	<VOZ:804A><E1><F1:0><ED>I'm in luck!<FIM>	fala 1
+chsrf1:8011A448	<VOZ:804B><E1><F1:0><ED>No luck for me.<FIM>	fala 1
+chsrf1:8011A464	<VOZ:804C><E1><F1:0><ED>That was lucky for you.<FIM>	fala 1
+chsrf1:8011A484	<VOZ:804D><E1><F1:0><ED>Tough luck.<FIM>	fala 1
+chsrf1:8011A4A0	<VOZ:804E><E1><F1:0><ED>Yay! I win!<FFF4><FFF5><F3:4><FIM>	fala 1
+chsrf1:8011A4D0	<F1:5><FFF6><VOZ:804F><E1><ED>Whew... You're really strong. I'm no match for you.<FIM>	fala 1
+chsrf1:8011A504	<VOZ:8050><E1><F1:0><ED>A draw, huh? I won't lose next time!<FIM>	fala 1
+chsrf1:8011A534	<VOZ:8051><E1><F1:0><ED>I'll pass.<FIM>	fala 1
+chsrf1:8011A550	<F1:1><FFF6><VOZ:8052><E1><ED>Huh? Are you sure?<FIM>	fala 1
+chsrf1:8011A570	<VOZ:8053><E1><F1:0><ED>Alright! Keep it up!<FIM>	fala 1
+chsrf1:8011A590	<VOZ:8054><E1><F1:0><ED>Whoa, I'm in a jam now.<FIM>	fala 1
+chsrf1:8011A5B4	<VOZ:8055><E1><F1:0><ED>What happened?<FIM>	fala 1
+chsrf1:8011A5D4	<VOZ:8056><E1><F1:0><ED>You shouldn't move there.<FIM>	fala 1
+chsrf1:8011A5FC	<VOZ:8057><E1><F1:0><ED>I'll fuse them and strike back!<FIM>	fala 1
+chsrf1:8011A61C	<VOZ:8058><E1><F1:0><ED>I wonder what it'll become?<FIM>	fala 1
+chsrf1:8011A63C	<VOZ:8059><E1><F1:0><ED>Is that some kind of strategy?<FIM>	fala 1
+chsrf1:8011A664	<VOZ:805A><E1><F1:0><ED>This match just won't end, huh?<FIM>	fala 1
+chsrf2:8011A004	<VOZ:80EC><E1><F1:0><ED>Eh, this'll do.<FIM>	fala 2
+chsrf2:8011A024	<VOZ:80ED><E1><F1:0><ED>Here goes! I'll show ya my skills!<FIM>	fala 2
+chsrf2:8011A054	<VOZ:80EE><E1><F1:0><ED>Oh! My turn, huh!<FIM>	fala 2
+chsrf2:8011A074	<VOZ:80EF><E1><F1:0><ED>Alright! Here I come!<FIM>	fala 2
+chsrf2:8011A094	<VOZ:80F0><E1><F1:0><ED>C'mon, bring it on!<FIM>	fala 2
+chsrf2:8011A0B8	<VOZ:80F0><E1><F1:0><ED>C'mon, bring it on!<FIM>	fala 2
+chsrf2:8011A0DC	<VOZ:80F1><E1><F1:2><ED>Now, what to do...<FIM>	fala 2
+chsrf2:8011A100	<VOZ:80F2><E1><F1:2><ED>H-hold on a sec!<FIM>	fala 2
+chsrf2:8011A128	<VOZ:80F3><E1><F1:2><ED>Dang it. I stink at this stuff.<FIM>	fala 2
+chsrf2:8011A154	<VOZ:80F4><E1><F1:0><ED>What? Still thinkin'?<FIM>	fala 2
+chsrf2:8011A17C	<VOZ:80F5><E1><F1:0><ED>No use! Just give up already!<FIM>	fala 2
+chsrf2:8011A1B0	<VOZ:80F6><E1><F1:0><ED>Who needs fancy tricks!<FIM>	fala 2
+chsrf2:8011A1D8	<VOZ:80F7><E1><F1:0><ED>How's this?<FIM>	fala 2
+chsrf2:8011A1F4	<VOZ:80F8><E1><F1:0><ED>Time to rough ya up!<FIM>	fala 2
+chsrf2:8011A21C	<VOZ:80F9><E1><F1:0><ED>Not done yet!<FIM>	fala 2
+chsrf2:8011A238	<F1:3><FFF6><VOZ:80FA><E1><ED>Heh! Easy, easy!<FIM>	fala 2
+chsrf2:8011A264	<F1:3><FFF6><VOZ:80FB><E1><ED>Whoa there! That was scary!<FIM>	fala 2
+chsrf2:8011A288	<VOZ:80FC><E1><F1:0><ED>Here I come! Brace yourself!<FIM>	fala 2
+chsrf2:8011A2B0	<F1:3><FFF6><VOZ:80FD><E1><ED>Whoa! Time out, time out!<FIM>	fala 2
+chsrf2:8011A2D8	<VOZ:80FE><E1><F1:0><ED>How 'bout that! That's my monster's power!<FIM>	fala 2
+chsrf2:8011A308	<VOZ:80FF><E1><F1:0><ED>Come on! Keep it comin'!<FIM>	fala 2
+chsrf2:8011A334	<F1:3><FFF6><VOZ:8100><E1><ED>H-heh. Not bad, I guess.<FIM>	fala 2
+chsrf2:8011A36C	<F1:3><FFF6><VOZ:8101><E1><ED>Dang it! No way! Talk about bad luck!<FIM>	fala 2
+chsrf2:8011A3A0	<VOZ:8102><E1><F1:0><ED>Don't chicken out!<FIM>	fala 2
+chsrf2:8011A3BC	<VOZ:8103><E1><F1:0><ED>Whoa! You got me!<FIM>	fala 2
+chsrf2:8011A3E4	<VOZ:8104><E1><F1:0><ED>Heh! Mess with me and you'll get hurt!<FIM>	fala 2
+chsrf2:8011A410	<VOZ:8105><E1><F1:0><ED>Yeah! Lookin' good!<FIM>	fala 2
+chsrf2:8011A434	<F1:1><FFF6><VOZ:8106><E1><ED>Yikes!<FIM>	fala 2
+chsrf2:8011A450	<F1:1><FFF6><VOZ:8107><E1><ED>Whoa! Whaddaya think you're doin'!<FIM>	fala 2
+chsrf2:8011A474	<VOZ:8108><E1><F1:0><ED>Alright. Got it.<FIM>	fala 2
+chsrf2:8011A498	<VOZ:8109><E1><F1:0><ED>Oh! Lucky!<FIM>	fala 2
+chsrf2:8011A4B4	<VOZ:810A><E1><F1:0><ED>Ugh! No way!<FIM>	fala 2
+chsrf2:8011A4D4	<VOZ:810B><E1><F1:0><ED>So that's where it was!<FIM>	fala 2
+chsrf2:8011A4F4	<VOZ:810C><E1><F1:0><ED>Heh heh. Tough luck!<FIM>	fala 2
+chsrf2:8011A51C	<VOZ:810D><E1><F1:0><ED>Heh! That's how it's done!<FFF4><FFF5><F3:4><FIM>	fala 2
+chsrf2:8011A550	<F1:5><FFF6><VOZ:810E><E1><ED>Tch! Fine, I'll let ya have this one!<FIM>	fala 2
+chsrf2:8011A598	<VOZ:810F><E1><F1:0><ED>A draw? That ain't satisfying. One more round?<FIM>	fala 2
+chsrf2:8011A5DC	<VOZ:8110><E1><F1:0><ED>Tch! Pass, pass!<FIM>	fala 2
+chsrf2:8011A600	<F1:1><FFF6><VOZ:8111><E1><ED>Huh? You're passin'?<FIM>	fala 2
+chsrf2:8011A628	<VOZ:8112><E1><F1:0><ED>Guess that's the difference in skill.<FIM>	fala 2
+chsrf2:8011A658	<VOZ:8113><E1><F1:0><ED>Huh? Am I in a pinch here?<FIM>	fala 2
+chsrf2:8011A688	<VOZ:8114><E1><F1:0><ED>Hey, hey, don't tell me you gave up already!<FIM>	fala 2
+chsrf2:8011A6C4	<VOZ:8115><E1><F1:0><ED>Whoa, that ain't fair, is it?<FIM>	fala 2
+chsrf2:8011A6F4	<VOZ:8116><E1><F1:0><ED>Time to fuse 'em!<FIM>	fala 2
+chsrf2:8011A714	<VOZ:8117><E1><F1:0><ED>Shoot, didn't think of that!<FIM>	fala 2
+chsrf2:8011A738	<VOZ:8118><E1><F1:0><ED>Geez, just come at me already!<FIM>	fala 2
+chsrf2:8011A768	<VOZ:8119><E1><F1:0><ED>Argh! This is drivin' me nuts!<FIM>	fala 2
+chsrf3:8011A004	<VOZ:808D><E1><F1:0><ED>I'll go with this setup!<FIM>	fala 3
+chsrf3:8011A028	<VOZ:808E><E1><F1:0><ED>Ready? Then let's begin!<FIM>	fala 3
+chsrf3:8011A058	<VOZ:808F><E1><F1:0><ED>Hey, not bad.<FIM>	fala 3
+chsrf3:8011A07C	<VOZ:8090><E1><F1:0><ED>My turn.<FIM>	fala 3
+chsrf3:8011A098	<VOZ:8091><E1><F1:0><ED>How's this?<FIM>	fala 3
+chsrf3:8011A0B8	<VOZ:8091><E1><F1:0><ED>How's this?<FIM>	fala 3
+chsrf3:8011A0D8	<VOZ:8092><E1><F1:2><ED>Um, how about this...<FIM>	fala 3
+chsrf3:8011A0FC	<VOZ:8093><E1><F1:2><ED>Hmm, let me see...<FIM>	fala 3
+chsrf3:8011A120	<VOZ:8094><E1><F1:2><ED>Wait just a bit longer.<FIM>	fala 3
+chsrf3:8011A144	<VOZ:8095><E1><F1:0><ED>Hehe, you're thinking hard.<FIM>	fala 3
+chsrf3:8011A16C	<VOZ:8096><E1><F1:0><ED>Hey, are you done yet?<FIM>	fala 3
+chsrf3:8011A188	<VOZ:8097><E1><F1:0><ED>Okay! Like this!<FIM>	fala 3
+chsrf3:8011A1A4	<VOZ:8098><E1><F1:0><ED>This way... maybe?<FIM>	fala 3
+chsrf3:8011A1C4	<VOZ:8099><E1><F1:0><ED>I'm going first!<FIM>	fala 3
+chsrf3:8011A1E8	<VOZ:809A><E1><F1:0><ED>I'm counting on you!<FIM>	fala 3
+chsrf3:8011A204	<VOZ:809B><E1><F1:3><ED>We can still keep going.<FIM>	fala 3
+chsrf3:8011A224	<VOZ:809C><E1><F1:3><ED>That's so mean!<FIM>	fala 3
+chsrf3:8011A240	<VOZ:809D><E1><F1:0><ED>Yes! Keep it up!<FIM>	fala 3
+chsrf3:8011A260	<VOZ:809E><E1><F1:3><ED>Hmph! Just you watch!<FIM>	fala 3
+chsrf3:8011A284	<VOZ:809F><E1><F1:0><ED>Yes! Going great, going great!<FIM>	fala 3
+chsrf3:8011A2A4	<VOZ:80A0><E1><F1:0><ED>What's wrong? Got careless?<FIM>	fala 3
+chsrf3:8011A2C8	<VOZ:80A1><E1><F1:3><ED>Ah! You did it now!<FIM>	fala 3
+chsrf3:8011A2EC	<VOZ:80A2><E1><F1:3><ED>Huh? Why?!<FIM>	fala 3
+chsrf3:8011A30C	<VOZ:80A3><E1><F1:0><ED>How about this!<FIM>	fala 3
+chsrf3:8011A32C	<VOZ:80A4><E1><F1:0><ED>What was that?! No fair!<FIM>	fala 3
+chsrf3:8011A350	<VOZ:80A5><E1><F1:0><ED>Hehe! Be careful!<FIM>	fala 3
+chsrf3:8011A374	<VOZ:80A6><E1><F1:0><ED>Let your guard down and you're in trouble.<FIM>	fala 3
+chsrf3:8011A39C	<F1:1><FFF6><VOZ:80A7><E1><ED>Aww, that's so mean!<FIM>	fala 3
+chsrf3:8011A3C0	<F1:1><FFF6><VOZ:80A8><E1><ED>No way!<FIM>	fala 3
+chsrf3:8011A3DC	<VOZ:80A9><E1><F1:0><ED>Lucky! I found a special square.<FIM>	fala 3
+chsrf3:8011A418	<VOZ:80AA><E1><F1:0><ED>Haha! I'm on a roll!<FIM>	fala 3
+chsrf3:8011A43C	<VOZ:80AB><E1><F1:0><ED>Geez! No luck at all.<FIM>	fala 3
+chsrf3:8011A460	<VOZ:80AC><E1><F1:0><ED>Hey, no fair.<FIM>	fala 3
+chsrf3:8011A47C	<VOZ:80AD><E1><F1:0><ED>Oh my. Too bad.<FIM>	fala 3
+chsrf3:8011A4A0	<VOZ:80AE><E1><F1:0><ED>Too bad! I'm good at this game!<FFF4><FFF5><F3:4><FIM>	fala 3
+chsrf3:8011A4E4	<F1:5><FFF6><VOZ:80AF><E1><ED>Huh? No way! I lost?<FIM>	fala 3
+chsrf3:8011A51C	<VOZ:80B0><E1><F1:0><ED>A draw... Hey, let's play again!<FIM>	fala 3
+chsrf3:8011A558	<VOZ:80B1><E1><F1:0><ED>Hmm. No good. I'll pass.<FIM>	fala 3
+chsrf3:8011A580	<F1:1><FFF6><VOZ:80B2><E1><ED>Really? Then here I come!<FIM>	fala 3
+chsrf3:8011A5B4	<VOZ:80B3><E1><F1:0><ED>Told you so. Did you underestimate me?<FIM>	fala 3
+chsrf3:8011A5E4	<VOZ:80B4><E1><F1:0><ED>This isn't looking good.<FIM>	fala 3
+chsrf3:8011A60C	<VOZ:80B5><E1><F1:0><ED>Geez. All you do is run away.<FIM>	fala 3
+chsrf3:8011A634	<VOZ:80B6><E1><F1:0><ED>Huh? What's that about?<FIM>	fala 3
+chsrf3:8011A654	<VOZ:80B7><E1><F1:0><ED>I'll fuse them and strike back!<FIM>	fala 3
+chsrf3:8011A674	<VOZ:80B8><E1><F1:0><ED>Wow, amazing!<FIM>	fala 3
+chsrf3:8011A694	<VOZ:80B9><E1><F1:0><ED>What a boring strategy.<FIM>	fala 3
+chsrf3:8011A6B8	<VOZ:80BA><E1><F1:0><ED>This is so frustrating!<FIM>	fala 3
+chsrf4:8011A004	<VOZ:814B><E1><F1:0><ED>Heh heh! What's with that formation? Total amateur!<FIM>	fala 4
+chsrf4:8011A044	<VOZ:814C><E1><F1:0><ED>I'll show you who's better! Game start!<FIM>	fala 4
+chsrf4:8011A080	<VOZ:814D><E1><F1:0><ED>You sure about that? You'll regret it!<FIM>	fala 4
+chsrf4:8011A0AC	<VOZ:814E><E1><F1:0><ED>Hmph! What a cheap strategy!<FIM>	fala 4
+chsrf4:8011A0D8	<VOZ:814F><E1><F1:0><ED>Heh heh... What'll you do now?<FIM>	fala 4
+chsrf4:8011A100	<VOZ:814F><E1><F1:0><ED>Heh heh... What'll you do now?<FIM>	fala 4
+chsrf4:8011A128	<F1:2><FFF6><VOZ:8150><E1><ED>Ugh... Wait a sec.<FIM>	fala 4
+chsrf4:8011A154	<F1:2><FFF6><VOZ:8151><E1><ED>There's gotta be a move left...!<FIM>	fala 4
+chsrf4:8011A17C	<F1:2><FFF6><VOZ:8152><E1><ED>Not yet! Keep waiting!<FIM>	fala 4
+chsrf4:8011A1A4	<VOZ:8153><E1><F1:0><ED>Thinking won't help you.<FIM>	fala 4
+chsrf4:8011A1CC	<VOZ:8154><E1><F1:0><ED>Gyahaha! Just give up already!<FIM>	fala 4
+chsrf4:8011A208	<VOZ:8155><E1><F1:0><ED>Then this is my move!<FIM>	fala 4
+chsrf4:8011A230	<VOZ:8156><E1><F1:0><ED>Darn...! Like this!<FIM>	fala 4
+chsrf4:8011A250	<VOZ:8157><E1><F1:0><ED>Take this!<FIM>	fala 4
+chsrf4:8011A270	<VOZ:8158><E1><F1:0><ED>There's no way I'll lose!<FIM>	fala 4
+chsrf4:8011A298	<F1:3><FFF6><VOZ:8159><E1><ED>An attack like that doesn't hurt at all!<FIM>	fala 4
+chsrf4:8011A2D0	<F1:3><FFF6><VOZ:815A><E1><ED>Tch! You little brat!<FIM>	fala 4
+chsrf4:8011A2F8	<VOZ:815B><E1><F1:0><ED>Dummy! Your capsule's wide open!<FIM>	fala 4
+chsrf4:8011A328	<F1:3><FFF6><VOZ:815C><E1><ED>Wh-whoa! How could I mess up?!<FIM>	fala 4
+chsrf4:8011A358	<VOZ:815D><E1><F1:0><ED>Hahaha! One down!<FIM>	fala 4
+chsrf4:8011A380	<VOZ:815E><E1><F1:0><ED>Come on! You're out of moves!<FIM>	fala 4
+chsrf4:8011A3A8	<F1:3><FFF6><VOZ:815F><E1><ED>Hmph! You useless thing.<FIM>	fala 4
+chsrf4:8011A3D0	<F1:3><FFF6><VOZ:8160><E1><ED>Ugh...! My monster!<FIM>	fala 4
+chsrf4:8011A3FC	<VOZ:8161><E1><F1:0><ED>Get ready! Time for a special move!<FIM>	fala 4
+chsrf4:8011A42C	<VOZ:8162><E1><F1:0><ED>Darn! So that's what you were after!<FIM>	fala 4
+chsrf4:8011A458	<VOZ:8163><E1><F1:0><ED>Hmph! Too soft!<FIM>	fala 4
+chsrf4:8011A478	<VOZ:8164><E1><F1:0><ED>Heh heh... How's that!<FIM>	fala 4
+chsrf4:8011A494	<F1:1><FFF6><VOZ:8165><E1><ED>Tch! It fought back!<FIM>	fala 4
+chsrf4:8011A4BC	<F1:1><FFF6><VOZ:8166><E1><ED>Don't get cocky!<FIM>	fala 4
+chsrf4:8011A4E0	<VOZ:8167><E1><F1:0><ED>Heh heh... I see it! Right there!<FIM>	fala 4
+chsrf4:8011A508	<VOZ:8168><E1><F1:0><ED>Looks like luck is on my side.<FIM>	fala 4
+chsrf4:8011A534	<VOZ:8169><E1><F1:0><ED>Tch...! Whatever!<FIM>	fala 4
+chsrf4:8011A554	<VOZ:816A><E1><F1:0><ED>Lucky jerk!<FIM>	fala 4
+chsrf4:8011A574	<VOZ:816B><E1><F1:0><ED>Hahaha! Serves you right!<FIM>	fala 4
+chsrf4:8011A598	<F1:4><FFF6><VOZ:816C><E1><ED>Wahahaha! I win!<FIM>	fala 4
+chsrf4:8011A5C8	<F1:5><FFF6><VOZ:816D><E1><ED>No way... No way! I lost?!<FIM>	fala 4
+chsrf4:8011A604	<VOZ:816E><E1><F1:0><ED>You got lucky. But next time you lose!<FIM>	fala 4
+chsrf4:8011A640	<VOZ:816F><E1><F1:0><ED>Ugh... Pass!<FIM>	fala 4
+chsrf4:8011A65C	<F1:1><FFF6><VOZ:8170><E1><ED>Out of moves already? I still won't go easy!<FIM>	fala 4
+chsrf4:8011A6A0	<VOZ:8171><E1><F1:0><ED>Better give up while you can!<FIM>	fala 4
+chsrf4:8011A6CC	<VOZ:8172><E1><F1:0><ED>This isn't over yet!<FIM>	fala 4
+chsrf4:8011A6F4	<VOZ:8173><E1><F1:0><ED>What, that's all? Boring!<FIM>	fala 4
+chsrf4:8011A724	<VOZ:8174><E1><F1:0><ED>Tch...! Fell for it.<FIM>	fala 4
+chsrf4:8011A748	<VOZ:8175><E1><F1:0><ED>Watch! I'm fusing my monsters!<FIM>	fala 4
+chsrf4:8011A778	<VOZ:8176><E1><F1:0><ED>That's right! You can't beat me with that piece!<FIM>	fala 4
+chsrf4:8011A7B8	<VOZ:8177><E1><F1:0><ED>What's wrong? Scared?<FIM>	fala 4
+chsrf4:8011A7E4	<VOZ:8178><E1><F1:0><ED>Hmph. Coward.<FIM>	fala 4
+chsrf5:8011A004	<VOZ:820C><E1><F1:0><ED>Let's see... I'll go with this formation.<FIM>	fala 5
+chsrf5:8011A040	<VOZ:820D><E1><F1:0><ED>Shall we begin? Please give it your all!<FIM>	fala 5
+chsrf5:8011A084	<VOZ:820E><E1><F1:0><ED>My turn, then.<FIM>	fala 5
+chsrf5:8011A0A8	<VOZ:820F><E1><F1:0><ED>Hmm, so that's your move.<FIM>	fala 5
+chsrf5:8011A0D0	<VOZ:8210><E1><F1:0><ED>Go ahead, it's your turn.<FIM>	fala 5
+chsrf5:8011A0F4	<VOZ:8210><E1><F1:0><ED>Go ahead, it's your turn.<FIM>	fala 5
+chsrf5:8011A118	<VOZ:8211><E1><F1:2><ED>This is a tough spot.<FIM>	fala 5
+chsrf5:8011A13C	<VOZ:8212><E1><F1:2><ED>Oh dear...<FIM>	fala 5
+chsrf5:8011A15C	<VOZ:8213><E1><F1:2><ED>S-sorry. Please wait a little longer.<FIM>	fala 5
+chsrf5:8011A194	<VOZ:8214><E1><F1:0><ED>Take your time. Planning is the fun part of this game.<FIM>	fala 5
+chsrf5:8011A1F0	<VOZ:8215><E1><F1:0><ED>Heh. Well? Can you read my strategy?<FIM>	fala 5
+chsrf5:8011A22C	<VOZ:8216><E1><F1:0><ED>I'll advance this piece here.<FIM>	fala 5
+chsrf5:8011A260	<VOZ:8217><E1><F1:0><ED>It's not over yet!<FIM>	fala 5
+chsrf5:8011A28C	<VOZ:8218><E1><F1:0><ED>I'll go first!<FIM>	fala 5
+chsrf5:8011A2AC	<VOZ:8219><E1><F1:0><ED>How about this!<FIM>	fala 5
+chsrf5:8011A2CC	<VOZ:821A><E1><F1:3><ED>Oh! Not bad!<FIM>	fala 5
+chsrf5:8011A2F0	<VOZ:821B><E1><F1:3><ED>Looks like I managed to hold on...<FIM>	fala 5
+chsrf5:8011A320	<VOZ:821C><E1><F1:0><ED>Heh, you've still got openings.<FIM>	fala 5
+chsrf5:8011A34C	<VOZ:821D><E1><F1:3><ED>Oops...! My defense was too weak, it seems.<FIM>	fala 5
+chsrf5:8011A38C	<VOZ:821E><E1><F1:0><ED>My monster wins, it seems.<FIM>	fala 5
+chsrf5:8011A3B8	<VOZ:821F><E1><F1:0><ED>Heh heh... All according to plan.<FIM>	fala 5
+chsrf5:8011A3E4	<VOZ:8220><E1><F1:3><ED>I'm still okay.<FIM>	fala 5
+chsrf5:8011A404	<VOZ:8221><E1><F1:3><ED>This is... bad.<FIM>	fala 5
+chsrf5:8011A428	<VOZ:8222><E1><F1:0><ED>Here I go!<FIM>	fala 5
+chsrf5:8011A448	<VOZ:8223><E1><F1:0><ED>Impressive.<FIM>	fala 5
+chsrf5:8011A464	<VOZ:8224><E1><F1:0><ED>I won't go down for nothing.<FIM>	fala 5
+chsrf5:8011A48C	<VOZ:8225><E1><F1:0><ED>You picked the wrong opponent.<FIM>	fala 5
+chsrf5:8011A4B0	<F1:1><FFF6><VOZ:8226><E1><ED>So that's your move.<FIM>	fala 5
+chsrf5:8011A4D0	<F1:1><FFF6><VOZ:8227><E1><ED>A counterattack? Well done.<FIM>	fala 5
+chsrf5:8011A4F4	<VOZ:8228><E1><F1:0><ED>Right... there it is.<FIM>	fala 5
+chsrf5:8011A514	<VOZ:8229><E1><F1:0><ED>Looks like I got lucky.<FIM>	fala 5
+chsrf5:8011A540	<VOZ:822A><E1><F1:0><ED>Oops! So it was there.<FIM>	fala 5
+chsrf5:8011A564	<VOZ:822B><E1><F1:0><ED>You were lucky.<FIM>	fala 5
+chsrf5:8011A584	<VOZ:822C><E1><F1:0><ED>Too bad.<FIM>	fala 5
+chsrf5:8011A5A0	<F1:4><FFF6><VOZ:822D><E1><ED>This match is mine. It could have gone either way.<FIM>	fala 5
+chsrf5:8011A5FC	<F1:5><FFF6><VOZ:822E><E1><ED>Whew... I lost. But it was a good match. Thank you.<FIM>	fala 5
+chsrf5:8011A64C	<VOZ:822F><E1><F1:0><ED>Hmm, a draw. Let's settle it next game!<FIM>	fala 5
+chsrf5:8011A694	<VOZ:8230><E1><F1:0><ED>It can't be helped. I'll pass.<FIM>	fala 5
+chsrf5:8011A6C0	<F1:1><FFF6><VOZ:8231><E1><ED>Oh? You're passing?<FIM>	fala 5
+chsrf5:8011A6E4	<VOZ:8232><E1><F1:0><ED>Heh... I'm getting into the groove.<FIM>	fala 5
+chsrf5:8011A710	<VOZ:8233><E1><F1:0><ED>Pushed this far... I need to make a chance somehow...<FIM>	fala 5
+chsrf5:8011A764	<VOZ:8234><E1><F1:0><ED>Oh? What's the matter?<FIM>	fala 5
+chsrf5:8011A78C	<VOZ:8235><E1><F1:0><ED>That's troublesome.<FIM>	fala 5
+chsrf5:8011A7B0	<VOZ:8236><E1><F1:0><ED>I'll fuse this piece.<FIM>	fala 5
+chsrf5:8011A7DC	<VOZ:8237><E1><F1:0><ED>Now this match is anyone's game.<FIM>	fala 5
+chsrf5:8011A814	<VOZ:8238><E1><F1:0><ED>Running away won't beat me.<FIM>	fala 5
+chsrf5:8011A84C	<VOZ:8239><E1><F1:0><ED>Dragging out the game won't change anything.<FIM>	fala 5
+chsrf6:8011A004	<VOZ:826B><E1><F1:0><ED>Ho ho... Well, this should do.<FIM>	fala 6
+chsrf6:8011A030	<VOZ:826C><E1><F1:0><ED>Now, let's see what you've got.<FIM>	fala 6
+chsrf6:8011A060	<VOZ:826D><E1><F1:0><ED>Oho! So that's your move.<FIM>	fala 6
+chsrf6:8011A084	<VOZ:826E><E1><F1:0><ED>Ho ho! You've thought this through!<FIM>	fala 6
+chsrf6:8011A0B0	<VOZ:826F><E1><F1:0><ED>There, your turn.<FIM>	fala 6
+chsrf6:8011A0D4	<VOZ:826F><E1><F1:0><ED>There, your turn.<FIM>	fala 6
+chsrf6:8011A0F8	<VOZ:8270><E1><F1:2><ED>Well, no use rushing.<FIM>	fala 6
+chsrf6:8011A128	<VOZ:8271><E1><F1:2><ED>Hmm... This is a puzzler.<FIM>	fala 6
+chsrf6:8011A150	<VOZ:8272><E1><F1:2><ED>Now... what to do...<FIM>	fala 6
+chsrf6:8011A178	<VOZ:8273><E1><F1:0><ED>Ho ho... No need to hurry.<FIM>	fala 6
+chsrf6:8011A1A4	<VOZ:8274><E1><F1:0><ED>Yaawn. I'm getting sleepy.<FIM>	fala 6
+chsrf6:8011A1D0	<VOZ:8275><E1><F1:0><ED>Then how about this.<FIM>	fala 6
+chsrf6:8011A1F4	<VOZ:8276><E1><F1:0><ED>I'd better get serious too.<FIM>	fala 6
+chsrf6:8011A21C	<VOZ:8277><E1><F1:0><ED>Here! I'll go first!<FIM>	fala 6
+chsrf6:8011A244	<VOZ:8278><E1><F1:0><ED>I'm not beaten yet!<FIM>	fala 6
+chsrf6:8011A268	<VOZ:8279><E1><F1:3><ED>Ho ho! How rough!<FIM>	fala 6
+chsrf6:8011A28C	<VOZ:827A><E1><F1:3><ED>Ho! That was close.<FIM>	fala 6
+chsrf6:8011A2AC	<VOZ:827B><E1><F1:0><ED>Dawdle and you'll lose, you know?<FIM>	fala 6
+chsrf6:8011A2DC	<VOZ:827C><E1><F1:3><ED>Ho! You're quite good!<FIM>	fala 6
+chsrf6:8011A304	<VOZ:827D><E1><F1:0><ED>I've still got it in me.<FIM>	fala 6
+chsrf6:8011A330	<VOZ:827E><E1><F1:0><ED>Fight like that and your monsters will cry.<FIM>	fala 6
+chsrf6:8011A368	<VOZ:827F><E1><F1:3><ED>Not bad at all.<FIM>	fala 6
+chsrf6:8011A38C	<VOZ:8280><E1><F1:3><ED>Oh no! This won't do at all!<FIM>	fala 6
+chsrf6:8011A3BC	<VOZ:8281><E1><F1:0><ED>Sorry, but I'll use a special move.<FIM>	fala 6
+chsrf6:8011A3F0	<VOZ:8282><E1><F1:0><ED>What! I never thought of that!<FIM>	fala 6
+chsrf6:8011A418	<VOZ:8283><E1><F1:0><ED>Ho ho! Never let your guard down!<FIM>	fala 6
+chsrf6:8011A440	<VOZ:8284><E1><F1:0><ED>I won't go down easy.<FIM>	fala 6
+chsrf6:8011A464	<F1:1><FFF6><VOZ:8285><E1><ED>Not yet, not yet.<FIM>	fala 6
+chsrf6:8011A484	<F1:1><FFF6><VOZ:8286><E1><ED>Ho ho! A counter! Well done!<FIM>	fala 6
+chsrf6:8011A4AC	<VOZ:8287><E1><F1:0><ED>Hmm hmm. I see it now.<FIM>	fala 6
+chsrf6:8011A4D0	<VOZ:8288><E1><F1:0><ED>What luck!<FIM>	fala 6
+chsrf6:8011A4F4	<VOZ:8289><E1><F1:0><ED>Ho ho. No luck this time.<FIM>	fala 6
+chsrf6:8011A51C	<VOZ:828A><E1><F1:0><ED>Hm! I'm jealous.<FIM>	fala 6
+chsrf6:8011A544	<VOZ:828B><E1><F1:0><ED>Ho ho. Too bad.<FIM>	fala 6
+chsrf6:8011A568	<F1:4><FFF6><VOZ:828C><E1><ED>You can get stronger. Take good care of your monsters.<FIM>	fala 6
+chsrf6:8011A5BC	<F1:5><FFF6><VOZ:828D><E1><ED>Ho ho! My word! I didn't know you were this good!<FIM>	fala 6
+chsrf6:8011A5FC	<VOZ:828E><E1><F1:0><ED>So close. A draw, eh.<FIM>	fala 6
+chsrf6:8011A628	<VOZ:828F><E1><F1:0><ED>Nothing to do but pass.<FIM>	fala 6
+chsrf6:8011A650	<F1:1><FFF6><VOZ:8290><E1><ED>Ho. What a waste.<FIM>	fala 6
+chsrf6:8011A680	<VOZ:8291><E1><F1:0><ED>Come on! Try harder or you'll lose!<FIM>	fala 6
+chsrf6:8011A6BC	<VOZ:8292><E1><F1:0><ED>My! I got careless there.<FIM>	fala 6
+chsrf6:8011A6EC	<VOZ:8293><E1><F1:0><ED>You can't do anything by running away.<FIM>	fala 6
+chsrf6:8011A718	<VOZ:8294><E1><F1:0><ED>That's just too much.<FIM>	fala 6
+chsrf6:8011A73C	<VOZ:8295><E1><F1:0><ED>Alright! Fusion!<FIM>	fala 6
+chsrf6:8011A75C	<VOZ:8296><E1><F1:0><ED>Ho ho! So that's your move!<FIM>	fala 6
+chsrf6:8011A780	<VOZ:8297><E1><F1:0><ED>Hm? Have you got some plan?<FIM>	fala 6
+chsrf6:8011A7AC	<VOZ:8298><E1><F1:0><ED>How frustrating.<FIM>	fala 6
+chsrf7:8011A004	<VOZ:81AA><E1><F1:0><ED>Do your best to entertain me.<FIM>	fala 7
+chsrf7:8011A040	<VOZ:81AB><E1><F1:0><ED>Now, I'll make you regret challenging me!<FIM>	fala 7
+chsrf7:8011A080	<VOZ:81AC><E1><F1:0><ED>Is that all your skill amounts to?<FIM>	fala 7
+chsrf7:8011A0AC	<VOZ:81AD><E1><F1:0><ED>My turn.<FIM>	fala 7
+chsrf7:8011A0CC	<VOZ:81AE><E1><F1:0><ED>Now, what will you do?<FIM>	fala 7
+chsrf7:8011A0F0	<VOZ:81AE><E1><F1:0><ED>Now, what will you do?<FIM>	fala 7
+chsrf7:8011A114	<VOZ:81AF><E1><F1:2><ED>Not bad at all.<FIM>	fala 7
+chsrf7:8011A13C	<VOZ:81B0><E1><F1:2><ED>Honestly, I'm surprised you got this far.<FIM>	fala 7
+chsrf7:8011A168	<VOZ:81B1><E1><F1:2><ED>So you've made me serious...!<FIM>	fala 7
+chsrf7:8011A194	<VOZ:81B2><E1><F1:0><ED>What's wrong? It's your turn.<FIM>	fala 7
+chsrf7:8011A1BC	<VOZ:81B3><E1><F1:0><ED>Heh... Isn't thinking pointless?<FIM>	fala 7
+chsrf7:8011A1F0	<VOZ:81B4><E1><F1:0><ED>Now... are you ready?<FIM>	fala 7
+chsrf7:8011A214	<VOZ:81B5><E1><F1:0><ED>Not yet! I haven't lost yet!<FIM>	fala 7
+chsrf7:8011A244	<VOZ:81B6><E1><F1:0><ED>Surely you won't fall to something like this?<FIM>	fala 7
+chsrf7:8011A27C	<VOZ:81B7><E1><F1:0><ED>Let's end this game.<FIM>	fala 7
+chsrf7:8011A2AC	<F1:3><FFF6><VOZ:81B8><E1><ED>That's right. Attack, or die for nothing.<FIM>	fala 7
+chsrf7:8011A2E4	<F1:3><FFF6><VOZ:81B9><E1><ED>Ugh...! Don't get cocky!<FIM>	fala 7
+chsrf7:8011A30C	<VOZ:81BA><E1><F1:0><ED>I'll attack without holding back.<FIM>	fala 7
+chsrf7:8011A338	<F1:3><FFF6><VOZ:81BB><E1><ED>Hmph... To think you scratched my capsule.<FIM>	fala 7
+chsrf7:8011A374	<VOZ:81BC><E1><F1:0><ED>Hahahaha! Vanish, vanish!<FIM>	fala 7
+chsrf7:8011A39C	<VOZ:81BD><E1><F1:0><ED>What's wrong? Struggle some more!<FIM>	fala 7
+chsrf7:8011A3D0	<F1:3><FFF6><VOZ:81BE><E1><ED>Heh... Now it's getting interesting.<FIM>	fala 7
+chsrf7:8011A404	<F1:3><FFF6><VOZ:81BF><E1><ED>Impossible...! My monster...!<FIM>	fala 7
+chsrf7:8011A434	<VOZ:81C0><E1><F1:0><ED>Then I'll use this one's special move.<FIM>	fala 7
+chsrf7:8011A470	<VOZ:81C1><E1><F1:0><ED>Hmph! Insolent!<FIM>	fala 7
+chsrf7:8011A490	<VOZ:81C2><E1><F1:0><ED>You should have chosen your target better.<FIM>	fala 7
+chsrf7:8011A4C0	<VOZ:81C3><E1><F1:0><ED>Seems you underestimated this one.<FIM>	fala 7
+chsrf7:8011A4EC	<F1:1><FFF6><VOZ:81C4><E1><ED>A counterattack... how cheeky.<FIM>	fala 7
+chsrf7:8011A514	<F1:1><FFF6><VOZ:81C5><E1><ED>Tch... whatever.<FIM>	fala 7
+chsrf7:8011A534	<VOZ:81C6><E1><F1:0><ED>I see...<FIM>	fala 7
+chsrf7:8011A550	<VOZ:81C7><E1><F1:0><ED>I never counted on this anyway.<FIM>	fala 7
+chsrf7:8011A58C	<VOZ:81C8><E1><F1:0><ED>Oops... no big deal.<FIM>	fala 7
+chsrf7:8011A5B8	<VOZ:81C9><E1><F1:0><ED>You got lucky.<FIM>	fala 7
+chsrf7:8011A5D8	<VOZ:81CA><E1><F1:0><ED>Hahaha. Too bad.<FIM>	fala 7
+chsrf7:8011A5FC	<F1:4><FFF6><VOZ:81CB><E1><ED>Fuhahahaha! Didn't I tell you? It's useless!<FIM>	fala 7
+chsrf7:8011A63C	<F1:5><FFF6><VOZ:81CC><E1><ED>I... lost...! Impossible! Impossible!<FIM>	fala 7
+chsrf7:8011A684	<VOZ:81CD><E1><F1:0><ED>...I don't accept this. You, tying with me?<FIM>	fala 7
+chsrf7:8011A6CC	<VOZ:81CE><E1><F1:0><ED>...Pass.<FIM>	fala 7
+chsrf7:8011A6E4	<F1:1><FFF6><VOZ:81CF><E1><ED>Oh... out of moves?<FIM>	fala 7
+chsrf7:8011A70C	<VOZ:81D0><E1><F1:0><ED>Well, I knew it would end up like this.<FIM>	fala 7
+chsrf7:8011A740	<VOZ:81D1><E1><F1:0><ED>...You'd better not get too cocky.<FIM>	fala 7
+chsrf7:8011A774	<VOZ:81D2><E1><F1:0><ED>What's wrong? Out of tricks?<FIM>	fala 7
+chsrf7:8011A7A0	<VOZ:81D3><E1><F1:0><ED>You'd go that far? ...How pathetic.<FIM>	fala 7
+chsrf7:8011A7D0	<VOZ:81D4><E1><F1:0><ED>Monsters I have no use for can disappear.<FIM>	fala 7
+chsrf7:8011A80C	<VOZ:81D5><E1><F1:0><ED>Pray it becomes a strong monster.<FIM>	fala 7
+chsrf7:8011A84C	<VOZ:81D6><E1><F1:0><ED>How long do you plan to run around?<FIM>	fala 7
+chsrf7:8011A878	<VOZ:81D7><E1><F1:0><ED>Why not just admit defeat?<FIM>	fala 7
+chsrf8:8011A004	<VOZ:82CA><E1><F1:0><ED>I'll go with this.<FIM>	fala 8
+chsrf8:8011A020	<VOZ:82CB><E1><F1:0><ED>Okay! Let's start the game!<FIM>	fala 8
+chsrf8:8011A04C	<VOZ:82CC><E1><F1:0><ED>My turn.<FIM>	fala 8
+chsrf8:8011A06C	<VOZ:82CD><E1><F1:0><ED>The game isn't over yet.<FIM>	fala 8
+chsrf8:8011A094	<VOZ:82CE><E1><F1:0><ED>Now, it's your turn.<FIM>	fala 8
+chsrf8:8011A0B8	<VOZ:82CE><E1><F1:0><ED>Now, it's your turn.<FIM>	fala 8
+chsrf8:8011A0DC	<F1:2><FFF6><VOZ:82CF><E1><ED>Heh... Don't rush.<FIM>	fala 8
+chsrf8:8011A104	<F1:2><FFF6><VOZ:82D0><E1><ED>I see... impressive.<FIM>	fala 8
+chsrf8:8011A12C	<F1:2><FFF6><VOZ:82D1><E1><ED>Now, how to handle this...<FIM>	fala 8
+chsrf8:8011A15C	<VOZ:82D2><E1><F1:0><ED>Well, what will you do?<FIM>	fala 8
+chsrf8:8011A17C	<VOZ:82D3><E1><F1:0><ED>Take your time.<FIM>	fala 8
+chsrf8:8011A1A4	<VOZ:82D4><E1><F1:0><ED>Then I'll move this one.<FIM>	fala 8
+chsrf8:8011A1D4	<VOZ:82D5><E1><F1:0><ED>The game is just getting started.<FIM>	fala 8
+chsrf8:8011A1F8	<VOZ:82D6><E1><F1:0><ED>Here I go. This one will start the battle!<FIM>	fala 8
+chsrf8:8011A228	<VOZ:82D7><E1><F1:0><ED>I haven't given up yet!<FIM>	fala 8
+chsrf8:8011A254	<F1:3><FFF6><VOZ:82D8><E1><ED>Heh... That's more like it.<FIM>	fala 8
+chsrf8:8011A27C	<F1:3><FFF6><VOZ:82D9><E1><ED>Whoa... this is getting dangerous.<FIM>	fala 8
+chsrf8:8011A2A8	<VOZ:82DA><E1><F1:0><ED>Your defense is getting weak!<FIM>	fala 8
+chsrf8:8011A2CC	<F1:3><FFF6><VOZ:82DB><E1><ED>Whoa, so that's your move.<FIM>	fala 8
+chsrf8:8011A2F0	<VOZ:82DC><E1><F1:0><ED>What's wrong? You still have openings.<FIM>	fala 8
+chsrf8:8011A320	<VOZ:82DD><E1><F1:0><ED>Was getting this far just a fluke?<FIM>	fala 8
+chsrf8:8011A358	<F1:3><FFF6><VOZ:82DE><E1><ED>Ugh...! I got careless.<FIM>	fala 8
+chsrf8:8011A37C	<F1:3><FFF6><VOZ:82DF><E1><ED>I can't believe you cornered me like this.<FIM>	fala 8
+chsrf8:8011A3B8	<VOZ:82E0><E1><F1:0><ED>I'll show you! This one's special move!<FIM>	fala 8
+chsrf8:8011A3E4	<VOZ:82E1><E1><F1:0><ED>Not bad.<FIM>	fala 8
+chsrf8:8011A404	<VOZ:82E2><E1><F1:0><ED>You should have watched my pieces more closely.<FIM>	fala 8
+chsrf8:8011A434	<VOZ:82E3><E1><F1:0><ED>Whew, I can't just keep taking hits.<FIM>	fala 8
+chsrf8:8011A478	<F1:1><FFF6><VOZ:82E4><E1><ED>Heh... I saw that coming.<FIM>	fala 8
+chsrf8:8011A4A4	<F1:1><FFF6><VOZ:82E5><E1><ED>Ugh. It countered.<FIM>	fala 8
+chsrf8:8011A4C8	<VOZ:82E6><E1><F1:0><ED>So it's there... I'll remember that.<FIM>	fala 8
+chsrf8:8011A4F0	<VOZ:82E7><E1><F1:0><ED>Heh... Looks like luck is still with me.<FIM>	fala 8
+chsrf8:8011A524	<VOZ:82E8><E1><F1:0><ED>...No luck there.<FIM>	fala 8
+chsrf8:8011A548	<VOZ:82E9><E1><F1:0><ED>Looks like you still have some luck left.<FIM>	fala 8
+chsrf8:8011A574	<VOZ:82EA><E1><F1:0><ED>Too bad.<FIM>	fala 8
+chsrf8:8011A590	<F1:4><FFF6><VOZ:82EB><E1><ED>Seems you were a letdown. "GAME OVER!"<FIM>	fala 8
+chsrf8:8011A5E4	<F1:5><FFF6><VOZ:82EC><E1><ED>"GAME OVER", huh. You're the first to ever beat me.<FIM>	fala 8
+chsrf8:8011A638	<VOZ:82ED><E1><F1:0><ED>"DRAW", huh. How about another game?<FIM>	fala 8
+chsrf8:8011A678	<VOZ:82EE><E1><F1:0><ED>I'm fine as is.<FIM>	fala 8
+chsrf8:8011A69C	<F1:1><FFF6><VOZ:82EF><E1><ED>Are you sure? Then it's my turn.<FIM>	fala 8
+chsrf8:8011A6CC	<VOZ:82F0><E1><F1:0><ED>Heh... Looks like you're struggling.<FIM>	fala 8
+chsrf8:8011A6F8	<VOZ:82F1><E1><F1:0><ED>I'm at a disadvantage... This is getting interesting.<FIM>	fala 8
+chsrf8:8011A730	<VOZ:82F2><E1><F1:0><ED>What's wrong? Not attacking?<FIM>	fala 8
+chsrf8:8011A75C	<VOZ:82F3><E1><F1:0><ED>Whoa, there's nothing I can do here.<FIM>	fala 8
+chsrf8:8011A794	<VOZ:82F4><E1><F1:0><ED>I'll fuse these two.<FIM>	fala 8
+chsrf8:8011A7C4	<VOZ:82F5><E1><F1:0><ED>Now, what monster will it become?<FIM>	fala 8
+chsrf8:8011A7F4	<VOZ:82F6><E1><F1:0><ED>Running away won't make it a match.<FIM>	fala 8
+chsrf8:8011A824	<VOZ:82F7><E1><F1:0><ED>Is that your strategy?<FIM>	fala 8
