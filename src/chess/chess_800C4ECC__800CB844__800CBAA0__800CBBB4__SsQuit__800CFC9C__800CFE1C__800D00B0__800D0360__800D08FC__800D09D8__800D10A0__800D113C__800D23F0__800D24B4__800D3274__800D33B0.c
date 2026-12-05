@@ -229,7 +229,128 @@ u8 func_800D3F7C(ChessState_D3F7C *arg0, u8 arg1, u8 *arg2, u8 arg3)
     return count;
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800C4ECC__800CB844__800CBAA0__800CBBB4__SsQuit__800CFC9C__800CFE1C__800D00B0__800D0360__800D08FC__800D09D8__800D10A0__800D113C__800D23F0__800D24B4__800D3274__800D33B0", func_800D4100);
+u8 func_800D4100(void *arg0, u8 arg1, u8 *arg2, u8 arg3)
+{
+    typedef struct {
+        u8 pad0[9];
+        u8 unk9;
+        u8 padA[0x3C - 0xA];
+    } D63940_D4100;
+    extern D63940_t D_80063940[];
+    extern s32 func_800D3A2C(u32, u8, u8 *, u8 *);
+
+    u8 x;
+    u8 y;
+    u8 startX;
+    u8 startY;
+    u8 type;
+    u32 startRow;
+    u32 startColumnOffset;
+    u8 *p;
+    u8 range;
+    register s32 result asm("s7");
+    s32 i;
+    register u8 count asm("s2");
+    u8 distance;
+    u32 w;
+    s32 terrain;
+    u32 piece;
+    u32 nextHeight;
+    register s32 delta asm("v1");
+    u8 *base;
+    D63940_D4100 *tbl;
+    u8 *q;
+    u32 id;
+    u32 side;
+    s32 height;
+
+    result = 0;
+    /* asm vazio: o srl sai em v0 (temporário próprio) e só depois vai para o slot de side, como no original */
+    { u32 t = arg1 >> 7; __asm__ ("" : "+r"(t)); side = t; }
+    p = ((ChessState_D3F7C *)arg0)->unk10[(u8)side][(arg1 & 0x7F) - 1];
+    tbl = (D63940_D4100 *)D_80063940;
+    base = D_80085428;
+    q = (((arg1 & 0x7F) - 1) * 0x7C + (u8)side * 0x2E8) + base;
+    startX = p[0];
+    startY = p[1];
+    startRow = startX;
+    startColumnOffset = startY * sizeof(u32);
+    type = tbl[q[0x5E8]].unk9 & 0xF;
+    range = p[5];
+    count = func_800D3D2C(arg0, arg1, arg2, arg3);
+    id = arg1;
+
+    for (i = 0; i < 8; i++) {
+        if (result == 1) {
+            break;
+        }
+        height = (*(u32 *)(startColumnOffset + (u32)&((u32 (*)[13])D_80118C18[0])[startRow]) >> 19) & 7;
+        distance = 0;
+        x = startX;
+        y = startY;
+        if ((u32)distance < range) {
+            s32 terrainTwo = 2;
+            u32 sideReg = (u8)side;
+            u8 typeReg = type;
+
+            do {
+                u32 piece8;
+                result = func_800D3A2C(id, i, &x, &y);
+                if (result != 0) {
+                    break;
+                }
+                w = ((u32 (*)[13])D_80118C18[0])[x][y];
+                terrain = (w >> 6) & 0x1FFF;
+                if (terrain == 0 || terrain >= 3 || (s32)(w & 0x3F) < 2) {
+                    break;
+                }
+                piece = ((ChessState_D3F7C *)arg0)->unk64[x][y];
+                piece8 = (u8)piece;
+                if (piece8 != 0 && ((piece8 >> 7) != sideReg || (piece & 0x7F) - 1 == 5)) {
+                    break;
+                }
+                if (typeReg == 8 && distance == 0) {
+                    if (piece8 != 0) {
+                        break;
+                    }
+                    goto next_dist;
+                }
+                if (typeReg == 8 || typeReg == 1) {
+                    if (terrain == terrainTwo && piece8 == 0) {
+                        goto next_dist;
+                    }
+                } else {
+                    if (terrain == terrainTwo && typeReg != 0) {
+                        break;
+                    }
+                    nextHeight = (w >> 19) & 7;
+                    delta = nextHeight - height;
+                    if ((s8)delta > 0) {
+                        height = nextHeight;
+                        distance += delta;
+                        if (distance >= range) {
+                            break;
+                        }
+                    } else {
+                        height = nextHeight;
+                    }
+                }
+                if (arg3 == 0) {
+                    arg2[x * 13 + y] = distance + 1;
+                } else {
+                    arg2[count] = y + x * 13;
+                }
+                count++;
+                if (piece != 0) {
+                    break;
+                }
+            next_dist:
+                distance++;
+            } while (distance < range);
+        }
+    }
+    return count;
+}
 
 u8 func_800D449C(void *arg0, u8 arg1, u8 *arg2, u8 arg3)
 {
