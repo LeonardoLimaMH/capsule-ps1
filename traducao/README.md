@@ -14,6 +14,17 @@ Regras:
   marcados na coluna `nota` para revisão.
 - O build normal deste branch continua gerando os 5 executáveis idênticos ao original (`make`).
 
+## Situação atual (2026-12-05)
+
+- **Plano:** inglês primeiro, depois português, entregue como patch (ou mod) aplicado sobre o disco original do
+  usuário. A tradução é adaptada (mesmo sentido, cabendo no espaço, sem quebrar o jogo).
+- **Feito:** fases 0 a 4 (todo o texto em inglês) e quase toda a fase 5 (imagens com texto e título do save).
+- **Em andamento:** fim da fase 5. Os itens que faltam estão em "Fase 5 → Pendente".
+- **Próximo passo:** fase 6, que é montar o disco, gerar o patch e jogar no emulador conferindo tela por tela.
+  Muitos pontos das fases 4 e 5 só se confirmam assim.
+- **Garantia:** o build japonês continua idêntico ao original (5 SHA-1 e ida e volta byte a byte), conferido a cada
+  commit.
+
 ## Fases
 
 | # | Fase | Situação |
@@ -23,9 +34,9 @@ Regras:
 | 2 | Ida e volta: reinserir o japonês sem mudanças e o jogo sair idêntico; opção de idioma no build | feita (ver abaixo) |
 | 3 | Fonte latina: minúsculas, acentos, letras estreitas, quebra de linha automática | feita (ver abaixo) |
 | 4 | Tradução em inglês, por blocos (ETC, RAISE, CHSRF/CHESS, nomes) com glossário | feita (ver abaixo) |
-| 5 | Imagens com texto (CVT) e nome do save no cartão de memória | |
-| 6 | Disco, patch (xdelta/PPF) e testes no emulador | |
-| 7 | Português (reaproveita tudo) | |
+| 5 | Imagens com texto (CVT) e nome do save no cartão de memória | quase feita: falta o que precisa de código (ver abaixo) |
+| 6 | Disco, patch (xdelta/PPF) e testes no emulador | a fazer |
+| 7 | Português (reaproveita tudo) | a fazer |
 
 ## Ferramentas (`traducao/ferramentas/`)
 
@@ -44,6 +55,9 @@ Regras:
 | `idioma.py` | texto traduzido -> células de duas letras, quebra de linha, escolha dos índices, páginas da fonte |
 | `cvt.py` | lê e regrava arquivos `.CVT`; compressor LZ compatível com o do jogo (`func_8001A8C0`) |
 | `previa.py` | desenha textos como o jogo, a partir dos arquivos gerados (confere sem emulador; precisa de Pillow) |
+| `realocar.py` | redistribui mensagens no espaço somado das originais e corrige os ponteiros (fase 4) |
+| `imagens.py` | lê páginas e sprites dos `.CVT`, desenha texto em imagem e reaponta sprites (fase 5) |
+| `../textos/imagens_en.py` | o que muda em cada imagem na versão em inglês (só texto em inglês e coordenadas) |
 
 Uso, na raiz do worktree:
 
@@ -245,6 +259,89 @@ Leituras de nomes nos créditos que são palpites (kanji com mais de uma leitura
 - 草洲 智子 (Tomoko Kusasu);
 - 角田 勇気 (Yuki Tsunoda);
 - 堀上 敦 (Atsushi Horigami).
+
+## Fase 5: imagens com texto e título do save
+
+### Título do save
+
+`idioma.TITULO_SAVE` troca o título do bloco no cartão de memória. Fica no cabeçalho SC do YUUGI, em Shift-JIS de
+largura cheia, que é o que o menu do console mostra.
+
+### Como as imagens funcionam
+
+- **Arquivo `.CVT`.** Na seção 1 ficam as imagens: páginas de 128×128 em 4 bpp, comprimidas com LZ, cada uma com um
+  lugar na VRAM. A seção 3 tem as paletas e a seção 5 os sprites.
+- **Sprite.** Uma lista de partes de 36 bytes. Cada parte tem a posição na tela, um ponteiro para a página, o
+  recorte (u, v, w, h), o lugar da página na VRAM e a paleta.
+- **Páginas residentes.** Uma página com a flag `0x400` não é carregada pelo arquivo: usa a que já está na VRAM.
+  O `FIRST.CVT` deixa as páginas 928,0, 960,0 e 992,0 residentes, e vários arquivos montam frases com elas.
+- **Mesmo lugar na VRAM.** Várias páginas podem ocupar o mesmo lugar e são trocadas em momentos diferentes. Por isso
+  as ferramentas identificam a página por `(x, y, n)`.
+- **Arquivos fora da tabela de carga** (`dados` em `config/disc_files.txt`), como CH_SEL1, CH_SEL2, CONT1 e
+  CHESS1, ficaram de fora porque o jogo não os carrega.
+
+### Ferramenta (`imagens.py`) e o que se escreve em `imagens_en.py`
+
+O `inserir.py` aplica os grupos de cada `.CVT` e grava só os arquivos que mudaram. As páginas mexidas são
+comprimidas de novo e os ponteiros do arquivo são corrigidos. Até agora todos os `.CVT` ficaram menores que os
+originais.
+
+Tipos de grupo:
+
+| Grupo | Para quê |
+|---|---|
+| `pagina` + `rets` + `texto` | apaga uma área e escreve o texto no lugar (alinhamento, margem, fonte grande ou pequena, cores, sombra, texto vertical, traço grosso, brilho em anéis) |
+| `relayout` | frases montadas com pedaços de kanji compartilhados: apaga as áreas, desenha cada frase (ou pedaço repetido) uma vez e reaponta as partes do sprite. `extra` usa áreas vazias de outras páginas do mesmo arquivo; `esconder` apaga partes que estão numa página residente |
+| `sprite` + `pos` / `tam` | muda a posição e o recorte de uma parte |
+| `pecas` + `frase` | os pedaços são desenhados nas áreas vazias da página residente do FIRST, e os sprites de outro arquivo (OPT_DT) passam a apontar para eles |
+
+**Propagação.** Uma página editada vale para toda página com os mesmos pixels originais, em qualquer `.CVT`
+(CHESS/CHESS2, RAISE/RAISE2/RAISE3, END1/END2/ENDING). As páginas com `relayout` não se propagam, porque dependem
+dos sprites do próprio arquivo.
+
+**A fonte das imagens** é a `fonte_latina.py` com contorno e degradê, e as cores são mapeadas para cada paleta.
+Os colchetes `[` `]` existem só nas imagens, porque a fonte do jogo está cheia (794 pares).
+
+### O que já está em inglês
+
+| Arquivo | Telas |
+|---|---|
+| MODE | menu de modos (Breed Mode, Battle Mode, Options, Collection, Campaign, Free Battle, 2P Battle) |
+| OPENING | título: New Game, Continue e os botões New/Load Game |
+| CHESS_A (e CHESS, CHESS2) | menus da batalha, painel do monstro (Tribe, Skill, Type), contador de passes, mensagens do tabuleiro (Damage!, Act Again!, Got an Egg!...), Gold Capsule, Set Pieces, Next, Hint, Turn |
+| RAISE_A (e RAISE, RAISE2, RAISE3) | menus e itens do criadouro, status (Power, Speed, Body, Brain, Belly, Mood), painel, pedido de apelido, frases do jardim (escolher base, ovo, juntar, soltar e trocar jardins), Yes/No |
+| CONT | painéis do monstro, Garden 1–6, gerência de monstros (Collection, View Pieces/Monsters, My Eggs, Monster Zoo e botões) |
+| CH_SEL | nomes dos 11 campos, Campaign/Free/2P Battle, escolha de adversário, campo, lado e turno, roletas, Basic Set, Collection |
+| END (e END1, END2, ENDING) | "BRAVO!" (uma letra por posição, com brilho) |
+| FIRST (residente) | Hint, Note, Yes, No, e os pedaços da tela de salvar/carregar |
+| OPT_DT | Choose a file to save!/load!, 1P/2P Monsters, Slot 1/2 |
+
+### Pendente
+
+Coisas que precisam de código, ou de saber o que o código desenha:
+- **Teclados de nome em kana** (CHRSLCT e as páginas かな/カナ do RAISE): a entrada de nome usa kana. Para letras
+  latinas é preciso mudar a tabela de caracteres do teclado no código.
+- **Células do FIRST desenhadas pelo código**, que nenhum sprite usa: オプション, ロード, モード, 選択 (960,0) e
+  ト1/スタ2, ッ, P (992,0). Ficaram como estão até se descobrir onde aparecem (fase 6). O ト ao lado de "Hint" foi
+  mantido por isso.
+- **CHRSLCT:** não tem páginas de texto em 4 bpp; ainda falta conferir as de 8 bpp.
+
+Conferir no emulador (fase 6):
+- as áreas "vazias e sem uso" que receberam texto não podem ser desenhadas pelo código:
+  - CH_SEL 896,0, 896,128 e 608,128;
+  - CHESS_A 896,128;
+  - FIRST 928,0 e 992,0;
+- "Left:" antes do número no CH_SEL (posição do dígito estimada);
+- o tamanho dos `.CVT` mudou (todos ficaram menores) e o disco precisa ser remontado.
+
+## Fase 6 (próxima) e fase 7
+
+- **Fase 6:** montar a imagem do disco com os arquivos de `build/lang-en/` (o tamanho dos arquivos muda, então os
+  LBAs mudam), gerar o patch (xdelta e/ou PPF) e jogar no emulador conferindo cada tela. Pontos a conferir: os
+  listados nas fases 4 e 5, as caixas de dica do CHESS, os dígitos de largura cheia e o tamanho dos CHSRF.
+- **Fase 7:** português. Usa as mesmas ferramentas com `IDIOMA=pt`, `textos/pt.tsv` e `textos/imagens_pt.py`.
+  A fonte já tem os acentos, mas o `imagens.texto` ainda não desenha letra acentuada nas imagens. O limite de
+  794 pares da fonte vale também para o português.
 
 ## Planilha (`traducao/work/textos_jp.tsv`)
 
