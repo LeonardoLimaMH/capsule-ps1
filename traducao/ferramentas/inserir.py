@@ -168,6 +168,7 @@ def main():
             sys.exit(f"ERRO na fonte: {e}")
         digito_raise(prontos, dados, problemas)
         idioma.patch_codigo(fnt, dados, problemas)
+        idioma.titulo_save(dados, a.idioma, problemas)
         prontos = [(r, fnt.codigos(c)) for r, c in prontos]
         _, campos = idioma.tamanhos(prontos, dados, idioma.MEM, problemas)
         escritos += len(campos)

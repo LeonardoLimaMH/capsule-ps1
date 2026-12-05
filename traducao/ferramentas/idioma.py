@@ -562,3 +562,25 @@ def tamanhos(prontos, dados, base, problemas):
     struct.pack_into("<%di" % cfg["n"], buf, cfg["tam"] - b, *nt)
     struct.pack_into("<%dh" % cfg["n"], buf, cfg["x"] - b, *nx)
     return [f"{p:08X}" for p in ptr], {f"{p:08X}" for p in ptr}
+
+
+# título do save no cartão de memória (cabeçalho "SC" em YUUGI 0x8006985C, Shift-JIS, 64 bytes, copiado inteiro
+# pelo código). O menu do console só mostra caracteres de largura cheia.
+TITULO_SAVE = {"en": "ＹＵ－ＧＩ－ＯＨ！　ＭＯＮＳＴＥＲ　ＣＡＰＳＵＬＥ　Ｂ＆Ｂ"}
+TITULO_SAVE_OFF = 0x5A060
+
+
+def titulo_save(dados, idioma, problemas):
+    t = TITULO_SAVE.get(idioma)
+    if t is None:
+        return
+    buf = dados["yuugi"]
+    if bytes(buf[TITULO_SAVE_OFF - 4:TITULO_SAVE_OFF - 2]) != b"SC":
+        problemas.append("título do save: cabeçalho SC não achado")
+        return
+    b = t.encode("cp932")
+    if len(b) > 64:
+        problemas.append(f"título do save: {len(b)} bytes, cabem 64")
+        return
+    b += "　".encode("cp932") * ((64 - len(b)) // 2)
+    buf[TITULO_SAVE_OFF:TITULO_SAVE_OFF + 64] = b.ljust(64, bytes(1))
