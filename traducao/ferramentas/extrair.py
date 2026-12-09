@@ -41,6 +41,11 @@ TABELAS_U8 = [
 # (overlay, endereço, passo, quantidade, [(deslocamento, unidades u16, tipo)]) — campos u16 de tamanho fixo
 TABELAS_U16 = [
     ("yuugi", 0x8006B2A4, 0x58, 103, [(0, 8, "tecnica_nome"), (24, 32, "tecnica_desc")]),  # Mon88: técnica de cada monstro
+    # achados no teste em emulador (fase 6): listas de campos de 5 unidades que a heurística não viu
+    ("raise", 0x800F00E8, 10, 14, [(0, 5, "rotulo_fixo")]),   # objetos do jardim: いえ, 木, 岩, 花だん ... おわり
+    ("raise", 0x800F0228, 10, 5, [(0, 5, "rotulo_fixo")]),    # tipos de casa e de árvore: わらぶき ... 小さい木
+    ("yuugi", 0x8006D6E8, 10, 9, [(0, 5, "rotulo_fixo")]),    # opções (func_8002EC70, n=5): サウンド ... EXIT
+    ("yuugi", 0x8006D744, 8, 3, [(0, 4, "rotulo_fixo")]),     # opções: モノラル, ステレオ, OFF (índice * 8 bytes)
 ]
 
 

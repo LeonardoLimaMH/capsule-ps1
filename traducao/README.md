@@ -280,6 +280,8 @@ largura cheia, que é o que o menu do console mostra.
   as ferramentas identificam a página por `(x, y, n)`.
 - **Arquivos fora da tabela de carga** (`dados` em `config/disc_files.txt`), como CH_SEL1, CH_SEL2, CONT1 e
   CHESS1, ficaram de fora porque o jogo não os carrega.
+- **Pacotes.** CHESS3, RAISE3 e END1 são vários CVT colados, e o jogo usa cada parte num endereço fixo. Eles são
+  montados a partir das partes traduzidas, sem mudar offset nem tamanho (ver fase 6).
 
 ### Ferramenta (`imagens.py`) e o que se escreve em `imagens_en.py`
 
@@ -324,6 +326,7 @@ Coisas que precisam de código, ou de saber o que o código desenha:
 - **Teclados de nome em kana** (CHRSLCT e o apelido no RAISE, tabela em `RAISE.BIN` 0x58BA0): no inglês, um
   kana digitado aparece como um par de letras latinas, porque os glifos foram trocados. No CHRSLCT, o modo "ABC"
   (英数) dá letras de largura cheia, que continuam na fonte. Trocar as teclas exige mudar a tabela no código.
+  Decisão do usuário (2026-12-08): não precisa mexer no teclado; o modo latino já serve.
 - **Células do FIRST desenhadas pelo código**, que nenhum sprite usa: オプション, ロード, モード, 選択 (960,0) e
   ト1/スタ2, ッ, P (992,0). Ficaram como estão até se descobrir onde aparecem (fase 6). O ト ao lado de "Hint" foi
   mantido por isso.
@@ -350,6 +353,23 @@ o arquivo vai para o fim do disco. Ele corrige o diretório ISO9660, o tamanho d
 YUUGI.EXE** ({destino, tamanho, LBA, modo}), por onde o jogo carrega quase tudo, e recalcula EDC/ECC (ECMA-130).
 O cálculo foi conferido contra setores originais. No primeiro build, os 31 arquivos couberam no mesmo lugar e a
 imagem lida de volta confere com o build.
+
+### 1º teste no emulador (2026-12-08) e correções
+
+O que apareceu e a causa de cada coisa:
+
+| Sintoma | Causa | Correção |
+|---|---|---|
+| Tela "escolha as peças" do chess toda em japonês | O chess não usa o `CH_SEL.CVT` avulso: carrega o **pacote** `CHESS3.CVT` (CHESS0 + CHESS + CHESS2 + CH_SEL + FIELD_00..11 colados, recurso `0x12000E`) e usa cada parte num endereço fixo (0x8011C400, 0x8011EDF4, 0x8013B9B4, 0x8014E298...). As cópias de dentro do pacote eram as originais. | `imagens.partes_pacote` acha os CVT de um arquivo; o `inserir.py` monta os pacotes no fim, cada parte trocada pela versão traduzida do avulso, **no mesmo offset** (completada com zeros). |
+| Defeitos gráficos no jardim (RAISE) e risco no final | `RAISE3.CVT` (= RAISE + RAISE2) e `END1.CVT` (= END + C_FI11_1 + C_FI11_2) também são pacotes. A ferramenta tratava cada um como um CVT só: encolhia a 1ª parte, **deslocava as outras** e ainda corrigia "ponteiros" dentro delas. | Mesma correção: os pacotes não são mais editados direto e mantêm o tamanho original. |
+| Lista do jardim com letras embaralhadas ("inng", "huetpe") | Tabela de objetos do jardim no RAISE (campos de 5 unidades: いえ, 木, 岩, 花だん...) que a extração não viu. Texto japonês com a fonte nova vira pares de letras. | `extrair.TABELAS_U16` ganhou as tabelas do jardim, as opções do YUUGI (サウンド, ボイス... e モノラル/ステレオ) e o `revisao.tsv` marcou 2 nomes de monstro do ETC, あり e モンスターZOO. |
+
+Também: `COPIAS` em `imagens_en.py` copia áreas entre arquivos que dividem a mesma página da VRAM (o "Set Pieces" do
+CHESS_A está na 896,128, que o CHESS.CVT também sobe). A fonte ficou com 791 de 793 pares; para caber, duas
+descrições de monstro perderam um "(?)".
+
+Para achar texto perdido: procurar, nos binários, sequências u16 de kana/kanji fora das linhas `alta` da planilha
+(a varredura desta rodada só achou as tabelas acima; o resto era ruído de dados).
 
 - **Fase 6:** montar a imagem do disco com os arquivos de `build/lang-en/` (o tamanho dos arquivos muda, então os
   LBAs mudam), gerar o patch (xdelta e/ou PPF) e jogar no emulador conferindo cada tela. Pontos a conferir: os

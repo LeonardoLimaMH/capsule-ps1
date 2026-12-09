@@ -272,9 +272,22 @@ def main():
             # 1ª passada: os arquivos com grupos próprios montam o mapa de páginas traduzidas
             for nome, grupos in ns["IMAGENS"].items():
                 imagens.aplicar((cdrom / nome).read_bytes(), grupos, probs, nome, mapa)
+            def gravar_cvt(rel, novo):
+                (saida / rel).parent.mkdir(parents=True, exist_ok=True)
+                (saida / rel).write_bytes(novo)
+                orig = (root / "disc" / rel).read_bytes()
+                aviso = "" if len(novo) <= len(orig) else "  AVISO: maior que o original"
+                print(f"  [IMAGEM] {rel:24} {len(orig)} -> {len(novo)} bytes{aviso}")
+
             # 2ª passada: todo CVT recebe os seus grupos e as páginas iguais às traduzidas em outros arquivos
+            pacotes = []
             for arq_cvt in sorted(cdrom.glob("*.CVT")):
                 nome, rel = arq_cvt.name, f"MASTER/CDROM/{arq_cvt.name}"
+                if len(imagens.partes_pacote(arq_cvt.read_bytes())) > 1:
+                    pacotes.append(arq_cvt)   # montado no fim, a partir das partes traduzidas
+                    if nome in ns["IMAGENS"]:
+                        probs.append(f"{nome}: é um pacote de CVT; os grupos vão nos arquivos das partes")
+                    continue
                 # o FIRST.CVT já foi regravado acima (fonte); os outros partem sempre do disco original
                 velho = (saida / rel).read_bytes() if rel == dst else arq_cvt.read_bytes()
                 try:
@@ -285,11 +298,36 @@ def main():
                         probs.append(f"{nome}: {e}")
                 if novo == velho:
                     continue
-                (saida / rel).parent.mkdir(parents=True, exist_ok=True)
-                (saida / rel).write_bytes(novo)
+                gravar_cvt(rel, novo)
+            # áreas copiadas entre arquivos que dividem uma página da VRAM (COPIAS em imagens_<idioma>.py)
+            for dst_nome, pagina, src_nome, ret in ns.get("COPIAS", []):
+                rs, rd = f"MASTER/CDROM/{src_nome}", f"MASTER/CDROM/{dst_nome}"
+                fd = saida / rd if (saida / rd).exists() else root / "disc" / rd
+                gravar_cvt(rd, imagens.copiar_area(fd.read_bytes(), (saida / rs).read_bytes(), pagina, ret))
+            # pacotes: cada parte igual a um CVT avulso vira a versão traduzida dele, no MESMO offset (completada
+            # com zeros); as outras partes só recebem a propagação das páginas traduzidas
+            avulsos = {f.read_bytes(): f.name for f in cdrom.glob("*.CVT") if f not in pacotes}
+            for arq_cvt in pacotes:
+                nome, rel = arq_cvt.name, f"MASTER/CDROM/{arq_cvt.name}"
                 orig = arq_cvt.read_bytes()
-                aviso = "" if len(novo) <= len(orig) else "  AVISO: maior que o original"
-                print(f"  [IMAGEM] {rel:24} {len(orig)} -> {len(novo)} bytes{aviso}")
+                novo = bytearray()
+                for ini, fim in imagens.partes_pacote(orig):
+                    parte = orig[ini:fim]
+                    av = avulsos.get(parte)
+                    if av:
+                        f = saida / "MASTER" / "CDROM" / av
+                        nova = f.read_bytes() if f.exists() else parte
+                    else:
+                        try:
+                            nova = imagens.aplicar(parte, [], probs, f"{nome}@{ini:#x}", mapa)
+                        except (struct.error, IndexError, KeyError):
+                            nova = parte
+                    if len(nova) > len(parte):
+                        probs.append(f"{nome}@{ini:#x}: parte traduzida maior que o original ({len(nova)} > {len(parte)})")
+                        nova = parte
+                    novo += nova + b"\0" * (len(parte) - len(nova))
+                if bytes(novo) != orig:
+                    gravar_cvt(rel, bytes(novo))
             for p in probs:
                 print("  PROBLEMA", p)
             problemas += probs

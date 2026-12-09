@@ -19,6 +19,34 @@ import cvt
 import fonte_latina
 from fonte import lz
 
+ASSINATURA = b"KONAMI KCE-SJ"   # começo de todo .CVT
+
+
+def partes_pacote(b):
+    """[(início, fim)] de cada CVT dentro de um arquivo. Alguns arquivos são pacotes de vários CVT colados
+    (CHESS3 = CHESS0+CHESS+CHESS2+CH_SEL+FIELD_00..11; RAISE3 = RAISE+RAISE2; END1 = END+C_FI11_1+C_FI11_2): o
+    jogo carrega o pacote inteiro e usa cada parte num endereço fixo, então as partes não podem mudar de lugar."""
+    offs = [0]
+    o = b.find(ASSINATURA, 1)
+    while o >= 0:
+        offs.append(o)
+        o = b.find(ASSINATURA, o + 1)
+    return list(zip(offs, offs[1:] + [len(b)]))
+
+
+def copiar_area(dst, src, pagina, ret):
+    """Copia os pixels de `ret` (u, v, w, h) da página `pagina` (x, y[, n]) do CVT `src` para o mesmo lugar do CVT
+    `dst` (as duas páginas ocupam o mesmo lugar na VRAM). Devolve os bytes novos de `dst`."""
+    a_s, a_d = Arquivo(src), Arquivo(dst)
+    ps = a_s.paginas()[a_s.pagina_em(*pagina)]
+    r = a_d.pagina_em(*pagina)
+    pd = a_d.paginas()
+    u, v, w, h = ret
+    for yy in range(v, v + h):
+        for xx in range(u, u + w):
+            por_pixel(pd[r], xx, yy, pixel(ps, xx, yy))
+    return a_d.regravar({r: pd[r]})
+
 
 class Arquivo:
     def __init__(self, dados):

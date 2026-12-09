@@ -17,7 +17,7 @@ yuugi:8006D794	File	YUUGI
 yuugi:8006D79C	Pcs:	YUUGI
 yuugi:8006D7A8	Play time<@9>:	YUUGI
 yuugi:8006D7D0	Unsaved data will be lost.	YUUGI
-yuugi:8006D7F0		YUUGI
+yuugi:8006D7F0	 	YUUGI (fim de frase japonesa: fica em branco)
 yuugi:8006D7F8	Is that OK?	YUUGI
 yuugi:8006D808	Overwrite the save data.	YUUGI
 yuugi:8006D824	   Now: <@7>...	YUUGI
@@ -169,7 +169,7 @@ etc:800AF48C	Hunter Whale's friend. Marinac swims just a little better... maybe.
 etc:800AF4EC	Quiet and usually calm. Its mean look gets it misunderstood, but it's kind at heart.<FIM>	perfil de monstro
 etc:800AF554	A perfectly round water monster. It floats like an inner tube, great for those who can't swim.<FIM>	perfil de monstro
 etc:800AF5B8	Blowing up anytime, anywhere. It never survives to the end, but that's the Peep Bomb way.<FIM>	perfil de monstro
-etc:800AF610	Has skirt-like wings(?). Quite timid, so it gets startled easily.<FIM>	perfil de monstro
+etc:800AF610	Has skirt-like wings. Quite timid, so it gets startled easily.<FIM>	perfil de monstro
 etc:800AF660	A monster with a lovely polka-dot shell. The shell is very hard. It says: "Always get your calcium!"<FIM>	perfil de monstro
 etc:800AF6DC	A big monster with colorful wings. Proud of its big mouth and wings. A big eater, so mind its hunger.<FIM>	perfil de monstro
 etc:800AF748	A stylish bird in a hat and necktie. It cares a lot about its looks.<FIM>	perfil de monstro
@@ -184,7 +184,7 @@ etc:800AFAA4	Said to be an owl monster. It has a clever-looking face, but it's a
 etc:800AFB08	A creepy bird with one big eye. Easily scared, its round eye goes even rounder at the slightest thing.<FIM>	perfil de monstro
 etc:800AFB74	A cool migrating bird, always alone. But it's secretly lonely and wishes it had friends.<FIM>	perfil de monstro
 etc:800AFBD0	A turtle that controls its shell freely. Gets squashed when tired. Its link to Skullpy is unknown.<FIM>	perfil de monstro
-etc:800AFC3C	Its egg-round body is very tough. Cranky when hungry. Seeking a sweetheart (a monster?)!!<FIM>	perfil de monstro
+etc:800AFC3C	Its egg-round body is very tough. Cranky when hungry. Seeking a monster sweetheart!!<FIM>	perfil de monstro
 etc:800AFCB8	A turtle that controls its shell freely. Proud of its cool shell. Its link to Gamekotts... a mystery.<FIM>	perfil de monstro
 etc:800AFD2C	A bright red lizard. It's almost all head, hence the name. Its face looks really tough. Just the face.<FIM>	perfil de monstro
 etc:800AFDA0	A monster with big wings. But it's bad at flying, so it usually walks.<FIM>	perfil de monstro
@@ -1494,3 +1494,35 @@ chsrf8:8011A794	<VOZ:82F4><E1><F1:0><ED>I'll fuse these two.<FIM>	fala 8
 chsrf8:8011A7C4	<VOZ:82F5><E1><F1:0><ED>Now, what monster will it become?<FIM>	fala 8
 chsrf8:8011A7F4	<VOZ:82F6><E1><F1:0><ED>Running away won't make it a match.<FIM>	fala 8
 chsrf8:8011A824	<VOZ:82F7><E1><F1:0><ED>Is that your strategy?<FIM>	fala 8
+raise:800F00E8	House	RAISE objeto do jardim (5 células)
+raise:800F00F2	Tree	RAISE objeto do jardim
+raise:800F00FC	Rock	RAISE objeto do jardim
+raise:800F0106	Flowerbed	RAISE objeto do jardim (花だん)
+raise:800F0110	Pyramid	RAISE objeto do jardim
+raise:800F011A	Cactus	RAISE objeto do jardim
+raise:800F0124	Snowman	RAISE objeto do jardim
+raise:800F012E	 Pitfall	RAISE objeto do jardim (おとしあな)
+raise:800F0138	Pond	RAISE objeto do jardim
+raise:800F0142	Windmill	RAISE objeto do jardim
+raise:800F014C	Moai	RAISE objeto do jardim
+raise:800F0156	Pillar	RAISE objeto do jardim
+raise:800F0160	Palm Tree	RAISE objeto do jardim
+raise:800F016A	Done	RAISE fim da lista (おわり)
+raise:800F0228	Straw	RAISE tipo de casa (わらぶき)
+raise:800F0232	Brick	RAISE tipo de casa
+raise:800F023C	 Igloo	RAISE tipo de casa (かまくら)
+raise:800F0246	Big Tree	RAISE tipo de árvore
+raise:800F0250	Small Tree	RAISE tipo de árvore
+yuugi:8006D6E8	Sound	YUUGI opções (5 células)
+yuugi:8006D6F2	 Voice	YUUGI opções
+yuugi:8006D6FC	Message	YUUGI opções
+yuugi:8006D706	Clock	YUUGI opções (時計表示)
+yuugi:8006D710	 Advice	YUUGI opções
+yuugi:8006D71A	1P Base	YUUGI opções (1P台座)
+yuugi:8006D724	2P Base	YUUGI opções (2P台座)
+yuugi:8006D744	Mono	YUUGI opções (4 células)
+yuugi:8006D74C	Stereo	YUUGI opções
+yuugi:8006D78C	On	YUUGI opções (あり)
+yuugi:8006D7BC	Monster Zoo	YUUGI
+etc:800B1E18	Zoydo M	nome de monstro (ETC), igual ao u8
+etc:800B2304	Ororon	nome de monstro (ETC), igual ao u8

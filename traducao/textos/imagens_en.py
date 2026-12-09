@@ -33,7 +33,8 @@ def _botao(ent, partes, a):
     return [G(sprite=(ent, pa), pos=(x + w1 - 48, -8)), G(sprite=(ent, pc), pos=(x + w1 + gap, -8))]
 
 
-# frases do jardim (atlas 448,256): RAISE, RAISE3 e RAISE_A têm as mesmas entradas de sprite
+# frases do jardim (atlas 448,256): RAISE e RAISE_A têm as mesmas entradas de sprite (o RAISE3 é o pacote
+# RAISE+RAISE2 e recebe as versões traduzidas deles; ver imagens.partes_pacote)
 JARDIM = [
     # pedaços repetidos são desenhados uma vez só
     G(relayout=dict(limpar=[((448, 256, 0), r) for r in
@@ -184,7 +185,6 @@ IMAGENS = {
           fundo=0, cores="auto"),
     ],
     "RAISE.CVT": JARDIM,
-    "RAISE3.CVT": JARDIM,
     "RAISE_A.CVT": [
         # menus do criadouro e listas de itens (letras claras, fundo azul)
         G(pagina=(672, 256, 0), rets=[[(0, 16, 40, 16)]], texto='Food', fundo=0, alinhar="esquerda", cores=MENU),
@@ -383,3 +383,10 @@ IMAGENS = {
         *_botao(100, (2, 1), "Load"),
     ],
 }
+
+# áreas copiadas depois da 2ª passada: (destino, página, origem, (u, v, w, h)). Arquivos com a mesma página na VRAM
+# precisam do mesmo conteúdo nas áreas que um deles passou a usar, porque o jogo pode subir qualquer um deles por último.
+COPIAS = [
+    # "Set Pieces" do CHESS_A foi para a área vazia da 896,128, que o CHESS.CVT também tem (página igual)
+    ("CHESS.CVT", (896, 128, 0), "CHESS_A.CVT", (0, 96, 128, 32)),
+]
