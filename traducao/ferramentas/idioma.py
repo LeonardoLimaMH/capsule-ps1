@@ -20,6 +20,13 @@ import glifos
 
 # glifos que o código desenha por número fixo: dígitos 0xC2+n (194..203), ☆ 0xDD (221), ↓ 0xEE (238), mãos 802..804
 MANTIDOS = {0, 221, 238, 802, 803, 804} | set(range(194, 204))
+# letras largas A..Z (168..193): ficam com o desenho original nas duas fontes. Os apelidos das peças (tabelas u8
+# "apelido_*") são desenhados com a fonte PEQUENA no HUD do chess e copiados para mensagens da fonte grande; no
+# japonês o kana tem o mesmo índice nas duas fontes. Com as letras largas o apelido (em maiúsculas, até 8 letras)
+# sai certo nas duas, e os nomes digitados no teclado ABC também (2º teste em emulador)
+LETRAS_LARGAS = set(range(168, 194))
+MANTIDOS |= LETRAS_LARGAS
+TIPOS_LARGOS = ("apelido_padrao", "apelido_chess", "apelido_cpu")
 # símbolos de botão/seta (♧ ○ △ □ × ％ → ← ↑) e o ©: nenhum código usa esses números, então quando a tradução
 # usa {n} o desenho original é copiado para uma vaga livre da fonte (não ocupa índice fixo)
 MOVEIS = {224, 226, 227, 228, 229, 234, 235, 236, 237, 658}
@@ -221,7 +228,31 @@ def quebrar(itens, largura, linhas, pagina=True):
 MEIO_ESPACO = 0xFFEF   # janela de mensagens (func_8001E4A4): avança 7 px sem desenhar
 
 
+# palavras só de maiúsculas: letras largas (uma por célula, como o japonês fazia com
+# "ＯＮ"/"ＥＸＩＴ"), sem gastar pares
+_LARGA = re.compile(r"(?<![A-Za-z0-9'])(?!OK(?![A-Za-z0-9']))[A-Z]{2,}(?![A-Za-z0-9'])")   # "OK" fica em par
+
+
+def _largas(s, fn):
+    """Divide s em trechos: os de letras largas viram células de glifo fixo; o resto passa por fn."""
+    out, pos = [], 0
+    for m in _LARGA.finditer(s):
+        if m.start() > pos:
+            out += fn(s[pos:m.start()])
+        out += glifos.encode(m.group())
+        pos = m.end()
+    if pos < len(s):
+        out += fn(s[pos:])
+    return out
+
+
 def _pares(s):
+    if _LARGA.search(s):
+        return _largas(s, _pares_simples)
+    return _pares_simples(s)
+
+
+def _pares_simples(s):
     s = s + " " * (len(s) % 2)
     return [("g", s[i:i + 2]) for i in range(0, len(s), 2)]
 
@@ -382,12 +413,22 @@ def preparar(r, texto):
 def variantes_u8(texto, cap):
     """Formas de dividir um texto u8 (sem códigos) em células: em cada espaço entre palavras, o espaço vai dentro
     de um par ou a palavra seguinte começa numa célula nova (com uma célula de espaço se preciso)."""
-    import itertools
     itens = tokens(texto)
     if len(itens) != 1 or not isinstance(itens[0], str):
         return [celulas(itens)]
-    ws = itens[0].split(" ")
     out = []
+    # com um espaço na frente (meia célula) os pares mudam de alinhamento: só se couber no campo
+    for frente in ("", " "):
+        _variantes_palavras(frente + itens[0], out)
+    cabem = [c for c in out if len(c) <= cap]
+    return cabem or [min(out, key=len)]
+
+
+def _variantes_palavras(texto, out):
+    import itertools
+    ws = texto.split(" ")
+    if texto.startswith(" "):
+        ws = [" " + ws[1]] + ws[2:]
     for mask in itertools.product([0, 1], repeat=min(len(ws) - 1, 6)):
         mask = list(mask) + [0] * (len(ws) - 1 - len(mask))
         cels, cur = [], ws[0]
@@ -402,12 +443,25 @@ def variantes_u8(texto, cap):
         cels += celulas([cur])
         if cels not in out:
             out.append(cels)
-    cabem = [c for c in out if len(c) <= cap]
-    return cabem or [min(out, key=len)]
 
 
-def escolher_u8(cands):
-    """cands: lista de listas de variantes. Escolhe uma variante de cada para usar o mínimo de pares diferentes."""
+def comuns_u16(listas):
+    """Pares que os textos u16 (listas de células) provavelmente vão usar: os fixos e os das palavras dos pedaços
+    ("L", texto) começando numa célula (como na janela de mensagens)."""
+    out = set()
+    for cel in listas:
+        for c in cel:
+            if isinstance(c, tuple) and c[0] == "g":
+                out.add(c)
+            elif isinstance(c, tuple) and c[0] == "L":
+                for w in c[1].split(" "):
+                    out.update(_pares(w) if w else [])
+    return out
+
+
+def escolher_u8(cands, comuns=frozenset()):
+    """cands: lista de listas de variantes. Escolhe uma variante de cada para usar o mínimo de pares diferentes.
+    Um par novo que os textos u16 também usam (comuns) custa menos: ocupa um índice u8, mas não aumenta a fonte."""
     from collections import Counter
     esc = [min(v, key=len) for v in cands]
     cnt = Counter(p for c in esc for p in set(c))
@@ -416,7 +470,7 @@ def escolher_u8(cands):
         for i, v in enumerate(cands):
             for p in set(esc[i]):
                 cnt[p] -= 1
-            melhor = min(v, key=lambda c: (sum(1 for p in set(c) if cnt[p] <= 0), len(c)))
+            melhor = min(v, key=lambda c: (sum(0.3 if p in comuns else 1 for p in set(c) if cnt[p] <= 0), len(c)))
             mud += melhor != esc[i]
             esc[i] = melhor
             for p in set(melhor):
@@ -480,7 +534,7 @@ def resolver(listas, voltas=4):
                 if fixos[g] or uso[g] > 0:
                     return 0
                 return 1
-            seg = _segmentar(t, custo)
+            seg = _largas(t, lambda x: _segmentar(x, custo))
             for c in set(x for x in seg if isinstance(x, tuple)):
                 uso[c] += 1
             mud += seg != antes

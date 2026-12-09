@@ -34,9 +34,11 @@ def partes_pacote(b):
     return list(zip(offs, offs[1:] + [len(b)]))
 
 
-def copiar_area(dst, src, pagina, ret):
+def copiar_area(dst, src, pagina, ret, orig=None):
     """Copia os pixels de `ret` (u, v, w, h) da página `pagina` (x, y[, n]) do CVT `src` para o mesmo lugar do CVT
-    `dst` (as duas páginas ocupam o mesmo lugar na VRAM). Devolve os bytes novos de `dst`."""
+    `dst` (as duas páginas ocupam o mesmo lugar na VRAM). Devolve os bytes novos de `dst`. Com `orig` (o `dst` do
+    disco), o arquivo é refeito a partir dele numa regravação só, com todas as páginas que mudaram: assim a sobra de
+    uma página que encolheu compensa outra que cresceu."""
     a_s, a_d = Arquivo(src), Arquivo(dst)
     ps = a_s.paginas()[a_s.pagina_em(*pagina)]
     r = a_d.pagina_em(*pagina)
@@ -45,7 +47,12 @@ def copiar_area(dst, src, pagina, ret):
     for yy in range(v, v + h):
         for xx in range(u, u + w):
             por_pixel(pd[r], xx, yy, pixel(ps, xx, yy))
-    return a_d.regravar({r: pd[r]})
+    if orig is None:
+        return a_d.regravar({r: pd[r]})
+    a_o = Arquivo(orig)
+    po = a_o.paginas()
+    assert len(po) == len(pd)
+    return a_o.regravar({a: pd[b] for a, b in zip(sorted(po), sorted(pd)) if pd[b] != po[a]})
 
 
 class Arquivo:
@@ -122,12 +129,23 @@ class Arquivo:
             if self.base <= v <= self.base + len(self.b) and not any(a <= o < z for a, z in dentro):
                 ptrs.append(o)
         trocas = []
+        inicios = sorted(r for r, *_ in imgs)
         for r, fl, x, y, w, h, t, d in imgs:
             if r in novas:
                 pix = bytes(novas[r])
                 corpo = cvt.comprimir(pix) if fl & 0x100 else pix
                 velho = t + (-t) % 4
+                # zeros até o próximo registro (sobra de uma regravação anterior no mesmo lugar) também são dele
+                prox = next((q for q in inicios if q > r), None)
+                if prox is not None and not any(self.b[r + velho:prox]):
+                    velho = prox - r
                 trocas.append((r, velho, self.b[r:r + 12] + corpo + b"\0" * ((-(12 + len(corpo))) % 4)))
+        # se toda imagem nova cabe no espaço da antiga, cada uma fica no MESMO lugar (completada com zeros) e nada
+        # mais anda: o código dos overlays acessa partes de alguns CVT por endereço fixo (ex.: RAISE2 dentro do
+        # RAISE3), e deslocar o resto travava o Breed Mode no "Now Loading" (2º teste em emulador). Se alguma cresce,
+        # o arquivo é compactado (tudo anda e os ponteiros são corrigidos), como antes
+        if all(len(n) <= v for _, v, n in trocas):
+            trocas = [(o, v, n + b"\0" * (v - len(n))) for o, v, n in trocas]
         out, mapa, pos, delta = bytearray(), [], 0, 0
         for o, velho, novo in sorted(trocas):
             out += self.b[pos:o]

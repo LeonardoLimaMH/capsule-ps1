@@ -36,6 +36,10 @@ BASE = {"yuugi": ("build/yuugi.exe", "YUUGI.EXE"), "slpm": ("build/slpm.exe", "S
 for _n in range(1, 9):
     BASE[f"chsrf{_n}"] = (f"disc/MASTER/PSF/CHSRF{_n}.BIN", f"MASTER/PSF/CHSRF{_n}.BIN")
 FONTE = ("disc/MASTER/CDROM/FIRST.CVT", "MASTER/CDROM/FIRST.CVT", 0x80110000)
+# o V_ASC.CVT tem outra cópia da fonte (mesmas páginas da VRAM, kanji um pouco diferentes), carregada nas telas de
+# batalha: sem os pares nele, nomes e textos do tabuleiro do chess saíam com glifos japoneses (2º teste em emulador).
+# Os pares vão nas duas; os índices que a tradução não usa ficam com o glifo original de cada arquivo.
+FONTES = [FONTE, ("disc/MASTER/CDROM/V_ASC.CVT", "MASTER/CDROM/V_ASC.CVT", None)]
 
 
 # RAISE func_800C0898: na mensagem 32 de cada personagem c (tabela D_80065310[16 + c]) o código escreve o dígito
@@ -143,6 +147,14 @@ def main():
             if extra and "quebra" in extra:
                 arq, o, v = extra["quebra"]
                 dados[arq][o] = v
+            if r["tipo"] in idioma.TIPOS_LARGOS:
+                cels = glifos.encode(novo)
+                ok = set(idioma.LETRAS_LARGAS) | set(range(194, 204)) | {0}
+                if any(c not in ok for c in cels) or len(cels) > int(r["unidades"]):
+                    problemas.append(f"{r['id']}: apelido só com A-Z, 0-9 e espaço, até {r['unidades']} letras")
+                    continue
+                prontos.append((r, cels))
+                continue
             if r["bits"] == "8":
                 u8.append((r, idioma.variantes_u8(novo, int(r["unidades"]))))
                 continue
@@ -155,7 +167,8 @@ def main():
         except glifos.ErroTexto as e:
             problemas.append(f"{r['id']}: {e}")
     if fnt is not None:
-        for (r, _), cels in zip(u8, idioma.escolher_u8([v for _, v in u8])):
+        comuns = idioma.comuns_u16([c for r, c in prontos])
+        for (r, _), cels in zip(u8, idioma.escolher_u8([v for _, v in u8], comuns)):
             fnt.registrar(cels, True)
             prontos.append((r, cels))
         idioma.resolver([c for r, c in prontos])
@@ -252,16 +265,17 @@ def main():
         iguais &= same
         print(f"  {'[IGUAL]' if same else '[MUDOU]'} {dst:24} sha1={sha1(dados[k])}")
     if fnt is not None:
-        src, dst, base = FONTE
-        orig = (root / src).read_bytes()
-        arq = cvt.CVT(orig, base)
-        pags = {x: arq.imagem(x, 384) for x in idioma.PAGINAS_G + idioma.PAGINAS_P}
-        novo = arq.regravar(fnt.paginas(pags))
-        out = saida / dst
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_bytes(novo)
-        aviso = "" if len(novo) <= len(orig) else "  AVISO: maior que o original"
-        print(f"  [FONTE] {dst:24} {len(orig)} -> {len(novo)} bytes{aviso}")
+        for src, dst, base in FONTES:
+            orig = (root / src).read_bytes()
+            arq = cvt.CVT(orig, base or struct.unpack_from("<I", orig, 0x4C)[0])
+            pags = {x: arq.imagem(x, 384) for x in idioma.PAGINAS_G + idioma.PAGINAS_P}
+            novo = arq.regravar(fnt.paginas(pags))
+            out = saida / dst
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_bytes(novo)
+            aviso = "" if len(novo) <= len(orig) else "  AVISO: maior que o original"
+            print(f"  [FONTE] {dst:24} {len(orig)} -> {len(novo)} bytes{aviso}")
+        fontes = {dst for _, dst, _ in FONTES}
         # palavras desenhadas como imagem (fase 5): traducao/textos/imagens_<idioma>.py
         esp = root / "traducao" / "textos" / f"imagens_{a.idioma}.py"
         if esp.exists():
@@ -288,8 +302,8 @@ def main():
                     if nome in ns["IMAGENS"]:
                         probs.append(f"{nome}: é um pacote de CVT; os grupos vão nos arquivos das partes")
                     continue
-                # o FIRST.CVT já foi regravado acima (fonte); os outros partem sempre do disco original
-                velho = (saida / rel).read_bytes() if rel == dst else arq_cvt.read_bytes()
+                # FIRST.CVT e V_ASC.CVT já foram regravados acima (fonte); os outros partem sempre do disco original
+                velho = (saida / rel).read_bytes() if rel in fontes else arq_cvt.read_bytes()
                 try:
                     novo = imagens.aplicar(velho, ns["IMAGENS"].get(nome, []), probs, nome, mapa)
                 except (struct.error, IndexError, KeyError) as e:
@@ -303,7 +317,8 @@ def main():
             for dst_nome, pagina, src_nome, ret in ns.get("COPIAS", []):
                 rs, rd = f"MASTER/CDROM/{src_nome}", f"MASTER/CDROM/{dst_nome}"
                 fd = saida / rd if (saida / rd).exists() else root / "disc" / rd
-                gravar_cvt(rd, imagens.copiar_area(fd.read_bytes(), (saida / rs).read_bytes(), pagina, ret))
+                gravar_cvt(rd, imagens.copiar_area(fd.read_bytes(), (saida / rs).read_bytes(), pagina, ret,
+                                                   (root / "disc" / rd).read_bytes()))
             # pacotes: cada parte igual a um CVT avulso vira a versão traduzida dele, no MESMO offset (completada
             # com zeros); as outras partes só recebem a propagação das páginas traduzidas
             avulsos = {f.read_bytes(): f.name for f in cdrom.glob("*.CVT") if f not in pacotes}

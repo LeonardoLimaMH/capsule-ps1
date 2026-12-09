@@ -35,6 +35,13 @@ TABELAS_U8 = [
     ("yuugi", 0x8006388C, 4, 4, 2, "sim_nao"),
     ("etc", 0x800B2DC4, 4, 4, 6, "estado"),
     ("chess", 0x80100F40, 8, 8, 1, "rotulo_u8"),
+    # achados no 2º teste em emulador (fase 6), por uma varredura de bytes com pares de glifos das mensagens:
+    ("yuugi", 0x8006B1FD, 14, 8, 12, "apelido_padrao"),   # D_8006B1FC: {u8 monstro; u8 apelido[8]; 5 bytes} x12
+    ("chess", 0x80100C68, 8, 8, 12, "apelido_chess"),     # D_80100C68[2][6][8]: apelidos das peças (chess.c)
+    ("yuugi", 0x8006DB35, 14, 8, 49, "apelido_cpu"),     # fim de D_8006DB10: {u8 monstro; u8 apelido[8]; 5 bytes} x49
+                                                          # (peças dos adversários e do conjunto básico; HUD do chess)
+    ("chess", 0x800979F8, 12, 9, 1, "pergunta_u8"),       # func_800A14EC copia 9 bytes p/ a pilha: これでいいですか？
+    ("raise", 0x800F14DC, 4, 4, 6, "estado_u8"),          # げんき/はらぺこ/ねむい/ねている/びょうき/いえで (ptrs D_800F14F4)
 ]
 
 

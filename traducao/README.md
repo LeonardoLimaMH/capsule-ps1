@@ -14,16 +14,40 @@ Regras:
   marcados na coluna `nota` para revisão.
 - O build normal deste branch continua gerando os 5 executáveis idênticos ao original (`make`).
 
-## Situação atual (2026-12-05)
+## Situação atual (2026-12-09)
 
 - **Plano:** inglês primeiro, depois português, entregue como patch (ou mod) aplicado sobre o disco original do
   usuário. A tradução é adaptada (mesmo sentido, cabendo no espaço, sem quebrar o jogo).
 - **Feito:** fases 0 a 5 (todo o texto em inglês e as imagens com texto). Ficou de fora só o que precisa de código
   ("Fase 5 → Pendente").
-- **Em andamento:** fase 6. O BIN/CUE de teste já sai com `disco.py`; agora é jogar no emulador e conferir tela
-  por tela. Muitos pontos das fases 4 e 5 só se confirmam assim.
+- **Em andamento:** fase 6. O BIN/CUE de teste sai com `disco.py`. Já foram duas rodadas de teste (Android do usuário
+  e DuckStation controlado pelo Claude via MCP, ver "Como testar no emulador"). O Breed Mode abre, o chess mostra os
+  nomes das peças, as opções e as perguntas em inglês. Falta o que está em "Pendente".
 - **Garantia:** o build japonês continua idêntico ao original (5 SHA-1 e ida e volta byte a byte), conferido a cada
   commit.
+
+## Como a tradução funciona (visão geral)
+
+Resumo do caminho, para quem chega agora. Os detalhes estão nas fases.
+
+1. **Achar o texto.** O jogo não usa ASCII nem Shift-JIS: cada caractere é um **índice de glifo** de uma fonte em
+   imagem (`FIRST.CVT`). Montamos a tabela índice → caractere (`glifos.py`, kanji transcritos à mão) e, com o C
+   decompilado, achamos onde cada texto mora e quem o desenha (`extrair.py`, `codigo.py`). Tudo vai para a planilha
+   `traducao/work/textos_jp.tsv` (fora do git).
+2. **Provar a ida e volta.** Reinserir o japonês da planilha tem que gerar os arquivos idênticos ao disco. Só depois
+   disso o texto traduzido entra (`inserir.py --idioma jp --verificar`).
+3. **Caber sem mudar código.** O jogo avança sempre uma célula fixa por glifo. Em vez de mexer no código, cada glifo
+   novo traz **duas letras** ("pares"). Os índices de kana e kanji, que não servem em inglês, viram pares.
+   As palavras só em maiúsculas usam as letras largas originais (uma por célula). Ver "Fonte de pares".
+4. **Mover o que não cabe.** Mensagens com ponteiro são redistribuídas no espaço somado (`realocar.py`). Rótulos e
+   campos fixos têm de caber no tamanho original.
+5. **Imagens.** Títulos e botões são imagens nos `.CVT`. `imagens.py` apaga e redesenha o texto, reaponta sprites e
+   regrava o arquivo comprimido (`textos/imagens_en.py` diz o que muda).
+6. **Disco.** `disco.py` monta o BIN/CUE com os arquivos novos, corrigindo o ISO9660 e a tabela de carga do YUUGI.
+7. **Testar no emulador** tela por tela. O que aparece errado volta para os passos 1–5 (ver as rodadas da fase 6).
+
+Arquivos de tradução: `textos/en.tsv` (texto, um id por linha: `arquivo:endereço`), `textos/imagens_en.py`
+(imagens), `ferramentas/revisao.tsv` (o que é ou não é texto). Nada do jogo vai para o git.
 
 ## Fases
 
@@ -76,9 +100,11 @@ python3 traducao/ferramentas/previa.py --dir build/lang-teste --ids etc:800B294C
 
 ### A fonte
 
-- A fonte usada no jogo todo é a do **`FIRST.CVT`** (entrada 0 da tabela de carga, lida no boot), e
-  não a do `V_ASC.CVT`. O `V_ASC.CVT` é uma versão antiga, igual no começo, que nem está na tabela
-  de carga. Com o `FIRST.CVT`, nenhum texto do jogo cai num glifo vazio.
+- A fonte usada no jogo todo é a do **`FIRST.CVT`** (entrada 0 da tabela de carga, lida no boot). Com ela,
+  nenhum texto do jogo cai num glifo vazio.
+- **Correção (2º teste em emulador):** o `V_ASC.CVT` também é carregado, nas telas de batalha, e sobe uma segunda
+  cópia da fonte nas mesmas páginas da VRAM (kanji um pouco diferentes). Por isso o `inserir.py` grava os pares
+  **nos dois** (`FONTES`). Achado com um dump da VRAM durante o chess.
 - Glifos 0..809 (páginas 0..9, VRAM x=320..608): kana, A–Z, 0–9, símbolos e **567 kanji** (243..809).
 - Glifos 810..895 (páginas 10..11, x=768/800): só os **créditos** usam, com a página carregada pelos
   `END*.CVT` (☆ de 遊☆戯☆王 e nomes da equipe).
@@ -174,8 +200,8 @@ Solução, **sem mudar nenhum código do jogo**:
 - **Índices de kana e kanji.** Os pares usados na tradução ocupam os índices de kana (1..165) e de kanji (243..809, menos as
   mãos 802..804), que não servem na versão traduzida. Os textos u8 (nomes de monstros, tipos, estados) só alcançam
   1..255, e por isso os pares deles vão primeiro para os índices de kana. Ficam como no original o espaço, ー 〜, A–Z e 0–9
-  de largura cheia (o jogo desenha números com 194..203), os símbolos ☆ ♡ → ← ↓ etc. e as mãos. Esses podem ser
-  usados no texto traduzido.
+  de largura cheia (o jogo desenha números com 194..203; A–Z = 168..193, ver "Letras largas"), os símbolos
+  ☆ ♡ → ← ↓ etc. e as mãos. Esses podem ser usados no texto traduzido.
 - **Capacidade.** Medida num texto em inglês de 60 mil letras: cerca de 600 pares diferentes, para 729 índices
   livres. No teste deste branch, 18 textos usaram 139 pares.
 - **Fonte.** O desenho é próprio, não foi copiado de outra fonte: minúsculas, maiúsculas, dígitos, pontuação e
@@ -230,9 +256,7 @@ Como o texto foi encaixado:
 - **Cor do ovo.** O código emenda "cor + egg ...". As cores têm número ímpar de letras, para a última célula já trazer
   o espaço.
 
-Fonte: 794 pares, o limite (os índices de kana e kanji livres). Os textos u8 (nomes de monstros, tipos, estados) usam
-quase todos os 243 índices abaixo de 256. Uma mudança no inglês que crie pares novos precisa economizar em outro
-lugar. Para isso, trocar recuos ou palavras, como foi feito nos créditos.
+Fonte: ver "Fonte de pares" (fase 6) para o limite atual e como economizar.
 
 Ficaram em japonês:
 - dados que não são texto;
@@ -303,7 +327,7 @@ Tipos de grupo:
 dos sprites do próprio arquivo.
 
 **A fonte das imagens** é a `fonte_latina.py` com contorno e degradê, e as cores são mapeadas para cada paleta.
-Os colchetes `[` `]` existem só nas imagens, porque a fonte do jogo está cheia (794 pares).
+Os colchetes `[` `]` existem só nas imagens, porque a fonte do jogo não tem espaço para eles.
 
 ### O que já está em inglês
 
@@ -371,12 +395,72 @@ descrições de monstro perderam um "(?)".
 Para achar texto perdido: procurar, nos binários, sequências u16 de kana/kanji fora das linhas `alta` da planilha
 (a varredura desta rodada só achou as tabelas acima; o resto era ruído de dados).
 
+### 2º teste no emulador (2026-12-09) e correções
+
+O usuário testou no Android (Breed travado em "Now Loading", nomes do chess em japonês ou embaralhados, opções do
+2P sem sentido). Daqui em diante o teste também foi feito pelo Claude no DuckStation (ver abaixo).
+
+| Sintoma | Causa | Correção |
+|---|---|---|
+| Breed Mode preso em "Now Loading" | Ao traduzir, o `.CVT` era **compactado**: a imagem que encolhia puxava as seguintes para trás e os ponteiros eram corrigidos. Só que o RAISE2 (dentro do pacote RAISE3) é lido pelo código em **endereços fixos**. Achado por bissecção: BINs com só RAISE2 original / só RAISE3 original no emulador. | `CVT.regravar` e `Arquivo.regravar`: se toda imagem nova cabe no lugar da antiga, cada uma fica **no mesmo offset**, completada com zeros, e nada anda. Só compacta quando algo não cabe. As cópias entre arquivos (`COPIAS`) refazem o arquivo a partir do original numa passada só, para não crescer. |
+| Nomes das peças no HUD do chess em japonês ("ナとオと") | O apelido de cada peça (bytes u8 na struct da unidade, `0x80085CF9`) é desenhado com a **fonte pequena** (`func_8001F1A8` com fonte=0, achado com breakpoint), e o mesmo byte é copiado para mensagens da fonte grande. No japonês o kana tem o mesmo índice nas duas fontes; os nossos pares só existem na grande. | **Letras largas**: A–Z de largura cheia (168..193) ficam com o desenho original nas duas fontes. Os apelidos (`apelido_padrao`, `apelido_chess`, `apelido_cpu`) são escritos em maiúsculas, até 8 letras (IKUZO, ELFIE, RYUNOSKE...). Isso também conserta os nomes digitados no teclado ABC. |
+| Apelidos padrão e dos adversários sem tradução | Três tabelas u8 que a extração não via: `yuugi:D_8006B1FD` (12, passo 14), `chess:D_80100C68` (12, passo 8), `yuugi:D_8006DB35` (49 adversários da CPU, passo 14). Achadas procurando na RAM o texto que o HUD mostrava. | Entraram em `extrair.TABELAS_U8`. |
+| Opções do 2P "YaSk / YaDiDi" | ON/OFF eram ＯＮ/ＯＦＦ de largura cheia em `yuugi:D_8006D780/784` e `etc:D_800B2964/68`, que a revisão marcava como "não texto". | `revisao.tsv` + tradução. |
+| Pergunta antes do chess embaralhada | "これでいい？" u8 em `chess:D_800979F8`. | `pergunta_u8` ("Is this OK?"). |
+| Estados do monstro (げんき, はらぺこ...) | Tabela u8 `raise:D_800F14DC`. | `estado_u8` (Fine, Hungry...). |
+| "não pôde reviver" | Mensagem montada pelo código em `chess:D_80101B5A/66`. | Traduzida em dois pedaços (" couldn't be" / " revived."). |
+| Letras trocadas também no V_ASC | Ver fase 1. | `FONTES`. |
+
+**Moldes.** Alguns "textos" são buffers que o código preenche (atributo + número + UP/DOWN no chess `D_80101A76/90`,
+a cor do ovo em `D_801018F8+24`, `yuugi:D_80065264/98`). Estão em `revisao.tsv` como não texto: traduzir o molde
+não adianta, o que vale é o texto que o código copia para dentro.
+
+### Fonte de pares (o orçamento)
+
+- Índices livres: **243** abaixo de 256 (só eles servem para textos u8) e **550** de 256 a 809. Ficam de fora
+  (`idioma.MANTIDOS`): espaço, ー, 〜, A–Z largas (168..193), dígitos (194..203) e as mãos (802..804).
+- Situação em 2026-12-09: **759 pares** usados no total; os u8 usam 214 de 217.
+- `idioma.escolher_u8` escolhe, para cada texto u8, a divisão em pares que menos cria pares novos (pares que os textos
+  u16 já usam custam menos). `variantes_u8` tenta também começar com espaço, para deslocar os pares.
+- **Letras largas:** palavras só de maiúsculas com 2+ letras (ON, OFF, EXIT, GAME...) usam uma célula por letra,
+  como o japonês fazia, sem gastar par. "OK" fica em par para não sair espaçado. Os apelidos usam só letras largas.
+- Quando falta índice, o `inserir.py` para com "faltam índices para o par 'xy'". Como resolver, nesta ordem:
+  reescrever a frase com palavras que só usem pares já existentes (o par usado uma vez só é o melhor alvo),
+  ajustar grafia de nome, ou passar uma palavra para maiúsculas.
+
+### Nomes dos monstros (Yugipedia)
+
+Os 103 nomes seguem a Yugipedia (`textos/README.md`, tabela completa): 99 iguais. Os 4 que passam de 16 letras
+(o campo do YUUGI tem 8 células) ficaram curtos: Fiddler King, Calico Meowball, Blackland Dragon, Blue-Eyes Dragon.
+A troca foi feita no `en.tsv` inteiro (perfis, itens "… Food", créditos). Os apelidos das peças (Ikuzo, Elfie...)
+não são nomes de espécie e seguem a leitura do japonês.
+
+### Como testar no emulador
+
+- **DuckStation com servidor MCP** (fork `sadnescity/duckstation`, instalado pelo usuário; liga em
+  `127.0.0.1:2346/mcp`). Um cliente Python simples (fora do git) chama `boot_game`, `press_button` (com `slot` 1 para
+  o controle 2), `take_screenshot`, `save_state`/`load_state`, `read_memory` (em pedaços de 0x1000), `breakpoint`,
+  `dump_vram`. Com isso o Claude navega até a tela, tira print e investiga a causa sem o usuário.
+- Técnicas que resolveram os bugs desta rodada:
+  - **bissecção de arquivos**: BIN com só um arquivo traduzido, para achar quem trava (Breed → RAISE2);
+  - **breakpoint na função de desenho** (`func_8001F1A8`) para ver o texto, a fonte e quem chama;
+  - **dump da RAM** e busca dos bytes que aparecem na tela (tabelas de apelidos);
+  - **dump da VRAM** para ver qual fonte está carregada (V_ASC).
+- O BIN de teste vai para `RECOMP\Yu-Gi-Oh Monster Capsule (EN teste)\` (fora do git; não publicar).
+
+### Pendente (fase 6)
+
+- Sprites ainda em japonês: rótulo "はこにわ" no alto do Breed e "パーツ" vermelho na mensagem "…: place!" (jardim).
+- Marquinha à direita do "Note!" e do "Select" no tabuleiro; espaço sobrando em "Field # 1" e em "Choose  an egg".
+- Conferir as telas ainda não vistas no emulador: tutorial, final, cartão de memória, os 8 adversários.
+- O tabuleiro cinza no começo do Breed é do jogo (igual no original, antes de escolher o ovo).
+
 - **Fase 6:** montar a imagem do disco com os arquivos de `build/lang-en/` (o tamanho dos arquivos muda, então os
   LBAs mudam), gerar o patch (xdelta e/ou PPF) e jogar no emulador conferindo cada tela. Pontos a conferir: os
   listados nas fases 4 e 5, as caixas de dica do CHESS, os dígitos de largura cheia e o tamanho dos CHSRF.
 - **Fase 7:** português. Usa as mesmas ferramentas com `IDIOMA=pt`, `textos/pt.tsv` e `textos/imagens_pt.py`.
-  A fonte já tem os acentos, mas o `imagens.texto` ainda não desenha letra acentuada nas imagens. O limite de
-  794 pares da fonte vale também para o português.
+  A fonte já tem os acentos, mas o `imagens.texto` ainda não desenha letra acentuada nas imagens. O limite da
+  fonte de pares (793 índices) vale também para o português, e os acentos aumentam o número de pares diferentes.
 
 ## Planilha (`traducao/work/textos_jp.tsv`)
 

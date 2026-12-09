@@ -5,7 +5,8 @@ Layout (FIRST.CVT): cabeçalho de texto "KONAMI ... PSXCVT" + tabela de ponteiro
 em `base`, 0x80110000 no FIRST.CVT); os registros de imagem `{u32 flags; u16 x, y; s16 w; u16 h; dados}`; e no fim
 uma tabela com o ponteiro de cada registro. Bit 0x100 de flags = dados comprimidos em LZ.
 
-Ao trocar uma imagem por outra de tamanho diferente, tudo depois dela anda; `regravar()` corrige todo ponteiro
+Se toda imagem nova cabe no espaço da antiga, cada uma fica no mesmo lugar (completada com zeros): o código acessa
+partes de alguns CVT por endereço fixo. Se alguma cresce, tudo depois dela anda e `regravar()` corrige todo ponteiro
 absoluto que aponta para dentro do arquivo.
 """
 import struct
@@ -155,6 +156,8 @@ class CVT:
                 pad = (-(12 + len(corpo))) % 4
                 velho_pad = (-t) % 4
                 trocas.append((o, t + velho_pad, self.b[o:o + 12] + corpo + b"\0" * pad))
+        if all(len(n) <= v for _, v, n in trocas):   # tudo cabe: nada anda (ver imagens.Arquivo.regravar)
+            trocas = [(o, v, n + b"\0" * (v - len(n))) for o, v, n in trocas]
         out = bytearray()
         mapa = []  # (início antigo, deslocamento)
         pos, delta = 0, 0
