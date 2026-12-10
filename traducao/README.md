@@ -532,11 +532,23 @@ como no japonês. Conferido no DuckStation com os dois BINs, rolando a lista at�
 Também: " Pitfall" e " Igloo" tinham um espaço no começo (para alinhar os pares) e apareciam recuados na lista.
 Viraram "Pit Trap" (おとしあな) e "Snow Hut" (かまくら), que usam só pares que já existiam.
 
+### Sprites do Breed e tela de Load do título (2026-12-10)
+
+| O que se via | Causa | Correção |
+|---|---|---|
+| Placa "はこにわ" no alto do jardim | Imagem em RAISE_A.CVT e RAISE2.CVT (página 896,256); o RAISE2 não tinha grupos | "Garden" (fonte pequena) no miolo escuro da placa (fundo 0xD); o RAISE3 recebe a versão do RAISE2 |
+| "パ - ツ: place!" | A frase (entrada 144) usa パ e ツ da página de letras vermelhas (544,256), que outras frases também usam | As partes de パ e ツ passam a recortar 1 pixel transparente (grupo `sprite` com `tam=(1, 1)`); "Parts" vai na parte do ー e ": place!" na do を |
+| Título "ロードするファイルを選ぼう！" no Load Game do título | Essa tela usa a **cópia do OPT_DT.CVT dentro do YUUGI.EXE** (offset 0x55B90, D_80065390, idêntica ao arquivo), não o arquivo do disco | `imagens.EMBUTIDOS`: o `inserir.py` grava o OPT_DT traduzido também dentro do YUUGI.EXE. Varredura: é a única cópia de CVT dentro de um executável |
+| "Monster Zoo 6 po" | O código desenha "匹" (D_8006D7CC, glifo 0x158) depois do número; o índice virou par | `DADO_FIXO`: célula vazia |
+| "Load ." / "Save ." e "Save  failed." | "セーブ"/"ロード" têm 3 unidades e o resto da frase vem a x -0x34; "Save"/"Load" ocupam só 2 | `CODIGO_TROCA`: x -0x42 nas 4 chamadas; textos " data." e " failed." ("Load data. / Is that OK?") |
+
+Conferido no DuckStation: Load Game do título com o cartão do usuário, placa e frase do jardim.
+
 ### Pendente (fase 6)
 
 - Conferir numa batalha nova o rótulo "Skill" corrigido e por que "View Pieces" não abriu com ○ na Collection.
 - Decidir se vale redesenhar a fonte com letras mais baixas (maiúsculas de 7 px, como no patch da romhacking.net).
-- Sprites ainda em japonês: rótulo "はこにわ" no alto do Breed e "パーツ" vermelho na mensagem "…: place!" (jardim).
+- Linha de copyright do título ("©高橋和希／集英社 週刊少年ジャンプ", imagem no OPENING).
 - Marquinha à direita do "Note!" e do "Select" no tabuleiro; espaço sobrando em "Field # 1" e em "Choose  an egg".
 - Conferir as telas ainda não vistas no emulador: tutorial, final, cartão de memória, os 8 adversários.
 - O tabuleiro cinza no começo do Breed é do jogo (igual no original, antes de escolher o ovo).

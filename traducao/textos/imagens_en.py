@@ -36,6 +36,9 @@ def _botao(ent, partes, a):
 # frases do jardim (atlas 448,256): RAISE e RAISE_A têm as mesmas entradas de sprite (o RAISE3 é o pacote
 # RAISE+RAISE2 e recebe as versões traduzidas deles; ver imagens.partes_pacote)
 JARDIM = [
+    # パ e ツ de "パーツをおこう！" (entrada 144, partes 2 e 4): 1 pixel transparente da própria página
+    G(sprite=(144, 2), pos=(28, 8), tam=(1, 1)),
+    G(sprite=(144, 4), pos=(60, 8), tam=(1, 1)),
     # pedaços repetidos são desenhados uma vez só
     G(relayout=dict(limpar=[((448, 256, 0), r) for r in
                             [(0, 0, 128, 48), (0, 112, 128, 16), (0, 80, 64, 16), (0, 48, 32, 16), (0, 64, 32, 16)]],
@@ -47,7 +50,9 @@ JARDIM = [
         dict(ent=234, segmentos=["Merge", "with", "this garden."]),
         dict(ent=237, segmentos=["Release", "this garden."]),
         dict(ent=241, segmentos=["Swap", "this garden."]),
-        dict(ent=144, segmentos=[("-", 50), (":", 76), "place!"]),
+        # "パーツをおこう！": パ e ツ vêm da página de letras vermelhas (544,256), escondidas abaixo; "Parts" vai na
+        # parte do ー (paleta vermelha) e ": place!" na do を
+        dict(ent=144, segmentos=[("Parts", 28), ": place!"], espaco=1),
         dict(ent=229, segmentos=["Garden", "Merge"], alinhar="esquerda"),
         dict(ent=239, segmentos=["Garden", "Swap"], alinhar="esquerda")])),
     G(pagina=(448, 256, 0), rets=[[(32, 48, 32, 16)]], texto="Yes", cores="auto"),
@@ -193,6 +198,8 @@ IMAGENS = {
     ],
     "RAISE.CVT": JARDIM,
     "RAISE_A.CVT": [
+    # placa "はこにわ" no alto do jardim (896,256): miolo escuro (fundo 0xD), moldura fica
+    G(pagina=(896, 256, 0), rets=[[(7, 7, 38, 11)]], texto="Garden", fonte="pequena", gap=1, fundo=0xD, cores="auto"),
         # menus do criadouro e listas de itens (letras claras, fundo azul)
         G(pagina=(672, 256, 0), rets=[[(0, 16, 40, 16)]], texto='Food', fundo=0, alinhar="esquerda", cores=MENU),
         G(pagina=(672, 256, 0), rets=[[(40, 16, 40, 16)]], texto='Items', fundo=0, alinhar="esquerda", cores=MENU),
@@ -260,6 +267,10 @@ IMAGENS = {
         *JARDIM,
         # pedido do apelido (576,256): duas tiras de 128 px lado a lado
         G(pagina=(576, 256, 0), rets=[[(0, 64, 128, 16), (0, 80, 128, 16)]], texto="Give your monster a nickname!", cores="auto"),
+    ],
+    "RAISE2.CVT": [
+    # placa "はこにわ" no alto do jardim (896,256): miolo escuro (fundo 0xD), moldura fica
+    G(pagina=(896, 256, 0), rets=[[(7, 7, 38, 11)]], texto="Garden", fonte="pequena", gap=1, fundo=0xD, cores="auto"),
     ],
     "CONT.CVT": [
         # atlas da gerência (320,0): títulos e botões (os botões têm fundo cinza 8 na própria peça)

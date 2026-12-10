@@ -357,6 +357,10 @@ def mover(dados, arq, sprite, pos, problemas, nome, tam=None):
 
 PARTE = 36   # tamanho de uma parte de sprite
 
+# CVT copiados dentro de executáveis: (executável na saída, offset, CVT). O Load Game do título usa a cópia do
+# OPT_DT que fica no YUUGI.EXE (D_80065390, mesma base 0x80110000), não o arquivo do disco
+EMBUTIDOS = [("YUUGI.EXE", 0x55B90, "OPT_DT.CVT")]
+
 
 def _partes_da_entrada(arq, ent):
     n, _, pp = struct.unpack_from("<III", arq.b, arq.secao(5)[ent])

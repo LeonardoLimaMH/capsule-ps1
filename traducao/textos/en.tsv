@@ -34,14 +34,14 @@ yuugi:8006D914	Save data is corrupted.	YUUGI
 yuugi:8006D934	has been swapped.	YUUGI
 yuugi:8006D94C	is missing.	YUUGI
 yuugi:8006D958	is full.	YUUGI
-yuugi:8006D968	failed.	YUUGI
+yuugi:8006D968	 failed.	YUUGI
 yuugi:8006D97C	No data found.	YUUGI
 yuugi:8006D990	An error occurred.	YUUGI
 yuugi:8006D9A8	Format complete.	YUUGI
 yuugi:8006D9C4	It is already formatted.	YUUGI
 yuugi:8006D9E0	Can't format.	YUUGI
 yuugi:8006D9F8	.	YUUGI
-yuugi:8006DA00	.	YUUGI
+yuugi:8006DA00	 data.	YUUGI
 yuugi:8006DA08	Not enough free blocks.	YUUGI
 yuugi:8006DA24	Memory Card	YUUGI
 yuugi:8006DA38	being checked.	YUUGI

@@ -86,9 +86,17 @@ CODIGO_FIXO = [
 ]
 # glifos fixos em dados (u16 fora de qualquer texto da planilha): (arquivo, offset, valor original, par)
 #  - ETC D_800B385C "第" antes do número do campeão (func_800A90DC/func_800A9650): " #"
-DADO_FIXO = [("etc", 0x1C05C, 0x32E, " #")]
+DADO_FIXO = [("etc", 0x1C05C, 0x32E, " #"),
+             # YUUGI D_8006D7CC "匹" depois do número de monstros do Zoo (func_80031EF0, x 0x78): vazio
+             ("yuugi", 0x5DFCC, 0x158, None)]
 # trocas de instrução no build traduzido: (arquivo, offset, palavra original, palavra nova, motivo)
 CODIGO_TROCA = [
+    # YUUGI: "セーブ"/"ロード" (3 unidades) + "します。"/"できませんでした。" a x -0x34. "Save"/"Load" ocupam 2
+    # células: o resto da frase vem uma célula antes (x -0x42), para não ficar um buraco ("Load  .")
+    ("yuugi", 0x20380, 0x2404FFCC, 0x2404FFBE, "Save + data"),
+    ("yuugi", 0x20B88, 0x2404FFCC, 0x2404FFBE, "Load + data"),
+    ("yuugi", 0x217FC, 0x2404FFCC, 0x2404FFBE, "Save/Load + failed"),
+    ("yuugi", 0x21914, 0x2404FFCC, 0x2404FFBE, "Save/Load + failed"),
     # ETC func que desenha o nome do campo (D_800B2BE0): fonte pequena -> grande (2 letras por célula)
     ("etc", 0x7CE4, 0x00C03821, 0x24070001, "nome do campo na fonte grande"),
     # CHESS func_800EECC0 "ミス": fonte pequena -> grande ("Miss" = 2 células)

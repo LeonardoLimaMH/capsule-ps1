@@ -344,6 +344,20 @@ def main():
                     novo += nova + b"\0" * (len(parte) - len(nova))
                 if bytes(novo) != orig:
                     gravar_cvt(rel, bytes(novo))
+            # CVT com cópia dentro de um executável: a cópia recebe a versão traduzida (mesmo tamanho)
+            for exe, off, nome in imagens.EMBUTIDOS:
+                cvt_orig = (cdrom / nome).read_bytes()
+                cvt_novo = saida / "MASTER" / "CDROM" / nome
+                if not cvt_novo.exists():
+                    continue
+                cvt_novo = cvt_novo.read_bytes()
+                b = bytearray((saida / exe).read_bytes())
+                if bytes(b[off:off + len(cvt_orig)]) != cvt_orig or len(cvt_novo) != len(cvt_orig):
+                    probs.append(f"{exe}: a cópia do {nome} em {off:#x} não confere (ou o tamanho mudou)")
+                    continue
+                b[off:off + len(cvt_novo)] = cvt_novo
+                (saida / exe).write_bytes(bytes(b))
+                print(f"  [IMAGEM] {exe:24} cópia do {nome} em {off:#x}")
             for p in probs:
                 print("  PROBLEMA", p)
             problemas += probs
