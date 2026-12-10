@@ -175,7 +175,8 @@ IMAGENS = {
         G(pagina=(352, 256, 0), rets=[[(34, 106, 21, 16)]], texto="left:", fonte="pequena", gap=1,
           cores={0xA: 0xC, 3: 2, 5: 2, 7: 8}),
         G(pagina=(352, 256, 0), rets=[[(67, 106, 12, 16)]], texto="", cores="auto"),
-        G(pagina=(416, 256, 0), rets=[[(82, 58, 34, 16)]], texto="Skill", cores=MENU),
+        # rótulo do nome da técnica: só a caixa clara original (x 82..106); depois dela vêm a borda e a faixa escura
+        G(pagina=(416, 256, 0), rets=[[(82, 59, 25, 15)]], texto="Skill", fundo=0xE, cores=MENU),
         # avisos grandes do tabuleiro (página 864,128)
         G(pagina=(864, 128, 0), rets=[[(0, 64, 72, 16)]], texto="Damage!", fundo=0, cores="auto"),
         G(pagina=(864, 128, 0), rets=[[(72, 64, 56, 16)]], texto="Act Again!", gap=1, fundo=0, cores="auto"),

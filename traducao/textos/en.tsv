@@ -155,7 +155,7 @@ etc:800AEE10	<VOZ:82C8><E1><ED>Okay! I accept your challenge!<FIM>	diálogo ETC
 etc:800AEE3C	<VOZ:82C9><E1><ED>Heh, too bad. I'll look forward to our next meeting.<FIM>	diálogo ETC
 etc:800AEE7C	<VOZ:82EB><E1><F1:0><ED>Seems you were a letdown.<N>"Game	rótulo ETC
 etc:800AEEB8	 Over!" for you.	rótulo ETC
-etc:800AEF08	Raise monsters in a garden.<@18>Fight in Monster Battle.<@36>Make pieces or visit the ZOO.<@54>Change game settings.	rótulo ETC
+etc:800AEF08	Raise monsters in a garden.<@18>Fight in Monster Battle.<@36>Make pieces or visit the Zoo.<@54>Change game settings.	rótulo ETC
 etc:800AEFB4	{658}K.Takahashi/	rótulo ETC
 etc:800AEFC8	Shueisha, from	rótulo ETC
 etc:800AEFD8	Jump	rótulo ETC
@@ -1483,9 +1483,9 @@ chsrf8:8011A4F0	<VOZ:82E7><E1><F1:0><ED>Heh... Looks like luck is still with me.
 chsrf8:8011A524	<VOZ:82E8><E1><F1:0><ED>...No luck there.<FIM>	fala 8
 chsrf8:8011A548	<VOZ:82E9><E1><F1:0><ED>Looks like you still have some luck left.<FIM>	fala 8
 chsrf8:8011A574	<VOZ:82EA><E1><F1:0><ED>Too bad.<FIM>	fala 8
-chsrf8:8011A590	<F1:4><FFF6><VOZ:82EB><E1><ED>Seems you were a letdown. "GAME OVER!"<FIM>	fala 8
-chsrf8:8011A5E4	<F1:5><FFF6><VOZ:82EC><E1><ED>"GAME OVER", huh. You're the first to ever beat me.<FIM>	fala 8
-chsrf8:8011A638	<VOZ:82ED><E1><F1:0><ED>"DRAW", huh. How about another game?<FIM>	fala 8
+chsrf8:8011A590	<F1:4><FFF6><VOZ:82EB><E1><ED>Seems you were a letdown. "Game Over!"<FIM>	fala 8
+chsrf8:8011A5E4	<F1:5><FFF6><VOZ:82EC><E1><ED>"Game Over", huh. You're the first to ever beat me.<FIM>	fala 8
+chsrf8:8011A638	<VOZ:82ED><E1><F1:0><ED>"Draw", huh. How about another game?<FIM>	fala 8
 chsrf8:8011A678	<VOZ:82EE><E1><F1:0><ED>I'm fine as is.<FIM>	fala 8
 chsrf8:8011A69C	<F1:1><FFF6><VOZ:82EF><E1><ED>Are you sure? Then it's my turn.<FIM>	fala 8
 chsrf8:8011A6CC	<VOZ:82F0><E1><F1:0><ED>Heh... Looks like you're struggling.<FIM>	fala 8

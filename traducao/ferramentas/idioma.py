@@ -228,15 +228,30 @@ def quebrar(itens, largura, linhas, pagina=True):
 MEIO_ESPACO = 0xFFEF   # janela de mensagens (func_8001E4A4): avança 7 px sem desenhar
 
 
-# palavras só de maiúsculas: letras largas (uma por célula, como o japonês fazia com
+# palavras só de maiúsculas, em texto todo em maiúsculas (ON, OFF, EXIT, "©1998 KONAMI"): letras largas (uma por célula, como o japonês fazia com
 # "ＯＮ"/"ＥＸＩＴ"), sem gastar pares
 _LARGA = re.compile(r"(?<![A-Za-z0-9'])(?!OK(?![A-Za-z0-9']))[A-Z]{2,}(?![A-Za-z0-9'])")   # "OK" fica em par
+
+
+# Só vale quando o texto inteiro está em maiúsculas: no meio de uma frase ("visit the ZOO", "HP", "CPU") a letra
+# larga ocupa uma célula de 14 px e destoa das letras em par (visto no emulador com o save do usuário).
+_LARGA_OK = False
+# siglas de empresa nos créditos: letras largas mesmo no meio do texto (lista de nomes, não frase)
+LARGAS_SEMPRE = {"KCET", "KCE", "OPA", "ARY", "KONAMI"}
+
+
+def so_maiusculas(texto):
+    t = re.sub(r"<[^>]*>|\{[^}]*\}", "", texto)
+    letras = [c for c in t if c.isalpha()]
+    return bool(letras) and all(c.isupper() for c in letras)
 
 
 def _largas(s, fn):
     """Divide s em trechos: os de letras largas viram células de glifo fixo; o resto passa por fn."""
     out, pos = [], 0
     for m in _LARGA.finditer(s):
+        if not _LARGA_OK and m.group() not in LARGAS_SEMPRE:
+            continue
         if m.start() > pos:
             out += fn(s[pos:m.start()])
         out += glifos.encode(m.group())
@@ -247,7 +262,7 @@ def _largas(s, fn):
 
 
 def _pares(s):
-    if _LARGA.search(s):
+    if any(_LARGA_OK or m.group() in LARGAS_SEMPRE for m in _LARGA.finditer(s)):
         return _largas(s, _pares_simples)
     return _pares_simples(s)
 
@@ -383,6 +398,8 @@ DESC_BASE, DESC_PASSO, DESC_LARGURA = 0x8006B2BC, 0x58, 19
 def preparar(r, texto):
     """Linha da planilha + texto traduzido -> (células antes de alocar os índices, extra).
     extra = {"quebra": (arquivo, offset, valor)} quando é preciso gravar outro byte junto (descrição de técnica)."""
+    global _LARGA_OK
+    _LARGA_OK = so_maiusculas(texto)
     pequena = ("fonte=pequena" in r.get("desenho", "") or (r["arquivo"], r["endereco"]) in PEQUENA_END) \
         and (r["arquivo"], r["endereco"]) not in GRANDE_END
     itens = tokens(texto, pequena)
@@ -413,6 +430,8 @@ def preparar(r, texto):
 def variantes_u8(texto, cap):
     """Formas de dividir um texto u8 (sem códigos) em células: em cada espaço entre palavras, o espaço vai dentro
     de um par ou a palavra seguinte começa numa célula nova (com uma célula de espaço se preciso)."""
+    global _LARGA_OK
+    _LARGA_OK = so_maiusculas(texto)
     itens = tokens(texto)
     if len(itens) != 1 or not isinstance(itens[0], str):
         return [celulas(itens)]

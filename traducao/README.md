@@ -421,11 +421,15 @@ não adianta, o que vale é o texto que o código copia para dentro.
 
 - Índices livres: **243** abaixo de 256 (só eles servem para textos u8) e **550** de 256 a 809. Ficam de fora
   (`idioma.MANTIDOS`): espaço, ー, 〜, A–Z largas (168..193), dígitos (194..203) e as mãos (802..804).
-- Situação em 2026-12-09: **759 pares** usados no total; os u8 usam 214 de 217.
+- Situação em 2026-12-10: **767 de 767 pares** (cheia); os u8 usam 214 de 217. Qualquer texto novo precisa
+  economizar em outro lugar.
 - `idioma.escolher_u8` escolhe, para cada texto u8, a divisão em pares que menos cria pares novos (pares que os textos
   u16 já usam custam menos). `variantes_u8` tenta também começar com espaço, para deslocar os pares.
-- **Letras largas:** palavras só de maiúsculas com 2+ letras (ON, OFF, EXIT, GAME...) usam uma célula por letra,
-  como o japonês fazia, sem gastar par. "OK" fica em par para não sair espaçado. Os apelidos usam só letras largas.
+- **Letras largas:** palavras só de maiúsculas com 2+ letras usam uma célula por letra, como o japonês fazia, sem
+  gastar par, mas **só quando o texto inteiro está em maiúsculas** (ON, OFF, EXIT, "©1998 KONAMI"). No meio de uma
+  frase ("visit the ZOO", "HP", "CPU") a letra larga destoa (visto no emulador com o save do usuário), então lá vai em
+  par; "Zoo", "Draw" e "Game Over" foram escritos com minúsculas para caber. Exceção: as siglas de empresa dos
+  créditos (`idioma.LARGAS_SEMPRE`). "OK" fica em par. Os apelidos usam só letras largas.
 - Quando falta índice, o `inserir.py` para com "faltam índices para o par 'xy'". Como resolver, nesta ordem:
   reescrever a frase com palavras que só usem pares já existentes (o par usado uma vez só é o melhor alvo),
   ajustar grafia de nome, ou passar uma palavra para maiúsculas.
@@ -480,6 +484,18 @@ O `OVDT0.BIN` (que eles traduziram) tem textos em Shift-JIS (nomes de campo, per
 carregados em 0x80300000: parece um menu de depuração, que a fonte do jogo nem desenha. Ficou de fora.
 
 Ainda a avaliar: letras mais baixas (as maiúsculas deles têm 7 px, as nossas 9), que exigem redesenhar a fonte.
+
+### Testes com o save do usuário (2026-12-10)
+
+O usuário deixou um cartão de memória com algumas horas de jogo e 4 save states (cópia em
+`RECOMP/backup-extras/duckstation-2026-12-10`). Os scripts de teste usam o slot 9, para não sobrescrever os dele.
+Um save state guarda a RAM e a VRAM: texto e imagens já carregados continuam os da versão em que ele foi feito; o
+que o jogo lê do disco depois disso vem do BIN novo.
+
+- Rótulo "Skill" do nome da técnica no chess ("SkillTackle"): o retângulo do texto era 10 px mais largo que a caixa
+  original e apagava a borda e a faixa escura que separam o rótulo do nome. Agora usa só a caixa clara (x 82..106).
+- Letras largas no meio de frases: ver "Fonte de pares".
+- Menu de modos e Collection conferidos com o save.
 
 ### Pendente (fase 6)
 
