@@ -1,0 +1,38 @@
+# Correções manuais da classificação do extrair.py: arquivo:simbolo<TAB>texto|nao_texto<TAB>motivo
+raise:D_800F0788	nao_texto	tabela de números
+raise:D_800F07A8	nao_texto	tabela de números
+raise:D_800F05AC	texto	ajuda de botões
+raise:D_800F05E8	texto	ajuda de botões
+yuugi:D_80070494	nao_texto	tabela
+yuugi:D_800704A4	nao_texto	tabela
+yuugi:D_800704AC	nao_texto	tabela
+yuugi:D_80070524	nao_texto	tabela
+yuugi:D_8007054C	nao_texto	tabela
+yuugi:D_8007055C	nao_texto	tabela
+yuugi:D_80070564	nao_texto	tabela
+yuugi:D_8007058C	nao_texto	tabela
+yuugi:D_80010524	nao_texto	tabela
+etc:D_800AEFB4	texto	copyright (não traduzir)
+etc:D_800AEFC8	texto	copyright (não traduzir)
+etc:D_800B3840	texto	copyright (não traduzir)
+etc:D_800B28A0+2	texto	nomes do elenco (créditos)
+etc:D_800B2848	texto	opção de vantagem
+etc:D_800B28E4	texto	nome de campo
+etc:D_800B2E88	texto	créditos
+etc:D_800AEE7C+3C	texto	continuação de fala
+yuugi:D_80065390+D8	nao_texto	tabela
+yuugi:D_80065390+F0	nao_texto	tabela
+slpm:D_801212E4+100	nao_texto	tabela
+etc:D_800B1E18	texto	nome de monstro (tabela u16 do ETC; achado no teste em emulador)
+etc:D_800B2304	texto	nome de monstro (tabela u16 do ETC; achado no teste em emulador)
+yuugi:D_8006D78C	texto	opção "あり" (func_8002EC70)
+yuugi:D_8006D7BC	texto	"モンスターZOO" (func_80031EF0)
+yuugi:D_8006D780	texto	ON das opções (letras largas)
+yuugi:D_8006D784	texto	OFF das opções (letras largas)
+etc:D_800B2964	texto	ON das opções do 2P
+etc:D_800B2968	texto	OFF das opções do 2P
+chess:D_80101A76	nao_texto	molde: func_8009F98C escreve todas as unidades (atributo de D_8006D688, número, UP/DOWN e turnos)
+chess:D_80101A90	nao_texto	molde: idem
+chess:D_801018F8+24	nao_texto	molde: func_80022E64 escreve a cor do ovo na unidade 19 e copia D_800638E4 depois
+yuugi:D_80065264	nao_texto	molde: func_80022F80 escreve a cor do ovo e copia D_80063900
+yuugi:D_80065298	nao_texto	molde: func_80023050 (cor do ovo + D_80063928)
