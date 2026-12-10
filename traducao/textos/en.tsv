@@ -54,6 +54,7 @@ yuugi:8006DAB4	Memory Card	YUUGI
 yuugi:8006DAC8	Memory Card	YUUGI
 yuugi:8006DADC	Memory Card	YUUGI
 yuugi:8006DAF0	Memory Card	YUUGI
+yuugi:8006DB04	In slot<@5>:	YUUGI: o código desenha o número do slot na unidade 4 (func_8003177C, func_8001F35C x=-0x28)
 etc:800AD596	Impressive. I never thought you'd grow this strong. But I won't lose next time.	rótulo ETC
 etc:800AD5FC	I'll be back with stronger monsters! Stay sharp, or your friends might beat you!	rótulo ETC
 etc:800AD65E	<P><VOZ:8320><E1><ED>See ya! Until next time!<FIM>	diálogo ETC
@@ -784,6 +785,7 @@ chess:8010184A	<P><ED>So it can't move as far. Be careful.<FIM>	CHESS
 chess:801018A4	Landed on an Extra Move square.	CHESS
 chess:801018C6	<P><ED>You can move a piece again.<FIM>	CHESS
 chess:801018FC	Landed on an Egg square.	CHESS
+chess:80101948	Landed on a Damage square.	CHESS
 chess:8010196E	<P><ED>Your piece's HP drops by 10%.<FIM>	CHESS
 chess:8010199C	<ED>Landed on a Move Down square.	CHESS
 chess:801019CA	<P><ED>Your piece's movement drops for a while.<FIM>	CHESS

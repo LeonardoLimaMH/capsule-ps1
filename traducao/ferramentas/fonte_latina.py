@@ -289,6 +289,28 @@ def estilizar(m):
     return out
 
 
+# Degradê por linha das células da fonte (claro em cima, mais escuro embaixo). Com traço de 1 px, o sombreamento por
+# vizinho de `estilizar` (feito para os traços de 2 px do japonês) deixava as letras manchadas e escuras nos menus;
+# o degradê por linha, com os índices claros 1..4 da paleta, fica nítido (comparado no emulador, 2026-12-10).
+FAIXAS_G = ((3, 1), (6, 2), (8, 3), (99, 4))     # (última linha da célula, índice)
+FAIXAS_P = ((2, 1), (4, 2), (6, 3), (99, 4))
+
+
+def estilizar_linhas(m, faixas):
+    """Contorno 0xA em volta do traço; preenchimento pela linha (faixas)."""
+    n, w = len(m), len(m[0])
+    out = [[0] * w for _ in range(n)]
+    for r in range(n):
+        v = next(i for lim, i in faixas if r <= lim)
+        for c in range(w):
+            if m[r][c]:
+                out[r][c] = v
+            elif any(0 <= r + dr < n and 0 <= c + dc < w and m[r + dr][c + dc]
+                     for dr in (-1, 0, 1) for dc in (-1, 0, 1)):
+                out[r][c] = 0xA
+    return out
+
+
 def _por(m, desenho, linha0, col0, larg_meia):
     top, rows = desenho
     w = _larg(rows)
@@ -305,7 +327,7 @@ def celula_grande(par):
     for k, ch in enumerate(par):
         if ch != " ":
             _por(m, GRANDE[ch], 1, 1 + 7 * k, 5)
-    return estilizar(m)
+    return estilizar_linhas(m, FAIXAS_G)
 
 
 def celula_pequena(ch):
@@ -313,4 +335,4 @@ def celula_pequena(ch):
     m = [[0] * 10 for _ in range(10)]
     if ch != " ":
         _por(m, PEQUENA[ch], 0, 1, 8)
-    return estilizar(m)
+    return estilizar_linhas(m, FAIXAS_P)

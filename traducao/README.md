@@ -205,7 +205,9 @@ Solução, **sem mudar nenhum código do jogo**:
 - **Capacidade.** Medida num texto em inglês de 60 mil letras: cerca de 600 pares diferentes, para 729 índices
   livres. No teste deste branch, 18 textos usaram 139 pares.
 - **Fonte.** O desenho é próprio, não foi copiado de outra fonte: minúsculas, maiúsculas, dígitos, pontuação e
-  acentos do português (á à â ã é ê í ó ô õ ú ç e as maiúsculas). O contorno e o degradê imitam a fonte original.
+  acentos do português (á à â ã é ê í ó ô õ ú ç e as maiúsculas). Contorno escuro (índice 0xA) e preenchimento com
+  degradê por linha, claro em cima (índices 1..4, `fonte_latina.FAIXAS_G/P`). O primeiro desenho sombreava cada pixel
+  pelos vizinhos, como os traços de 2 px do japonês, e com traço de 1 px ficava manchado e escuro nos menus.
   Na fonte pequena (rara: só dois rótulos conhecidos) vai uma letra por célula.
 - **FIRST.CVT novo.** As páginas mudadas são comprimidas de novo, e todos os ponteiros internos do arquivo são
   corrigidos. O nosso compressor gera arquivos menores que o original (93.340 -> 84.884 bytes no teste), então a
@@ -447,6 +449,37 @@ não são nomes de espécie e seguem a leitura do japonês.
   - **dump da RAM** e busca dos bytes que aparecem na tela (tabelas de apelidos);
   - **dump da VRAM** para ver qual fonte está carregada (V_ASC).
 - O BIN de teste vai para `RECOMP\Yu-Gi-Oh Monster Capsule (EN teste)\` (fora do git; não publicar).
+
+### Comparação com o patch inglês da romhacking.net (v1.1, 2026-12-10)
+
+O usuário trouxe o patch `Capsule-Breed-Battle-English-v11.bps` (romhacking.net, translations/8087; fora do git, em
+`RECOMP/ALT_TRANSLATION`). Não lemos a página (o site recusa leitura automática), então não sabemos a licença: **nenhum
+texto ou pixel deles entra no projeto**. O patch serviu de referência para achar falhas nossas.
+
+Como comparamos:
+- aplicamos o BPS no BIN original (aplicador próprio, CRC de origem e destino conferidos) e comparamos os arquivos do
+  ISO: 25 arquivos mudam, nenhum muda de tamanho ou de LBA;
+- a fonte deles também usa **duas letras por glifo**, só nos índices de kanji (os kana ficam como no original); separando
+  cada glifo trocado em duas metades de 7 px saem 73 letras diferentes, que rotulamos à mão. Com isso o texto deles
+  é decodificado e comparado linha a linha com o nosso (seguindo os ponteiros, porque eles também reempacotaram as
+  mensagens);
+- jogamos as mesmas telas dos dois no DuckStation.
+
+O que eles têm e nós não tínhamos (já corrigido no nosso, com texto próprio):
+- `chess:80101948` "Landed on a Damage square." (a planilha marcava como `baixa`);
+- `yuugi:8006DB04` "In slot N:" do cartão de memória (o código desenha o número na unidade 4, `func_8003177C`);
+- letras mais claras nos menus: adotamos a ideia do degradê por linha (ver fase 3), com desenho nosso.
+
+O que o nosso tem a mais: cerca de 20 textos que lá ficaram em japonês ou embaralhados (cartão de memória "を/に/が",
+"はこにわ", "合体しますか", "タマゴ入手マス", "このコマを消します", "番のモンスター", créditos, "ミス", "こうどうできません"...),
+nomes de monstro da Yugipedia (lá ficam em romaji, 8 maiúsculas no YUUGI), nomes com 16 letras, apelidos no HUD,
+imagens de END/OPT_DT/CHRSLCT. Erros de escrita vistos lá e que não podemos repetir: "PASS Lft 3x", "S ilent",
+"Tai horn", "IS IT OK？", "O kay!".
+
+O `OVDT0.BIN` (que eles traduziram) tem textos em Shift-JIS (nomes de campo, personagens, "Player%s uses controller")
+carregados em 0x80300000: parece um menu de depuração, que a fonte do jogo nem desenha. Ficou de fora.
+
+Ainda a avaliar: letras mais baixas (as maiúsculas deles têm 7 px, as nossas 9), que exigem redesenhar a fonte.
 
 ### Pendente (fase 6)
 
