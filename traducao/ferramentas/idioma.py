@@ -32,6 +32,43 @@ TIPOS_LARGOS = ("apelido_padrao", "apelido_chess", "apelido_cpu")
 MOVEIS = {224, 226, 227, 228, 229, 234, 235, 236, 237, 658}
 # YUUGI func_80022F80/func_80023050 copiam a cor do ovo até achar 0x219 (卵): na tradução é um marcador vazio.
 FIXOS = {0x219: None}
+# teclado de nomes (RAISE D_800F03A0, 3 páginas de 7x17): o apelido é u8 e aparece nas duas fontes. Na fonte
+# pequena os índices >= 166 nunca são trocados (o símbolo original fica); na grande, o índice do símbolo guarda o
+# par "símbolo + espaço", que os textos já usam. Assim ！？。ー do teclado saem como ! ? . - sem gastar índice.
+# ー (0xA6) também é o que func_800BD4D0 põe nas posições vazias do nome.
+TECLADO_PARES = {0xDB: "! ", 0xDA: "? ", 0xD3: ". ", 0xA6: "- "}
+FIXOS.update(TECLADO_PARES)
+# tabela do teclado em RAISE.BIN: 3 páginas (かな, カナ, ABC) de 7 linhas x 17 colunas, 1 byte por tecla (0 = vazia).
+# Na tradução as 3 páginas ficam iguais: A-Z, os símbolos que existem nas duas fontes e 0-9 (o apelido é u8 e
+# aparece na fonte pequena do chess, que só tem as letras largas; kana e minúsculas não funcionariam)
+TECLADO = dict(arquivo="raise", offset=0x58BA0, paginas=3, linhas=7, colunas=17)
+_TECLADO_PAGINA = [
+    list(range(0xA8, 0xB9)),                                   # A..Q
+    list(range(0xB9, 0xC2)) + [0] * 8,                         # R..Z
+    [0] * 17,
+    [0xDB, 0xDA, 0xD3, 0xA6, 0xF0, 0xDE, 0xDD] + [0] * 10,     # ! ? . - & ♥ ☆
+    [0] * 17,
+    [0] * 17,
+    list(range(0xC2, 0xCC)) + [0] * 7,                         # 0..9
+]
+
+
+def teclado(dados, problemas):
+    t = TECLADO
+    b = dados[t["arquivo"]]
+    n = t["paginas"] * t["linhas"] * t["colunas"]
+    velho = bytes(b[t["offset"]:t["offset"] + n])
+    if velho[:3] != bytes([0x02, 0x04, 0x06]) or velho[-17:-7] != bytes(range(0xC2, 0xCC)):
+        problemas.append("teclado: a tabela do RAISE não está onde se esperava")
+        return
+    novo = bytes(c for _ in range(t["paginas"]) for linha in _TECLADO_PAGINA for c in linha)
+    assert len(novo) == n
+    b[t["offset"]:t["offset"] + n] = novo
+
+
+# ♡ (0xDE) e ＆ (0xF0) não têm par equivalente: ficam com o desenho original nas duas fontes
+TECLADO_MANTIDOS = {0xDE, 0xF0}
+MANTIDOS |= TECLADO_MANTIDOS
 # glifos que o código escreve com número fixo (addiu $v0, $zero, n; sh $v0): no build traduzido o número da
 # instrução é trocado pelo índice do par (None = célula vazia, índice 0). (arquivo, offset no arquivo, n, par)
 #  - RAISE func_800D1CC4, mensagem FFFA (monstro fugiu): "あーっ！" antes do nome -> "Oh, no! "

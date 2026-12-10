@@ -22,9 +22,10 @@ Regras:
   ("Fase 5 → Pendente").
 - **Em andamento:** fase 6. O BIN/CUE de teste sai com `disco.py`. Rodadas de teste: Android do usuário (2), DuckStation
   controlado pelo Claude via MCP, comparação com o patch inglês da romhacking.net e testes com o save do usuário (ver
-  as seções da fase 6). O Breed Mode abre, o chess mostra os nomes das peças, as opções e as perguntas em inglês.
-  Falta o que está em "Pendente".
-- **Fonte cheia:** 767 de 767 pares. Texto novo precisa economizar em outro lugar ("Fonte de pares").
+  as seções da fase 6). O Breed Mode abre, o chess mostra os nomes das peças, as opções e as perguntas em inglês, e o
+  teclado de apelido funciona em A–Z, 0–9 e símbolos. Falta o que está em "Pendente".
+- **Fonte quase cheia:** 760 de 761 vagas de par (u8: 210 de 211). Texto novo precisa economizar em outro lugar
+  ("Fonte de pares").
 - **Garantia:** o build japonês continua idêntico ao original (5 SHA-1 e ida e volta byte a byte), conferido a cada
   commit.
 
@@ -351,10 +352,7 @@ Os colchetes `[` `]` existem só nas imagens, porque a fonte do jogo não tem es
 ### Pendente
 
 Coisas que precisam de código, ou de saber o que o código desenha:
-- **Teclados de nome em kana** (CHRSLCT e o apelido no RAISE, tabela em `RAISE.BIN` 0x58BA0): no inglês, um
-  kana digitado aparece como um par de letras latinas, porque os glifos foram trocados. No CHRSLCT, o modo "ABC"
-  (英数) dá letras de largura cheia, que continuam na fonte. Trocar as teclas exige mudar a tabela no código.
-  Decisão do usuário (2026-12-08): não precisa mexer no teclado; o modo latino já serve.
+- ~~Teclado de apelido em kana~~: resolvido no teste do teclado (2026-12-10), ver a fase 6.
 - **Células do FIRST desenhadas pelo código**, que nenhum sprite usa: オプション, ロード, モード, 選択 (960,0) e
   ト1/スタ2, ッ, P (992,0). Ficaram como estão até se descobrir onde aparecem (fase 6). O ト ao lado de "Hint" foi
   mantido por isso.
@@ -421,10 +419,13 @@ não adianta, o que vale é o texto que o código copia para dentro.
 
 ### Fonte de pares (o orçamento)
 
-- Índices livres: **243** abaixo de 256 (só eles servem para textos u8) e **550** de 256 a 809. Ficam de fora
-  (`idioma.MANTIDOS`): espaço, ー, 〜, A–Z largas (168..193), dígitos (194..203) e as mãos (802..804).
-- Situação em 2026-12-10: **767 de 767 pares** (cheia); os u8 usam 214 de 217. Qualquer texto novo precisa
-  economizar em outro lugar.
+- Índices: os abaixo de 256 são os únicos que textos u8 alcançam; os de 256 a 809 só servem a textos u16. Ficam de
+  fora (`idioma.MANTIDOS`, desenho original nas duas fontes): espaço, ☆ (221), ↓ (238), A–Z largas (168..193),
+  dígitos (194..203), mãos (802..804) e, desde o teste do teclado, ♡ (0xDE) e ＆ (0xF0). Em `idioma.FIXOS` ficam
+  o marcador 0x219 e os 4 pares presos ao índice do símbolo do teclado (`TECLADO_PARES`: "! " em ！, "? " em ？,
+  ". " em 。, "- " em ー).
+- Situação em 2026-12-10, depois do teclado: **760 de 761 vagas** (sobra 1); os u8 usam 210 de 211. Qualquer
+  texto novo precisa economizar em outro lugar.
 - `idioma.escolher_u8` escolhe, para cada texto u8, a divisão em pares que menos cria pares novos (pares que os textos
   u16 já usam custam menos). `variantes_u8` tenta também começar com espaço, para deslocar os pares.
 - **Letras largas:** palavras só de maiúsculas com 2+ letras usam uma célula por letra, como o japonês fazia, sem
@@ -498,6 +499,28 @@ que o jogo lê do disco depois disso vem do BIN novo.
   original e apagava a borda e a faixa escura que separam o rótulo do nome. Agora usa só a caixa clara (x 82..106).
 - Letras largas no meio de frases: ver "Fonte de pares".
 - Menu de modos e Collection conferidos com o save.
+
+### Teste do teclado de apelido (2026-12-10)
+
+Jogo do zero no DuckStation até o nascimento do primeiro monstro (Breed → jardim → ovo → apelido), comparando com o
+original japonês no mesmo ponto.
+
+| O que se via | Causa | Correção |
+|---|---|---|
+| Páginas かな e カナ cheias de pares sem sentido ("t inerngn") | As teclas são índices de kana, que viraram pares de letras. O apelido é u8 e também aparece na fonte pequena do chess, que só tem as letras largas: kana e minúsculas não têm como funcionar | `idioma.teclado` reescreve a tabela (`RAISE.BIN` 0x58BA0, 3 páginas de 7×17 bytes): as 3 páginas ficam iguais, com A–Z, `! ? . - & ♥ ☆` e 0–9 |
+| Fileira de símbolos do modo ABC quebrada ("ibbrslEg★RuSig…") | Os símbolos também viraram pares | ！？。ー guardam na fonte grande o par "símbolo + espaço" (que os textos já usavam: custo zero); na fonte pequena os índices ≥ 166 nunca mudam. ♡ e ＆ voltaram a ser mantidos (custaram 2 vagas) |
+| Posições vazias do nome com "0" | `func_800BD4D0` preenche com ー (0xA6), que tinha virado par | ー agora guarda o par "- ": as vagas aparecem como traços baixos, como no japonês |
+| Botões かな, カナ, スペース, おわり em japonês | Imagens (RAISE/RAISE_A/RAISE3.CVT, página 512,256 e 480,256) | かな e カナ ficaram vazios (as páginas são iguais à ABC); スペース → "Space" (fonte pequena), おわり → "Done". Só o miolo do botão (fundo 6) é redesenhado |
+
+Para liberar as 3 vagas (2 de u8): "Asleep" → "Napping" (estado do monstro), "sweetheart!!" → "sweetheart!" num
+perfil e a pergunta da arrumação das peças no chess "Is this OK?" → "Start?" (tirava o par "K?" da faixa u8).
+
+Conferido no emulador: teclado nas 3 páginas, nome "DDDT.♥!" digitado e mostrado no HUD do jardim, e "Start?" para
+1P e 2P. Não conferido: o apelido com símbolo no HUD do chess (fonte pequena; pelo raciocínio acima deve sair o
+símbolo original de largura cheia).
+
+O "t" que aparecia antes do nome no teste anterior não é defeito: um ○ a mais na fala anterior digitou a primeira
+tecla.
 
 ### Pendente (fase 6)
 

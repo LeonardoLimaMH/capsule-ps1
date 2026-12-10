@@ -185,7 +185,7 @@ etc:800AFAA4	Said to be an owl monster. It has a clever-looking face, but it's a
 etc:800AFB08	A creepy bird with one big eye. Easily scared, its round eye goes even rounder at the slightest thing.<FIM>	perfil de monstro
 etc:800AFB74	A cool migrating bird, always alone. But it's secretly lonely and wishes it had friends.<FIM>	perfil de monstro
 etc:800AFBD0	A turtle that controls its shell freely. Gets squashed when tired. Its link to Skull Shell is unknown.<FIM>	perfil de monstro
-etc:800AFC3C	Its egg-round body is very tough. Cranky when hungry. Seeking a monster sweetheart!!<FIM>	perfil de monstro
+etc:800AFC3C	Its egg-round body is very tough. Cranky when hungry. Seeking a monster sweetheart!<FIM>	perfil de monstro
 etc:800AFCB8	A turtle that controls its shell freely. Proud of its cool shell. Its link to Bone Turtle... a mystery.<FIM>	perfil de monstro
 etc:800AFD2C	A bright red lizard. It's almost all head, hence the name. Its face looks really tough. Just the face.<FIM>	perfil de monstro
 etc:800AFDA0	A monster with big wings. But it's bad at flying, so it usually walks.<FIM>	perfil de monstro
@@ -910,7 +910,7 @@ yuugi:80063890	No	sim_nao
 etc:800B2DC4	Fine	estado
 etc:800B2DC8	Hungry	estado
 etc:800B2DCC	Sleepy	estado
-etc:800B2DD0	Asleep	estado
+etc:800B2DD0	Napping	estado
 etc:800B2DD4	Sick	estado
 etc:800B2DD8	Gone	estado
 chess:80100F40	Gold Capsule	rotulo_u8
@@ -1534,11 +1534,11 @@ yuugi:8006D780	ON	YUUGI opções (letras largas no original; revisao.tsv marca c
 yuugi:8006D784	OFF	YUUGI opções
 etc:800B2964	ON	ETC opções do 2P
 etc:800B2968	OFF	ETC opções do 2P
-chess:800979F8	Is this OK?	CHESS pergunta u8 (9 bytes copiados para a pilha por func_800A14EC)
+chess:800979F8	Start?	CHESS pergunta u8 (9 bytes copiados para a pilha por func_800A14EC)
 raise:800F14DC	Fine	estado u8 (mesmas palavras de etc:800B2DC4)
 raise:800F14E0	Hungry	estado u8
 raise:800F14E4	Sleepy	estado u8
-raise:800F14E8	Asleep	estado u8
+raise:800F14E8	Napping	estado u8
 raise:800F14EC	Sick	estado u8
 raise:800F14F0	Gone	estado u8
 yuugi:8006B1FD	IKUZO	apelido padrão (letras largas, até 8)

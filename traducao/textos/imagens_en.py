@@ -54,6 +54,12 @@ JARDIM = [
     G(pagina=(448, 256, 0), rets=[[(64, 48, 32, 16)]], texto="No", cores="auto"),
     G(pagina=(448, 256, 0), rets=[[(64, 80, 32, 16)]], texto="Left:", fonte="pequena", gap=1, fundo=0, cores=MENU),
     G(pagina=(448, 256, 0), rets=[[(96, 80, 16, 16)]], texto="", fundo=0, cores=MENU),
+    # botões do teclado de apelido (página 512,256): só o miolo (fundo 6) muda, a moldura fica. As páginas かな e
+    # カナ agora são iguais à ABC (ver idioma.TECLADO), então os dois botões ficam vazios
+    G(pagina=(512, 256, 0), rets=[[(2, 114, 28, 12)]], texto="", fundo=6, cores="auto"),
+    G(pagina=(512, 256, 0), rets=[[(34, 114, 28, 12)]], texto="", fundo=6, cores="auto"),
+    G(pagina=(512, 256, 0), rets=[[(98, 114, 28, 12)]], texto="Done", fundo=6, gap=1, cores="auto"),
+    G(pagina=(480, 256, 0), rets=[[(2, 82, 28, 12)]], texto="Space", fonte="pequena", fundo=6, gap=1, cores="auto"),
 ]
 
 # tela de salvar/carregar (OPT_DT): os sprites montam as frases com letras das páginas residentes do FIRST
