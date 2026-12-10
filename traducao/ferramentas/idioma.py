@@ -119,6 +119,38 @@ CODIGO_TROCA = [
     ("raise", 0x3ABDC, 0x24871CEC, 0x24871CEE, "cópia começa no texto"),
     ("raise", 0x3AC00, 0x28C20008, 0x28C20007, "copia 7 unidades"),
 ]
+# Por idioma: as tabelas acima são as do inglês. Outro idioma troca os pares dos glifos fixos (mesmas instruções)
+# e tira as trocas de posição que só servem à largura dos rótulos em inglês. usar_idioma() é chamado pelo inserir.py
+# antes de montar a fonte.
+#  - pt: "Ah, não!" antes do nome do monstro que fugiu; " SOBE "/"DESCE " e "por N turnos" (o dígito fica centrado
+#    na célula, então "tu" vem logo depois dele); "Salvar"/"Abrir" têm 3 células como o japonês: o resto da frase
+#    fica na posição original
+FIXO_IDIOMA = {"pt": {
+    ("raise", 0x3A5A0): "Ah", ("raise", 0x3A5AC): ", ", ("raise", 0x3A5BC): "nã", ("raise", 0x3A5CC): "o!",
+    ("chess", 0x83C8): " S", ("chess", 0x83D4): "OB", ("chess", 0x83E0): "E ",
+    ("chess", 0x83E4): "DE", ("chess", 0x83F0): "SC", ("chess", 0x83F8): "E ",
+    ("chess", 0x8420): "po", ("chess", 0x8428): "r ",
+    ("chess", 0x8440): "tu", ("chess", 0x8448): "rn", ("chess", 0x8450): "os"}}
+TROCA_FORA = {"pt": {"Save + data", "Load + data", "Save/Load + failed"}}
+# trocas só deste idioma. pt: "Abrir" tem 5 letras e "Salvar" 6; o rótulo vira " Abrir" (3 células, começa com meia
+# célula vazia) para o resto da frase, que vem logo depois do rótulo, não ficar com espaço duplo (onde o rótulo pode
+# ser um ou outro, " Abrir falhou." fica meia célula para dentro). Onde o rótulo é sempre "Abrir", rótulo e frase
+# voltam meia célula (7 px): "Abrir dados." alinhado com a linha de baixo e "Agora: Abrir" com um espaço só
+TROCA_EXTRA = {"pt": [
+    ("yuugi", 0x20B54, 0x2404FFA0, 0x2404FF99, "Abrir + dados: rótulo meia célula à esquerda"),
+    ("yuugi", 0x20B88, 0x2404FFCC, 0x2404FFC5, "Abrir + dados: frase meia célula à esquerda"),
+    ("yuugi", 0x20878, 0x2404FFD8, 0x2404FFD1, "Agora: Abrir: rótulo meia célula à esquerda"),
+]}
+
+
+def usar_idioma(idioma):
+    """Ajusta CODIGO_FIXO e CODIGO_TROCA para o idioma (o inglês usa as tabelas como estão)."""
+    m = FIXO_IDIOMA.get(idioma, {})
+    CODIGO_FIXO[:] = [(a, o, n, m.get((a, o), par)) for a, o, n, par in CODIGO_FIXO]
+    fora = TROCA_FORA.get(idioma, set())
+    CODIGO_TROCA[:] = [t for t in CODIGO_TROCA if t[4] not in fora] + TROCA_EXTRA.get(idioma, [])
+
+
 # desenhados com a fonte grande sem a planilha saber (ver CODIGO_TROCA)
 GRANDE_END = {("chess", "801021B4")}
 # listas com tabela de tamanhos: endereço do texto -> (endereço da tabela, formato, unidades por item, itens)
@@ -179,8 +211,16 @@ def _tabelas(r):
     return {u.strip()[7:] for u in r["uso"].split(",") if u.strip().startswith("tabela ")}
 
 
+# falas dos adversários (ETC, janela com retrato ao lado): 17 células por linha, não 21 (medido no japonês: nenhuma
+# linha dessas tabelas passa de 17; com 21 o fim da linha saía da janela)
+DIALOGO_ETC = {"D_800AD58C", "D_800AD8F8", "D_800ADBF4", "D_800ADED4", "D_800AE204", "D_800AE528", "D_800AE854",
+               "D_800AEB7C", "D_800AEE7C"}
+
+
 def _janela(r):
     arq = "chsrf" if r["arquivo"].startswith("chsrf") else r["arquivo"]
+    if arq == "etc" and r["tipo"] in ("msg", "rotulo") and _tabelas(r) & DIALOGO_ETC:
+        return (17, JANELAS[("etc", "msg")][1])
     if r["tipo"] == "rotulo" and _tabelas(r) & JANELA_TABELAS:
         return JANELAS.get((arq, "msg"))
     return JANELAS.get((arq, r["tipo"]))
@@ -554,7 +594,15 @@ def comuns_u16(listas):
 
 def escolher_u8(cands, comuns=frozenset()):
     """cands: lista de listas de variantes. Escolhe uma variante de cada para usar o mínimo de pares diferentes.
-    Um par novo que os textos u16 também usam (comuns) custa menos: ocupa um índice u8, mas não aumenta a fonte."""
+    Um par novo que os textos u16 também usam (comuns) custa menos: ocupa um índice u8, mas não aumenta a fonte.
+    Se com esse desconto os pares não couberem nos índices u8, escolhe de novo sem ele (só o número de pares conta)."""
+    esc = _escolher_u8(cands, comuns)
+    if comuns and len({c[1] for e in esc for c in e if isinstance(c, tuple)} - set(FIXOS.values())) > len(POOL_U8):
+        esc = _escolher_u8(cands, frozenset())
+    return esc
+
+
+def _escolher_u8(cands, comuns):
     from collections import Counter
     esc = [min(v, key=len) for v in cands]
     cnt = Counter(p for c in esc for p in set(c))
@@ -713,7 +761,8 @@ def tamanhos(prontos, dados, base, problemas):
 
 # título do save no cartão de memória (cabeçalho "SC" em YUUGI 0x8006985C, Shift-JIS, 64 bytes, copiado inteiro
 # pelo código). O menu do console só mostra caracteres de largura cheia.
-TITULO_SAVE = {"en": "ＹＵ－ＧＩ－ＯＨ！　ＭＯＮＳＴＥＲ　ＣＡＰＳＵＬＥ　Ｂ＆Ｂ"}
+TITULO_SAVE = {"en": "ＹＵ－ＧＩ－ＯＨ！　ＭＯＮＳＴＥＲ　ＣＡＰＳＵＬＥ　Ｂ＆Ｂ",
+               "pt": "ＹＵ－ＧＩ－ＯＨ！　ＭＯＮＳＴＥＲ　ＣＡＰＳＵＬＥ　Ｂ＆Ｂ"}
 TITULO_SAVE_OFF = 0x5A060
 
 

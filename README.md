@@ -183,7 +183,7 @@ ygo-mcbb-decomp/
 ├── src/<alvo>/*.c          # código C (funções decompiladas + INCLUDE_ASM das restantes)
 ├── tools/                  # scripts do projeto (ver abaixo)
 ├── tests/                  # suíte pytest: rebuild por SHA-1 e testes diferenciais
-├── traducao/               # tradução EN (ferramentas, textos, guia em traducao/README.md)
+├── traducao/               # tradução EN e PT-BR (ferramentas, textos; traducao/README.md e traducao/GUIA.md)
 ├── cheats/                 # cheats GameShark próprios para o DuckStation (cheats/README.md)
 ├── Makefile
 └── run.sh                  # executa comandos dentro do container

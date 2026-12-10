@@ -92,6 +92,14 @@ def _monstros_e_slot(ent, dig_x0, dig_x1):
                 depois=[(992, 0, 112, dig_x0, 16, dig_x1)])]
 
 
+# botão "コマ配置" (atlas 928,128) do tabuleiro: a frase vai para (66,112) da 896,128, vazio no CHESS, no CHESS_A e
+# no CH_SEL. No tabuleiro as páginas 832..928,128 que ficam na VRAM são as do CH_SEL (os arquivos do xadrez não
+# sobem as deles), por isso a palavra também é copiada para o CH_SEL (COPIAS). As outras partes apontam para o
+# canto (0,48) da 928,128, que fica vazio (canto de uma área limpa) tanto no CHESS_A quanto no CH_SEL.
+_POR_PECAS = G(relayout=dict(limpar=[((928, 128, 0), r) for r in [(0, 48, 16, 16), (48, 32, 32, 16), (112, 32, 16, 16)]],
+                             extra=[((896, 128, 0), (66, 112, 62, 16))], outra_pagina=True,
+                             fundo=0, gap=1, altura=14, cores=CLARO, palavras=[dict(ent=0, texto="Set Pieces")]))
+
 IMAGENS = {
     "MODE.CVT": [
         G(pagina=(896, 128), rets=[[(72, 64, 48, 16), (72, 80, 48, 16)]], texto="Breed Mode"),
@@ -133,7 +141,14 @@ IMAGENS = {
         G(faixa8=dict(paginas=[(768, 128)], rect=(4, 20, 28, 12), texto="Back", fonte="pequena", gap=1, fundo=4,
                       cores={2: 9, 3: 9, 5: 9, 7: 9, 0xA: 4})),
     ],
-    "CHESS.CVT": [G(sprite=(5, 2), pos=(16, 8), tam=(32, 16))],
+    # o botão "コマ配置" (entrada 0) também está no CHESS.CVT, que é a tabela de sprites do tabuleiro na Batalha
+    # Livre. O CHESS.CVT não tem a página 928,128 (só um registro de referência), então as partes são reapontadas à
+    # mão para onde o re-layout do CHESS_A pôs a palavra: (66,112) da 896,128 (os pixels vêm pelas COPIAS) e o
+    # pixel vazio (0,48) da 928,128. Se o re-layout do CHESS_A mudar, conferir estes números na saída do inserir.
+    "CHESS.CVT": [G(sprite=(5, 2), pos=(16, 8), tam=(32, 16)),
+                  G(partes=[(0, 2, (896, 128), 67, 113, 51, 14, (15, 9)),
+                            (0, 3, (928, 128), 0, 48, 1, 1, None),
+                            (0, 4, (928, 128), 0, 48, 1, 1, None)])],
     "OPT_DT.CVT": [
         _fr(ent=11, usar=[(960, 0, 16, 16, 96), (960, 0, 16, 32, 96)], pecas=[P_ESCOLHA, P_SALVAR],
             esconder=[(960, 0, 16, 48, 32)]),
@@ -148,9 +163,7 @@ IMAGENS = {
         # "ターン" (736,384, desenhado pelo código): vermelho com contorno branco, em anéis
         G(pagina=(736, 384), rets=[[(0, 72, 40, 16)]], texto="Turn", gap=1, fundo=0, aneis=[1, 6, 0xA, 0xF], cores={}),
         # botão "コマ配置" (atlas 928,128): a frase vai para uma área vazia da 896,128
-        G(relayout=dict(limpar=[((928, 128, 0), r) for r in [(48, 32, 32, 16), (112, 32, 16, 16), (0, 48, 16, 16)]],
-                        extra=[((896, 128, 0), (0, 96, 128, 32))], outra_pagina=True,
-                        fundo=0, gap=1, altura=14, cores=CLARO, palavras=[dict(ent=0, texto="Set Pieces")])),
+        _POR_PECAS,
         # "次のコマ" dentro da caixinha entre as setas
         G(pagina=(928, 128), rets=[[(81, 66, 37, 11)]], texto="Next", fonte="pequena", gap=1, fundo=8,
           cores={0xA: 0xC, 2: 1, 3: 2, 5: 3, 7: 7}),
@@ -361,7 +374,7 @@ IMAGENS = {
         G(relayout=dict(limpar=[((928, 128, 0), r) for r in
                                 [(0, 0, 128, 48), (0, 48, 32, 16), (16, 64, 48, 16), (80, 64, 48, 16),
                                  (16, 80, 32, 16), (104, 96, 24, 16), (96, 112, 32, 16)]],
-                        extra=[((896, 0, 0), (80, 64, 48, 64)), ((896, 128, 0), (64, 112, 64, 16)), ((608, 128, 0), (64, 64, 64, 64))],
+                        extra=[((896, 0, 0), (80, 64, 48, 64)), ((832, 128, 0), (0, 72, 64, 16)), ((608, 128, 0), (64, 64, 64, 64))],
                         esconder={(960, 0): (0, 0)}, outra_pagina=True,
                         fundo=0, gap=1, altura=14, cores=CLARO, palavras=[
             dict(ent=7, texto="Choose your opponent!"),
@@ -409,6 +422,8 @@ IMAGENS = {
 # áreas copiadas depois da 2ª passada: (destino, página, origem, (u, v, w, h)). Arquivos com a mesma página na VRAM
 # precisam do mesmo conteúdo nas áreas que um deles passou a usar, porque o jogo pode subir qualquer um deles por último.
 COPIAS = [
-    # "Set Pieces" do CHESS_A foi para a área vazia da 896,128, que o CHESS.CVT também tem (página igual)
-    ("CHESS.CVT", (896, 128, 0), "CHESS_A.CVT", (0, 96, 128, 32)),
+    # "Set Pieces" do CHESS_A foi para (66,112) da 896,128, vazio no CHESS, no CHESS_A e no CH_SEL (a do CH_SEL é a
+    # página que fica na VRAM no tabuleiro); o CH_SEL é copiado sem refazer, para não perder os sprites reapontados
+    ("CHESS.CVT", (896, 128, 0), "CHESS_A.CVT", (66, 112, 62, 16)),
+    ("CH_SEL.CVT", (896, 128, 0), "CHESS_A.CVT", (66, 112, 62, 16), {"refazer": False}),
 ]

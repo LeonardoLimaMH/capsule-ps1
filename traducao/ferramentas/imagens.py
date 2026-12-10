@@ -648,25 +648,60 @@ def faixa8(b, arq, g, problemas, nome):
                 gravar(x0 + xx, y0 + yy, cores.get(val, val))
 
 
+def partes_fixas(b, arq, lista, problemas, nome):
+    """Reaponta partes de sprite para um lugar dado: lista de (entrada, parte, (x, y) da página na VRAM, u, v, w, h,
+    pos ou None). Serve para repetir num arquivo a troca que um re-layout fez noutro arquivo com a mesma tabela de
+    sprites, quando este não tem a página (registro só de referência, flag 0x400) para o re-layout limpar."""
+    regs = arq.imagens()
+    for ent, k, pg, u, v, w, h, pos in lista:
+        partes = _partes_da_entrada(arq, ent)
+        if k >= len(partes):
+            problemas.append(f"{nome}: entrada {ent} não tem a parte {k}")
+            continue
+        rs = sorted((fl & 0x400 != 0, r) for r, fl, x, y, *_ in regs if (x, y) == tuple(pg))
+        if not rs:
+            problemas.append(f"{nome}: sem registro de imagem em {pg}")
+            continue
+        o = partes[k]["o"]
+        struct.pack_into("<I", b, o + 4, rs[0][1] + arq.base)
+        struct.pack_into("<HH", b, o + 24, *pg)
+        struct.pack_into("<HH", b, o + 14, u, v)
+        struct.pack_into("<HH", b, o + 20, w, h)
+        if pos is not None:
+            struct.pack_into("<hh", b, o, *pos)
+
+
+SPRITES = ("sprite", "frase", "faixa8", "partes")
+
+
+def aplicar_sprites(dados, grupos, problemas, nome):
+    """Só os grupos que mexem na tabela de sprites (sprite/frase/faixa8/partes), sem tocar nos pixels. Também usado
+    depois das COPIAS: a cópia que refaz o arquivo a partir do disco perde essas mudanças."""
+    movidos = [g for g in grupos if any(k in g for k in SPRITES)]
+    if not movidos:
+        return dados
+    arq = Arquivo(dados)
+    b = bytearray(dados)
+    for g in movidos:
+        if "partes" in g:
+            partes_fixas(b, arq, g["partes"], problemas, nome)
+        elif "faixa8" in g:
+            faixa8(b, arq, g["faixa8"], problemas, nome)
+        elif "frase" in g:
+            frase(b, arq, g["frase"], problemas, nome)
+        else:
+            mover(b, arq, g["sprite"], g["pos"], problemas, nome, g.get("tam"))
+    return bytes(b)
+
+
 def aplicar(dados, grupos, problemas, nome, mapa=None):
     """Aplica os grupos de um arquivo. Cada grupo usa `pagina=(x, y)` ou `(x, y, n)` (n-ésimo registro nesse lugar);
     um grupo `sprite=(entrada, parte), pos=(x, y)` só muda a posição de uma parte.
     `mapa` {pixels originais: pixels novos} traduz também as páginas iguais às já editadas (de qualquer arquivo);
     as páginas editadas aqui entram nele. Devolve os bytes novos."""
+    dados = aplicar_sprites(dados, grupos, problemas, nome)
     arq = Arquivo(dados)
-    movidos = [g for g in grupos if "sprite" in g or "frase" in g or "faixa8" in g]
-    if movidos:
-        b = bytearray(dados)
-        for g in movidos:
-            if "faixa8" in g:
-                faixa8(b, arq, g["faixa8"], problemas, nome)
-            elif "frase" in g:
-                frase(b, arq, g["frase"], problemas, nome)
-            else:
-                mover(b, arq, g["sprite"], g["pos"], problemas, nome, g.get("tam"))
-        arq = Arquivo(b)
-        dados = bytes(b)
-    grupos = [g for g in grupos if "sprite" not in g and "frase" not in g and "faixa8" not in g]
+    grupos = [g for g in grupos if "sprite" not in g and "frase" not in g and "faixa8" not in g and "partes" not in g]
     pags = arq.paginas()
     orig = {r: bytes(p) for r, p in pags.items()}
     mexidas = set()

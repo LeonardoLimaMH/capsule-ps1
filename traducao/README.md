@@ -1,4 +1,7 @@
-# Tradução (inglês, depois português)
+# Tradução (inglês e português do Brasil)
+
+**Para traduzir para outro idioma, comece pelo [GUIA.md](GUIA.md):** limites de cada caixa de texto, lugares que
+não são óbvios, como escrever as imagens e como testar.
 
 Trabalho separado da decompilação: fica no branch `traducao` (pasta de trabalho
 `~/capsule-ps1-traducao`, um `git worktree` do repositório). O `main`, os 5 SHA-1 e a cópia dos
@@ -16,16 +19,13 @@ Regras:
 
 ## Situação atual (2026-12-10)
 
-- **Plano:** inglês primeiro, depois português, entregue como patch (ou mod) aplicado sobre o disco original do
-  usuário. A tradução é adaptada (mesmo sentido, cabendo no espaço, sem quebrar o jogo).
-- **Feito:** fases 0 a 5 (todo o texto em inglês e as imagens com texto). Ficou de fora só o que precisa de código
-  ("Fase 5 → Pendente").
-- **Em andamento:** fase 6. O BIN/CUE de teste sai com `disco.py`. Rodadas de teste: Android do usuário (2), DuckStation
-  controlado pelo Claude via MCP, comparação com o patch inglês da romhacking.net e testes com o save do usuário (ver
-  as seções da fase 6). O Breed Mode abre, o chess mostra os nomes das peças, as opções e as perguntas em inglês, e o
-  teclado de apelido funciona em A–Z, 0–9 e símbolos. Falta o que está em "Pendente".
-- **Fonte cheia:** 761 de 761 vagas de par (u8: 210 de 210). A fonte pequena repete 230 desses pares. Texto novo
-  precisa economizar em outro lugar ("Fonte de pares").
+- **Idiomas:** japonês (original, build idêntico), inglês (`IDIOMA=en`) e português do Brasil (`IDIOMA=pt`). Os dois
+  traduzidos saem do mesmo código, cada um com o seu `textos/<idioma>.tsv` e `textos/imagens_<idioma>.py`.
+- **Feito:** fases 0 a 7. Todo o texto e as imagens com texto estão nos dois idiomas; o português foi testado no
+  DuckStation com o save do usuário (ver "Fase 7").
+- **Fonte:** inglês com 763 pares, português com 762, de cerca de 765 vagas. Texto novo precisa economizar em outro
+  lugar ("Fonte de pares").
+- **Falta:** o que está em "Pendente" (fase 6) e em "Fase 7 → Pendente".
 - **Garantia:** o build japonês continua idêntico ao original (5 SHA-1 e ida e volta byte a byte), conferido a cada
   commit.
 
@@ -62,8 +62,8 @@ Arquivos de tradução: `textos/en.tsv` (texto, um id por linha: `arquivo:endere
 | 3 | Fonte latina: minúsculas, acentos, letras estreitas, quebra de linha automática | feita (ver abaixo) |
 | 4 | Tradução em inglês, por blocos (ETC, RAISE, CHSRF/CHESS, nomes) com glossário | feita (ver abaixo) |
 | 5 | Imagens com texto (CVT) e nome do save no cartão de memória | feita (falta o que precisa de código, ver abaixo) |
-| 6 | Disco, patch (xdelta/PPF) e testes no emulador | em andamento: BIN/CUE de teste pronto |
-| 7 | Português (reaproveita tudo) | a fazer |
+| 6 | Disco, patch (xdelta/PPF) e testes no emulador | BIN/CUE de teste e testes feitos; falta o patch para distribuir |
+| 7 | Português do Brasil (reaproveita tudo) | feita: `textos/pt.tsv`, `textos/imagens_pt.py` (ver abaixo) |
 
 ## Ferramentas (`traducao/ferramentas/`)
 
@@ -85,13 +85,17 @@ Arquivos de tradução: `textos/en.tsv` (texto, um id por linha: `arquivo:endere
 | `realocar.py` | redistribui mensagens no espaço somado das originais e corrige os ponteiros (fase 4) |
 | `imagens.py` | lê páginas e sprites dos `.CVT`, desenha texto em imagem e reaponta sprites (fase 5) |
 | `disco.py` | monta o BIN/CUE traduzido a partir do BIN original (fase 6) |
-| `../textos/imagens_en.py` | o que muda em cada imagem na versão em inglês (só texto em inglês e coordenadas) |
+| `../textos/imagens_en.py`, `imagens_pt.py` | o que muda em cada imagem em cada idioma (só o texto traduzido e coordenadas) |
+| `medir.py` | mede a largura de uma palavra desenhada como imagem (fonte grande e pequena, gap 0..2) |
+| `acentos.py` | tira de um `<idioma>.tsv` os acentos que o idioma não vai usar (economiza pares; reversível) |
 
 Uso, na raiz do worktree:
 
 ```sh
 ./run.sh make -f traducao/Makefile                 # build + reinserção do japonês + verificação byte a byte
 ./run.sh make -f traducao/Makefile IDIOMA=en       # build + traducao/textos/en.tsv -> build/lang-en/
+./run.sh make -f traducao/Makefile IDIOMA=pt       # build + traducao/textos/pt.tsv -> build/lang-pt/
+python3 traducao/ferramentas/medir.py "Pôr Peças"   # largura de uma palavra nas imagens
 python3 traducao/ferramentas/extrair.py            # -> traducao/work/textos_jp.tsv
 python3 traducao/ferramentas/contexto.py traducao/work/textos_jp.tsv 349 350
 python3 traducao/ferramentas/fonte.py disc/MASTER/CDROM/FIRST.CVT --de 243 --ate 322 --saida traducao/work/f.png
@@ -369,7 +373,7 @@ Conferir no emulador (fase 6):
 - "Left:" antes do número no CH_SEL (posição do dígito estimada);
 - o tamanho dos `.CVT` mudou (todos ficaram menores) e o disco precisa ser remontado.
 
-## Fase 6 (em andamento) e fase 7
+## Fase 6: disco e testes no emulador
 
 BIN/CUE de teste (o BIN original é do usuário; o resultado fica fora do git):
 
@@ -600,19 +604,62 @@ cerca de 30 pares novos, e os índices u8 acabaram.
 
 ### Pendente (fase 6)
 
-- Conferir numa batalha nova o rótulo "Skill" corrigido e por que "View Pieces" não abriu com ○ na Collection.
+- Conferir numa batalha nova o rótulo "Skill" corrigido. ("View Pieces" abriu normalmente nos testes seguintes.)
 - Decidir se vale redesenhar a fonte com letras mais baixas (maiúsculas de 7 px, como no patch da romhacking.net).
 - Linha de copyright do título ("©高橋和希／集英社 週刊少年ジャンプ", imagem no OPENING).
 - Marquinha à direita do "Note!" e do "Select" no tabuleiro; espaço sobrando em "Choose  an egg".
 - Conferir as telas ainda não vistas no emulador: tutorial, final, cartão de memória, os 8 adversários.
 - O tabuleiro cinza no começo do Breed é do jogo (igual no original, antes de escolher o ovo).
+- Gerar o patch para distribuir (xdelta/PPF), sem o jogo.
 
-- **Fase 6:** montar a imagem do disco com os arquivos de `build/lang-en/` (o tamanho dos arquivos muda, então os
-  LBAs mudam), gerar o patch (xdelta e/ou PPF) e jogar no emulador conferindo cada tela. Pontos a conferir: os
-  listados nas fases 4 e 5, as caixas de dica do CHESS, os dígitos de largura cheia e o tamanho dos CHSRF.
-- **Fase 7:** português. Usa as mesmas ferramentas com `IDIOMA=pt`, `textos/pt.tsv` e `textos/imagens_pt.py`.
-  A fonte já tem os acentos, mas o `imagens.texto` ainda não desenha letra acentuada nas imagens. O limite da
-  fonte de pares (793 índices) vale também para o português, e os acentos aumentam o número de pares diferentes.
+## Fase 7: português do Brasil (2026-12-10)
+
+Feito a partir do inglês: `textos/pt.tsv` (1617 textos, mesmo sentido das frases em inglês, sem tradução literal) e
+`textos/imagens_pt.py` (gerado do `imagens_en.py` e ajustado palavra por palavra). Os nomes de monstro ficaram os do
+inglês (Yugipedia); adaptar nomes fica para depois. O passo a passo para outro idioma está no [GUIA.md](GUIA.md).
+
+**Acentos.** Cada letra acentuada aumenta o número de pares. Com todos os acentos o português passava das vagas; a
+prioridade do usuário foi ç, ã e õ. Ficaram **ã ç é ê õ Ã Ç É Ê** e as palavras **está/Está/já/Já**; os outros
+(á à â í ó ô ú) viraram a letra sem acento ("Relogio", "Agua", "Arvore", "Piramide"). A tradução foi escrita com todos
+os acentos e passada no `ferramentas/acentos.py`. Nas imagens todos os acentos funcionam (Não, Peças, Opções, Coleção).
+
+**Código por idioma** (`idioma.py`; `usar_idioma()` aplica antes de montar a fonte):
+- `FIXO_IDIOMA`: os pares dos glifos que o código escreve: "Ah, não!" (monstro fugiu), " SOBE "/"DESCE " e
+  "por N turnos" (o dígito fica centrado na célula, então "tu" vem logo depois dele);
+- `TROCA_FORA`: tira as trocas de posição que só servem ao inglês ("Salvar" tem 3 células como o japonês, então o resto
+  da frase fica na posição original);
+- `TROCA_EXTRA`: onde o rótulo é sempre "Abrir" (5 letras, escrito " Abrir" para ocupar 3 células), rótulo e frase
+  voltam meia célula: "Abrir dados." alinhado com "Tudo bem?" e "Agora: Abrir" com um espaço só;
+- `TITULO_SAVE["pt"]`.
+
+**Correções que também mudaram o inglês** (achadas testando o português):
+
+| Sintoma | Causa | Correção |
+|---|---|---|
+| Fim da linha das falas dos adversários fora da janela ("Você também cria monstros, é? Vamos") | As tabelas de diálogo do ETC (janela com retrato) têm 17 células por linha, não 21: no japonês nenhuma linha passa de 17 | `idioma.DIALOGO_ETC`: quebra em 17 células |
+| Botão "Pôr Peças" do tabuleiro com pedaços de outras palavras ("Campodem Orc", "io Car"); no inglês, "Set Pieces" na Batalha Livre também saía errado | No tabuleiro as páginas 896,128 e 928,128 na VRAM são as do **CH_SEL** (a tela de escolha das peças), não as do CHESS_A; e a Batalha Livre usa a tabela de sprites do **CHESS.CVT** (achado com `dump_vram` comparando a VRAM com cada CVT). A palavra estava numa área que só existia no CHESS_A | A palavra vai para (66,112) da 896,128, vazia no CHESS, no CHESS_A e no CH_SEL, e é copiada para os três (`COPIAS`). O CHESS.CVT não tem a página 928,128 (registro `0x400`), então as partes do botão são reapontadas pelo grupo novo `partes`. As partes escondidas apontam para o canto (0,48), vazio nos dois idiomas. No inglês, a área extra do CH_SEL saiu de 896,128 para 832,128 (0,72) |
+| Posição do sprite "ターン" do CHESS.CVT voltava à original | A `COPIAS` refaz o arquivo a partir do disco e perdia as mudanças de sprite | `imagens.aplicar_sprites` repõe os grupos `sprite`/`frase`/`faixa8`/`partes` depois da cópia; com `{"refazer": False}` a cópia é feita sobre o arquivo traduzido (usado no CH_SEL, que tem `relayout`) |
+
+**Outras correções do teste em português:**
+- "Faltam:" cortado e "Passe s:" estranho: os números do lado são desenhados num x fixo. Ficaram "Falta" (fonte
+  pequena, gap 1, encostado à esquerda) e "Passe:".
+- "Rapidez", "Barriga", "Salada", "Espaço", "Cápsula de Ouro" com gap 0 para caber; "Escolha onde salvar!/abrir!".
+- Nomes dos 11 campos traduzidos (Colina da Crise, Jardim Aéreo, Ruínas de Doma, ...).
+- "Dicas: Sim/Nada" nas opções → "Sim/Não".
+
+**Conferido no DuckStation** (boot limpo, cartão do usuário): título, Novo/Abrir Jogo, cartão de memória, "Abrir
+concluido", menu de modos, Modo Batalha (Campanha, Livre: ajustes, campo, lado e ordem, escolha das peças, "Está
+certo?", roleta, tabuleiro com "Pôr Peças", "Lutar?", menu Mover/Atacar/Golpe/Fim, "Passe: 3", falas do Yugi), Modo
+Criação (menus, Criar/Trocar/Unir/Solta, ovos, base, "Jardim [1]: escolha a base!", peças com "Falta 3", Conselho,
+comida, Dados, Sistema → Opções), Coleção (Ver Peças, Ver Monstros, Zoo de Monstros) e Opções. O inglês foi
+conferido de novo na Batalha Livre ("Set Pieces", Field/Side/Turn Select).
+
+### Pendente (fase 7)
+
+- Ver no emulador: tutorial, final, Batalha 2P, teclado do apelido ("Espaço"/"Fim"), tela de salvar ("Escolha onde
+  salvar!", "Agora: Salvar"), a mensagem do monstro que fugiu ("Ah, não!") e "SOBE/DESCE por N turnos".
+- Os save states antigos do usuário guardam a VRAM da versão em que foram feitos: mostram a fonte do inglês.
+- Adaptar os nomes dos monstros para o português (se o usuário quiser).
 
 ## Planilha (`traducao/work/textos_jp.tsv`)
 

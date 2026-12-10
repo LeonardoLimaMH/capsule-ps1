@@ -1,0 +1,1618 @@
+id	texto	nota
+yuugi:800638E4	ovo obtido!<FIM>	YUUGI
+yuugi:80063900	ovo sera<N>descartado. OK?	YUUGI
+yuugi:80063928	ovo descartado.<FIM>	YUUGI
+yuugi:80065164	<@0>Branco{537}<@6>Ambar{537}<@12>Limão{537}<@18>Celeste{537}<@24>Verde{537}<@30>Pintado{537}<@36>Listrado{537}<@42>Estrela{537}<@48>Florido{537}<@54>Tigre{537}<@60>Persona{537}<@66>Festivo{537}<@72>Feliz{537}<@78>Sortudo{537}<@84>Especial{537}	YUUGI
+yuugi:80065218	<ED>Você está levando ovos demais.<N>Descartar um deles?	YUUGI
+yuugi:800652CC	<VOZ:8022><E1><F1:0><ED>Parabéns! Todos os monstros registrados!<FIM>	YUUGI
+yuugi:8006D60C	Agua<@5>Ave<@10>Réptil<@15>Planta<@20>Fera<@25>Inseto<@30>Humanoide<@35>Zumbi<@40>Dragão<@45>Nenhum	YUUGI
+yuugi:8006D688	Ataque<@7>Defesa<@14>Movimento<@22>(Atq)<@25>(Efe)<@28>(Pas)	YUUGI
+yuugi:8006D6C8	Sistema<@4>Criação<@8>Batalha<@12>Dados	YUUGI
+yuugi:8006D75C	Sim	YUUGI
+yuugi:8006D764	Não	YUUGI
+yuugi:8006D770	Salvar	YUUGI
+yuugi:8006D778	 Abrir	YUUGI
+yuugi:8006D790	Não	YUUGI
+yuugi:8006D794	Arquivo	YUUGI
+yuugi:8006D79C	Peças:	YUUGI
+yuugi:8006D7A8	Tempo de jogo<@9>:	YUUGI
+yuugi:8006D7D0	Dados não salvos se perderão.	YUUGI
+yuugi:8006D7F0	 	YUUGI (fim de frase japonesa: fica em branco)
+yuugi:8006D7F8	Tudo bem?	YUUGI
+yuugi:8006D808	Sobrescrever os dados.	YUUGI
+yuugi:8006D824	 Agora: <@7>...	YUUGI
+yuugi:8006D83C	Aguarde um momento.	YUUGI
+yuugi:8006D854	Formatando...	YUUGI
+yuugi:8006D870	 concluido.	YUUGI
+yuugi:8006D880	Aperte o botão {226}.	YUUGI
+yuugi:8006D89C	Verificando o Memory Card...	YUUGI
+yuugi:8006D8BC	Este Memory Card	YUUGI
+yuugi:8006D8D0	Memory Card	YUUGI
+yuugi:8006D8E0	não está formatado.	YUUGI
+yuugi:8006D8FC	Formatar?	YUUGI
+yuugi:8006D914	Dados salvos corrompidos.	YUUGI
+yuugi:8006D934	foi trocado.	YUUGI
+yuugi:8006D94C	ausente.	YUUGI
+yuugi:8006D958	está cheio.	YUUGI
+yuugi:8006D968	 falhou.	YUUGI
+yuugi:8006D97C	Sem dados salvos.	YUUGI
+yuugi:8006D990	Ocorreu um erro.	YUUGI
+yuugi:8006D9A8	Formatação concluida.	YUUGI
+yuugi:8006D9C4	Já está formatado.	YUUGI
+yuugi:8006D9E0	Não da para formatar.	YUUGI
+yuugi:8006D9F8	.	YUUGI
+yuugi:8006DA00	 dados.	YUUGI
+yuugi:8006DA08	Faltam blocos livres.	YUUGI
+yuugi:8006DA24	Memory Card	YUUGI
+yuugi:8006DA38	em verificação.	YUUGI
+yuugi:8006DA48	Memory Card<@8>: salvando	YUUGI
+yuugi:8006DA68	Memory Card<@8>:	YUUGI
+yuugi:8006DA7C	Carregando...	YUUGI
+yuugi:8006DA8C	Formatando...	YUUGI
+yuugi:8006DAA0	Memory Card	YUUGI
+yuugi:8006DAB4	Memory Card	YUUGI
+yuugi:8006DAC8	Memory Card	YUUGI
+yuugi:8006DADC	Memory Card	YUUGI
+yuugi:8006DAF0	Memory Card	YUUGI
+yuugi:8006DB04	No slot<@5>:	YUUGI: o código desenha o número do slot na unidade 4 (func_8003177C, func_8001F35C x=-0x28)
+etc:800AD596	Impressionante. Não pensei que ficaria tão forte. Mas da proxima vez não perco.	rótulo ETC
+etc:800AD5FC	Vou voltar com monstros mais fortes! Fique esperto, ou seus amigos podem te vencer!	rótulo ETC
+etc:800AD65E	<P><VOZ:8320><E1><ED>Até mais! Até a proxima!<FIM>	diálogo ETC
+etc:800AD694	<VOZ:8022><E1><F1:0><ED>Quer jogar contra mim? Claro! Vamos nessa!<FIM>	diálogo ETC
+etc:800AD6D0	<VOZ:8023><E1><F1:0><ED>Você também cria monstros, é? Vamos jogar com os meus monstros!<FIM>	diálogo ETC
+etc:800AD728	<VOZ:8024><E1><F1:0><ED>Minha base é aqui.<FIM>	diálogo ETC
+etc:800AD74C	<VOZ:8025><E1><F1:0><ED>Então eu começo.<FIM>	diálogo ETC
+etc:800AD76C	<VOZ:8026><E1><F1:0><ED>Eu escolho a base. Você começa.<FIM>	diálogo ETC
+etc:800AD7A4	<VOZ:8027><E1><F1:0><ED>Eu começo. Você escolhe a base.<FIM>	diálogo ETC
+etc:800AD7DC	<VOZ:8028><E1><F1:0><ED>Você quer começar ou escolher a base?<FIM>	diálogo ETC
+etc:800AD80C	<VOZ:8029><E1><F1:0><ED>Certo, vamos jogar neste campo.<FIM>	diálogo ETC
+etc:800AD83C	<VOZ:802A><E1><F1:0><ED>Criei eles com muito carinho. Deem o seu melhor, pessoal!<FIM>	diálogo ETC
+etc:800AD87C	<VOZ:802B><E1><F1:0><ED>Mais uma? Beleza! Também não vou perder desta vez!<FIM>	diálogo ETC
+etc:800AD8B8	<VOZ:802C><E1><F1:0><ED>Não sei se ganho da proxima vez. Vamos jogar de novo!<FIM>	diálogo ETC
+etc:800AD8F8	<VOZ:804E><E1><F1:0><ED>Oba! Ganhei!	rótulo ETC
+etc:800AD95C	<VOZ:80E1><E1><F1:0><ED>Fechou! Este aqui vai te encarar!<FIM>	diálogo ETC
+etc:800AD990	<VOZ:80E2><E1><F1:0><ED>Uau! Você venceu o Yugi?! Beleza, agora vai me enfrentar!<FIM>	diálogo ETC
+etc:800AD9E0	<VOZ:80E3><E1><F1:0><ED>Este lado é a minha base!<FIM>	diálogo ETC
+etc:800ADA08	<VOZ:80E4><E1><F1:0><ED>Beleza, eu começo, né?<FIM>	diálogo ETC
+etc:800ADA30	<VOZ:80E5><E1><F1:0><ED>Deixa eu escolher a base! Você pode começar!<FIM>	diálogo ETC
+etc:800ADA74	<VOZ:80E6><E1><F1:0><ED>Eu começo, ta? Você escolhe a base.<FIM>	diálogo ETC
+etc:800ADAB8	<VOZ:80E7><E1><F1:0><ED>Começar ou escolher a base, você decide!<FIM>	diálogo ETC
+etc:800ADAEC	<VOZ:80E8><E1><F1:0><ED>Este campo está bom, né?<FIM>	diálogo ETC
+etc:800ADB1C	<VOZ:80E9><E1><F1:0><ED>Olha! Meus Capsule Monsters! Cara, eles são demais!<FIM>	diálogo ETC
+etc:800ADB64	<VOZ:80EA><E1><F1:0><ED>Opa, gostei da sua coragem! Vem! Vou te dar um treino!<FIM>	diálogo ETC
+etc:800ADBAC	<VOZ:80EB><E1><F1:0><ED>O quê, já vai desistir? Mostra um pouco mais de garra!<FIM>	diálogo ETC
+etc:800ADBF4	<VOZ:810D><E1><F1:0><ED>Hehe! É assim que se faz!	rótulo ETC
+etc:800ADC5C	<VOZ:8082><E1><F1:0><ED>Você é meu oponente? Certo, não vou perder!<FIM>	diálogo ETC
+etc:800ADC94	<VOZ:8083><E1><F1:0><ED>O Joey não tem chance! Eu te enfrento. E não pega leve comigo!<FIM>	diálogo ETC
+etc:800ADCE8	<VOZ:8084><E1><F1:0><ED>Fico com esta base.<FIM>	diálogo ETC
+etc:800ADD10	<VOZ:8085><E1><F1:0><ED>Então eu começo.<FIM>	diálogo ETC
+etc:800ADD38	<VOZ:8086><E1><F1:0><ED>Eu escolho a base. Você começa.<FIM>	diálogo ETC
+etc:800ADD74	<VOZ:8087><E1><F1:0><ED>Eu começo. Você escolhe a base.<FIM>	diálogo ETC
+etc:800ADDB4	<VOZ:8088><E1><F1:0><ED>Começar ou escolher a base? Você decide!<FIM>	diálogo ETC
+etc:800ADDE4	<VOZ:8089><E1><F1:0><ED>Vamos usar este campo!<FIM>	diálogo ETC
+etc:800ADE08	<VOZ:808A><E1><F1:0><ED>Hehe, fofos, né? Mas são fortes!<FIM>	diálogo ETC
+etc:800ADE44	<VOZ:808B><E1><F1:0><ED>Outro desafio? Claro! Estou numa boa fase!<FIM>	diálogo ETC
+etc:800ADE8C	<VOZ:808C><E1><F1:0><ED>Hehe, admite a derrota? Não me subestime so porque sou menina!<FIM>	diálogo ETC
+etc:800ADED4	<VOZ:80AE><E1><F1:0><ED>Que pena! Eu sou boa neste jogo!	rótulo ETC
+etc:800ADF4C	<VOZ:8140><E1><F1:0><ED>Hehe... Acha que pode vencer o campeão de Capsule Monsters?<FIM>	diálogo ETC
+etc:800ADF90	<VOZ:8141><E1><F1:0><ED>Vencer aqueles caras não é nada de mais! Vem! Vou te mostrar quem é o numero um!<FIM>	diálogo ETC
+etc:800ADFF0	<VOZ:8142><E1><F1:0><ED>Este lado é a minha base! Alguma reclamação?<FIM>	diálogo ETC
+etc:800AE028	<VOZ:8143><E1><F1:0><ED>Eu começo! Alguma reclamação?<FIM>	diálogo ETC
+etc:800AE058	<VOZ:8144><E1><F1:0><ED>Eu escolho a base! Deixo você começar!<FIM>	diálogo ETC
+etc:800AE098	<VOZ:8145><E1><F1:0><ED>Eu começo! Você escolhe a base!<FIM>	diálogo ETC
+etc:800AE0D0	<VOZ:8146><E1><F1:0><ED>Deixo você decidir! Anda logo!<FIM>	diálogo ETC
+etc:800AE104	<VOZ:8147><E1><F1:0><ED>Vamos jogar neste! É o meu melhor campo!<FIM>	diálogo ETC
+etc:800AE14C	<VOZ:8148><E1><F1:0><ED>Estes são os meus monstros! Você não tem chance.<FIM>	diálogo ETC
+etc:800AE18C	<VOZ:8149><E1><F1:0><ED>Você não sabe a hora de parar! Eu ganho não importa quantas vezes a gente jogue!<FIM>	diálogo ETC
+etc:800AE1CC	<VOZ:814A><E1><F1:0><ED>Entendeu agora? Isso é tudo o que você tem!<FIM>	diálogo ETC
+etc:800AE20A	<VOZ:816C><E1><ED>Wahahaha! Ganhei!<FIM>	diálogo ETC
+etc:800AE268	<VOZ:8201><E1><F1:0><ED>Quer jogar contra mim? Por favor, não se segure!<FIM>	diálogo ETC
+etc:800AE2A4	<VOZ:8202><E1><F1:0><ED>Ouvi falar de você. Dizem que você venceu o Yugi. Por favor, jogue comigo!<FIM>	diálogo ETC
+etc:800AE30C	<VOZ:8203><E1><F1:0><ED>Fico com esta base.<FIM>	diálogo ETC
+etc:800AE338	<VOZ:8204><E1><F1:0><ED>Então eu começo.<FIM>	diálogo ETC
+etc:800AE35C	<VOZ:8205><E1><F1:0><ED>Eu escolho a base. Você começa.<FIM>	diálogo ETC
+etc:800AE398	<VOZ:8206><E1><F1:0><ED>Por favor, me deixe começar. Você escolhe a base.<FIM>	diálogo ETC
+etc:800AE3E4	<VOZ:8207><E1><F1:0><ED>Para mim tanto faz. Escolha: começar ou escolher a base.<FIM>	diálogo ETC
+etc:800AE434	<VOZ:8208><E1><F1:0><ED>Bem, então vamos jogar neste campo.<FIM>	diálogo ETC
+etc:800AE474	<VOZ:8209><E1><F1:0><ED>Vou usar estas peças.<FIM>	diálogo ETC
+etc:800AE49C	<VOZ:820A><E1><F1:0><ED>Continue tentando. Serei seu oponente quantas vezes quiser!<FIM>	diálogo ETC
+etc:800AE4E4	<VOZ:820B><E1><F1:0><ED>Desta vez eu ganhei. Vamos jogar de novo outro dia.<FIM>	diálogo ETC
+etc:800AE52E	<VOZ:822D><E1><ED>Esta partida é minha. Podia ter sido de qualquer um.<FIM>	diálogo ETC
+etc:800AE5B8	<VOZ:8260><E1><F1:0><ED>Pois bem, serei seu oponente.<FIM>	diálogo ETC
+etc:800AE5E8	<VOZ:8261><E1><F1:0><ED>Ho ho... Você parece bem habilidoso. Aceita uma partida comigo?<FIM>	diálogo ETC
+etc:800AE644	<VOZ:8262><E1><F1:0><ED>Fico com esta base, se não se importa.<FIM>	diálogo ETC
+etc:800AE67C	<VOZ:8263><E1><F1:0><ED>Então eu começo, é?<FIM>	diálogo ETC
+etc:800AE6A0	<VOZ:8264><E1><F1:0><ED>Você pode começar, então me deixa escolher a base, sim?<FIM>	diálogo ETC
+etc:800AE6E8	<VOZ:8265><E1><F1:0><ED>Posso começar? Você escolhe a base.<FIM>	diálogo ETC
+etc:800AE72C	<VOZ:8266><E1><F1:0><ED>Começar ou a base, qual vai escolher?<FIM>	diálogo ETC
+etc:800AE758	<VOZ:8267><E1><F1:0><ED>Agora, vamos a nossa partida neste campo.<FIM>	diálogo ETC
+etc:800AE790	<VOZ:8268><E1><F1:0><ED>Estes monstros são a minha "alma"... Meus tesouros.<FIM>	diálogo ETC
+etc:800AE7D0	<VOZ:8269><E1><F1:0><ED>Ho ho, quanta vontade. Essa é a atitude certa.<FIM>	diálogo ETC
+etc:800AE804	<VOZ:826A><E1><F1:0><ED>Hmm, não se exalte tanto. Tente se acalmar um pouco.<FIM>	diálogo ETC
+etc:800AE85A	<VOZ:828C><E1><ED>Você pode ficar mais forte. Cuide bem dos seus monstros.<FIM>	diálogo ETC
+etc:800AE8DC	<VOZ:819F><E1><F1:0><ED>Você é meu oponente? Bem, acho inutil.<FIM>	diálogo ETC
+etc:800AE91C	<VOZ:81A0><E1><F1:0><ED>Oh... parece que conseguiu monstros fortes. Mas diante de mim, tudo é inutil.<FIM>	diálogo ETC
+etc:800AE980	<VOZ:81A1><E1><F1:0><ED>Então minha base é aqui.<FIM>	diálogo ETC
+etc:800AE9A8	<VOZ:81A2><E1><F1:0><ED>Eu começo. Muito bem.<FIM>	diálogo ETC
+etc:800AE9D4	<VOZ:81A3><E1><F1:0><ED>Você começa. Eu escolho a base.<FIM>	diálogo ETC
+etc:800AEA10	<VOZ:81A4><E1><F1:0><ED>Eu começo. Deixo você escolher a base.<FIM>	diálogo ETC
+etc:800AEA4C	<VOZ:81A5><E1><F1:0><ED>Começar ou a base. Deixo você decidir.<FIM>	diálogo ETC
+etc:800AEA84	<VOZ:81A6><E1><F1:0><ED>Vamos resolver isto aqui.<FIM>	diálogo ETC
+etc:800AEAB4	<VOZ:81A7><E1><F1:0><ED>Heh... Você aguenta os meus monstros?<FIM>	diálogo ETC
+etc:800AEAF0	<VOZ:81A8><E1><F1:0><ED>Hunf, digo quantas vezes for preciso. Me desafiar é inutil!<N><FIM>	diálogo ETC
+etc:800AEB40	<VOZ:81A9><E1><F1:0><ED>Enfim percebeu como é fraco? Perdedores, sumam!<FIM>	diálogo ETC
+etc:800AEB82	<VOZ:81CB><E1><ED>Fuhahahaha! Eu não disse? É inutil!<FIM>	diálogo ETC
+etc:800AEBF0	<VOZ:82BF><E1><F1:0><ED>Quer jogar contra mim? Certo. Aceito o seu desafio.<FIM>	diálogo ETC
+etc:800AEC38	<VOZ:82C0><E1><F1:0><ED>...Nada mal. Nunca pensei que chegaria tão longe. Que tal? Vamos jogar!<FIM>	diálogo ETC
+etc:800AEC94	<VOZ:82C1><E1><F1:0><ED>Então fico com esta base.<FIM>	diálogo ETC
+etc:800AECD4	<VOZ:82C2><E1><F1:0><ED>Então eu começo.<FIM>	diálogo ETC
+etc:800AECF8	<VOZ:82C3><E1><F1:0><ED>Eu escolho a base. Você começa.<FIM>	diálogo ETC
+etc:800AED30	<VOZ:82C4><E1><F1:0><ED>Eu começo. Você escolhe a base.<FIM>	diálogo ETC
+etc:800AED70	<VOZ:82C5><E1><F1:0><ED>Começar ou a base. O que vai ser?<FIM>	diálogo ETC
+etc:800AEDAC	<VOZ:82C6><E1><F1:0><ED>Vamos usar este campo.<FIM>	diálogo ETC
+etc:800AEDD8	<VOZ:82C7><E1><ED>Estes são os meus monstros. Não vou pegar leve.<FIM>	diálogo ETC
+etc:800AEE10	<VOZ:82C8><E1><ED>Certo! Aceito o seu desafio!<FIM>	diálogo ETC
+etc:800AEE3C	<VOZ:82C9><E1><ED>Heh, que pena. Aguardo o nosso proximo encontro.<FIM>	diálogo ETC
+etc:800AEE7C	<VOZ:82EB><E1><F1:0><ED>Parece que você me decepcionou.<N>"Fim de	rótulo ETC
+etc:800AEEB8	 jogo!" para você.	rótulo ETC
+etc:800AEF08	Crie monstros num jardim.<@18>Lute com seus monstros.<@36>Faça peças ou visite o Zoo.<@54>Mude as configurações.	rótulo ETC
+etc:800AEFB4	{658}K.Takahashi/	rótulo ETC
+etc:800AEFC8	Shueisha, da	rótulo ETC
+etc:800AEFD8	Jump	rótulo ETC
+etc:800AF1E8	O pai é um monge do mar e a mãe, um polvo gigante. Seu laço com Hapippy é um mistério. Fica tristonho com fome.<FIM>	perfil de monstro
+etc:800AF25C	O rei dos caranguejos. Não se da com o Fiddler King. Começa a dançar quando está a toa. Um tipo feliz.<FIM>	perfil de monstro
+etc:800AF2B0	Um monstro salsicha-polvo. Seu laço com Luckicky é um mistério. Um tipo estiloso que ama o seu chapéu.<FIM>	perfil de monstro
+etc:800AF324	Uma lula treinada como ninja. Mas como quase não usa suas artes, talvez o treino tenha falhado...?<FIM>	perfil de monstro
+etc:800AF38C	Um espirito da agua gentil. Odeia lutar e adora brincar quietinho na agua.<FIM>	perfil de monstro
+etc:800AF3E0	Rei dos chama-marés, com garras enormes. Sempre briga com o Crab King para ver quem é o rei de verdade.<FIM>	perfil de monstro
+etc:800AF44C	Um monstro baleia. O chifre parece forte, mas talvez seja so enfeite?<FIM>	perfil de monstro
+etc:800AF48C	Amigo do Hunter Whale. O Marinak nada so um pouquinho melhor... talvez.<FIM>	perfil de monstro
+etc:800AF4EC	Quieto e quase sempre calmo. A cara feia faz ele ser mal entendido, mas tem bom coração.<FIM>	perfil de monstro
+etc:800AF554	Um monstro aquatico bem redondinho. Boia como uma boia, otimo para quem não sabe nadar.<FIM>	perfil de monstro
+etc:800AF5B8	Explode a qualquer hora, em qualquer lugar. Nunca chega ao fim, mas esse é o jeito Chick Bomb.<FIM>	perfil de monstro
+etc:800AF610	Tem asas que parecem saia. Bem timido, se assusta facil.<FIM>	perfil de monstro
+etc:800AF660	Um monstro com um lindo casco de bolinhas. O casco é bem duro. Ele diz: "Nunca esqueça o calcio!"<FIM>	perfil de monstro
+etc:800AF6DC	Um monstro grande de asas coloridas. Orgulha-se do bico e das asas. Come muito: cuidado com a fome.<FIM>	perfil de monstro
+etc:800AF748	Um passaro estiloso de chapéu e gravata. Liga muito para a aparência.<FIM>	perfil de monstro
+etc:800AF794	Um monstro de nariz grande e orelhas fofas. Tranquilo e muito gentil.<FIM>	perfil de monstro
+etc:800AF7EC	Parece um pardal, mas é bem bravo. Não se deixe enganar pela carinha fofa, ou vai levar uma bicada!<FIM>	perfil de monstro
+etc:800AF854	Um monstro narigudo. Suas asas murcharam e ele não voa. Ao contrario da aparência, é egoista e malvado.<FIM>	perfil de monstro
+etc:800AF8C0	Um periquito selvagem. O codigo de barras na cabeça é o seu charme. Na verdade é um papagaio tagarela.<FIM>	perfil de monstro
+etc:800AF92C	Um passaro de asas e bico grandes. Ruim de perto, mas seu Bico Vendaval é muito destrutivo.<FIM>	perfil de monstro
+etc:800AF9AC	Famoso pelos pés enormes e desajeitados. Agarra qualquer presa e nunca solta. Seus arranhões doem muito.<FIM>	perfil de monstro
+etc:800AFA28	Por algum motivo, um passaro de uma perna so. Talvez por isso viva cambaleando. A outra perna é um mistério.<FIM>	perfil de monstro
+etc:800AFAA4	Dizem que é um monstro coruja. Tem cara de esperto, mas na verdade é um grande trapalhão.<FIM>	perfil de monstro
+etc:800AFB08	Um passaro sinistro de um olho so. Medroso, seu olho redondo fica mais redondo com qualquer coisa.<FIM>	perfil de monstro
+etc:800AFB74	Uma ave migratoria descolada, sempre sozinha. Mas no fundo é solitaria e queria ter amigos.<FIM>	perfil de monstro
+etc:800AFBD0	Uma tartaruga que controla o casco a vontade. Fica achatada quando cansa. Seu laço com Skull Shell é um mistério.<FIM>	perfil de monstro
+etc:800AFC3C	Seu corpo redondo como ovo é bem resistente. Fica rabugento com fome. Procura um amor monstro!<FIM>	perfil de monstro
+etc:800AFCB8	Uma tartaruga que controla o casco a vontade. Orgulha-se do casco bonito. Seu laço com Bone Turtle... um mistério.<FIM>	perfil de monstro
+etc:800AFD2C	Um lagarto vermelho vivo. É quase so cabeça, dai o nome. A cara parece durona. So a cara.<FIM>	perfil de monstro
+etc:800AFDA0	Um monstro de asas grandes. Mas voa mal, então quase sempre anda.<FIM>	perfil de monstro
+etc:800AFDF0	Um monstro de cara grande. Forte e esquentado; se vir um, melhor deixar quieto.<FIM>	perfil de monstro
+etc:800AFE50	Um monstro de cara grande. Parece o Gumbo, mas jura que é "diferente".<FIM>	perfil de monstro
+etc:800AFEA0	Chamativo, mas gentil. É lento, por isso admira o Runner Lizard. Sonha em ser piloto de F1.<FIM>	perfil de monstro
+etc:800AFF18	Adora correr mais que tudo. É o mais veloz de todos os monstros!<FIM>	perfil de monstro
+etc:800AFF64	Meio egoista; se algo o incomoda, se esconde no casco. Talvez seja um medroso.<FIM>	perfil de monstro
+etc:800AFFD8	Uma cobra gigante, como diz o nome. Mas uma vez engoliu o proprio veneno, e agora tem medo de usa-lo.<FIM>	perfil de monstro
+etc:800B0044	Parceiro do Red Head. A cabeça pesada é dificil de segurar. A cara parece forte... e é forte mesmo.<FIM>	perfil de monstro
+etc:800B00A8	Parece muito um kappa. Fica tonto com fome. Bom de corrida; sonha em ser jogador de futebol.<FIM>	perfil de monstro
+etc:800B011C	Uma planta que anda sobre as raizes. Acha que o Smiley, sem folhas, "nem faz fotossintese".<FIM>	perfil de monstro
+etc:800B0184	Um monstro de bambu. A cabeça vive soltando, e consertar da um trabalhão.<FIM>	perfil de monstro
+etc:800B01CC	Tem uma flor na cabeça. A flor da um remédio raro, mas ele fica furioso se tentam arranca-la.<FIM>	perfil de monstro
+etc:800B0248	Um monstro cenoura vermelha que, logo ele, odeia cenoura. Um mimado.<FIM>	perfil de monstro
+etc:800B02A8	Enxerga bem até demais. Fica pendurado em arvores fingindo ser fruta, mas tem gosto horrivel.<FIM>	perfil de monstro
+etc:800B0314	Um monstro flor. Os espinhos picam muito, e ele ainda atira sementes em você.<FIM>	perfil de monstro
+etc:800B0370	Mau perdedor. Por ter forma de flor, acham que é fraco, e isso o irrita muito.<FIM>	perfil de monstro
+etc:800B03D4	Sempre pensando em outra coisa. As vezes ri sozinho. Seu laço com Swapiro é um mistério.<FIM>	perfil de monstro
+etc:800B0438	Um monstro feijão. Dizem que combina com cerveja, então os pais adoram?<FIM>	perfil de monstro
+etc:800B0488	Uma planta cujo charme é a flor. Acha que o Thorn, sem flor, "não tem graça".<FIM>	perfil de monstro
+etc:800B04F0	A cabeça dele é... uma flor, ao que parece? Anda agil usando as raizes como pernas.<FIM>	perfil de monstro
+etc:800B0530	Um monstro muito alegre. De vez em quando não desvia de um coco caindo e leva uma pancada.<FIM>	perfil de monstro
+etc:800B059C	Tem cara de mau, mas é bonzinho. Sonha ser dançarino profissional. Seu laço com Nameyochiko é um mistério.<FIM>	perfil de monstro
+etc:800B0608	Um rato grande de luvas. Parece um boxeador, mas na verdade é melhor de chute.<FIM>	perfil de monstro
+etc:800B066C	Parece um cachorro, mas na verdade é um coelho. Adora ficar parado como um enfeite.<FIM>	perfil de monstro
+etc:800B06CC	Uma toupeira redondinha. É timida, então por favor não a provoque.<FIM>	perfil de monstro
+etc:800B0720	Uma fusão de cérebro e gosma. Apesar de ser todo cérebro, é esquecido e nada esperto.<FIM>	perfil de monstro
+etc:800B0788	Sempre parece bravo. Mas também chora facil. Um cara legal.<FIM>	perfil de monstro
+etc:800B07DC	Um monstro com cara de gato. É mole e nojento de acariciar, então não é um bicho popular.<FIM>	perfil de monstro
+etc:800B0848	Um morcego rosa. Pesado demais para voar mesmo com asas, então tem um certo complexo.<FIM>	perfil de monstro
+etc:800B08B8	Nome vem das orelhas grandes ("mimi" quer dizer orelha). Facil de lembrar. Um bem agitado.<FIM>	perfil de monstro
+etc:800B0908	Um Meowball malhado. Arranha demais quando é acariciado, então ainda não é um bicho popular.<FIM>	perfil de monstro
+etc:800B096C	Um tatu gigante. Fica rapido quando se enrola, mas não sabe parar, então nem tenta.<FIM>	perfil de monstro
+etc:800B09E0	Assusta quando está bravo, como o Nama Hargen. Parece orgulhoso de ter um X no nome.<FIM>	perfil de monstro
+etc:800B0A58	Meio guloso. Sempre guarda comida no bolso da barriga.<FIM>	perfil de monstro
+etc:800B0AA8	Um porco que bufa forte. Consegue voar com a hélice na cabeça.<FIM>	perfil de monstro
+etc:800B0AE4	Está sorrindo, mas perguntam "Está bravo?" A cara o preocupa. O corpo é recheado de "alguma coisa"...<FIM>	perfil de monstro
+etc:800B0B5C	As orelhas grandes funcionam como mãos. Até faz magia com elas. Um monstro muito misterioso.<FIM>	perfil de monstro
+etc:800B0BBC	Uma fera porco assustadora, sempre soltando faiscas. Raios caem muito nele, então fique longe quando chover.<FIM>	perfil de monstro
+etc:800B0C38	Um monstro parecido com tatu. O casco das costas é bem duro. Toque sem cuidado e os espinhos furam.<FIM>	perfil de monstro
+etc:800B0CA8	Uma lagarta muito gentil. Adora ficar parada.<FIM>	perfil de monstro
+etc:800B0CEC	Uma lagarta. Parece não pensar em nada, mas as vezes suspira.<FIM>	perfil de monstro
+etc:800B0D4C	Usa oculos escuros para parecer descolado, mas na verdade tem olhos bem fofos.<FIM>	perfil de monstro
+etc:800B0D9C	Um escorpião venenoso. Se ficar bravo, ergue a cauda e ataca, então cuidado.<FIM>	perfil de monstro
+etc:800B0DF8	Um inseto com tesouras nas mãos e na cauda. Otimo para cortar, e para consertar coisas também.<FIM>	perfil de monstro
+etc:800B0E54	Pequeno, mas agil por isso. Quase é pisado, mas a habilidade o mantém a salvo.<FIM>	perfil de monstro
+etc:800B0ED0	Um besouro-veado orgulhoso das pinças. O Hyper Beetle é seu rival!<FIM>	perfil de monstro
+etc:800B0F1C	Um besouro gigante que balança o chifre. É rival do Hyper Scissors.<FIM>	perfil de monstro
+etc:800B0F70	Ficou tanto tempo no ovo que virou um velho ainda dentro dele. Coitado.<FIM>	perfil de monstro
+etc:800B0FCC	Ficou no ovo ainda mais que o Egg Pa e virou um vovo. Mais coitado ainda.<FIM>	perfil de monstro
+etc:800B1040	Parece sempre preocupado, e os outros se preocupam com ele. Mas não está preocupado nada.<FIM>	perfil de monstro
+etc:800B10A4	Um gigante de um olho so. Dispara raios estranhos pelo olho. Se ele te encarar, corra!<FIM>	perfil de monstro
+etc:800B1110	"O Grande "Pa"." Soa imponente, mas papel nem é grande coisa... Ele não percebeu.<FIM>	perfil de monstro
+etc:800B1174	Um monstro humanoide com cara de mau. Forte, mas não muito esperto.<FIM>	perfil de monstro
+etc:800B11B4	Sempre sorrindo. Os selvagens vivem em bandos de uns 100. Ainda ha muitos mistérios.<FIM>	perfil de monstro
+etc:800B122C	Outro monstro com cara de mau. Visto em lugares frios, mas parece odiar o frio.<FIM>	perfil de monstro
+etc:800B1290	Um esqueleto com cara de durão. A boca grande tritura qualquer coisa. Não leve uma mordida!<FIM>	perfil de monstro
+etc:800B12F4	Ultimamente a cabeça vive caindo. Tem pedido conselhos ao Bamboo Man...<FIM>	perfil de monstro
+etc:800B1354	O pai é o Dracula. Quer ser um belo Dracula um dia, mas ainda é um mimado.<FIM>	perfil de monstro
+etc:800B13C8	Um tipo estranho, mumia desde que nasceu. Dizem que é bonito, mas ninguém viu sob a mascara.<FIM>	perfil de monstro
+etc:800B1438	Um feiticeiro de mascara sinistra. Alegre apesar da aparência; não resiste a dançar sua musica favorita.<FIM>	perfil de monstro
+etc:800B14B0	O nome vem do "Ororooon" que se ouve a noite. É um fantasma, mas morre de medo de tudo.<FIM>	perfil de monstro
+etc:800B152C	Fraco para um dragão, mas bem criado pode ficar muito forte. Faz fogos de artificio no corpo.<FIM>	perfil de monstro
+etc:800B159C	Um dragão domado ha muito tempo para guardar castelos e fortes. Gentil, obedece bem ao dono.<FIM>	perfil de monstro
+etc:800B1618	Um dragão sombrio de grande poder. Muito feroz; quando se descontrola, ninguém o detém.<FIM>	perfil de monstro
+etc:800B1670	Dragão Branco de Olhos Azuis. Seu poder vence inimigos sem toca-los! Mas tem bom coração.<FIM>	perfil de monstro
+etc:800B16E4	Um monstro mole como gelatina, achado em lugares umidos. Parece gostoso, mas tem gosto horrivel.<FIM>	perfil de monstro
+etc:800B175C	Na verdade é um monstro medroso. Odeia o Eyeronoid, que vive implicando com ele. Odeia trovão também.<FIM>	perfil de monstro
+etc:800B17B0	Vive de boca aberta. Não pensa em nada e sempre age por impulso.<FIM>	perfil de monstro
+etc:800B1810	Um monstro fofo e bondoso que espalha amor por ai. Odeia lutar, mas pelo dono e pelos amigos...!<FIM>	perfil de monstro
+etc:800B1888	Um espirito da neve. As vezes quase derrete. Controla a neve como quiser.<FIM>	perfil de monstro
+etc:800B18EC	Coberto de escamas duras. Tem o poder especial de mudar de tipo com Mudança Demonis.<FIM>	perfil de monstro
+etc:800B1960	Um monstro que gira rapidissimo. Antigamente ficava tonto fazendo isso.<FIM>	perfil de monstro
+etc:800B19BC	Um monstro sapato gigante. Tem asas, então dizem que é ave, mas ninguém sabe o que é de verdade.<FIM>	perfil de monstro
+etc:800B1A10	Senhor do Castelo de Zorc e rei maligno das trevas. Ataca sem piedade quem se perde no castelo.<FIM>	perfil de monstro
+etc:800B1C10	Luckicky	nome de monstro (ETC)
+etc:800B1C24	Crab King	nome de monstro (ETC)
+etc:800B1C38	Hapippy	nome de monstro (ETC)
+etc:800B1C4C	Ninja Squid	nome de monstro (ETC)
+etc:800B1C60	Mystical Elf	nome de monstro (ETC)
+etc:800B1C74	Fiddler King	nome de monstro (ETC)
+etc:800B1C88	Hunter Whale	nome de monstro (ETC)
+etc:800B1C9C	Marinak	nome de monstro (ETC)
+etc:800B1CB0	Mister Starfish	nome de monstro (ETC)
+etc:800B1CC4	Sweeter	nome de monstro (ETC)
+etc:800B1CD8	Chick Bomb	nome de monstro (ETC)
+etc:800B1CEC	Melora	nome de monstro (ETC)
+etc:800B1D00	Hampton	nome de monstro (ETC)
+etc:800B1D14	Tyhone	nome de monstro (ETC)
+etc:800B1D28	Hat Bobo	nome de monstro (ETC)
+etc:800B1D3C	Toppo	nome de monstro (ETC)
+etc:800B1D50	Chun-Chun	nome de monstro (ETC)
+etc:800B1D64	Pippy	nome de monstro (ETC)
+etc:800B1D78	Sudarren	nome de monstro (ETC)
+etc:800B1D8C	Torigun	nome de monstro (ETC)
+etc:800B1DA0	Beacrow	nome de monstro (ETC)
+etc:800B1DB4	Pinker	nome de monstro (ETC)
+etc:800B1DC8	Wiseman	nome de monstro (ETC)
+etc:800B1DDC	Sonic Eye	nome de monstro (ETC)
+etc:800B1DF0	Flash Eye	nome de monstro (ETC)
+etc:800B1E04	Bone Turtle	nome de monstro (ETC)
+etc:800B1E2C	Skull Shell	nome de monstro (ETC)
+etc:800B1E40	Red Head	nome de monstro (ETC)
+etc:800B1E54	Dinosaur Wing	nome de monstro (ETC)
+etc:800B1E68	Gumbo	nome de monstro (ETC)
+etc:800B1E7C	Zott	nome de monstro (ETC)
+etc:800B1E90	Simaleon	nome de monstro (ETC)
+etc:800B1EA4	Runner Lizard	nome de monstro (ETC)
+etc:800B1EB8	Metal Turtle	nome de monstro (ETC)
+etc:800B1ECC	Cobrada	nome de monstro (ETC)
+etc:800B1EE0	Blue Head	nome de monstro (ETC)
+etc:800B1EF4	Kappa Man	nome de monstro (ETC)
+etc:800B1F08	Thorn	nome de monstro (ETC)
+etc:800B1F1C	Bamboo Man	nome de monstro (ETC)
+etc:800B1F30	Mandragon	nome de monstro (ETC)
+etc:800B1F44	Carrotragon	nome de monstro (ETC)
+etc:800B1F58	Eye Mouth	nome de monstro (ETC)
+etc:800B1F6C	Lolisly	nome de monstro (ETC)
+etc:800B1F80	Flower Man	nome de monstro (ETC)
+etc:800B1F94	Nameyochiko	nome de monstro (ETC)
+etc:800B1FA8	Tribeans	nome de monstro (ETC)
+etc:800B1FBC	Smiley	nome de monstro (ETC)
+etc:800B1FD0	Traplant	nome de monstro (ETC)
+etc:800B1FE4	Palmey	nome de monstro (ETC)
+etc:800B1FF8	Swapiro	nome de monstro (ETC)
+etc:800B200C	Rocky	nome de monstro (ETC)
+etc:800B2020	Ropp	nome de monstro (ETC)
+etc:800B2034	Mogley	nome de monstro (ETC)
+etc:800B2048	Brain Slime	nome de monstro (ETC)
+etc:800B205C	Nama Hargen	nome de monstro (ETC)
+etc:800B2070	Meowball	nome de monstro (ETC)
+etc:800B2084	Batty	nome de monstro (ETC)
+etc:800B2098	Mimmy	nome de monstro (ETC)
+etc:800B20AC	Calico Meowball	nome de monstro (ETC)
+etc:800B20C0	Armer	nome de monstro (ETC)
+etc:800B20D4	Hargen X	nome de monstro (ETC)
+etc:800B20E8	Bowarin	nome de monstro (ETC)
+etc:800B20FC	Megaton	nome de monstro (ETC)
+etc:800B2110	Boilman	nome de monstro (ETC)
+etc:800B2124	Pilorin	nome de monstro (ETC)
+etc:800B2138	Gigaton	nome de monstro (ETC)
+etc:800B214C	Armorsaurus	nome de monstro (ETC)
+etc:800B2160	Beeton	nome de monstro (ETC)
+etc:800B2174	Mu	nome de monstro (ETC)
+etc:800B2188	Mothkid	nome de monstro (ETC)
+etc:800B219C	Red Scorpion	nome de monstro (ETC)
+etc:800B21B0	Blue Scissors	nome de monstro (ETC)
+etc:800B21C4	Little Flea	nome de monstro (ETC)
+etc:800B21D8	Hyper Scissors	nome de monstro (ETC)
+etc:800B21EC	Hyper Beetle	nome de monstro (ETC)
+etc:800B2200	Egg Pa	nome de monstro (ETC)
+etc:800B2214	Egg Grandpa	nome de monstro (ETC)
+etc:800B2228	Hatenan	nome de monstro (ETC)
+etc:800B223C	Hitotsu-Me Giant	nome de monstro (ETC)
+etc:800B2250	The Great "Pa"	nome de monstro (ETC)
+etc:800B2264	Big Foot	nome de monstro (ETC)
+etc:800B2278	Hanya-chan	nome de monstro (ETC)
+etc:800B228C	Yeti	nome de monstro (ETC)
+etc:800B22A0	Head Sucker	nome de monstro (ETC)
+etc:800B22B4	Wight	nome de monstro (ETC)
+etc:800B22C8	Aludra	nome de monstro (ETC)
+etc:800B22DC	Tutankhamun	nome de monstro (ETC)
+etc:800B22F0	The Skull	nome de monstro (ETC)
+etc:800B2318	Drabomb	nome de monstro (ETC)
+etc:800B232C	Guarder Dragon	nome de monstro (ETC)
+etc:800B2340	Blackland Dragon	nome de monstro (ETC)
+etc:800B2354	Blue-Eyes Dragon	nome de monstro (ETC)
+etc:800B2368	Slime	nome de monstro (ETC)
+etc:800B237C	Eyeball	nome de monstro (ETC)
+etc:800B2390	Eyeronoid	nome de monstro (ETC)
+etc:800B23A4	Love-chan	nome de monstro (ETC)
+etc:800B23B8	Tarorin	nome de monstro (ETC)
+etc:800B23CC	Demonis	nome de monstro (ETC)
+etc:800B23E0	Spinner	nome de monstro (ETC)
+etc:800B23F4	Shoey	nome de monstro (ETC)
+etc:800B2408	Zorc	nome de monstro (ETC)
+etc:800B2758	Vença os rivais da CPU.<@18>Batalha 1P contra CPU.<@36>Batalha 1P contra 2P.	rótulo ETC
+etc:800B27C4	Iniciar<@4>Ajustes	rótulo ETC
+etc:800B27DC	Base 1P<@6>Base 2P<@12>Mensagens<@18>Vantagem<@24>Casa espec.<@30>Passar<@36>Dicas<@42>Auto-posição<@48>Concluir	rótulo ETC
+etc:800B2848	1P Vant.<@5>Normal<@10>2P Vant.	rótulo ETC
+etc:800B2868	Nunca<@4>1 vez<@8>2 vezes<@12>3 vezes<@16>4 vezes<@20>5 vezes<@24>Livre	rótulo ETC
+etc:800B28A2	Yugi  <@3>  Joey  <@7>  Téa   <@11> Mokuba <@15> Bakura <@19>  Vovo  <@23> Kaiba  <@27>  Yami	rótulo ETC
+etc:800B28E0	Colina	montado pelo código
+etc:800B28E4	Jardim Aéreo	montado pelo código
+etc:800B28F8	Ruinas	montado pelo código
+etc:800B2900	Divisa	montado pelo código
+etc:800B290C	Vale	montado pelo código
+etc:800B2910	Floresta	montado pelo código
+etc:800B2914	Rio	montado pelo código
+etc:800B2918	Deserto	montado pelo código
+etc:800B2920	Ponte do Valor	montado pelo código
+etc:800B2930	Forte Final	montado pelo código
+etc:800B2944	Castelo	montado pelo código
+etc:800B294C	Novo jogo	rótulo ETC
+etc:800B2958	Continuar	rótulo ETC
+etc:800B2970	{236}{235}Ir	rótulo ETC
+etc:800B2978	{226}OK	rótulo ETC
+etc:800B2980	{229}Sair	rótulo ETC
+etc:800B2988	Campo	rótulo ETC
+etc:800B2998	Aperte {226} e comece	rótulo ETC
+etc:800B29B0	Aperte {226} para parar!	rótulo ETC
+etc:800B29C8	Está certo?	rótulo ETC
+etc:800B29DC	Sim	rótulo ETC
+etc:800B29E0	Não	rótulo ETC
+etc:800B29E8	Continuar?	rótulo ETC
+etc:800B29FC	- Peças coletadas so servem	rótulo ETC
+etc:800B2A20	se você carregar os dados	rótulo ETC
+etc:800B2A40	do cartão.	rótulo ETC
+etc:800B2A4C	- Sem carregar, da para	rótulo ETC
+etc:800B2A70	jogar com o conjunto basico,	rótulo ETC
+etc:800B2A90	mas não da para trocar.	rótulo ETC
+etc:800B2AA8	Carregar sua coleção?	rótulo ETC
+etc:800B2AC8	Salvar progresso	rótulo ETC
+etc:800B2ADC	até agora?	rótulo ETC
+etc:800B2AEC	- Se sair da batalha 2P sem	rótulo ETC
+etc:800B2B10	salvar, peças/ovos novos somem.	rótulo ETC
+etc:800B2B34	- Salvar num arquivo diferente	rótulo ETC
+etc:800B2B58	do carregado apaga todos os	rótulo ETC
+etc:800B2B7C	dados do modo Batalha.	rótulo ETC
+etc:800B2CFC	Apagar esta peça.	rótulo ETC
+etc:800B2D10	Fazer do monstro	rótulo ETC
+etc:800B2D20	uma peça.	rótulo ETC
+etc:800B2D30	Tudo bem?	rótulo ETC
+etc:800B2D40	Peça apagada.	rótulo ETC
+etc:800B2D54	Peça criada.	rótulo ETC
+etc:800B2D68	A coleção está cheia!	rótulo ETC
+etc:800B2D84	Descartar uma peça?	rótulo ETC
+etc:800B2D9C	Sim	rótulo ETC
+etc:800B2DA0	Não	rótulo ETC
+etc:800B2DA8	Botão para voltar	rótulo ETC
+etc:800B2DBC	Golpe:	rótulo ETC
+etc:800B2E88	Obra original<@16>  Kazuki Takahashi<@32>  Da revista semanal<@48>   Shonen Jump "Yu-Gi-Oh!"<@64>Elenco<@80>  Yugi      Megumi Ogata<@96>  Joey      Toshiyuki Morikawa<@112>  Tea       Yumi Kakazu<@128>  Mokuba    Junko Noda<@144>  Bakura    Yusuke Numata<@160>  Vovo      Hisao Egawa<@176>  Kaiba     Hikaru Midorikawa<@192>Programação<@208>  Riichiro Kawahara<@224>  Kenpei Shin<@240>  Hidehiro Hirata<@256>  Kazuhiko Kobari<@272>  Naoya Ishida<@288>  Hiroki Satoyoshi<@304>Graficos<@320>  Mariko Koyama<@336>  Atsushi Otani<@352>  Makoto Yabe<@368>  OPA!<@384>  Kanako Hashimoto<@400>  Takashi Nakamura<@416>Musica<@432>  Toshihisa Furusawa<@448>  Juichi Tarohei Miyamoto<@464>  Naoko Ishii<@480>Efeitos sonoros<@496>  ARY<@512>Programação de som<@528>  Naomitsu Tsuguiwa<@544>Design da embalagem<@560>   Keiko Takahashi (KCET)<@576>Relações publicas<@592>  Yoko Sekiguchi<@608>  Ryoko Yagi<@624>Colaboração<@640>  Shueisha Inc.<@656>    Editores da Shonen Jump<@672>   Editores da V Jump<@688>  Kazuhiko Torishima<@704>  Toshimasa Takahashi<@720>  Fuyuto Takeda<@736>  Yoshihisa Heishi<@752>  Hideo Yoshikura<@768>  Yutaka Kondo<@784>  Muneharu Machida<@800>Leitores cujos monstros<@816>  venceram o concurso<@832>  Tyhone   Masanori Tanaka<@848>  Palmey    Takuro Sakaguchi<@864>  Boilman   Tomoko Kusasu<@880>  Hatenan    Yuki Tsunoda<@896>  Spinner   Kazuhiro Kawamura<@912>  Shoey    Miyoko Narazaki<@928>Produção de som<@944>  Aoni Production<@960>Colaboração de som<@976>  Arts Vision<@992>  Genki Pro<@1008>Agradecimentos<@1024>  Roppongi Monitoring Center<@1040>Direção<@1056>  Riichiro Kawahara<@1072>Produtores<@1088>  Satoshi Shimomura<@1104>  Atsushi Horigami<@1120>Produtor executivo<@1136>  Kazumi Kitaue<@1152>Produção e desenvolvimento<@1168>  KCE Shinjuku Inc.<@1184>Produzido por<@1200>  Konami Corporation<@1216>  Shueisha Inc.	créditos
+etc:800B3828	{658}1998 KONAMI	rótulo ETC
+etc:800B3840	{658}1998 K.Takahashi/Shueisha	rótulo ETC
+etc:800B3860	 Campeão do Monster Battle é você!	montado pelo código
+etc:800B39CC	Peça do P:	rótulo ETC
+etc:800B39D8	Trocar?	rótulo ETC
+etc:800B39EC	Peça da CPU:	rótulo ETC
+etc:800B39FC	Sim	rótulo ETC
+etc:800B3A00	Não	rótulo ETC
+etc:800B3A08	As duas:	rótulo ETC
+etc:800B3A14	Cancelar a	rótulo ETC
+etc:800B3A20	troca?	rótulo ETC
+etc:800B3A34	O conjunto basico não	rótulo ETC
+etc:800B3A4C	pode trocar peças.	rótulo ETC
+etc:800B3A68	Crie os seus monstros	rótulo ETC
+etc:800B3A84	e tente de novo!	rótulo ETC
+raise:800E8A9C	Jardim	rótulo RAISE
+raise:800E8AAE	<F1:0><ED>O ovo está chocando!<FIM>	sistema RAISE
+raise:800E8ACE	<F1:0><ED>Nasceu um monstro! Vamos dar um apelido!<FIM>	sistema RAISE
+raise:800E8B12	<F1:0><ED> acordou!<FIM>	sistema RAISE
+raise:800E8B32	<F1:0><ED>Vamos montar um jardim para criar monstros!<FIM>	sistema RAISE
+raise:800E8B62	<F1:0><ED> dormiu.<FIM>	sistema RAISE
+raise:800E8B7A	<F1:0><ED> subiu de nivel!<FIM>	sistema RAISE
+raise:800E8B9E	<F1:1><ED> perdeu um nivel...<FIM>	sistema RAISE
+raise:800E8BCA	<F1:0><ED> está evoluindo!<FIM>	sistema RAISE
+raise:800E8BE6	<F1:0><ED> está regredindo...<FIM>	sistema RAISE
+raise:800E8C02	<F1:0><ED> está agindo<N>estranho...<FIM>	sistema RAISE
+raise:800E8C1E	<F1:0><ED>Jardins unidos! So da para unir jardins 3 vezes, então cuidado.<FIM>	sistema RAISE
+raise:800E8C7E	<F1:0><ED>Jardins separados.<FIM>	sistema RAISE
+raise:800E8CA2	<F1:0><ED>Peças trocadas.<FIM>	sistema RAISE
+raise:800E8CC2	<F1:1><ED>{0}{0}{0}{0}<N> fugiu!<FIM>	sistema RAISE
+raise:800E8CEE	<F1:1><ED> ficou doente!<FIM>	sistema RAISE
+raise:800E8D12	<F1:0><ED>Começou a chover.<FIM>	sistema RAISE
+raise:800E8D2E	<F1:0><ED>A chuva parou.<FIM>	sistema RAISE
+raise:800E8D46	<F1:0><ED>Trovão!<FIM>	sistema RAISE
+raise:800E8D66	<F1:1><ED>Começou a cair granizo!<FIM>	sistema RAISE
+raise:800E8D86	<F1:1><ED>Terremoto!<FIM>	sistema RAISE
+raise:800E8D9A	<F1:1><ED>Um terremoto enorme! Todas as peças do jardim vão quebrar!<FIM>	sistema RAISE
+raise:800E8DEA	<F1:1><ED>Uma estrela cadente!<FIM>	sistema RAISE
+raise:800E8E06	<F1:1><ED>Uma aurora!<FIM>	sistema RAISE
+raise:800E8E26	<F1:1><ED>O que é aquilo...? Um OVNI?<FIM>	sistema RAISE
+raise:800E8E4A	<F1:1><ED>Um tornado!<FIM>	sistema RAISE
+raise:800E8E6A	<F1:0><ED>Que fogos bonitos!<FIM>	sistema RAISE
+raise:800E8E86	<F1:0><ED>Eles estão se dando bem.<FIM>	sistema RAISE
+raise:800E8EA2	<F1:1><ED>Oh! Botou um ovo!<FIM>	sistema RAISE
+raise:800E8EC6	<F1:1><ED>Eles começaram a brigar!<FIM>	sistema RAISE
+raise:800E8EEA	<F1:1><ED>O monstro foi derrotado! Vamos ter que refazer o jardim.<FIM>	sistema RAISE
+raise:800E8F32	<F1:0><ED> foi a<N>evolução!<FIM>	sistema RAISE
+raise:800E8F4E	<F1:1><ED> foi o<N>resultado da regressão...<FIM>	sistema RAISE
+raise:800E8F6E	<F1:1><ED> foi no que<N>ele se transformou!<FIM>	sistema RAISE
+raise:800E8F8E	<F1:0><ED>Começou a nevar.<FIM>	sistema RAISE
+raise:800E8FAA	<F1:0><ED>A neve parou.<FIM>	sistema RAISE
+raise:800E8FC2	<F1:0><ED> não evoluiu.<FIM>	sistema RAISE
+raise:800E8FE2	<F1:0><ED>O granizo parou.<FIM>	sistema RAISE
+raise:800E8FFE	<F1:0><ED> está te<N>ignorando.<FIM>	sistema RAISE
+raise:800E901A	<F1:0><ED>ovo<N>obtido!<FIM>	sistema RAISE
+raise:800E90D8	<VOZ:805B><E1><F1:0><ED>Está cheio de energia!<FIM>	conselho RAISE
+raise:800E90F4	<VOZ:805C><E1><F1:0><ED>Já está se sentindo melhor!<FIM>	conselho RAISE
+raise:800E9114	<VOZ:805D><E1><F1:0><ED>Parece meio pra baixo.<FIM>	conselho RAISE
+raise:800E9138	<VOZ:805E><E1><F1:0><ED>Parece que está de bom humor.<FIM>	conselho RAISE
+raise:800E915C	<VOZ:805F><E1><F1:0><ED>Parece que o humor melhorou.<FIM>	conselho RAISE
+raise:800E9188	<VOZ:8060><E1><F1:0><ED>Parece estar de mau humor.<FIM>	conselho RAISE
+raise:800E91AC	<VOZ:8061><E1><F1:0><ED>Parece entediado.<FIM>	conselho RAISE
+raise:800E91C8	<VOZ:8062><E1><F1:0><ED>Sera que está com fome?<FIM>	conselho RAISE
+raise:800E91F8	<VOZ:8063><E1><F1:0><ED>Não está comendo um pouco demais?<FIM>	conselho RAISE
+raise:800E922C	<VOZ:8064><E1><F1:0><ED>Talvez você esteja mimando um pouco.<FIM>	conselho RAISE
+raise:800E9258	<VOZ:8065><E1><F1:0><ED>Ser rigido demais é meio maldade.<FIM>	conselho RAISE
+raise:800E9284	<VOZ:8066><E1><F1:0><ED>Devia se exercitar mais.<FIM>	conselho RAISE
+raise:800E92B0	<VOZ:8067><E1><F1:0><ED>Está ficando mais forte.<FIM>	conselho RAISE
+raise:800E92D8	<VOZ:8068><E1><F1:0><ED>Ficou bem mais forte!<FIM>	conselho RAISE
+raise:800E9300	<VOZ:8069><E1><F1:0><ED>Está ficando gordinho.<FIM>	conselho RAISE
+raise:800E9324	<VOZ:806A><E1><F1:0><ED>Não está gordo demais?<FIM>	conselho RAISE
+raise:800E9348	<VOZ:806B><E1><F1:0><ED>Está ficando magrinho.<FIM>	conselho RAISE
+raise:800E936C	<VOZ:806C><E1><F1:0><ED>Não está magro demais?<FIM>	conselho RAISE
+raise:800E9390	<VOZ:806D><E1><F1:0><ED>Devia estudar mais.<FIM>	conselho RAISE
+raise:800E93BC	<VOZ:806E><E1><F1:0><ED>Parece esperto.<FIM>	conselho RAISE
+raise:800E93DC	<VOZ:806F><E1><F1:0><ED>Parece gentil.<FIM>	conselho RAISE
+raise:800E93FC	<VOZ:8070><E1><F1:0><ED>Parece feroz.<FIM>	conselho RAISE
+raise:800E9418	<VOZ:8071><E1><F1:0><ED>Parece forte e paciente.<FIM>	conselho RAISE
+raise:800E9438	<VOZ:8072><E1><F1:0><ED>Parece meio fraco.<FIM>	conselho RAISE
+raise:800E9454	<VOZ:8073><E1><F1:0><ED>Está tão agitado.<FIM>	conselho RAISE
+raise:800E9474	<VOZ:8074><E1><F1:0><ED>Está bem tranquilo.<FIM>	conselho RAISE
+raise:800E9494	<VOZ:8075><E1><F1:0><ED>Parece um pouco timido.<FIM>	conselho RAISE
+raise:800E94B8	<VOZ:8076><E1><F1:0><ED>Parece bem amigavel.<FIM>	conselho RAISE
+raise:800E94E0	<VOZ:8077><E1><F1:0><ED>Parece que eles não se dão bem.<FIM>	conselho RAISE
+raise:800E9504	<VOZ:8078><E1><F1:0><ED>Parece que eles se dão bem.<FIM>	conselho RAISE
+raise:800E9528	<VOZ:8079><E1><F1:0><ED>Parece que ficou doente. Vamos deixar descansar um pouco.<FIM>	conselho RAISE
+raise:800E9570	<VOZ:807A><E1><F1:0><ED>Parece que já melhorou!<FIM>	conselho RAISE
+raise:800E9598	<VOZ:807B><E1><F1:0><ED>Hã? Um monstro do jardim {0} está chamando.<FIM>	conselho RAISE
+raise:800E965C	<VOZ:811A><E1><F1:0><ED>Está cheio de gas!<FIM>	conselho RAISE
+raise:800E9678	<VOZ:811B><E1><F1:0><ED>Se animou na hora!<FIM>	conselho RAISE
+raise:800E9698	<VOZ:811C><E1><F1:0><ED>Ta meio pra baixo, hein.<FIM>	conselho RAISE
+raise:800E96BC	<VOZ:811D><E1><F1:0><ED>Parece que ta de bom humor.<FIM>	conselho RAISE
+raise:800E96E0	<VOZ:811E><E1><F1:0><ED>Ta de otimo humor!<FIM>	conselho RAISE
+raise:800E9700	<VOZ:811F><E1><F1:0><ED>Parece que ta de mau humor.<FIM>	conselho RAISE
+raise:800E9728	<VOZ:8120><E1><F1:0><ED>Parece entediado.<FIM>	conselho RAISE
+raise:800E9744	<VOZ:8121><E1><F1:0><ED>Não ta com fome?<FIM>	conselho RAISE
+raise:800E976C	<VOZ:8122><E1><F1:0><ED>Não ta comendo demais?<FIM>	conselho RAISE
+raise:800E979C	<VOZ:8123><E1><F1:0><ED>Acho que cê mima demais.<FIM>	conselho RAISE
+raise:800E97C8	<VOZ:8124><E1><F1:0><ED>Acho que cê foi rigido demais.<FIM>	conselho RAISE
+raise:800E97F0	<VOZ:8125><E1><F1:0><ED>Tinha que se exercitar mais.<FIM>	conselho RAISE
+raise:800E981C	<VOZ:8126><E1><F1:0><ED>Ta ficando mais durão.<FIM>	conselho RAISE
+raise:800E9844	<VOZ:8127><E1><F1:0><ED>Ficou durão mesmo, hein!<FIM>	conselho RAISE
+raise:800E9874	<VOZ:8128><E1><F1:0><ED>Não ta ficando gordinho?<FIM>	conselho RAISE
+raise:800E989C	<VOZ:8129><E1><F1:0><ED>Não ta gordo demais?<FIM>	conselho RAISE
+raise:800E98C0	<VOZ:812A><E1><F1:0><ED>Ta meio magrinho.<FIM>	conselho RAISE
+raise:800E98E4	<VOZ:812B><E1><F1:0><ED>Não ta magro demais?<FIM>	conselho RAISE
+raise:800E990C	<VOZ:812C><E1><F1:0><ED>Tinha que estudar mais.<FIM>	conselho RAISE
+raise:800E9938	<VOZ:812D><E1><F1:0><ED>Parece ser dos espertos.<FIM>	conselho RAISE
+raise:800E9958	<VOZ:812E><E1><F1:0><ED>Um carinha bem gentil.<FIM>	conselho RAISE
+raise:800E9984	<VOZ:812F><E1><F1:0><ED>Esse ai da medo.<FIM>	conselho RAISE
+raise:800E99AC	<VOZ:8130><E1><F1:0><ED>Parece que tem garra!<FIM>	conselho RAISE
+raise:800E99D0	<VOZ:8131><E1><F1:0><ED>Parece um frouxo.<FIM>	conselho RAISE
+raise:800E99EC	<VOZ:8132><E1><F1:0><ED>Não para quieto.<FIM>	conselho RAISE
+raise:800E9A0C	<VOZ:8133><E1><F1:0><ED>Ta bem calmo.<FIM>	conselho RAISE
+raise:800E9A2C	<VOZ:8134><E1><F1:0><ED>Parece que ta corado.<FIM>	conselho RAISE
+raise:800E9A50	<VOZ:8135><E1><F1:0><ED>Um carinha amigavel.<FIM>	conselho RAISE
+raise:800E9A74	<VOZ:8136><E1><F1:0><ED>Eles não se dão bem.<FIM>	conselho RAISE
+raise:800E9A94	<VOZ:8137><E1><F1:0><ED>Eles se dão muito bem.<FIM>	conselho RAISE
+raise:800E9AB4	<VOZ:8138><E1><F1:0><ED>Ficou doente. Acho que cê puxou demais.<FIM>	conselho RAISE
+raise:800E9AF4	<VOZ:8139><E1><F1:0><ED>Parece que já melhorou.<FIM>	conselho RAISE
+raise:800E9B1C	<VOZ:813A><E1><F1:0><ED>Ué? Um monstro do jardim {0} ta chamando.<FIM>	conselho RAISE
+raise:800E9BE0	<VOZ:80BB><E1><F1:0><ED>Está tão animado!<FIM>	conselho RAISE
+raise:800E9C00	<VOZ:80BC><E1><F1:0><ED>Está se sentindo melhor!<FIM>	conselho RAISE
+raise:800E9C20	<VOZ:80BD><E1><F1:0><ED>Parece meio pra baixo.<FIM>	conselho RAISE
+raise:800E9C44	<VOZ:80BE><E1><F1:0><ED>Parece feliz.<FIM>	conselho RAISE
+raise:800E9C64	<VOZ:80BF><E1><F1:0><ED>O humor parece melhor agora.<FIM>	conselho RAISE
+raise:800E9C8C	<VOZ:80C0><E1><F1:0><ED>Está emburrado com alguma coisa.<FIM>	conselho RAISE
+raise:800E9CB4	<VOZ:80C1><E1><F1:0><ED>Parece entediado.<FIM>	conselho RAISE
+raise:800E9CD0	<VOZ:80C2><E1><F1:0><ED>Não está com fome?<FIM>	conselho RAISE
+raise:800E9D00	<VOZ:80C3><E1><F1:0><ED>Não está comendo demais?<FIM>	conselho RAISE
+raise:800E9D2C	<VOZ:80C4><E1><F1:0><ED>Talvez você esteja mimando.<FIM>	conselho RAISE
+raise:800E9D58	<VOZ:80C5><E1><F1:0><ED>Não está sendo rigido demais?<FIM>	conselho RAISE
+raise:800E9D84	<VOZ:80C6><E1><F1:0><ED>Devia se exercitar mais.<FIM>	conselho RAISE
+raise:800E9DB0	<VOZ:80C7><E1><F1:0><ED>Está ficando mais forte.<FIM>	conselho RAISE
+raise:800E9DD8	<VOZ:80C8><E1><F1:0><ED>Ficou tão forte!<FIM>	conselho RAISE
+raise:800E9E04	<VOZ:80C9><E1><F1:0><ED>Não está ficando gordinho?<FIM>	conselho RAISE
+raise:800E9E2C	<VOZ:80CA><E1><F1:0><ED>Não está gordo demais?<FIM>	conselho RAISE
+raise:800E9E50	<VOZ:80CB><E1><F1:0><ED>Está ficando mais magro.<FIM>	conselho RAISE
+raise:800E9E78	<VOZ:80CC><E1><F1:0><ED>Não está magro demais?<FIM>	conselho RAISE
+raise:800E9EA0	<VOZ:80CD><E1><F1:0><ED>Devia estudar mais.<FIM>	conselho RAISE
+raise:800E9ECC	<VOZ:80CE><E1><F1:0><ED>Parece esperto.<FIM>	conselho RAISE
+raise:800E9EE8	<VOZ:80CF><E1><F1:0><ED>Parece gentil.<FIM>	conselho RAISE
+raise:800E9F08	<VOZ:80D0><E1><F1:0><ED>Parece feroz.<FIM>	conselho RAISE
+raise:800E9F28	<VOZ:80D1><E1><F1:0><ED>Parece paciente.<FIM>	conselho RAISE
+raise:800E9F48	<VOZ:80D2><E1><F1:0><ED>Parece fraco.<FIM>	conselho RAISE
+raise:800E9F64	<VOZ:80D3><E1><F1:0><ED>Está tão agitado.<FIM>	conselho RAISE
+raise:800E9F8C	<VOZ:80D4><E1><F1:0><ED>Está bem calmo.<FIM>	conselho RAISE
+raise:800E9FAC	<VOZ:80D5><E1><F1:0><ED>Parece timido.<FIM>	conselho RAISE
+raise:800E9FD0	<VOZ:80D6><E1><F1:0><ED>É tão amigavel.<FIM>	conselho RAISE
+raise:800E9FF4	<VOZ:80D7><E1><F1:0><ED>Eles não se dão bem.<FIM>	conselho RAISE
+raise:800EA014	<VOZ:80D8><E1><F1:0><ED>Parece que eles se dão bem.<FIM>	conselho RAISE
+raise:800EA034	<VOZ:80D9><E1><F1:0><ED>Parece que ficou doente. Vamos deixar descansar.<FIM>	conselho RAISE
+raise:800EA080	<VOZ:80DA><E1><F1:0><ED>Parece que já melhorou.<FIM>	conselho RAISE
+raise:800EA0A4	<VOZ:80DB><E1><F1:0><ED>Ué? Um monstro do jardim {0} está chamando.<FIM>	conselho RAISE
+raise:800EA16C	<VOZ:8179><E1><F1:0><ED>Tem energia de sobra!<FIM>	conselho RAISE
+raise:800EA188	<VOZ:817A><E1><F1:0><ED>Recuperou a energia!<FIM>	conselho RAISE
+raise:800EA1A8	<VOZ:817B><E1><F1:0><ED>Parece que está pra baixo.<FIM>	conselho RAISE
+raise:800EA1D0	<VOZ:817C><E1><F1:0><ED>Parece que está de bom humor.<FIM>	conselho RAISE
+raise:800EA1F4	<VOZ:817D><E1><F1:0><ED>O humor melhorou muito!<FIM>	conselho RAISE
+raise:800EA220	<VOZ:817E><E1><F1:0><ED>Está de mau humor.<FIM>	conselho RAISE
+raise:800EA244	<VOZ:817F><E1><F1:0><ED>Parece entediado.<FIM>	conselho RAISE
+raise:800EA268	<VOZ:8180><E1><F1:0><ED>Não está com fome?<FIM>	conselho RAISE
+raise:800EA290	<VOZ:8181><E1><F1:0><ED>Não está comendo demais?<FIM>	conselho RAISE
+raise:800EA2C0	<VOZ:8182><E1><F1:0><ED>Ei, você está mimando ele!<FIM>	conselho RAISE
+raise:800EA2EC	<VOZ:8183><E1><F1:0><ED>Não está rigido demais?<FIM>	conselho RAISE
+raise:800EA314	<VOZ:8184><E1><F1:0><ED>Devia se exercitar mais!<FIM>	conselho RAISE
+raise:800EA340	<VOZ:8185><E1><F1:0><ED>Está ficando mais durão.<FIM>	conselho RAISE
+raise:800EA368	<VOZ:8186><E1><F1:0><ED>Ficou muito mais durão!<FIM>	conselho RAISE
+raise:800EA390	<VOZ:8187><E1><F1:0><ED>Está meio gordinho.<FIM>	conselho RAISE
+raise:800EA3AC	<VOZ:8188><E1><F1:0><ED>Ei, está gordo demais!<FIM>	conselho RAISE
+raise:800EA3D0	<VOZ:8189><E1><F1:0><ED>Está ficando magro!<FIM>	conselho RAISE
+raise:800EA3F8	<VOZ:818A><E1><F1:0><ED>Não está magro demais?<FIM>	conselho RAISE
+raise:800EA41C	<VOZ:818B><E1><F1:0><ED>Devia estudar mais.<FIM>	conselho RAISE
+raise:800EA448	<VOZ:818C><E1><F1:0><ED>Parece esperto!<FIM>	conselho RAISE
+raise:800EA464	<VOZ:818D><E1><F1:0><ED>Parece gentil!<FIM>	conselho RAISE
+raise:800EA488	<VOZ:818E><E1><F1:0><ED>Parece feroz!<FIM>	conselho RAISE
+raise:800EA4A8	<VOZ:818F><E1><F1:0><ED>Parece durão!<FIM>	conselho RAISE
+raise:800EA4CC	<VOZ:8190><E1><F1:0><ED>Parece um frouxo!<FIM>	conselho RAISE
+raise:800EA4EC	<VOZ:8191><E1><F1:0><ED>Não para quieto!<FIM>	conselho RAISE
+raise:800EA510	<VOZ:8192><E1><F1:0><ED>Está calmo.<FIM>	conselho RAISE
+raise:800EA530	<VOZ:8193><E1><F1:0><ED>Parece que é timido!<FIM>	conselho RAISE
+raise:800EA558	<VOZ:8194><E1><F1:0><ED>É muito amigavel!<FIM>	conselho RAISE
+raise:800EA580	<VOZ:8195><E1><F1:0><ED>Eles não se dão bem!<FIM>	conselho RAISE
+raise:800EA5A4	<VOZ:8196><E1><F1:0><ED>Eles se dão muito bem!<FIM>	conselho RAISE
+raise:800EA5C8	<VOZ:8197><E1><F1:0><ED>Ficou doente! A culpa é sua, viu!<FIM>	conselho RAISE
+raise:800EA610	<VOZ:8198><E1><F1:0><ED>Parece que melhorou!<FIM>	conselho RAISE
+raise:800EA638	<VOZ:8199><E1><F1:0><ED>Hm? Um monstro do jardim {0} está chamando!<FIM>	conselho RAISE
+raise:800EA700	<VOZ:823A><E1><F1:0><ED>Está cheio de energia.<FIM>	conselho RAISE
+raise:800EA720	<VOZ:823B><E1><F1:0><ED>Já está se sentindo melhor.<FIM>	conselho RAISE
+raise:800EA744	<VOZ:823C><E1><F1:0><ED>Parece um pouco pra baixo.<FIM>	conselho RAISE
+raise:800EA768	<VOZ:823D><E1><F1:0><ED>Parece estar de bom humor.<FIM>	conselho RAISE
+raise:800EA78C	<VOZ:823E><E1><F1:0><ED>O humor parece ter melhorado.<FIM>	conselho RAISE
+raise:800EA7B8	<VOZ:823F><E1><F1:0><ED>Parece estar de mau humor.<FIM>	conselho RAISE
+raise:800EA7E0	<VOZ:8240><E1><F1:0><ED>Parece entediado.<FIM>	conselho RAISE
+raise:800EA800	<VOZ:8241><E1><F1:0><ED>Não está com fome?<FIM>	conselho RAISE
+raise:800EA830	<VOZ:8242><E1><F1:0><ED>Não está dando comida um pouco demais?<FIM>	conselho RAISE
+raise:800EA868	<VOZ:8243><E1><F1:0><ED>Não está mimando um pouco?<FIM>	conselho RAISE
+raise:800EA89C	<VOZ:8244><E1><F1:0><ED>Não está sendo um pouco rigido?<FIM>	conselho RAISE
+raise:800EA8C4	<VOZ:8245><E1><F1:0><ED>Devia se exercitar mais.<FIM>	conselho RAISE
+raise:800EA8F4	<VOZ:8246><E1><F1:0><ED>Está ficando mais forte.<FIM>	conselho RAISE
+raise:800EA920	<VOZ:8247><E1><F1:0><ED>Ficou muito mais forte.<FIM>	conselho RAISE
+raise:800EA94C	<VOZ:8248><E1><F1:0><ED>Está um pouco gordinho.<FIM>	conselho RAISE
+raise:800EA974	<VOZ:8249><E1><F1:0><ED>Não está gordo demais?<FIM>	conselho RAISE
+raise:800EA99C	<VOZ:824A><E1><F1:0><ED>Está um pouco magrinho.<FIM>	conselho RAISE
+raise:800EA9C4	<VOZ:824B><E1><F1:0><ED>Não está magro demais?<FIM>	conselho RAISE
+raise:800EA9EC	<VOZ:824C><E1><F1:0><ED>Devia estudar mais.<FIM>	conselho RAISE
+raise:800EAA1C	<VOZ:824D><E1><F1:0><ED>Parece inteligente.<FIM>	conselho RAISE
+raise:800EAA38	<VOZ:824E><E1><F1:0><ED>Parece gentil.<FIM>	conselho RAISE
+raise:800EAA5C	<VOZ:824F><E1><F1:0><ED>Parece feroz.<FIM>	conselho RAISE
+raise:800EAA7C	<VOZ:8250><E1><F1:0><ED>Parece paciente.<FIM>	conselho RAISE
+raise:800EAAA0	<VOZ:8251><E1><F1:0><ED>Parece fragil.<FIM>	conselho RAISE
+raise:800EAAC0	<VOZ:8252><E1><F1:0><ED>Está bem agitado.<FIM>	conselho RAISE
+raise:800EAAE8	<VOZ:8253><E1><F1:0><ED>Está bem calmo.<FIM>	conselho RAISE
+raise:800EAB08	<VOZ:8254><E1><F1:0><ED>Parece um pouco timido.<FIM>	conselho RAISE
+raise:800EAB30	<VOZ:8255><E1><F1:0><ED>Parece muito amigavel.<FIM>	conselho RAISE
+raise:800EAB58	<VOZ:8256><E1><F1:0><ED>Parece que eles não se dão bem.<FIM>	conselho RAISE
+raise:800EAB7C	<VOZ:8257><E1><F1:0><ED>Parece que eles se dão bem.<FIM>	conselho RAISE
+raise:800EABA0	<VOZ:8258><E1><F1:0><ED>Parece que ficou doente. Vamos deixar descansar um pouco.<FIM>	conselho RAISE
+raise:800EABF0	<VOZ:8259><E1><F1:0><ED>Parece que se recuperou.<FIM>	conselho RAISE
+raise:800EAC18	<VOZ:825A><E1><F1:0><ED>Ué? Um monstro do jardim {0} está chamando.<FIM>	conselho RAISE
+raise:800EACDC	<VOZ:8299><E1><F1:0><ED>Cheio de vigor, hein.<FIM>	conselho RAISE
+raise:800EACFC	<VOZ:829A><E1><F1:0><ED>Ho ho... Está se sentindo melhor.<FIM>	conselho RAISE
+raise:800EAD20	<VOZ:829B><E1><F1:0><ED>Parece um pouco pra baixo.<FIM>	conselho RAISE
+raise:800EAD48	<VOZ:829C><E1><F1:0><ED>Ho ho... Parece animado.<FIM>	conselho RAISE
+raise:800EAD74	<VOZ:829D><E1><F1:0><ED>O humor parece ter melhorado.<FIM>	conselho RAISE
+raise:800EADA0	<VOZ:829E><E1><F1:0><ED>Parece estar de mau humor.<FIM>	conselho RAISE
+raise:800EADC8	<VOZ:829F><E1><F1:0><ED>Parece entediado.<FIM>	conselho RAISE
+raise:800EADE8	<VOZ:82A0><E1><F1:0><ED>Parece com fome, hein?<FIM>	conselho RAISE
+raise:800EAE14	<VOZ:82A1><E1><F1:0><ED>Não está comendo um tanto demais?<FIM>	conselho RAISE
+raise:800EAE48	<VOZ:82A2><E1><F1:0><ED>Talvez esteja mimando um pouco.<FIM>	conselho RAISE
+raise:800EAE7C	<VOZ:82A3><E1><F1:0><ED>Ser rigido demais é maldade, viu.<FIM>	conselho RAISE
+raise:800EAEA8	<VOZ:82A4><E1><F1:0><ED>Devia se exercitar mais.<FIM>	conselho RAISE
+raise:800EAED4	<VOZ:82A5><E1><F1:0><ED>Está ficando mais robusto.<FIM>	conselho RAISE
+raise:800EAEFC	<VOZ:82A6><E1><F1:0><ED>Ho ho... Ficou bem mais robusto.<FIM>	conselho RAISE
+raise:800EAF2C	<VOZ:82A7><E1><F1:0><ED>Está um pouco rechonchudo, hein.<FIM>	conselho RAISE
+raise:800EAF54	<VOZ:82A8><E1><F1:0><ED>Não está rechonchudo demais?<FIM>	conselho RAISE
+raise:800EAF78	<VOZ:82A9><E1><F1:0><ED>Está um pouco magro, hein.<FIM>	conselho RAISE
+raise:800EAFA0	<VOZ:82AA><E1><F1:0><ED>Não está magro demais?<FIM>	conselho RAISE
+raise:800EAFC4	<VOZ:82AB><E1><F1:0><ED>Devia estudar mais.<FIM>	conselho RAISE
+raise:800EAFF0	<VOZ:82AC><E1><F1:0><ED>Ho ho... Parece sabio.<FIM>	conselho RAISE
+raise:800EB014	<VOZ:82AD><E1><F1:0><ED>Parece gentil.<FIM>	conselho RAISE
+raise:800EB038	<VOZ:82AE><E1><F1:0><ED>Ho ho... Parece bem assustador.<FIM>	conselho RAISE
+raise:800EB064	<VOZ:82AF><E1><F1:0><ED>Parece paciente.<FIM>	conselho RAISE
+raise:800EB088	<VOZ:82B0><E1><F1:0><ED>Parece fraquinho.<FIM>	conselho RAISE
+raise:800EB0A8	<VOZ:82B1><E1><F1:0><ED>Está agitado, hein.<FIM>	conselho RAISE
+raise:800EB0C8	<VOZ:82B2><E1><F1:0><ED>Está bem tranquilo.<FIM>	conselho RAISE
+raise:800EB0E8	<VOZ:82B3><E1><F1:0><ED>Ho ho... Parece timido.<FIM>	conselho RAISE
+raise:800EB114	<VOZ:82B4><E1><F1:0><ED>Parece muito amigavel.<FIM>	conselho RAISE
+raise:800EB13C	<VOZ:82B5><E1><F1:0><ED>Parece que eles não se dão bem.<FIM>	conselho RAISE
+raise:800EB160	<VOZ:82B6><E1><F1:0><ED>Parece que eles se dão bem.<FIM>	conselho RAISE
+raise:800EB184	<VOZ:82B7><E1><F1:0><ED>Parece que ficou doente. É melhor deixar descansar.<FIM>	conselho RAISE
+raise:800EB1D0	<VOZ:82B8><E1><F1:0><ED>Parece que se recuperou.<FIM>	conselho RAISE
+raise:800EB1F8	<VOZ:82B9><E1><F1:0><ED>Ho? Um monstro do jardim {0} está chamando.<FIM>	conselho RAISE
+raise:800EB2BC	<VOZ:81D8><E1><F1:0><ED>Está cheio de energia.<FIM>	conselho RAISE
+raise:800EB2D8	<VOZ:81D9><E1><F1:0><ED>Recuperou a energia.<FIM>	conselho RAISE
+raise:800EB2F8	<VOZ:81DA><E1><F1:0><ED>Parece fraco.<FIM>	conselho RAISE
+raise:800EB31C	<VOZ:81DB><E1><F1:0><ED>Parece estar de bom humor.<FIM>	conselho RAISE
+raise:800EB340	<VOZ:81DC><E1><F1:0><ED>O humor parece ter melhorado.<FIM>	conselho RAISE
+raise:800EB368	<VOZ:81DD><E1><F1:0><ED>Parece estar de mau humor.<FIM>	conselho RAISE
+raise:800EB38C	<VOZ:81DE><E1><F1:0><ED>Parece entediado.<FIM>	conselho RAISE
+raise:800EB3A8	<VOZ:81DF><E1><F1:0><ED>Não está com fome?<FIM>	conselho RAISE
+raise:800EB3D4	<VOZ:81E0><E1><F1:0><ED>Não está comendo demais?<FIM>	conselho RAISE
+raise:800EB408	<VOZ:81E1><E1><F1:0><ED>Parece que você o mimou.<FIM>	conselho RAISE
+raise:800EB438	<VOZ:81E2><E1><F1:0><ED>Ser rigido demais também tem seus problemas.<FIM>	conselho RAISE
+raise:800EB46C	<VOZ:81E3><E1><F1:0><ED>Precisa de mais exercicio.<FIM>	conselho RAISE
+raise:800EB498	<VOZ:81E4><E1><F1:0><ED>Está ficando mais forte.<FIM>	conselho RAISE
+raise:800EB4C0	<VOZ:81E5><E1><F1:0><ED>Ficou muito mais forte.<FIM>	conselho RAISE
+raise:800EB4E8	<VOZ:81E6><E1><F1:0><ED>Está um pouco gordo.<FIM>	conselho RAISE
+raise:800EB50C	<VOZ:81E7><E1><F1:0><ED>Não está gordo demais?<FIM>	conselho RAISE
+raise:800EB534	<VOZ:81E8><E1><F1:0><ED>Está um pouco magro.<FIM>	conselho RAISE
+raise:800EB558	<VOZ:81E9><E1><F1:0><ED>Não está magro demais?<FIM>	conselho RAISE
+raise:800EB580	<VOZ:81EA><E1><F1:0><ED>Precisa estudar mais.<FIM>	conselho RAISE
+raise:800EB5AC	<VOZ:81EB><E1><F1:0><ED>Parece inteligente.<FIM>	conselho RAISE
+raise:800EB5C8	<VOZ:81EC><E1><F1:0><ED>Parece docil.<FIM>	conselho RAISE
+raise:800EB5E8	<VOZ:81ED><E1><F1:0><ED>Parece selvagem.<FIM>	conselho RAISE
+raise:800EB604	<VOZ:81EE><E1><F1:0><ED>Parece resistente.<FIM>	conselho RAISE
+raise:800EB624	<VOZ:81EF><E1><F1:0><ED>Parece fraco.<FIM>	conselho RAISE
+raise:800EB640	<VOZ:81F0><E1><F1:0><ED>Está agitado.<FIM>	conselho RAISE
+raise:800EB660	<VOZ:81F1><E1><F1:0><ED>Está calmo.<FIM>	conselho RAISE
+raise:800EB680	<VOZ:81F2><E1><F1:0><ED>Parece envergonhado.<FIM>	conselho RAISE
+raise:800EB6A4	<VOZ:81F3><E1><F1:0><ED>Parece amigavel.<FIM>	conselho RAISE
+raise:800EB6C8	<VOZ:81F4><E1><F1:0><ED>Eles não combinam.<FIM>	conselho RAISE
+raise:800EB6EC	<VOZ:81F5><E1><F1:0><ED>Eles combinam.<FIM>	conselho RAISE
+raise:800EB710	<VOZ:81F6><E1><F1:0><ED>Ficou doente. O problema deve ser a sua criação.<FIM>	conselho RAISE
+raise:800EB758	<VOZ:81F7><E1><F1:0><ED>Parece que se recuperou.<FIM>	conselho RAISE
+raise:800EB780	<VOZ:81F8><E1><F1:0><ED>...Hm? Um monstro do jardim {0} está chamando.<FIM>	conselho RAISE
+raise:800EB84C	<VOZ:82F8><E1><F1:0><ED>Está cheio de energia.<FIM>	conselho RAISE
+raise:800EB868	<VOZ:82F9><E1><F1:0><ED>Está se sentindo melhor.<FIM>	conselho RAISE
+raise:800EB888	<VOZ:82FA><E1><F1:0><ED>Parece pra baixo.<FIM>	conselho RAISE
+raise:800EB8AC	<VOZ:82FB><E1><F1:0><ED>Parece estar de bom humor.<FIM>	conselho RAISE
+raise:800EB8D0	<VOZ:82FC><E1><F1:0><ED>O humor melhorou.<FIM>	conselho RAISE
+raise:800EB8FC	<VOZ:82FD><E1><F1:0><ED>Parece estar de mau humor.<FIM>	conselho RAISE
+raise:800EB920	<VOZ:82FE><E1><F1:0><ED>Parece entediado.<FIM>	conselho RAISE
+raise:800EB93C	<VOZ:82FF><E1><F1:0><ED>Não está com fome?<FIM>	conselho RAISE
+raise:800EB968	<VOZ:8300><E1><F1:0><ED>Não está comendo demais?<FIM>	conselho RAISE
+raise:800EB998	<VOZ:8301><E1><F1:0><ED>Ser bonzinho não é tudo.<FIM>	conselho RAISE
+raise:800EB9D0	<VOZ:8302><E1><F1:0><ED>Ser rigido demais também não é bom.<FIM>	conselho RAISE
+raise:800EBA04	<VOZ:8303><E1><F1:0><ED>Precisa de mais exercicio.<FIM>	conselho RAISE
+raise:800EBA30	<VOZ:8304><E1><F1:0><ED>Está ficando mais forte.<FIM>	conselho RAISE
+raise:800EBA58	<VOZ:8305><E1><F1:0><ED>Ficou bem mais forte.<FIM>	conselho RAISE
+raise:800EBA80	<VOZ:8306><E1><F1:0><ED>Está um pouco gordinho.<FIM>	conselho RAISE
+raise:800EBAA4	<VOZ:8307><E1><F1:0><ED>Não está gordo demais?<FIM>	conselho RAISE
+raise:800EBACC	<VOZ:8308><E1><F1:0><ED>Está um pouco magro.<FIM>	conselho RAISE
+raise:800EBAF0	<VOZ:8309><E1><F1:0><ED>Não está magro demais?<FIM>	conselho RAISE
+raise:800EBB18	<VOZ:830A><E1><F1:0><ED>Precisa estudar mais.<FIM>	conselho RAISE
+raise:800EBB44	<VOZ:830B><E1><F1:0><ED>Parece esperto.<FIM>	conselho RAISE
+raise:800EBB60	<VOZ:830C><E1><F1:0><ED>Parece gentil.<FIM>	conselho RAISE
+raise:800EBB80	<VOZ:830D><E1><F1:0><ED>Parece feroz.<FIM>	conselho RAISE
+raise:800EBB9C	<VOZ:830E><E1><F1:0><ED>Parece paciente.<FIM>	conselho RAISE
+raise:800EBBBC	<VOZ:830F><E1><F1:0><ED>Parece fraco.<FIM>	conselho RAISE
+raise:800EBBD8	<VOZ:8310><E1><F1:0><ED>Está agitado.<FIM>	conselho RAISE
+raise:800EBBF8	<VOZ:8311><E1><F1:0><ED>Está calmo.<FIM>	conselho RAISE
+raise:800EBC18	<VOZ:8312><E1><F1:0><ED>Parece timido.<FIM>	conselho RAISE
+raise:800EBC3C	<VOZ:8313><E1><F1:0><ED>Parece amigavel.<FIM>	conselho RAISE
+raise:800EBC64	<VOZ:8314><E1><F1:0><ED>Eles não se dão bem.<FIM>	conselho RAISE
+raise:800EBC88	<VOZ:8315><E1><F1:0><ED>Eles se dão bem.<FIM>	conselho RAISE
+raise:800EBCAC	<VOZ:8316><E1><F1:0><ED>Parece que ficou doente. Deixe descansar um pouco.<FIM>	conselho RAISE
+raise:800EBCF0	<VOZ:8317><E1><F1:0><ED>Parece que se recuperou.<FIM>	conselho RAISE
+raise:800EBD18	<VOZ:8318><E1><F1:0><ED>Opa. Um monstro do jardim {0} está chamando.<FIM>	conselho RAISE
+raise:800EFA04	Lago<@4>Montanha<@8>Planicie<@12>Bosque<@16>Deserto<@20>Rochoso<@24>Gelo	montado pelo código
+raise:800F0590	{224}Mover  {226}OK  {229}Voltar	rótulo RAISE
+raise:800F05AC	{237}{238}Mover  {226}OK  {229}Voltar	rótulo RAISE
+raise:800F05C8	{237}{238}Mover {226}OK {229}Cancelar	rótulo RAISE
+raise:800F05E8	{236}{235}Mover  {226}OK  {229}Voltar	rótulo RAISE
+raise:800F1CEE	Monstro num.	montado pelo código
+chess:80100CE0	Desistir?	CHESS
+chess:80100D3C	 não pode ser revivido.	montado pelo código
+chess:80100D58	Sem alvos, a técnica não pode ser usada.	CHESS
+chess:80100D88	Sem casas para escolher; não da para usar.	CHESS
+chess:80100DB4	Sem lugar para mover.	CHESS
+chess:80100DCC	Não pode mover.	CHESS
+chess:80100DDC	Turno Sonico!<@14>Primeiro, faça<@28>uma ação normal.	CHESS
+chess:80100E2C	Pode mover mais uma vez.	CHESS
+chess:80100E44	Escolha para onde<@14>mover.	CHESS
+chess:80100E6C	Escolha onde fica<@14>a Capsula.	CHESS
+chess:80100E9C	Escolha onde<@14>reviver um aliado.	CHESS
+chess:80100ED4	Nenhum aliado para<@14>reviver!	CHESS
+chess:80100F0C	Capsula	CHESS
+chess:80100F20	Perde se ela quebrar	CHESS
+chess:80100F94	Unir?	CHESS
+chess:801012F4	Ha dois jeitos de vencer no modo Batalha.	CHESS
+chess:80101334	Um: derrotar todos os monstros inimigos.	CHESS
+chess:80101364	Dois: quebrar a Capsula de Ouro inimiga.	CHESS
+chess:80101390	<P><ED>Se a sua Capsula de Ouro quebrar, você perde mesmo com monstros vivos. Cuidado!<FIM>	CHESS
+chess:801013F8	Vença no modo Batalha para trocar uma peça sua por uma peça inimiga. Isso é uma troca.	CHESS
+chess:80101460	Se o inimigo tiver uma peça que você quer, tente derrota-la!	CHESS
+chess:801014AE	Para trocar pelo monstro da Capsula de Ouro, quebre a Capsula de Ouro.	CHESS
+chess:80101502	<P><ED>Vença essa batalha, e uma peça inimiga derrotada	CHESS
+chess:80101544	<P><ED>pode ser trocada por uma das 6 peças que você usou no modo Batalha.<FIM>	CHESS
+chess:8010159C	Cada tribo de monstro se move de um jeito.	CHESS
+chess:801015D2	<P><ED>Mova as peças para ver.<FIM>	CHESS
+chess:80101608	A Capsula de Ouro pode ser movida dentro da sua base.	CHESS
+chess:80101642	<P><ED>Veja a sua base na visão do campo (botão Quadrado).<FIM>	CHESS
+chess:80101688	Monstros têm 3 tipos: Mente, Garra e Calmo.	CHESS
+chess:801016C8	Cada um tem suas vantagens.	CHESS
+chess:80101702	Mente vence Garra,	CHESS
+chess:80101732	Garra vence Calmo,	CHESS
+chess:80101760	e Calmo vence Mente.	CHESS
+chess:80101794	Entendeu?<FIM>	CHESS
+chess:801017A4	<F1:0><ED>Atacar de um lugar mais alto é mais forte.<FIM>	CHESS
+chess:801017DC	<F1:0><ED>No ataque, não importa para onde a peça olha.<FIM>	CHESS
+chess:80101820	Subir degraus gasta mais movimento.	CHESS
+chess:8010184A	<P><ED>Então ela não anda tão longe. Cuidado.<FIM>	CHESS
+chess:801018A4	Caiu na casa Movimento Extra.	CHESS
+chess:801018C6	<P><ED>Você pode mover uma peça de novo.<FIM>	CHESS
+chess:801018FC	Caiu numa casa de Ovo.	CHESS
+chess:80101948	Caiu numa casa de Dano.	CHESS
+chess:8010196E	<P><ED>O HP da sua peça cai 10%.<FIM>	CHESS
+chess:8010199C	<ED>Caiu numa casa de Menos Movimento.	CHESS
+chess:801019CA	<P><ED>O movimento da sua peça cai por um tempo.<FIM>	CHESS
+chess:80101A08	<ED>Nenhuma casa especial.<FIM>	CHESS
+chess:80101A28	<ED>Casa espec.:<@8>{0}<FIM>	montado pelo código
+chess:80101A4C	<ED>Casa espec.:<@8>{0}{0}<FIM>	montado pelo código
+chess:80101AFC	<E4:1><ED>O melhor é passar.<FIM>	CHESS
+chess:80101B1C	<E4:3><ED>Turnos sem poder agir:	montado pelo código
+chess:80101B3C	.<FIM>	montado pelo código
+chess:80101BB2	O-o quê...? Meus monstros perderam para alguém como você...! Mas não se esqueça...	CHESS
+chess:80101C14	Mesmo que me vença, não vai vencer o Yugi... o "outro Yugi"...	CHESS
+chess:80101C5E	<P><VOZ:8200><E1><ED>Vença o "outro Yugi" ou nunca sera o melhor... Fuhahahaha!<FIM>	CHESS
+chess:801021B4	Erro	montado pelo código
+yuugi:80063940	Luckicky	monstro
+yuugi:8006397C	Crab King	monstro
+yuugi:800639B8	Hapippy	monstro
+yuugi:800639F4	Ninja Squid	monstro
+yuugi:80063A30	Mystical Elf	monstro
+yuugi:80063A6C	Fiddler King	monstro
+yuugi:80063AA8	Hunter Whale	monstro
+yuugi:80063AE4	Marinak	monstro
+yuugi:80063B20	Mister Starfish	monstro
+yuugi:80063B5C	Sweeter	monstro
+yuugi:80063B98	Chick Bomb	monstro
+yuugi:80063BD4	Melora	monstro
+yuugi:80063C10	Hampton	monstro
+yuugi:80063C4C	Tyhone	monstro
+yuugi:80063C88	Hat Bobo	monstro
+yuugi:80063CC4	Toppo	monstro
+yuugi:80063D00	Chun-Chun	monstro
+yuugi:80063D3C	Pippy	monstro
+yuugi:80063D78	Sudarren	monstro
+yuugi:80063DB4	Torigun	monstro
+yuugi:80063DF0	Beacrow	monstro
+yuugi:80063E2C	Pinker	monstro
+yuugi:80063E68	Wiseman	monstro
+yuugi:80063EA4	Sonic Eye	monstro
+yuugi:80063EE0	Flash Eye	monstro
+yuugi:80063F1C	Bone Turtle	monstro
+yuugi:80063F58	Zoid "M"	monstro
+yuugi:80063F94	Skull Shell	monstro
+yuugi:80063FD0	Red Head	monstro
+yuugi:8006400C	Dinosaur Wing	monstro
+yuugi:80064048	Gumbo	monstro
+yuugi:80064084	Zott	monstro
+yuugi:800640C0	Simaleon	monstro
+yuugi:800640FC	Runner Lizard	monstro
+yuugi:80064138	Metal Turtle	monstro
+yuugi:80064174	Cobrada	monstro
+yuugi:800641B0	Blue Head	monstro
+yuugi:800641EC	Kappa Man	monstro
+yuugi:80064228	Thorn	monstro
+yuugi:80064264	Bamboo Man	monstro
+yuugi:800642A0	Mandragon	monstro
+yuugi:800642DC	Carrotragon	monstro
+yuugi:80064318	Eye Mouth	monstro
+yuugi:80064354	Lolisly	monstro
+yuugi:80064390	Flower Man	monstro
+yuugi:800643CC	Nameyochiko	monstro
+yuugi:80064408	Tribeans	monstro
+yuugi:80064444	Smiley	monstro
+yuugi:80064480	Traplant	monstro
+yuugi:800644BC	Palmey	monstro
+yuugi:800644F8	Swapiro	monstro
+yuugi:80064534	Rocky	monstro
+yuugi:80064570	Ropp	monstro
+yuugi:800645AC	Mogley	monstro
+yuugi:800645E8	Brain Slime	monstro
+yuugi:80064624	Nama Hargen	monstro
+yuugi:80064660	Meowball	monstro
+yuugi:8006469C	Batty	monstro
+yuugi:800646D8	Mimmy	monstro
+yuugi:80064714	Calico Meowball	monstro
+yuugi:80064750	Armer	monstro
+yuugi:8006478C	Hargen X	monstro
+yuugi:800647C8	Bowarin	monstro
+yuugi:80064804	Megaton	monstro
+yuugi:80064840	Boilman	monstro
+yuugi:8006487C	Pilorin	monstro
+yuugi:800648B8	Gigaton	monstro
+yuugi:800648F4	Armorsaurus	monstro
+yuugi:80064930	Beeton	monstro
+yuugi:8006496C	Mu	monstro
+yuugi:800649A8	Mothkid	monstro
+yuugi:800649E4	Red Scorpion	monstro
+yuugi:80064A20	Blue Scissors	monstro
+yuugi:80064A5C	Little Flea	monstro
+yuugi:80064A98	Hyper Scissors	monstro
+yuugi:80064AD4	Hyper Beetle	monstro
+yuugi:80064B10	Egg Pa	monstro
+yuugi:80064B4C	Egg Grandpa	monstro
+yuugi:80064B88	Hatenan	monstro
+yuugi:80064BC4	Hitotsu-Me Giant	monstro
+yuugi:80064C00	The Great "Pa"	monstro
+yuugi:80064C3C	Big Foot	monstro
+yuugi:80064C78	Hanya-chan	monstro
+yuugi:80064CB4	Yeti	monstro
+yuugi:80064CF0	Head Sucker	monstro
+yuugi:80064D2C	Wight	monstro
+yuugi:80064D68	Aludra	monstro
+yuugi:80064DA4	Tutankhamun	monstro
+yuugi:80064DE0	The Skull	monstro
+yuugi:80064E1C	Ororon	monstro
+yuugi:80064E58	Drabomb	monstro
+yuugi:80064E94	Guarder Dragon	monstro
+yuugi:80064ED0	Blackland Dragon	monstro
+yuugi:80064F0C	Blue-Eyes Dragon	monstro
+yuugi:80064F48	Slime	monstro
+yuugi:80064F84	Eyeball	monstro
+yuugi:80064FC0	Eyeronoid	monstro
+yuugi:80064FFC	Love-chan	monstro
+yuugi:80065038	Tarorin	monstro
+yuugi:80065074	Demonis	monstro
+yuugi:800650B0	Spinner	monstro
+yuugi:800650EC	Shoey	monstro
+yuugi:80065128	Zorc	monstro
+yuugi:8006D670	 Garra	tipo_monstro
+yuugi:8006D678	 Mente	tipo_monstro
+yuugi:8006D680	 Calmo	tipo_monstro
+yuugi:8006388C	Sim	sim_nao
+yuugi:80063890	Não	sim_nao
+etc:800B2DC4	Bem	estado
+etc:800B2DC8	Fome	estado
+etc:800B2DCC	Sono	estado
+etc:800B2DD0	Cochilo	estado
+etc:800B2DD4	Doente	estado
+etc:800B2DD8	Sumiu	estado
+chess:80100F40	Capsula	rotulo_u8
+yuugi:8006B2A4	Revanche	técnica
+yuugi:8006B2BC	Quando atingido, pode ficar bravo e revidar.	descrição de técnica
+yuugi:8006B2FC	Dança Esquisita	técnica
+yuugi:8006B314	Ataca com uma dança esquisita. So na agua.	descrição de técnica
+yuugi:8006B354	Festa na Piscina	técnica
+yuugi:8006B36C	Cria um redemoinho que alaga as casas proximas por um tempo.	descrição de técnica
+yuugi:8006B3AC	Mergulho	técnica
+yuugi:8006B3C4	Se atingido na agua, pode mergulhar para desviar.	descrição de técnica
+yuugi:8006B404	Oração	técnica
+yuugi:8006B41C	Oração pela paz: baixa o ataque dos inimigos por um tempo.	descrição de técnica
+yuugi:8006B45C	Gêiser	técnica
+yuugi:8006B474	Lança um inimigo num gêiser para outra casa.	descrição de técnica
+yuugi:8006B4B4	Agua Gostosa	técnica
+yuugi:8006B4CC	Agua gostosa recupera 100% do HP de um aliado.	descrição de técnica
+yuugi:8006B50C	Chuva de Raios	técnica
+yuugi:8006B524	Lança raios em todos os inimigos proximos.	descrição de técnica
+yuugi:8006B564	Raio Ocular	técnica
+yuugi:8006B57C	Dispara raios dos olhos num inimigo distante.	descrição de técnica
+yuugi:8006B5BC	Jato d'Agua	técnica
+yuugi:8006B5D4	Se atingido na agua, sempre revida com um jato d'agua.	descrição de técnica
+yuugi:8006B614	Autodestruição	técnica
+yuugi:8006B62C	Explode e fere muito os inimigos proximos, mas fica com 1 HP.	descrição de técnica
+yuugi:8006B66C	Tonico do Amor	técnica
+yuugi:8006B684	Bebe um tonico do amor e recupera muito HP.	descrição de técnica
+yuugi:8006B6C4	Casco Elmo	técnica
+yuugi:8006B6DC	Se esconde no casco e sobe a defesa por um tempo.	descrição de técnica
+yuugi:8006B71C	Canhão	técnica
+yuugi:8006B734	Atira num inimigo longe. Quanto mais longe, mais forte.	descrição de técnica
+yuugi:8006B774	Onda Sonica	técnica
+yuugi:8006B78C	Dispara uma onda de vacuo num inimigo distante.	descrição de técnica
+yuugi:8006B7CC	Bolha de Nariz	técnica
+yuugi:8006B7E4	Flutua numa bolha até uma casa distante.	descrição de técnica
+yuugi:8006B824	Mordida	técnica
+yuugi:8006B83C	Quando atingido, pode revidar com a bocona.	descrição de técnica
+yuugi:8006B87C	Bolha do Sono	técnica
+yuugi:8006B894	Flutua numa bolha até uma casa distante.	descrição de técnica
+yuugi:8006B8D4	Afofar	técnica
+yuugi:8006B8EC	Arrepia as penas e recupera o HP.	descrição de técnica
+yuugi:8006B92C	Bico Vendaval	técnica
+yuugi:8006B944	Anda na diagonal bicando inimigos com o bico afiado.	descrição de técnica
+yuugi:8006B984	Garra Carona	técnica
+yuugi:8006B99C	Agarra um aliado com os pés e o leva para perto.	descrição de técnica
+yuugi:8006B9DC	Explorar	técnica
+yuugi:8006B9F4	Examina o campo para achar casas especiais.	descrição de técnica
+yuugi:8006BA34	Hipnose	técnica
+yuugi:8006BA4C	Pode por um inimigo para dormir e ele não se move por um tempo.	descrição de técnica
+yuugi:8006BA8C	Turno Sonico	técnica
+yuugi:8006BAA4	Tão rapido que pode mover de novo depois de agir.	descrição de técnica
+yuugi:8006BAE4	Mergulho Veloz	técnica
+yuugi:8006BAFC	Mergulha de bico num inimigo mais abaixo.	descrição de técnica
+yuugi:8006BB3C	Casco Frisbee	técnica
+yuugi:8006BB54	Arremessa o casco num inimigo distante.	descrição de técnica
+yuugi:8006BB94	Gas Zoydo	técnica
+yuugi:8006BBAC	Solta gas venenoso que baixa o movimento do inimigo.	descrição de técnica
+yuugi:8006BBEC	Bumerangue	técnica
+yuugi:8006BC04	Arremessa o casco espinhoso num inimigo longe.	descrição de técnica
+yuugi:8006BC44	Bola de Fogo	técnica
+yuugi:8006BC5C	Cospe uma bola de fogo num inimigo distante.	descrição de técnica
+yuugi:8006BC9C	Sopro de Fogo	técnica
+yuugi:8006BCB4	Sopra chamas longas que ferem todos no alcance.	descrição de técnica
+yuugi:8006BCF4	Empurrão	técnica
+yuugi:8006BD0C	Um soco forte que joga o inimigo para tras.	descrição de técnica
+yuugi:8006BD4C	Soco Voador	técnica
+yuugi:8006BD64	Um soco enorme que manda o inimigo voando para tras.	descrição de técnica
+yuugi:8006BDA4	Lambida	técnica
+yuugi:8006BDBC	Lambe o inimigo inteiro com a lingua comprida.	descrição de técnica
+yuugi:8006BDFC	Disparada	técnica
+yuugi:8006BE14	Dispara até uma casa distante.	descrição de técnica
+yuugi:8006BE54	Bloqueio	técnica
+yuugi:8006BE6C	Bloqueia uma casa e ninguém passa por um tempo.	descrição de técnica
+yuugi:8006BEAC	Em Guarda	técnica
+yuugi:8006BEC4	Sente ataques rapido e pode revidar antes.	descrição de técnica
+yuugi:8006BF04	Sopro de Gelo	técnica
+yuugi:8006BF1C	Sopra gelo num inimigo longe.	descrição de técnica
+yuugi:8006BF5C	Trem-Bala	técnica
+yuugi:8006BF74	Acelera e vai longe.	descrição de técnica
+yuugi:8006BFB4	Investida	técnica
+yuugi:8006BFCC	Investe contra um inimigo e o empurra.	descrição de técnica
+yuugi:8006C00C	Bombinha	técnica
+yuugi:8006C024	Explode e fere todos por perto, mas perde metade do HP.	descrição de técnica
+yuugi:8006C064	Empolgação	técnica
+yuugi:8006C07C	Se empolga ao ser atingido e sobe o ataque por um tempo.	descrição de técnica
+yuugi:8006C0BC	Puxar	técnica
+yuugi:8006C0D4	Move a Capsula de Ouro para qualquer lugar da sua base.	descrição de técnica
+yuugi:8006C114	Olho Milagroso	técnica
+yuugi:8006C12C	Olhos afiados acham casas especiais no campo.	descrição de técnica
+yuugi:8006C16C	Sluurp!	técnica
+yuugi:8006C184	Suga o HP do inimigo e recupera o seu.	descrição de técnica
+yuugi:8006C1C4	Teleporte	técnica
+yuugi:8006C1DC	Se teleporta para qualquer lugar da sua base.	descrição de técnica
+yuugi:8006C21C	Fuuu!	técnica
+yuugi:8006C234	Sopra fogo num inimigo proximo.	descrição de técnica
+yuugi:8006C274	Semeadura	técnica
+yuugi:8006C28C	Ao ser derrotado, revive onde semeou, com metade do HP.	descrição de técnica
+yuugi:8006C2CC	Paralisar	técnica
+yuugi:8006C2E4	O cheiro pode paralisar um inimigo por um tempo.	descrição de técnica
+yuugi:8006C324	Sugar Sangue	técnica
+yuugi:8006C33C	Suga o sangue do inimigo e rouba as habilidades.	descrição de técnica
+yuugi:8006C37C	Agua de Coco	técnica
+yuugi:8006C394	Bebe agua de coco e recupera HP.	descrição de técnica
+yuugi:8006C3D4	Proibido	técnica
+yuugi:8006C3EC	Faz crescer uma arvore e ninguém entra na casa por um tempo.	descrição de técnica
+yuugi:8006C42C	Vingança	técnica
+yuugi:8006C444	Quando atingido, sempre revida com um soco rapido.	descrição de técnica
+yuugi:8006C484	Chute Coelho	técnica
+yuugi:8006C49C	Um chute voador num inimigo distante.	descrição de técnica
+yuugi:8006C4DC	Proteger	técnica
+yuugi:8006C4F4	Protege a cabeça: metade do dano de inimigos mais altos.	descrição de técnica
+yuugi:8006C534	Primeiro Golpe	técnica
+yuugi:8006C54C	Prevê ataques e pode contra-atacar antes de levar.	descrição de técnica
+yuugi:8006C58C	Encarada	técnica
+yuugi:8006C5A4	Um olhar estranho pode paralisar inimigos proximos.	descrição de técnica
+yuugi:8006C5E4	Pum Pum	técnica
+yuugi:8006C5FC	Um pum fedido baixa a defesa do inimigo por um tempo.	descrição de técnica
+yuugi:8006C63C	Ondas Estranhas	técnica
+yuugi:8006C654	Ondas sonoras estranhas podem parar um inimigo.	descrição de técnica
+yuugi:8006C694	Rabada	técnica
+yuugi:8006C6AC	Bate no inimigo com a cauda.	descrição de técnica
+yuugi:8006C6EC	Contra-ataque	técnica
+yuugi:8006C704	Quando atingido, pode revidar com um pum fedido.	descrição de técnica
+yuugi:8006C744	Rolamento	técnica
+yuugi:8006C75C	Se enrola e investe num inimigo distante.	descrição de técnica
+yuugi:8006C79C	Propulsor	técnica
+yuugi:8006C7B4	Usa o propulsor para ir longe.	descrição de técnica
+yuugi:8006C7F4	Lanche Bowarin	técnica
+yuugi:8006C80C	Tira comida do bolso e cura um aliado proximo.	descrição de técnica
+yuugi:8006C84C	Furacão Fungado	técnica
+yuugi:8006C864	Bufa no inimigo e o empurra um pouco.	descrição de técnica
+yuugi:8006C8A4	Bundada	técnica
+yuugi:8006C8BC	Senta no inimigo. Se acertar, derruba de uma vez.	descrição de técnica
+yuugi:8006C8FC	Alma Pesada	técnica
+yuugi:8006C914	Lança bolas de fogo com as orelhas num inimigo longe.	descrição de técnica
+yuugi:8006C954	Giga Trovão	técnica
+yuugi:8006C96C	Atinge com raios todos que estão acima dele.	descrição de técnica
+yuugi:8006C9AC	Ataque Tatu	técnica
+yuugi:8006C9C4	Se enrola e rola contra um inimigo longe.	descrição de técnica
+yuugi:8006CA04	Enrolar	técnica
+yuugi:8006CA1C	Vira uma bola e sobe a defesa por um tempo.	descrição de técnica
+yuugi:8006CA5C	Aguentar	técnica
+yuugi:8006CA74	Cerra os dentes e pode reduzir o dano pela metade.	descrição de técnica
+yuugi:8006CAB4	Rock'n'Roll	técnica
+yuugi:8006CACC	Agita e sobe o ataque de todos por perto por um tempo.	descrição de técnica
+yuugi:8006CB0C	Ferrão Venenoso	técnica
+yuugi:8006CB24	Pica um inimigo distante. As vezes derruba de uma vez.	descrição de técnica
+yuugi:8006CB64	Conserto	técnica
+yuugi:8006CB7C	Recupera o HP da Capsula de Ouro do seu time.	descrição de técnica
+yuugi:8006CBBC	Espeto	técnica
+yuugi:8006CBD4	Atingido de cima, revida com uma agulha comprida.	descrição de técnica
+yuugi:8006CC14	Tesoura Virada	técnica
+yuugi:8006CC2C	Vira o inimigo ao lado e troca de lugar com ele.	descrição de técnica
+yuugi:8006CC6C	Chifrada	técnica
+yuugi:8006CC84	Desce num rasante e chifra um inimigo longe.	descrição de técnica
+yuugi:8006CCC4	Soquinhos	técnica
+yuugi:8006CCDC	Da varios socos, conforme o humor.	descrição de técnica
+yuugi:8006CD1C	Ataque Forte	técnica
+yuugi:8006CD34	Gira e da varios socos, conforme o humor.	descrição de técnica
+yuugi:8006CD74	Caixa ?	técnica
+yuugi:8006CD8C	Ninguém sabe o que vai acontecer.	descrição de técnica
+yuugi:8006CDCC	Desintegrador	técnica
+yuugi:8006CDE4	Um raio perfurante atinge todos em linha reta.	descrição de técnica
+yuugi:8006CE24	Por Um Triz	técnica
+yuugi:8006CE3C	Pode bloquear ataques com o escudo.	descrição de técnica
+yuugi:8006CE7C	Soco Muscular	técnica
+yuugi:8006CE94	Acerta o inimigo com um soco poderoso.	descrição de técnica
+yuugi:8006CED4	Desorientado	técnica
+yuugi:8006CEEC	Se perde e pode não ir para onde você manda.	descrição de técnica
+yuugi:8006CF2C	Soco Martelo	técnica
+yuugi:8006CF44	Concentra a mente e da um soco tremendo.	descrição de técnica
+yuugi:8006CF84	Trituração	técnica
+yuugi:8006CF9C	Morde com mandibulas enormes. As vezes derruba de vez.	descrição de técnica
+yuugi:8006CFDC	Raio Mortal	técnica
+yuugi:8006CFF4	Um feitiço mortal pode apagar um inimigo longe de vez.	descrição de técnica
+yuugi:8006D034	Fogo do Inferno	técnica
+yuugi:8006D04C	Lança chamas do inferno num inimigo distante.	descrição de técnica
+yuugi:8006D08C	Prensa Mortal	técnica
+yuugi:8006D0A4	Empurra o inimigo. Use na beira do campo e...?	descrição de técnica
+yuugi:8006D0E4	Criar Zumbi	técnica
+yuugi:8006D0FC	Revive um aliado caido ao acaso.	descrição de técnica
+yuugi:8006D13C	Clone Sombrio	técnica
+yuugi:8006D154	Pode se esconder na propria sombra para desviar.	descrição de técnica
+yuugi:8006D194	Drabombardeio	técnica
+yuugi:8006D1AC	Solta fogos que ferem todos ao redor.	descrição de técnica
+yuugi:8006D1EC	Sopro Acido	técnica
+yuugi:8006D204	Solta gas que baixa a defesa inimiga por um tempo.	descrição de técnica
+yuugi:8006D244	Sopro Flamejante	técnica
+yuugi:8006D25C	Sopro de fogo poderoso fere todos naquela direção.	descrição de técnica
+yuugi:8006D29C	Combustão	técnica
+yuugi:8006D2B4	Envolve um inimigo longe numa coluna de fogo.	descrição de técnica
+yuugi:8006D2F4	Fuga Rapida	técnica
+yuugi:8006D30C	Pode pular alto para desviar de um ataque.	descrição de técnica
+yuugi:8006D34C	Olhos Malignos	técnica
+yuugi:8006D364	Um olhar estranho baixa o movimento dos inimigos proximos.	descrição de técnica
+yuugi:8006D3A4	Carga	técnica
+yuugi:8006D3BC	Acerta inimigos com o chifre afiado enquanto anda.	descrição de técnica
+yuugi:8006D3FC	Ataque do Amor	técnica
+yuugi:8006D414	Corações baixam o ataque dos inimigos proximos.	descrição de técnica
+yuugi:8006D454	Guerra de Neve	técnica
+yuugi:8006D46C	Joga bolas de neve num inimigo distante.	descrição de técnica
+yuugi:8006D4AC	Mudança Demonis	técnica
+yuugi:8006D4C4	O tipo muda: Mente, Garra e depois Calmo.	descrição de técnica
+yuugi:8006D504	Giro Veloz	técnica
+yuugi:8006D51C	Gira muito rapido e atinge os inimigos ao redor.	descrição de técnica
+yuugi:8006D55C	Pisão	técnica
+yuugi:8006D574	Fica gigante e pisa nos inimigos proximos.	descrição de técnica
+yuugi:8006D5B4	Catastrofe	técnica
+yuugi:8006D5CC	Um vortice de chamas queima os inimigos ao redor.	descrição de técnica
+chsrf1:8011A004	<VOZ:802D><E1><F1:0><ED>Pronto, já arrumei tudo!<FIM>	fala 1
+chsrf1:8011A028	<VOZ:802E><E1><F1:0><ED>Não vou pegar leve! Certo, vamos começar!<FIM>	fala 1
+chsrf1:8011A05C	<VOZ:802F><E1><F1:0><ED>Beleza! Minha vez!<FIM>	fala 1
+chsrf1:8011A080	<VOZ:8030><E1><F1:0><ED>La vou eu!<FIM>	fala 1
+chsrf1:8011A09C	<VOZ:8031><E1><F1:0><ED>Certo, sua vez.<FIM>	fala 1
+chsrf1:8011A0C0	<VOZ:8031><E1><F1:0><ED>Certo, sua vez.<FIM>	fala 1
+chsrf1:8011A0E4	<VOZ:8032><E1><F1:2><ED>Hmm, o que eu faço...<FIM>	fala 1
+chsrf1:8011A104	<VOZ:8033><E1><F1:2><ED>Puxa, essa é dificil.<FIM>	fala 1
+chsrf1:8011A120	<VOZ:8034><E1><F1:2><ED>Me deixa pensar mais um pouco.<FIM>	fala 1
+chsrf1:8011A148	<VOZ:8035><E1><F1:0><ED>Pode pensar com calma, ta?<FIM>	fala 1
+chsrf1:8011A170	<VOZ:8036><E1><F1:0><ED>O que foi?<FIM>	fala 1
+chsrf1:8011A18C	<VOZ:8037><E1><F1:0><ED>Esse vai aqui...<FIM>	fala 1
+chsrf1:8011A1B4	<VOZ:8038><E1><F1:0><ED>A-assim, talvez?<FIM>	fala 1
+chsrf1:8011A1D4	<VOZ:8039><E1><F1:0><ED>Meu ataque! La vou eu!<FIM>	fala 1
+chsrf1:8011A1F8	<VOZ:803A><E1><F1:0><ED>Não vou perder!<FIM>	fala 1
+chsrf1:8011A214	<VOZ:803B><E1><F1:3><ED>Ainda estou bem!<FIM>	fala 1
+chsrf1:8011A234	<VOZ:803C><E1><F1:3><ED>Opa! Aguenta, aguenta!<FIM>	fala 1
+chsrf1:8011A260	<VOZ:803D><E1><F1:0><ED>Beleza! Vamos la!<FIM>	fala 1
+chsrf1:8011A280	<VOZ:803E><E1><F1:3><ED>Ih, isso é ruim!<FIM>	fala 1
+chsrf1:8011A29C	<VOZ:803F><E1><F1:0><ED>Hehe! Meu monstro venceu!<FIM>	fala 1
+chsrf1:8011A2D0	<VOZ:8040><E1><F1:0><ED>Boa! So mais um pouco!<FIM>	fala 1
+chsrf1:8011A2F0	<VOZ:8041><E1><F1:3><ED>Ah, droga. Foi por pouco!<FIM>	fala 1
+chsrf1:8011A320	<VOZ:8042><E1><F1:3><ED>E-e agora?! Ele foi derrotado!<FIM>	fala 1
+chsrf1:8011A354	<VOZ:8043><E1><F1:0><ED>Beleza! Vai com tudo!<FIM>	fala 1
+chsrf1:8011A374	<VOZ:8044><E1><F1:0><ED>Uaah! Me pegou!<FIM>	fala 1
+chsrf1:8011A394	<VOZ:8045><E1><F1:0><ED>Isso! Boa!<FIM>	fala 1
+chsrf1:8011A3B0	<VOZ:8046><E1><F1:0><ED>Consegui!<FIM>	fala 1
+chsrf1:8011A3C8	<F1:1><FFF6><VOZ:8047><E1><ED>Ah, não!<FIM>	fala 1
+chsrf1:8011A3E4	<F1:1><FFF6><VOZ:8048><E1><ED>Uau! Mandou bem!<FIM>	fala 1
+chsrf1:8011A408	<VOZ:8049><E1><F1:0><ED>Ah, entendi. Nada mal.<FIM>	fala 1
+chsrf1:8011A42C	<VOZ:804A><E1><F1:0><ED>Que sorte a minha!<FIM>	fala 1
+chsrf1:8011A448	<VOZ:804B><E1><F1:0><ED>Sem sorte pra mim.<FIM>	fala 1
+chsrf1:8011A464	<VOZ:804C><E1><F1:0><ED>Foi sorte sua.<FIM>	fala 1
+chsrf1:8011A484	<VOZ:804D><E1><F1:0><ED>Que azar.<FIM>	fala 1
+chsrf1:8011A4A0	<VOZ:804E><E1><F1:0><ED>Oba! Ganhei!<FFF4><FFF5><F3:4><FIM>	fala 1
+chsrf1:8011A4D0	<F1:5><FFF6><VOZ:804F><E1><ED>Ufa... Você é forte mesmo. Não sou pareo para você.<FIM>	fala 1
+chsrf1:8011A504	<VOZ:8050><E1><F1:0><ED>Empate, é? Da proxima não perco!<FIM>	fala 1
+chsrf1:8011A534	<VOZ:8051><E1><F1:0><ED>Eu passo.<FIM>	fala 1
+chsrf1:8011A550	<F1:1><FFF6><VOZ:8052><E1><ED>Hã? Tem certeza?<FIM>	fala 1
+chsrf1:8011A570	<VOZ:8053><E1><F1:0><ED>Beleza! Continua assim!<FIM>	fala 1
+chsrf1:8011A590	<VOZ:8054><E1><F1:0><ED>Opa, agora estou em apuros.<FIM>	fala 1
+chsrf1:8011A5B4	<VOZ:8055><E1><F1:0><ED>O que aconteceu?<FIM>	fala 1
+chsrf1:8011A5D4	<VOZ:8056><E1><F1:0><ED>Não devia mover para la.<FIM>	fala 1
+chsrf1:8011A5FC	<VOZ:8057><E1><F1:0><ED>Vou fundir e revidar!<FIM>	fala 1
+chsrf1:8011A61C	<VOZ:8058><E1><F1:0><ED>No que sera que vai virar?<FIM>	fala 1
+chsrf1:8011A63C	<VOZ:8059><E1><F1:0><ED>Isso é alguma estratégia?<FIM>	fala 1
+chsrf1:8011A664	<VOZ:805A><E1><F1:0><ED>Essa partida não acaba, hein?<FIM>	fala 1
+chsrf2:8011A004	<VOZ:80EC><E1><F1:0><ED>Ah, assim serve.<FIM>	fala 2
+chsrf2:8011A024	<VOZ:80ED><E1><F1:0><ED>La vai! Vou te mostrar o que eu sei!<FIM>	fala 2
+chsrf2:8011A054	<VOZ:80EE><E1><F1:0><ED>Opa! Minha vez, hein!<FIM>	fala 2
+chsrf2:8011A074	<VOZ:80EF><E1><F1:0><ED>Beleza! La vou eu!<FIM>	fala 2
+chsrf2:8011A094	<VOZ:80F0><E1><F1:0><ED>Vem, pode vir!<FIM>	fala 2
+chsrf2:8011A0B8	<VOZ:80F0><E1><F1:0><ED>Vem, pode vir!<FIM>	fala 2
+chsrf2:8011A0DC	<VOZ:80F1><E1><F1:2><ED>E agora, o que eu faço...<FIM>	fala 2
+chsrf2:8011A100	<VOZ:80F2><E1><F1:2><ED>P-perai um pouco!<FIM>	fala 2
+chsrf2:8011A128	<VOZ:80F3><E1><F1:2><ED>Droga. Sou péssimo nisso.<FIM>	fala 2
+chsrf2:8011A154	<VOZ:80F4><E1><F1:0><ED>Quê? Ainda pensando?<FIM>	fala 2
+chsrf2:8011A17C	<VOZ:80F5><E1><F1:0><ED>Não adianta! Desiste logo!<FIM>	fala 2
+chsrf2:8011A1B0	<VOZ:80F6><E1><F1:0><ED>Quem precisa de truque!<FIM>	fala 2
+chsrf2:8011A1D8	<VOZ:80F7><E1><F1:0><ED>Que tal essa?<FIM>	fala 2
+chsrf2:8011A1F4	<VOZ:80F8><E1><F1:0><ED>Hora de te dar uma surra!<FIM>	fala 2
+chsrf2:8011A21C	<VOZ:80F9><E1><F1:0><ED>Ainda não acabou!<FIM>	fala 2
+chsrf2:8011A238	<F1:3><FFF6><VOZ:80FA><E1><ED>Heh! Moleza, moleza!<FIM>	fala 2
+chsrf2:8011A264	<F1:3><FFF6><VOZ:80FB><E1><ED>Opa! Essa deu medo!<FIM>	fala 2
+chsrf2:8011A288	<VOZ:80FC><E1><F1:0><ED>La vou eu! Se prepara!<FIM>	fala 2
+chsrf2:8011A2B0	<F1:3><FFF6><VOZ:80FD><E1><ED>Opa! Tempo, tempo!<FIM>	fala 2
+chsrf2:8011A2D8	<VOZ:80FE><E1><F1:0><ED>Viu so! Esse é o poder do meu monstro!<FIM>	fala 2
+chsrf2:8011A308	<VOZ:80FF><E1><F1:0><ED>Vem! Pode mandar mais!<FIM>	fala 2
+chsrf2:8011A334	<F1:3><FFF6><VOZ:8100><E1><ED>H-heh. Nada mal, até.<FIM>	fala 2
+chsrf2:8011A36C	<F1:3><FFF6><VOZ:8101><E1><ED>Droga! Não pode ser! Que azar!<FIM>	fala 2
+chsrf2:8011A3A0	<VOZ:8102><E1><F1:0><ED>Não vai amarelar!<FIM>	fala 2
+chsrf2:8011A3BC	<VOZ:8103><E1><F1:0><ED>Opa! Me pegou!<FIM>	fala 2
+chsrf2:8011A3E4	<VOZ:8104><E1><F1:0><ED>Heh! Mexeu comigo, se deu mal!<FIM>	fala 2
+chsrf2:8011A410	<VOZ:8105><E1><F1:0><ED>Isso! Ta indo bem!<FIM>	fala 2
+chsrf2:8011A434	<F1:1><FFF6><VOZ:8106><E1><ED>Eita!<FIM>	fala 2
+chsrf2:8011A450	<F1:1><FFF6><VOZ:8107><E1><ED>Ei! Que que cê ta fazendo!<FIM>	fala 2
+chsrf2:8011A474	<VOZ:8108><E1><F1:0><ED>Beleza. Entendi.<FIM>	fala 2
+chsrf2:8011A498	<VOZ:8109><E1><F1:0><ED>Opa! Sorte!<FIM>	fala 2
+chsrf2:8011A4B4	<VOZ:810A><E1><F1:0><ED>Argh! Não pode ser!<FIM>	fala 2
+chsrf2:8011A4D4	<VOZ:810B><E1><F1:0><ED>Então era ali!<FIM>	fala 2
+chsrf2:8011A4F4	<VOZ:810C><E1><F1:0><ED>Hehe. Que azar!<FIM>	fala 2
+chsrf2:8011A51C	<VOZ:810D><E1><F1:0><ED>Hehe! É assim que se faz!<FFF4><FFF5><F3:4><FIM>	fala 2
+chsrf2:8011A550	<F1:5><FFF6><VOZ:810E><E1><ED>Tsc! Ta bom, essa eu te deixo levar!<FIM>	fala 2
+chsrf2:8011A598	<VOZ:810F><E1><F1:0><ED>Empate? Não me satisfaz. Mais uma?<FIM>	fala 2
+chsrf2:8011A5DC	<VOZ:8110><E1><F1:0><ED>Tsc! Passo, passo!<FIM>	fala 2
+chsrf2:8011A600	<F1:1><FFF6><VOZ:8111><E1><ED>Hã? Cê vai passar?<FIM>	fala 2
+chsrf2:8011A628	<VOZ:8112><E1><F1:0><ED>Essa é a diferença de nivel.<FIM>	fala 2
+chsrf2:8011A658	<VOZ:8113><E1><F1:0><ED>Hã? To em apuros?<FIM>	fala 2
+chsrf2:8011A688	<VOZ:8114><E1><F1:0><ED>Ei, ei, não vai dizer que já desistiu!<FIM>	fala 2
+chsrf2:8011A6C4	<VOZ:8115><E1><F1:0><ED>Opa, isso não é justo, é?<FIM>	fala 2
+chsrf2:8011A6F4	<VOZ:8116><E1><F1:0><ED>Hora de fundir!<FIM>	fala 2
+chsrf2:8011A714	<VOZ:8117><E1><F1:0><ED>Droga, não pensei nisso!<FIM>	fala 2
+chsrf2:8011A738	<VOZ:8118><E1><F1:0><ED>Poxa, vem logo pra cima!<FIM>	fala 2
+chsrf2:8011A768	<VOZ:8119><E1><F1:0><ED>Argh! Isso me deixa louco!<FIM>	fala 2
+chsrf3:8011A004	<VOZ:808D><E1><F1:0><ED>Vou com essa formação!<FIM>	fala 3
+chsrf3:8011A028	<VOZ:808E><E1><F1:0><ED>Pronto? Então vamos começar!<FIM>	fala 3
+chsrf3:8011A058	<VOZ:808F><E1><F1:0><ED>Ei, nada mal.<FIM>	fala 3
+chsrf3:8011A07C	<VOZ:8090><E1><F1:0><ED>Minha vez.<FIM>	fala 3
+chsrf3:8011A098	<VOZ:8091><E1><F1:0><ED>Que tal essa?<FIM>	fala 3
+chsrf3:8011A0B8	<VOZ:8091><E1><F1:0><ED>Que tal essa?<FIM>	fala 3
+chsrf3:8011A0D8	<VOZ:8092><E1><F1:2><ED>Hum, que tal assim...<FIM>	fala 3
+chsrf3:8011A0FC	<VOZ:8093><E1><F1:2><ED>Hmm, deixa eu ver...<FIM>	fala 3
+chsrf3:8011A120	<VOZ:8094><E1><F1:2><ED>Espera so mais um pouco.<FIM>	fala 3
+chsrf3:8011A144	<VOZ:8095><E1><F1:0><ED>Hehe, está pensando muito.<FIM>	fala 3
+chsrf3:8011A16C	<VOZ:8096><E1><F1:0><ED>Ei, já terminou?<FIM>	fala 3
+chsrf3:8011A188	<VOZ:8097><E1><F1:0><ED>Certo! Assim!<FIM>	fala 3
+chsrf3:8011A1A4	<VOZ:8098><E1><F1:0><ED>Por aqui... talvez?<FIM>	fala 3
+chsrf3:8011A1C4	<VOZ:8099><E1><F1:0><ED>Eu vou primeiro!<FIM>	fala 3
+chsrf3:8011A1E8	<VOZ:809A><E1><F1:0><ED>Conto com você!<FIM>	fala 3
+chsrf3:8011A204	<VOZ:809B><E1><F1:3><ED>Ainda da para continuar.<FIM>	fala 3
+chsrf3:8011A224	<VOZ:809C><E1><F1:3><ED>Que maldade!<FIM>	fala 3
+chsrf3:8011A240	<VOZ:809D><E1><F1:0><ED>Isso! Continua!<FIM>	fala 3
+chsrf3:8011A260	<VOZ:809E><E1><F1:3><ED>Hunf! Você vai ver!<FIM>	fala 3
+chsrf3:8011A284	<VOZ:809F><E1><F1:0><ED>Isso! Indo bem, indo bem!<FIM>	fala 3
+chsrf3:8011A2A4	<VOZ:80A0><E1><F1:0><ED>O que foi? Se descuidou?<FIM>	fala 3
+chsrf3:8011A2C8	<VOZ:80A1><E1><F1:3><ED>Ah! Agora você fez!<FIM>	fala 3
+chsrf3:8011A2EC	<VOZ:80A2><E1><F1:3><ED>Hã? Por quê?!<FIM>	fala 3
+chsrf3:8011A30C	<VOZ:80A3><E1><F1:0><ED>Que tal essa!<FIM>	fala 3
+chsrf3:8011A32C	<VOZ:80A4><E1><F1:0><ED>O que foi isso?! Não vale!<FIM>	fala 3
+chsrf3:8011A350	<VOZ:80A5><E1><F1:0><ED>Hehe! Cuidado!<FIM>	fala 3
+chsrf3:8011A374	<VOZ:80A6><E1><F1:0><ED>Baixou a guarda, se deu mal.<FIM>	fala 3
+chsrf3:8011A39C	<F1:1><FFF6><VOZ:80A7><E1><ED>Aah, que maldade!<FIM>	fala 3
+chsrf3:8011A3C0	<F1:1><FFF6><VOZ:80A8><E1><ED>Não pode ser!<FIM>	fala 3
+chsrf3:8011A3DC	<VOZ:80A9><E1><F1:0><ED>Sorte! Achei uma casa especial.<FIM>	fala 3
+chsrf3:8011A418	<VOZ:80AA><E1><F1:0><ED>Haha! Estou com tudo!<FIM>	fala 3
+chsrf3:8011A43C	<VOZ:80AB><E1><F1:0><ED>Poxa! Nada de sorte.<FIM>	fala 3
+chsrf3:8011A460	<VOZ:80AC><E1><F1:0><ED>Ei, não vale.<FIM>	fala 3
+chsrf3:8011A47C	<VOZ:80AD><E1><F1:0><ED>Puxa. Que pena.<FIM>	fala 3
+chsrf3:8011A4A0	<VOZ:80AE><E1><F1:0><ED>Que pena! Eu sou boa neste jogo!<FFF4><FFF5><F3:4><FIM>	fala 3
+chsrf3:8011A4E4	<F1:5><FFF6><VOZ:80AF><E1><ED>Hã? Não pode ser! Eu perdi?<FIM>	fala 3
+chsrf3:8011A51C	<VOZ:80B0><E1><F1:0><ED>Empate... Ei, vamos jogar de novo!<FIM>	fala 3
+chsrf3:8011A558	<VOZ:80B1><E1><F1:0><ED>Hmm. Não da. Eu passo.<FIM>	fala 3
+chsrf3:8011A580	<F1:1><FFF6><VOZ:80B2><E1><ED>Sério? Então la vou eu!<FIM>	fala 3
+chsrf3:8011A5B4	<VOZ:80B3><E1><F1:0><ED>Eu avisei. Me subestimou?<FIM>	fala 3
+chsrf3:8011A5E4	<VOZ:80B4><E1><F1:0><ED>Isso não está bom.<FIM>	fala 3
+chsrf3:8011A60C	<VOZ:80B5><E1><F1:0><ED>Poxa. Você so foge.<FIM>	fala 3
+chsrf3:8011A634	<VOZ:80B6><E1><F1:0><ED>Hã? O que é isso?<FIM>	fala 3
+chsrf3:8011A654	<VOZ:80B7><E1><F1:0><ED>Vou fundir e revidar!<FIM>	fala 3
+chsrf3:8011A674	<VOZ:80B8><E1><F1:0><ED>Uau, incrivel!<FIM>	fala 3
+chsrf3:8011A694	<VOZ:80B9><E1><F1:0><ED>Que estratégia chata.<FIM>	fala 3
+chsrf3:8011A6B8	<VOZ:80BA><E1><F1:0><ED>Que frustrante!<FIM>	fala 3
+chsrf4:8011A004	<VOZ:814B><E1><F1:0><ED>Hehe! Que formação é essa? Amador total!<FIM>	fala 4
+chsrf4:8011A044	<VOZ:814C><E1><F1:0><ED>Vou te mostrar quem é melhor! Começou!<FIM>	fala 4
+chsrf4:8011A080	<VOZ:814D><E1><F1:0><ED>Tem certeza? Vai se arrepender!<FIM>	fala 4
+chsrf4:8011A0AC	<VOZ:814E><E1><F1:0><ED>Hunf! Que estratégia barata!<FIM>	fala 4
+chsrf4:8011A0D8	<VOZ:814F><E1><F1:0><ED>Hehe... E agora, o que vai fazer?<FIM>	fala 4
+chsrf4:8011A100	<VOZ:814F><E1><F1:0><ED>Hehe... E agora, o que vai fazer?<FIM>	fala 4
+chsrf4:8011A128	<F1:2><FFF6><VOZ:8150><E1><ED>Argh... Espera ai.<FIM>	fala 4
+chsrf4:8011A154	<F1:2><FFF6><VOZ:8151><E1><ED>Tem que ter uma jogada...!<FIM>	fala 4
+chsrf4:8011A17C	<F1:2><FFF6><VOZ:8152><E1><ED>Ainda não! Espera!<FIM>	fala 4
+chsrf4:8011A1A4	<VOZ:8153><E1><F1:0><ED>Pensar não vai te ajudar.<FIM>	fala 4
+chsrf4:8011A1CC	<VOZ:8154><E1><F1:0><ED>Gyahaha! Desiste logo!<FIM>	fala 4
+chsrf4:8011A208	<VOZ:8155><E1><F1:0><ED>Então essa é a minha jogada!<FIM>	fala 4
+chsrf4:8011A230	<VOZ:8156><E1><F1:0><ED>Droga...! Assim!<FIM>	fala 4
+chsrf4:8011A250	<VOZ:8157><E1><F1:0><ED>Toma essa!<FIM>	fala 4
+chsrf4:8011A270	<VOZ:8158><E1><F1:0><ED>Não tem como eu perder!<FIM>	fala 4
+chsrf4:8011A298	<F1:3><FFF6><VOZ:8159><E1><ED>Um ataque desses nem doi!<FIM>	fala 4
+chsrf4:8011A2D0	<F1:3><FFF6><VOZ:815A><E1><ED>Tsc! Seu pirralho!<FIM>	fala 4
+chsrf4:8011A2F8	<VOZ:815B><E1><F1:0><ED>Bobo! Sua capsula está aberta!<FIM>	fala 4
+chsrf4:8011A328	<F1:3><FFF6><VOZ:815C><E1><ED>O-opa! Como eu errei?!<FIM>	fala 4
+chsrf4:8011A358	<VOZ:815D><E1><F1:0><ED>Hahaha! Menos um!<FIM>	fala 4
+chsrf4:8011A380	<VOZ:815E><E1><F1:0><ED>Vamos! Você está sem jogadas!<FIM>	fala 4
+chsrf4:8011A3A8	<F1:3><FFF6><VOZ:815F><E1><ED>Hunf! Seu inutil.<FIM>	fala 4
+chsrf4:8011A3D0	<F1:3><FFF6><VOZ:8160><E1><ED>Argh...! Meu monstro!<FIM>	fala 4
+chsrf4:8011A3FC	<VOZ:8161><E1><F1:0><ED>Se prepara! Hora do golpe especial!<FIM>	fala 4
+chsrf4:8011A42C	<VOZ:8162><E1><F1:0><ED>Droga! Então era isso que você queria!<FIM>	fala 4
+chsrf4:8011A458	<VOZ:8163><E1><F1:0><ED>Hunf! Fraco demais!<FIM>	fala 4
+chsrf4:8011A478	<VOZ:8164><E1><F1:0><ED>Hehe... Que tal essa!<FIM>	fala 4
+chsrf4:8011A494	<F1:1><FFF6><VOZ:8165><E1><ED>Tsc! Revidou!<FIM>	fala 4
+chsrf4:8011A4BC	<F1:1><FFF6><VOZ:8166><E1><ED>Não se ache!<FIM>	fala 4
+chsrf4:8011A4E0	<VOZ:8167><E1><F1:0><ED>Hehe... Achei! Bem ali!<FIM>	fala 4
+chsrf4:8011A508	<VOZ:8168><E1><F1:0><ED>Parece que a sorte está comigo.<FIM>	fala 4
+chsrf4:8011A534	<VOZ:8169><E1><F1:0><ED>Tsc...! Tanto faz!<FIM>	fala 4
+chsrf4:8011A554	<VOZ:816A><E1><F1:0><ED>Sortudo!<FIM>	fala 4
+chsrf4:8011A574	<VOZ:816B><E1><F1:0><ED>Hahaha! Bem feito!<FIM>	fala 4
+chsrf4:8011A598	<F1:4><FFF6><VOZ:816C><E1><ED>Wahahaha! Ganhei!<FIM>	fala 4
+chsrf4:8011A5C8	<F1:5><FFF6><VOZ:816D><E1><ED>Não... Não pode ser! Eu perdi?!<FIM>	fala 4
+chsrf4:8011A604	<VOZ:816E><E1><F1:0><ED>Teve sorte. Mas da proxima você perde!<FIM>	fala 4
+chsrf4:8011A640	<VOZ:816F><E1><F1:0><ED>Argh... Passo!<FIM>	fala 4
+chsrf4:8011A65C	<F1:1><FFF6><VOZ:8170><E1><ED>Já sem jogadas? Mesmo assim não vou pegar leve!<FIM>	fala 4
+chsrf4:8011A6A0	<VOZ:8171><E1><F1:0><ED>Melhor desistir enquanto pode!<FIM>	fala 4
+chsrf4:8011A6CC	<VOZ:8172><E1><F1:0><ED>Ainda não acabou!<FIM>	fala 4
+chsrf4:8011A6F4	<VOZ:8173><E1><F1:0><ED>Quê, so isso? Que chato!<FIM>	fala 4
+chsrf4:8011A724	<VOZ:8174><E1><F1:0><ED>Tsc...! Cai nessa.<FIM>	fala 4
+chsrf4:8011A748	<VOZ:8175><E1><F1:0><ED>Olha! Vou fundir meus monstros!<FIM>	fala 4
+chsrf4:8011A778	<VOZ:8176><E1><F1:0><ED>Isso mesmo! Com essa peça você não me vence!<FIM>	fala 4
+chsrf4:8011A7B8	<VOZ:8177><E1><F1:0><ED>O que foi? Com medo?<FIM>	fala 4
+chsrf4:8011A7E4	<VOZ:8178><E1><F1:0><ED>Hunf. Covarde.<FIM>	fala 4
+chsrf5:8011A004	<VOZ:820C><E1><F1:0><ED>Vejamos... Vou com esta formação.<FIM>	fala 5
+chsrf5:8011A040	<VOZ:820D><E1><F1:0><ED>Vamos começar? Por favor, dê o seu melhor!<FIM>	fala 5
+chsrf5:8011A084	<VOZ:820E><E1><F1:0><ED>Minha vez, então.<FIM>	fala 5
+chsrf5:8011A0A8	<VOZ:820F><E1><F1:0><ED>Hmm, então essa é a sua jogada.<FIM>	fala 5
+chsrf5:8011A0D0	<VOZ:8210><E1><F1:0><ED>Pode ir, é a sua vez.<FIM>	fala 5
+chsrf5:8011A0F4	<VOZ:8210><E1><F1:0><ED>Pode ir, é a sua vez.<FIM>	fala 5
+chsrf5:8011A118	<VOZ:8211><E1><F1:2><ED>Situação dificil.<FIM>	fala 5
+chsrf5:8011A13C	<VOZ:8212><E1><F1:2><ED>Ai, ai...<FIM>	fala 5
+chsrf5:8011A15C	<VOZ:8213><E1><F1:2><ED>D-desculpe. Espere so mais um pouco.<FIM>	fala 5
+chsrf5:8011A194	<VOZ:8214><E1><F1:0><ED>Sem pressa. Planejar é a graça deste jogo.<FIM>	fala 5
+chsrf5:8011A1F0	<VOZ:8215><E1><F1:0><ED>Heh. E então? Consegue ler a minha estratégia?<FIM>	fala 5
+chsrf5:8011A22C	<VOZ:8216><E1><F1:0><ED>Vou avançar esta peça para ca.<FIM>	fala 5
+chsrf5:8011A260	<VOZ:8217><E1><F1:0><ED>Ainda não acabou!<FIM>	fala 5
+chsrf5:8011A28C	<VOZ:8218><E1><F1:0><ED>Eu vou primeiro!<FIM>	fala 5
+chsrf5:8011A2AC	<VOZ:8219><E1><F1:0><ED>Que tal essa!<FIM>	fala 5
+chsrf5:8011A2CC	<VOZ:821A><E1><F1:3><ED>Oh! Nada mal!<FIM>	fala 5
+chsrf5:8011A2F0	<VOZ:821B><E1><F1:3><ED>Parece que consegui aguentar...<FIM>	fala 5
+chsrf5:8011A320	<VOZ:821C><E1><F1:0><ED>Heh, você ainda tem brechas.<FIM>	fala 5
+chsrf5:8011A34C	<VOZ:821D><E1><F1:3><ED>Opa...! Minha defesa estava fraca, ao que parece.<FIM>	fala 5
+chsrf5:8011A38C	<VOZ:821E><E1><F1:0><ED>Meu monstro venceu, ao que parece.<FIM>	fala 5
+chsrf5:8011A3B8	<VOZ:821F><E1><F1:0><ED>Hehe... Tudo conforme o plano.<FIM>	fala 5
+chsrf5:8011A3E4	<VOZ:8220><E1><F1:3><ED>Ainda estou bem.<FIM>	fala 5
+chsrf5:8011A404	<VOZ:8221><E1><F1:3><ED>Isso está... ruim.<FIM>	fala 5
+chsrf5:8011A428	<VOZ:8222><E1><F1:0><ED>La vou eu!<FIM>	fala 5
+chsrf5:8011A448	<VOZ:8223><E1><F1:0><ED>Impressionante.<FIM>	fala 5
+chsrf5:8011A464	<VOZ:8224><E1><F1:0><ED>Não vou cair a toa.<FIM>	fala 5
+chsrf5:8011A48C	<VOZ:8225><E1><F1:0><ED>Escolheu o oponente errado.<FIM>	fala 5
+chsrf5:8011A4B0	<F1:1><FFF6><VOZ:8226><E1><ED>Então essa é a sua jogada.<FIM>	fala 5
+chsrf5:8011A4D0	<F1:1><FFF6><VOZ:8227><E1><ED>Um contra-ataque? Muito bem.<FIM>	fala 5
+chsrf5:8011A4F4	<VOZ:8228><E1><F1:0><ED>Certo... ai está.<FIM>	fala 5
+chsrf5:8011A514	<VOZ:8229><E1><F1:0><ED>Parece que tive sorte.<FIM>	fala 5
+chsrf5:8011A540	<VOZ:822A><E1><F1:0><ED>Opa! Então estava ali.<FIM>	fala 5
+chsrf5:8011A564	<VOZ:822B><E1><F1:0><ED>Você teve sorte.<FIM>	fala 5
+chsrf5:8011A584	<VOZ:822C><E1><F1:0><ED>Que pena.<FIM>	fala 5
+chsrf5:8011A5A0	<F1:4><FFF6><VOZ:822D><E1><ED>Esta partida é minha. Podia ter sido de qualquer um.<FIM>	fala 5
+chsrf5:8011A5FC	<F1:5><FFF6><VOZ:822E><E1><ED>Ufa... Perdi. Mas foi uma boa partida. Obrigado.<FIM>	fala 5
+chsrf5:8011A64C	<VOZ:822F><E1><F1:0><ED>Hmm, empate. Vamos decidir no proximo jogo!<FIM>	fala 5
+chsrf5:8011A694	<VOZ:8230><E1><F1:0><ED>Não tem jeito. Eu passo.<FIM>	fala 5
+chsrf5:8011A6C0	<F1:1><FFF6><VOZ:8231><E1><ED>Oh? Vai passar?<FIM>	fala 5
+chsrf5:8011A6E4	<VOZ:8232><E1><F1:0><ED>Heh... Estou pegando o ritmo.<FIM>	fala 5
+chsrf5:8011A710	<VOZ:8233><E1><F1:0><ED>Encurralado assim... Preciso criar uma chance...<FIM>	fala 5
+chsrf5:8011A764	<VOZ:8234><E1><F1:0><ED>Oh? O que houve?<FIM>	fala 5
+chsrf5:8011A78C	<VOZ:8235><E1><F1:0><ED>Isso complica.<FIM>	fala 5
+chsrf5:8011A7B0	<VOZ:8236><E1><F1:0><ED>Vou fundir esta peça.<FIM>	fala 5
+chsrf5:8011A7DC	<VOZ:8237><E1><F1:0><ED>Agora a partida está aberta.<FIM>	fala 5
+chsrf5:8011A814	<VOZ:8238><E1><F1:0><ED>Fugir não vai me vencer.<FIM>	fala 5
+chsrf5:8011A84C	<VOZ:8239><E1><F1:0><ED>Arrastar o jogo não vai mudar nada.<FIM>	fala 5
+chsrf6:8011A004	<VOZ:826B><E1><F1:0><ED>Ho ho... Bem, assim deve servir.<FIM>	fala 6
+chsrf6:8011A030	<VOZ:826C><E1><F1:0><ED>Agora, vamos ver do que você é capaz.<FIM>	fala 6
+chsrf6:8011A060	<VOZ:826D><E1><F1:0><ED>Oho! Então essa é a sua jogada.<FIM>	fala 6
+chsrf6:8011A084	<VOZ:826E><E1><F1:0><ED>Ho ho! Você pensou bem nisso!<FIM>	fala 6
+chsrf6:8011A0B0	<VOZ:826F><E1><F1:0><ED>Pronto, sua vez.<FIM>	fala 6
+chsrf6:8011A0D4	<VOZ:826F><E1><F1:0><ED>Pronto, sua vez.<FIM>	fala 6
+chsrf6:8011A0F8	<VOZ:8270><E1><F1:2><ED>Bem, não adianta ter pressa.<FIM>	fala 6
+chsrf6:8011A128	<VOZ:8271><E1><F1:2><ED>Hmm... Que enigma.<FIM>	fala 6
+chsrf6:8011A150	<VOZ:8272><E1><F1:2><ED>Ora... o que fazer...<FIM>	fala 6
+chsrf6:8011A178	<VOZ:8273><E1><F1:0><ED>Ho ho... Não precisa ter pressa.<FIM>	fala 6
+chsrf6:8011A1A4	<VOZ:8274><E1><F1:0><ED>Uaaah. Estou ficando com sono.<FIM>	fala 6
+chsrf6:8011A1D0	<VOZ:8275><E1><F1:0><ED>Então que tal isto.<FIM>	fala 6
+chsrf6:8011A1F4	<VOZ:8276><E1><F1:0><ED>É melhor eu ficar sério também.<FIM>	fala 6
+chsrf6:8011A21C	<VOZ:8277><E1><F1:0><ED>Aqui! Eu vou primeiro!<FIM>	fala 6
+chsrf6:8011A244	<VOZ:8278><E1><F1:0><ED>Ainda não fui vencido!<FIM>	fala 6
+chsrf6:8011A268	<VOZ:8279><E1><F1:3><ED>Ho ho! Que brutal!<FIM>	fala 6
+chsrf6:8011A28C	<VOZ:827A><E1><F1:3><ED>Ho! Foi por pouco.<FIM>	fala 6
+chsrf6:8011A2AC	<VOZ:827B><E1><F1:0><ED>Devagar demais você perde, sabia?<FIM>	fala 6
+chsrf6:8011A2DC	<VOZ:827C><E1><F1:3><ED>Ho! Você é bem bom!<FIM>	fala 6
+chsrf6:8011A304	<VOZ:827D><E1><F1:0><ED>Ainda tenho folego.<FIM>	fala 6
+chsrf6:8011A330	<VOZ:827E><E1><F1:0><ED>Lutando assim, seus monstros vão chorar.<FIM>	fala 6
+chsrf6:8011A368	<VOZ:827F><E1><F1:3><ED>Nada mal mesmo.<FIM>	fala 6
+chsrf6:8011A38C	<VOZ:8280><E1><F1:3><ED>Ah, não! Assim não da!<FIM>	fala 6
+chsrf6:8011A3BC	<VOZ:8281><E1><F1:0><ED>Desculpe, mas vou usar um golpe especial.<FIM>	fala 6
+chsrf6:8011A3F0	<VOZ:8282><E1><F1:0><ED>O quê! Nunca pensei nisso!<FIM>	fala 6
+chsrf6:8011A418	<VOZ:8283><E1><F1:0><ED>Ho ho! Nunca baixe a guarda!<FIM>	fala 6
+chsrf6:8011A440	<VOZ:8284><E1><F1:0><ED>Não vou cair facil.<FIM>	fala 6
+chsrf6:8011A464	<F1:1><FFF6><VOZ:8285><E1><ED>Ainda não, ainda não.<FIM>	fala 6
+chsrf6:8011A484	<F1:1><FFF6><VOZ:8286><E1><ED>Ho ho! Um contra-ataque! Muito bem!<FIM>	fala 6
+chsrf6:8011A4AC	<VOZ:8287><E1><F1:0><ED>Hm hm. Agora eu vejo.<FIM>	fala 6
+chsrf6:8011A4D0	<VOZ:8288><E1><F1:0><ED>Que sorte!<FIM>	fala 6
+chsrf6:8011A4F4	<VOZ:8289><E1><F1:0><ED>Ho ho. Sem sorte desta vez.<FIM>	fala 6
+chsrf6:8011A51C	<VOZ:828A><E1><F1:0><ED>Hm! Que inveja.<FIM>	fala 6
+chsrf6:8011A544	<VOZ:828B><E1><F1:0><ED>Ho ho. Que pena.<FIM>	fala 6
+chsrf6:8011A568	<F1:4><FFF6><VOZ:828C><E1><ED>Você pode ficar mais forte. Cuide bem dos seus monstros.<FIM>	fala 6
+chsrf6:8011A5BC	<F1:5><FFF6><VOZ:828D><E1><ED>Ho ho! Ora essa! Não sabia que você era tão bom!<FIM>	fala 6
+chsrf6:8011A5FC	<VOZ:828E><E1><F1:0><ED>Por pouco. Empate, hein.<FIM>	fala 6
+chsrf6:8011A628	<VOZ:828F><E1><F1:0><ED>Não tem o que fazer, passo.<FIM>	fala 6
+chsrf6:8011A650	<F1:1><FFF6><VOZ:8290><E1><ED>Ho. Que desperdicio.<FIM>	fala 6
+chsrf6:8011A680	<VOZ:8291><E1><F1:0><ED>Vamos! Se esforce ou vai perder!<FIM>	fala 6
+chsrf6:8011A6BC	<VOZ:8292><E1><F1:0><ED>Ora! Me descuidei.<FIM>	fala 6
+chsrf6:8011A6EC	<VOZ:8293><E1><F1:0><ED>Fugindo você não faz nada.<FIM>	fala 6
+chsrf6:8011A718	<VOZ:8294><E1><F1:0><ED>Isso já é demais.<FIM>	fala 6
+chsrf6:8011A73C	<VOZ:8295><E1><F1:0><ED>Certo! Fusão!<FIM>	fala 6
+chsrf6:8011A75C	<VOZ:8296><E1><F1:0><ED>Ho ho! Então essa é a sua jogada!<FIM>	fala 6
+chsrf6:8011A780	<VOZ:8297><E1><F1:0><ED>Hm? Tem algum plano?<FIM>	fala 6
+chsrf6:8011A7AC	<VOZ:8298><E1><F1:0><ED>Que frustrante.<FIM>	fala 6
+chsrf7:8011A004	<VOZ:81AA><E1><F1:0><ED>Faça o possivel para me divertir.<FIM>	fala 7
+chsrf7:8011A040	<VOZ:81AB><E1><F1:0><ED>Agora vou te fazer se arrepender de me desafiar!<FIM>	fala 7
+chsrf7:8011A080	<VOZ:81AC><E1><F1:0><ED>Sua habilidade é so isso?<FIM>	fala 7
+chsrf7:8011A0AC	<VOZ:81AD><E1><F1:0><ED>Minha vez.<FIM>	fala 7
+chsrf7:8011A0CC	<VOZ:81AE><E1><F1:0><ED>E agora, o que vai fazer?<FIM>	fala 7
+chsrf7:8011A0F0	<VOZ:81AE><E1><F1:0><ED>E agora, o que vai fazer?<FIM>	fala 7
+chsrf7:8011A114	<VOZ:81AF><E1><F1:2><ED>Nada mal mesmo.<FIM>	fala 7
+chsrf7:8011A13C	<VOZ:81B0><E1><F1:2><ED>Sinceramente, me surpreende que chegou até aqui.<FIM>	fala 7
+chsrf7:8011A168	<VOZ:81B1><E1><F1:2><ED>Então me fez ficar sério...!<FIM>	fala 7
+chsrf7:8011A194	<VOZ:81B2><E1><F1:0><ED>O que foi? É a sua vez.<FIM>	fala 7
+chsrf7:8011A1BC	<VOZ:81B3><E1><F1:0><ED>Heh... Pensar não é inutil?<FIM>	fala 7
+chsrf7:8011A1F0	<VOZ:81B4><E1><F1:0><ED>Agora... está pronto?<FIM>	fala 7
+chsrf7:8011A214	<VOZ:81B5><E1><F1:0><ED>Ainda não! Ainda não perdi!<FIM>	fala 7
+chsrf7:8011A244	<VOZ:81B6><E1><F1:0><ED>Não vai cair com uma coisa dessas, vai?<FIM>	fala 7
+chsrf7:8011A27C	<VOZ:81B7><E1><F1:0><ED>Vamos acabar com este jogo.<FIM>	fala 7
+chsrf7:8011A2AC	<F1:3><FFF6><VOZ:81B8><E1><ED>Isso mesmo. Ataque, ou morra a toa.<FIM>	fala 7
+chsrf7:8011A2E4	<F1:3><FFF6><VOZ:81B9><E1><ED>Argh...! Não se ache!<FIM>	fala 7
+chsrf7:8011A30C	<VOZ:81BA><E1><F1:0><ED>Vou atacar sem me segurar.<FIM>	fala 7
+chsrf7:8011A338	<F1:3><FFF6><VOZ:81BB><E1><ED>Hunf... E pensar que arranhou minha capsula.<FIM>	fala 7
+chsrf7:8011A374	<VOZ:81BC><E1><F1:0><ED>Hahahaha! Suma, suma!<FIM>	fala 7
+chsrf7:8011A39C	<VOZ:81BD><E1><F1:0><ED>O que foi? Lute mais um pouco!<FIM>	fala 7
+chsrf7:8011A3D0	<F1:3><FFF6><VOZ:81BE><E1><ED>Heh... Agora ficou interessante.<FIM>	fala 7
+chsrf7:8011A404	<F1:3><FFF6><VOZ:81BF><E1><ED>Impossivel...! Meu monstro...!<FIM>	fala 7
+chsrf7:8011A434	<VOZ:81C0><E1><F1:0><ED>Então vou usar o golpe especial deste.<FIM>	fala 7
+chsrf7:8011A470	<VOZ:81C1><E1><F1:0><ED>Hunf! Insolente!<FIM>	fala 7
+chsrf7:8011A490	<VOZ:81C2><E1><F1:0><ED>Devia ter escolhido melhor o alvo.<FIM>	fala 7
+chsrf7:8011A4C0	<VOZ:81C3><E1><F1:0><ED>Parece que subestimou este aqui.<FIM>	fala 7
+chsrf7:8011A4EC	<F1:1><FFF6><VOZ:81C4><E1><ED>Um contra-ataque... que atrevido.<FIM>	fala 7
+chsrf7:8011A514	<F1:1><FFF6><VOZ:81C5><E1><ED>Tsc... tanto faz.<FIM>	fala 7
+chsrf7:8011A534	<VOZ:81C6><E1><F1:0><ED>Entendo...<FIM>	fala 7
+chsrf7:8011A550	<VOZ:81C7><E1><F1:0><ED>Eu nem contava com isso.<FIM>	fala 7
+chsrf7:8011A58C	<VOZ:81C8><E1><F1:0><ED>Opa... nada de mais.<FIM>	fala 7
+chsrf7:8011A5B8	<VOZ:81C9><E1><F1:0><ED>Você teve sorte.<FIM>	fala 7
+chsrf7:8011A5D8	<VOZ:81CA><E1><F1:0><ED>Hahaha. Que pena.<FIM>	fala 7
+chsrf7:8011A5FC	<F1:4><FFF6><VOZ:81CB><E1><ED>Fuhahahaha! Eu não disse? É inutil!<FIM>	fala 7
+chsrf7:8011A63C	<F1:5><FFF6><VOZ:81CC><E1><ED>Eu... perdi...! Impossivel! Impossivel!<FIM>	fala 7
+chsrf7:8011A684	<VOZ:81CD><E1><F1:0><ED>...Não aceito isso. Você, empatar comigo?<FIM>	fala 7
+chsrf7:8011A6CC	<VOZ:81CE><E1><F1:0><ED>...Passo.<FIM>	fala 7
+chsrf7:8011A6E4	<F1:1><FFF6><VOZ:81CF><E1><ED>Oh... sem jogadas?<FIM>	fala 7
+chsrf7:8011A70C	<VOZ:81D0><E1><F1:0><ED>Bem, eu sabia que ia acabar assim.<FIM>	fala 7
+chsrf7:8011A740	<VOZ:81D1><E1><F1:0><ED>...É melhor não se achar demais.<FIM>	fala 7
+chsrf7:8011A774	<VOZ:81D2><E1><F1:0><ED>O que foi? Acabaram os truques?<FIM>	fala 7
+chsrf7:8011A7A0	<VOZ:81D3><E1><F1:0><ED>Chegou a esse ponto? ...Que patético.<FIM>	fala 7
+chsrf7:8011A7D0	<VOZ:81D4><E1><F1:0><ED>Monstros que não me servem podem sumir.<FIM>	fala 7
+chsrf7:8011A80C	<VOZ:81D5><E1><F1:0><ED>Reze para que vire um monstro forte.<FIM>	fala 7
+chsrf7:8011A84C	<VOZ:81D6><E1><F1:0><ED>Até quando pretende ficar fugindo?<FIM>	fala 7
+chsrf7:8011A878	<VOZ:81D7><E1><F1:0><ED>Por que não admite a derrota?<FIM>	fala 7
+chsrf8:8011A004	<VOZ:82CA><E1><F1:0><ED>Vou com esta.<FIM>	fala 8
+chsrf8:8011A020	<VOZ:82CB><E1><F1:0><ED>Certo! Vamos começar o jogo!<FIM>	fala 8
+chsrf8:8011A04C	<VOZ:82CC><E1><F1:0><ED>Minha vez.<FIM>	fala 8
+chsrf8:8011A06C	<VOZ:82CD><E1><F1:0><ED>O jogo ainda não acabou.<FIM>	fala 8
+chsrf8:8011A094	<VOZ:82CE><E1><F1:0><ED>Agora é a sua vez.<FIM>	fala 8
+chsrf8:8011A0B8	<VOZ:82CE><E1><F1:0><ED>Agora é a sua vez.<FIM>	fala 8
+chsrf8:8011A0DC	<F1:2><FFF6><VOZ:82CF><E1><ED>Heh... Sem pressa.<FIM>	fala 8
+chsrf8:8011A104	<F1:2><FFF6><VOZ:82D0><E1><ED>Entendo... impressionante.<FIM>	fala 8
+chsrf8:8011A12C	<F1:2><FFF6><VOZ:82D1><E1><ED>Agora, como lidar com isto...<FIM>	fala 8
+chsrf8:8011A15C	<VOZ:82D2><E1><F1:0><ED>E então, o que vai fazer?<FIM>	fala 8
+chsrf8:8011A17C	<VOZ:82D3><E1><F1:0><ED>Sem pressa.<FIM>	fala 8
+chsrf8:8011A1A4	<VOZ:82D4><E1><F1:0><ED>Então vou mover este.<FIM>	fala 8
+chsrf8:8011A1D4	<VOZ:82D5><E1><F1:0><ED>O jogo está so começando.<FIM>	fala 8
+chsrf8:8011A1F8	<VOZ:82D6><E1><F1:0><ED>La vou eu. Este vai abrir a batalha!<FIM>	fala 8
+chsrf8:8011A228	<VOZ:82D7><E1><F1:0><ED>Ainda não desisti!<FIM>	fala 8
+chsrf8:8011A254	<F1:3><FFF6><VOZ:82D8><E1><ED>Heh... Assim é melhor.<FIM>	fala 8
+chsrf8:8011A27C	<F1:3><FFF6><VOZ:82D9><E1><ED>Opa... está ficando perigoso.<FIM>	fala 8
+chsrf8:8011A2A8	<VOZ:82DA><E1><F1:0><ED>Sua defesa está enfraquecendo!<FIM>	fala 8
+chsrf8:8011A2CC	<F1:3><FFF6><VOZ:82DB><E1><ED>Opa, então essa é a sua jogada.<FIM>	fala 8
+chsrf8:8011A2F0	<VOZ:82DC><E1><F1:0><ED>O que foi? Ainda tem brechas.<FIM>	fala 8
+chsrf8:8011A320	<VOZ:82DD><E1><F1:0><ED>Chegar até aqui foi so sorte?<FIM>	fala 8
+chsrf8:8011A358	<F1:3><FFF6><VOZ:82DE><E1><ED>Argh...! Me descuidei.<FIM>	fala 8
+chsrf8:8011A37C	<F1:3><FFF6><VOZ:82DF><E1><ED>Não acredito que me encurralou assim.<FIM>	fala 8
+chsrf8:8011A3B8	<VOZ:82E0><E1><F1:0><ED>Vou te mostrar! O golpe especial deste!<FIM>	fala 8
+chsrf8:8011A3E4	<VOZ:82E1><E1><F1:0><ED>Nada mal.<FIM>	fala 8
+chsrf8:8011A404	<VOZ:82E2><E1><F1:0><ED>Devia ter olhado melhor as minhas peças.<FIM>	fala 8
+chsrf8:8011A434	<VOZ:82E3><E1><F1:0><ED>Ufa, não posso so ficar apanhando.<FIM>	fala 8
+chsrf8:8011A478	<F1:1><FFF6><VOZ:82E4><E1><ED>Heh... Eu já esperava.<FIM>	fala 8
+chsrf8:8011A4A4	<F1:1><FFF6><VOZ:82E5><E1><ED>Argh. Revidou.<FIM>	fala 8
+chsrf8:8011A4C8	<VOZ:82E6><E1><F1:0><ED>Então é ali... Vou lembrar.<FIM>	fala 8
+chsrf8:8011A4F0	<VOZ:82E7><E1><F1:0><ED>Heh... Parece que a sorte ainda está comigo.<FIM>	fala 8
+chsrf8:8011A524	<VOZ:82E8><E1><F1:0><ED>...Sem sorte ai.<FIM>	fala 8
+chsrf8:8011A548	<VOZ:82E9><E1><F1:0><ED>Parece que ainda te resta sorte.<FIM>	fala 8
+chsrf8:8011A574	<VOZ:82EA><E1><F1:0><ED>Que pena.<FIM>	fala 8
+chsrf8:8011A590	<F1:4><FFF6><VOZ:82EB><E1><ED>Parece que você me decepcionou. "Fim de jogo!"<FIM>	fala 8
+chsrf8:8011A5E4	<F1:5><FFF6><VOZ:82EC><E1><ED>"Fim de jogo", é. Você é o primeiro a me vencer.<FIM>	fala 8
+chsrf8:8011A638	<VOZ:82ED><E1><F1:0><ED>"Empate", é. Que tal outro jogo?<FIM>	fala 8
+chsrf8:8011A678	<VOZ:82EE><E1><F1:0><ED>Assim está bom.<FIM>	fala 8
+chsrf8:8011A69C	<F1:1><FFF6><VOZ:82EF><E1><ED>Tem certeza? Então é a minha vez.<FIM>	fala 8
+chsrf8:8011A6CC	<VOZ:82F0><E1><F1:0><ED>Heh... Parece que está com dificuldade.<FIM>	fala 8
+chsrf8:8011A6F8	<VOZ:82F1><E1><F1:0><ED>Estou em desvantagem... Ficou interessante.<FIM>	fala 8
+chsrf8:8011A730	<VOZ:82F2><E1><F1:0><ED>O que foi? Não vai atacar?<FIM>	fala 8
+chsrf8:8011A75C	<VOZ:82F3><E1><F1:0><ED>Opa, não ha nada que eu possa fazer aqui.<FIM>	fala 8
+chsrf8:8011A794	<VOZ:82F4><E1><F1:0><ED>Vou fundir estes dois.<FIM>	fala 8
+chsrf8:8011A7C4	<VOZ:82F5><E1><F1:0><ED>Agora, em que monstro vai virar?<FIM>	fala 8
+chsrf8:8011A7F4	<VOZ:82F6><E1><F1:0><ED>Fugindo não vira uma partida.<FIM>	fala 8
+chsrf8:8011A824	<VOZ:82F7><E1><F1:0><ED>Essa é a sua estratégia?<FIM>	fala 8
+raise:800F00E8	Casa	RAISE objeto do jardim (5 células)
+raise:800F00F2	Arvore	RAISE objeto do jardim
+raise:800F00FC	Pedra	RAISE objeto do jardim
+raise:800F0106	Canteiro	RAISE objeto do jardim (花だん)
+raise:800F0110	Piramide	RAISE objeto do jardim
+raise:800F011A	Cacto	RAISE objeto do jardim
+raise:800F0124	Boneco	RAISE objeto do jardim
+raise:800F012E	Armadilha	RAISE objeto do jardim (おとしあな)
+raise:800F0138	Laguinho	RAISE objeto do jardim
+raise:800F0142	Moinho	RAISE objeto do jardim
+raise:800F014C	Moai	RAISE objeto do jardim
+raise:800F0156	Pilar	RAISE objeto do jardim
+raise:800F0160	Palmeira	RAISE objeto do jardim
+raise:800F016A	Fim	RAISE fim da lista (おわり)
+raise:800F0228	Palha	RAISE tipo de casa (わらぶき)
+raise:800F0232	Tijolo	RAISE tipo de casa
+raise:800F023C	Iglu	RAISE tipo de casa (かまくら)
+raise:800F0246	Grande	RAISE tipo de árvore
+raise:800F0250	Pequena	RAISE tipo de árvore
+yuugi:8006D6E8	Som	YUUGI opções (5 células)
+yuugi:8006D6F2	 Voz	YUUGI opções
+yuugi:8006D6FC	Mensagem	YUUGI opções
+yuugi:8006D706	Relogio	YUUGI opções (時計表示)
+yuugi:8006D710	 Dicas	YUUGI opções
+yuugi:8006D71A	Base 1P	YUUGI opções (1P台座)
+yuugi:8006D724	Base 2P	YUUGI opções (2P台座)
+yuugi:8006D744	Mono	YUUGI opções (4 células)
+yuugi:8006D74C	Estéreo	YUUGI opções
+yuugi:8006D78C	Sim	YUUGI opções (あり)
+yuugi:8006D7BC	Zoo de Monstros	YUUGI
+etc:800B1E18	Zoid "M"	nome de monstro (ETC), igual ao u8
+etc:800B2304	Ororon	nome de monstro (ETC), igual ao u8
+yuugi:8006D738	SAIR	YUUGI opções (rótulo fixo, letras largas no original)
+yuugi:8006D754	OFF	YUUGI opções (rótulo fixo)
+yuugi:8006D780	ON	YUUGI opções (letras largas no original; revisao.tsv marca como texto)
+yuugi:8006D784	OFF	YUUGI opções
+etc:800B2964	ON	ETC opções do 2P
+etc:800B2968	OFF	ETC opções do 2P
+chess:800979F8	Lutar?	CHESS pergunta u8 (9 bytes copiados para a pilha por func_800A14EC)
+raise:800F14DC	Bem	estado u8 (mesmas palavras de etc:800B2DC4)
+raise:800F14E0	Fome	estado u8
+raise:800F14E4	Sono	estado u8
+raise:800F14E8	Cochilo	estado u8
+raise:800F14EC	Doente	estado u8
+raise:800F14F0	Sumiu	estado u8
+yuugi:8006B1FD	IKUZO	apelido padrão (letras largas, até 8)
+yuugi:8006B20B	PIYOPIYO	apelido padrão
+yuugi:8006B219	TORTOISE	apelido padrão (トータスジュニア)
+yuugi:8006B227	MAMEGORO	apelido padrão
+yuugi:8006B235	ANDY	apelido padrão
+yuugi:8006B243	BEEKICHI	apelido padrão
+yuugi:8006B251	HOLLY	apelido padrão
+yuugi:8006B25F	PEACHICK	apelido padrão
+yuugi:8006B26D	GRINGRIN	apelido padrão
+yuugi:8006B27B	MARUZO	apelido padrão
+yuugi:8006B289	RYUNOSKE	apelido padrão
+yuugi:8006B297	PURURUN	apelido padrão
+chess:80100C68	ELFIE	apelido das peças do chess (letras largas, até 8)
+chess:80100C70	PIYOPIYO	apelido chess
+chess:80100C78	KAPPEI	apelido chess
+chess:80100C80	MAMETARO	apelido chess
+chess:80100C88	BALBOA	apelido chess
+chess:80100C90	KORORIN	apelido chess
+chess:80100C98	HOLLY	apelido chess
+chess:80100CA0	PEACHICK	apelido chess
+chess:80100CA8	GRINGRIN	apelido chess
+chess:80100CB0	MARUZO	apelido chess
+chess:80100CB8	RYUNOSKE	apelido chess
+chess:80100CC0	PURURUN	apelido chess
+chess:80101B5A	 não pode	CHESS: <nome (8 células, preenchido pelo código)> + estas 6 células + chess:80101B66
+chess:80101B66	 reviver.<FIM>	CHESS (continuação)
+yuugi:8006DB35	BIRDON	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DB43	MAMETARO	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DB51	PURURUN	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DB5F	KORORIN	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DB6D	MEDA	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DB7B	CARRIE	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DB89	GANIRA	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DB97	KAPPEI	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DBA5	BALBOA	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DBB3	IMOMU	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DBC1	NEEDLUN	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DBCF	BERORIN	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DBDD	TAILS	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DBEB	ELFIE	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DBF9	TAMAGON	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DC07	RABBIE	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DC15	SUMOMO	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DC23	RAIN	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DC31	GABRAS	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DC3F	GOTSUNEN	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DC4D	GIRAMIN	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DC5B	SNOWMAN	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DC69	SORCERAS	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DC77	BUNBOON	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DC85	DICK	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DC93	FLAMY	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DCA1	TETSUYA	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DCAF	ZACK	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DCBD	MISTER Q	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DCCB	KURURIN	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DCD9	PEACHICK	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DCE7	LIZARDON	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DCF5	BRILLIAN	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DD03	KNIGHT	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DD11	RYUNOSKE	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DD1F	COCONA	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DD2D	MOBY	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DD3B	WINDY	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DD49	DARKSEED	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DD57	GIGANTES	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DD65	BLUEEYES	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DD73	DOOMBOLT	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DD81	BEHEMOTH	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DD8F	KINGHORN	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DD9D	ALRAUNE	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DDAB	KADORAN	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DDB9	ARGON	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DDC7	SNAKEY	apelido de peça (CPU/conjunto básico, letras largas, até 8)
+yuugi:8006DDD5	ZORK	apelido de peça (CPU/conjunto básico, letras largas, até 8)

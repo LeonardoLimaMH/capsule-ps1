@@ -18,6 +18,13 @@ Como foi feito: só texto, trocando o nome por palavra inteira em todo o `en.tsv
 de cada nome é o da tabela do YUUGI (8 células); a do ETC tem 9 (`CAPACIDADE_TABELA`). A fonte de pares continuou
 cabendo (ver `traducao/README.md`, "Fonte de pares").
 
+## Português (`pt.tsv`)
+
+O português usa os **mesmos nomes da tabela abaixo** (os do inglês, da Yugipedia), em perfis, itens e créditos.
+Adaptar os nomes para o português fica para depois. Se for feito, valem os mesmos limites (16 letras no YUUGI, 18 no
+ETC) e o mesmo cuidado com a fonte de pares: os nomes do YUUGI são textos u8, que só usam os 210 pares abaixo do índice 256
+(ver `traducao/GUIA.md`).
+
 ## Tabela completa (103 monstros)
 
 | # | Japonês | Em `en.tsv` (YUUGI e ETC) | Referência (Yugipedia / Wiki) | Status |

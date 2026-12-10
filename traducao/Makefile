@@ -1,6 +1,7 @@
 # Build com idioma (na raiz do worktree, dentro do container do toolchain como o build normal):
 #   ./run.sh make -f traducao/Makefile              # IDIOMA=jp: build + reinserção do japonês + verificação byte a byte
 #   ./run.sh make -f traducao/Makefile IDIOMA=en    # build + texto em inglês -> build/lang-en/
+#   ./run.sh make -f traducao/Makefile IDIOMA=pt    # build + texto em português -> build/lang-pt/
 # A variável é IDIOMA (LANG é a do locale do sistema).
 IDIOMA ?= jp
 PY ?= python3

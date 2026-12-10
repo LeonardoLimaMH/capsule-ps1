@@ -131,6 +131,7 @@ def main():
     dados = {k: bytearray((root / src).read_bytes()) for k, (src, _) in BASE.items()}
     originais = {k: bytes(v) for k, v in dados.items()}
     escritos, problemas = 0, []
+    idioma.usar_idioma(a.idioma)
     fnt = idioma.Fonte() if a.idioma != "jp" else None
     prontos = []  # (linha, células)
     u8 = []  # (linha, variantes de células) dos textos u8: escolhidas juntas para economizar pares
@@ -315,11 +316,16 @@ def main():
                     continue
                 gravar_cvt(rel, novo)
             # áreas copiadas entre arquivos que dividem uma página da VRAM (COPIAS em imagens_<idioma>.py)
-            for dst_nome, pagina, src_nome, ret in ns.get("COPIAS", []):
+            # (um 5º item {"refazer": False} copia sobre o arquivo já traduzido em vez de refazê-lo a partir do disco:
+            # necessário quando o destino teve partes de sprite reapontadas, que a regravação a partir do disco perderia)
+            for dst_nome, pagina, src_nome, ret, *op in ns.get("COPIAS", []):
                 rs, rd = f"MASTER/CDROM/{src_nome}", f"MASTER/CDROM/{dst_nome}"
                 fd = saida / rd if (saida / rd).exists() else root / "disc" / rd
-                gravar_cvt(rd, imagens.copiar_area(fd.read_bytes(), (saida / rs).read_bytes(), pagina, ret,
-                                                   (root / "disc" / rd).read_bytes()))
+                orig = (root / "disc" / rd).read_bytes() if (op[0] if op else {}).get("refazer", True) else None
+                novo = imagens.copiar_area(fd.read_bytes(), (saida / rs).read_bytes(), pagina, ret, orig)
+                if orig is not None:   # refeito a partir do disco: repõe as mudanças na tabela de sprites
+                    novo = imagens.aplicar_sprites(novo, ns["IMAGENS"].get(dst_nome, []), probs, dst_nome)
+                gravar_cvt(rd, novo)
             # pacotes: cada parte igual a um CVT avulso vira a versão traduzida dele, no MESMO offset (completada
             # com zeros); as outras partes só recebem a propagação das páginas traduzidas
             avulsos = {f.read_bytes(): f.name for f in cdrom.glob("*.CVT") if f not in pacotes}
