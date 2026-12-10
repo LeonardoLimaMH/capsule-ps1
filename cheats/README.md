@@ -18,6 +18,21 @@ São do tipo GameShark, aplicados a cada quadro (`EndFrame`). A tabela de opçõ
 extensão do DuckStation ao formato GameShark ("grava se o valor atual for X; ao desligar, devolve X"): por isso
 estes códigos são para o DuckStation, não para um GameShark de verdade.
 
+### No Android (DuckStation da Play Store)
+
+Testado no celular (versão 0.1-8974), lendo a memória do jogo direto no aparelho. Os cheats só entraram com as
+duas coisas abaixo juntas:
+
+- **Arquivo com o nome `SLPM-86096.cht`** na pasta `Android/data/com.github.stenzek.duckstation/files/cheats/`.
+  Ao importar pela tela, o DuckStation grava uma cópia com o "hash" da imagem no nome (`SLPM-86096_<hash>.cht`),
+  que só vale para aquela imagem exata do jogo; no nosso teste, com esse arquivo os cheats não entraram.
+- **Jogo começado do zero** depois de ligar ou mudar um cheat: saia do jogo e abra de novo escolhendo **Clean
+  Boot** no aviso do salvamento automático. Ligar o cheat com o jogo rodando, mesmo seguido de "Reset Console",
+  não aplicou nada (nem um cheat de teste de uma linha). No PC isso não acontece.
+
+Os cheats ficam em **Propriedades do jogo → Patch Codes** ("Enable Codes" + o cheat + a opção). Não use `;` nas
+descrições: o DuckStation trata o resto da linha como comentário.
+
 ## Os cheats
 
 | Cheat | Opções | O que faz |

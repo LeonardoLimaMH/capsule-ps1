@@ -14,8 +14,8 @@ for atr, a in c["atributos"].items():
         f"Multiplica o {atr} das 6 pecas do 1P quando a partida monta o tabuleiro "
         + ("(teto 9: o painel mostra 1 digito). " if atr == "MOV" else "(teto 255). ")
         + "Escolha o multiplicador na opcao. Os outros atributos e as pecas da CPU/2P nao mudam. "
-        "Ligue antes de entrar na partida; "
-        "ao desligar, deixa de valer na partida seguinte.",
+        "Ligue antes de entrar na partida. "
+        "Ao desligar, deixa de valer na partida seguinte.",
         [f"Option = {n}:{v}" for n, v in a["opcoes"]],
         "\n".join(c["comum"] + a["linhas"])))
 

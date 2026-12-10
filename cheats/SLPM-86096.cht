@@ -2,7 +2,7 @@
 Type = Gameshark
 Activation = EndFrame
 Author = Claude (RECOMP)
-Description = Multiplica o HP das 6 pecas do 1P quando a partida monta o tabuleiro (teto 255). Escolha o multiplicador na opcao. Os outros atributos e as pecas da CPU/2P nao mudam. Ligue antes de entrar na partida; ao desligar, deixa de valer na partida seguinte.
+Description = Multiplica o HP das 6 pecas do 1P quando a partida monta o tabuleiro (teto 255). Escolha o multiplicador na opcao. Os outros atributos e as pecas da CPU/2P nao mudam. Ligue antes de entrar na partida. Ao desligar, deixa de valer na partida seguinte.
 Option = x2:1
 Option = x4:2
 Option = x8:3
@@ -55,7 +55,7 @@ A700D0F0 0000FF??
 Type = Gameshark
 Activation = EndFrame
 Author = Claude (RECOMP)
-Description = Multiplica o ATK das 6 pecas do 1P quando a partida monta o tabuleiro (teto 255). Escolha o multiplicador na opcao. Os outros atributos e as pecas da CPU/2P nao mudam. Ligue antes de entrar na partida; ao desligar, deixa de valer na partida seguinte.
+Description = Multiplica o ATK das 6 pecas do 1P quando a partida monta o tabuleiro (teto 255). Escolha o multiplicador na opcao. Os outros atributos e as pecas da CPU/2P nao mudam. Ligue antes de entrar na partida. Ao desligar, deixa de valer na partida seguinte.
 Option = x2:1
 Option = x4:2
 Option = x8:3
@@ -108,7 +108,7 @@ A700D0F2 0000FF??
 Type = Gameshark
 Activation = EndFrame
 Author = Claude (RECOMP)
-Description = Multiplica o DEF das 6 pecas do 1P quando a partida monta o tabuleiro (teto 255). Escolha o multiplicador na opcao. Os outros atributos e as pecas da CPU/2P nao mudam. Ligue antes de entrar na partida; ao desligar, deixa de valer na partida seguinte.
+Description = Multiplica o DEF das 6 pecas do 1P quando a partida monta o tabuleiro (teto 255). Escolha o multiplicador na opcao. Os outros atributos e as pecas da CPU/2P nao mudam. Ligue antes de entrar na partida. Ao desligar, deixa de valer na partida seguinte.
 Option = x2:1
 Option = x4:2
 Option = x8:3
@@ -161,7 +161,7 @@ A700D0F4 0000FF??
 Type = Gameshark
 Activation = EndFrame
 Author = Claude (RECOMP)
-Description = Multiplica o MOV das 6 pecas do 1P quando a partida monta o tabuleiro (teto 9: o painel mostra 1 digito). Escolha o multiplicador na opcao. Os outros atributos e as pecas da CPU/2P nao mudam. Ligue antes de entrar na partida; ao desligar, deixa de valer na partida seguinte.
+Description = Multiplica o MOV das 6 pecas do 1P quando a partida monta o tabuleiro (teto 9: o painel mostra 1 digito). Escolha o multiplicador na opcao. Os outros atributos e as pecas da CPU/2P nao mudam. Ligue antes de entrar na partida. Ao desligar, deixa de valer na partida seguinte.
 Option = x2:1
 Option = x4:2
 Option = 9 (maximo):8
