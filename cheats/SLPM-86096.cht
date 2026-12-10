@@ -1,0 +1,200 @@
+[Chess - Suas pecas HP-ATK-DEF x2]
+Type = Gameshark
+Activation = EndFrame
+Author = Claude (RECOMP)
+Description = Free Battle, Campanha e 2P: HP, ataque e defesa das pecas do 1P dobram quando a partida monta o tabuleiro (teto 255). CPU/2P nao mudam.
+8000D000 0009
+8000D002 9062
+8000D004 0003
+8000D006 2CA1
+8000D008 000A
+8000D00A 1020
+8000D00C 8008
+8000D00E 3C01
+8000D010 5CE0
+8000D012 3421
+8000D014 082B
+8000D016 00E1
+8000D018 0006
+8000D01A 1020
+8000D01C 0000
+8000D01E 0000
+8000D020 1040
+8000D022 0002
+8000D024 0100
+8000D026 2C41
+8000D028 0002
+8000D02A 1420
+8000D02C 0000
+8000D02E 0000
+8000D030 00FF
+8000D032 2402
+8000D034 0021
+8000D036 A082
+8000D038 8A3B
+8000D03A 0802
+8000D03C 0026
+8000D03E A082
+D00A28D4 3821
+800A28DC 3400
+D00A28D4 3821
+800A28DE 0800
+
+[Chess - Suas pecas HP-ATK-DEF x4]
+Type = Gameshark
+Activation = EndFrame
+Author = Claude (RECOMP)
+Description = Igual ao x2, mas multiplica por 4 (teto 255). Nao ligue junto com o x2.
+8000D080 0009
+8000D082 9062
+8000D084 0003
+8000D086 2CA1
+8000D088 000A
+8000D08A 1020
+8000D08C 8008
+8000D08E 3C01
+8000D090 5CE0
+8000D092 3421
+8000D094 082B
+8000D096 00E1
+8000D098 0006
+8000D09A 1020
+8000D09C 0000
+8000D09E 0000
+8000D0A0 1080
+8000D0A2 0002
+8000D0A4 0100
+8000D0A6 2C41
+8000D0A8 0002
+8000D0AA 1420
+8000D0AC 0000
+8000D0AE 0000
+8000D0B0 00FF
+8000D0B2 2402
+8000D0B4 0021
+8000D0B6 A082
+8000D0B8 8A3B
+8000D0BA 0802
+8000D0BC 0026
+8000D0BE A082
+D00A28D4 3821
+800A28DC 3420
+D00A28D4 3821
+800A28DE 0800
+
+[Breed - Ovo do jardim novo choca o monstro escolhido]
+Type = Gameshark
+Activation = EndFrame
+Author = Claude (RECOMP)
+Description = Escolha o monstro na opcao do cheat. Vale para o ovo que choca ao terminar de montar um jardim (Garden > Make).
+Option = Luckicky:0
+Option = Crab King:1
+Option = Hapippy:2
+Option = Ninja Squid:3
+Option = Mystical Elf:4
+Option = Fiddler King:5
+Option = Hunter Whale:6
+Option = Marinak:7
+Option = Mister Starfish:8
+Option = Sweeter:9
+Option = Chick Bomb:10
+Option = Melora:11
+Option = Hampton:12
+Option = Tyhone:13
+Option = Hat Bobo:14
+Option = Toppo:15
+Option = Chun-Chun:16
+Option = Pippy:17
+Option = Sudarren:18
+Option = Torigun:19
+Option = Beacrow:20
+Option = Pinker:21
+Option = Wiseman:22
+Option = Sonic Eye:23
+Option = Flash Eye:24
+Option = Bone Turtle:25
+Option = Zoid M:26
+Option = Skull Shell:27
+Option = Red Head:28
+Option = Dinosaur Wing:29
+Option = Gumbo:30
+Option = Zott:31
+Option = Simaleon:32
+Option = Runner Lizard:33
+Option = Metal Turtle:34
+Option = Cobrada:35
+Option = Blue Head:36
+Option = Kappa Man:37
+Option = Thorn:38
+Option = Bamboo Man:39
+Option = Mandragon:40
+Option = Carrotragon:41
+Option = Eye Mouth:42
+Option = Lolisly:43
+Option = Flower Man:44
+Option = Nameyochiko:45
+Option = Tribeans:46
+Option = Smiley:47
+Option = Traplant:48
+Option = Palmey:49
+Option = Swapiro:50
+Option = Rocky:51
+Option = Ropp:52
+Option = Mogley:53
+Option = Brain Slime:54
+Option = Nama Hargen:55
+Option = Meowball:56
+Option = Batty:57
+Option = Mimmy:58
+Option = Calico Meowball:59
+Option = Armer:60
+Option = Hargen X:61
+Option = Bowarin:62
+Option = Megaton:63
+Option = Boilman:64
+Option = Pilorin:65
+Option = Gigaton:66
+Option = Armorsaurus:67
+Option = Beeton:68
+Option = Mu:69
+Option = Mothkid:70
+Option = Red Scorpion:71
+Option = Blue Scissors:72
+Option = Little Flea:73
+Option = Hyper Scissors:74
+Option = Hyper Beetle:75
+Option = Egg Pa:76
+Option = Egg Grandpa:77
+Option = Hatenan:78
+Option = Hitotsu-Me Giant:79
+Option = The Great Pa:80
+Option = Big Foot:81
+Option = Hanya-chan:82
+Option = Yeti:83
+Option = Head Sucker:84
+Option = Wight:85
+Option = Aludra:86
+Option = Tutankhamun:87
+Option = The Skull:88
+Option = Ororon:89
+Option = Drabomb:90
+Option = Guarder Dragon:91
+Option = Blackland Dragon:92
+Option = Blue-Eyes Dragon:93
+Option = Slime:94
+Option = Eyeball:95
+Option = Eyeronoid:96
+Option = Love-chan:97
+Option = Tarorin:98
+Option = Demonis:99
+Option = Spinner:100
+Option = Shoey:101
+Option = Zorc:102
+D009EB34 2821
+8009EB30 00??
+D009EB34 2821
+8009EB32 2411
+D009EB34 2821
+8009EB3C 0000
+D009EB34 2821
+8009EB3E A611
