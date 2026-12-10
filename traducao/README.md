@@ -24,7 +24,7 @@ Regras:
   controlado pelo Claude via MCP, comparação com o patch inglês da romhacking.net e testes com o save do usuário (ver
   as seções da fase 6). O Breed Mode abre, o chess mostra os nomes das peças, as opções e as perguntas em inglês, e o
   teclado de apelido funciona em A–Z, 0–9 e símbolos. Falta o que está em "Pendente".
-- **Fonte quase cheia:** 760 de 761 vagas de par (u8: 210 de 211). Texto novo precisa economizar em outro lugar
+- **Fonte cheia:** 761 de 761 vagas de par (u8: 210 de 211). Texto novo precisa economizar em outro lugar
   ("Fonte de pares").
 - **Garantia:** o build japonês continua idêntico ao original (5 SHA-1 e ida e volta byte a byte), conferido a cada
   commit.
@@ -424,7 +424,8 @@ não adianta, o que vale é o texto que o código copia para dentro.
   dígitos (194..203), mãos (802..804) e, desde o teste do teclado, ♡ (0xDE) e ＆ (0xF0). Em `idioma.FIXOS` ficam
   o marcador 0x219 e os 4 pares presos ao índice do símbolo do teclado (`TECLADO_PARES`: "! " em ！, "? " em ？,
   ". " em 。, "- " em ー).
-- Situação em 2026-12-10, depois do teclado: **760 de 761 vagas** (sobra 1); os u8 usam 210 de 211. Qualquer
+- Situação em 2026-12-10, depois da varredura (a "／" do chess usou a última): **761 de 761 vagas**; os u8 usam
+  210 de 211. Qualquer
   texto novo precisa economizar em outro lugar.
 - `idioma.escolher_u8` escolhe, para cada texto u8, a divisão em pares que menos cria pares novos (pares que os textos
   u16 já usam custam menos). `variantes_u8` tenta também começar com espaço, para deslocar os pares.
@@ -543,6 +544,31 @@ Viraram "Pit Trap" (おとしあな) e "Snow Hut" (かまくら), que usam só p
 | "Load ." / "Save ." e "Save  failed." | "セーブ"/"ロード" têm 3 unidades e o resto da frase vem a x -0x34; "Save"/"Load" ocupam só 2 | `CODIGO_TROCA`: x -0x42 nas 4 chamadas; textos " data." e " failed." ("Load data. / Is that OK?") |
 
 Conferido no DuckStation: Load Game do título com o cartão do usuário, placa e frase do jardim.
+
+### Varredura de imagens e de glifos soltos (2026-12-10)
+
+Para achar japonês que sobrou sem jogar tela por tela:
+
+1. **Imagens.** Todas as páginas 4 bpp dos CVT de tela (sem as texturas de monstro e de campo), já na versão EN, sem
+   repetidas: 348 páginas em folhas de contato, marcando as que a tradução mudou. Para cada página com japonês, a
+   pergunta é se algum sprite a usa: uma busca nas partes de sprite (seção 5) diz quais entradas recortam aquela
+   região.
+2. **Glifos soltos no código.** Todo símbolo `D_` citado no asm/C dos executáveis que seja um rótulo de 1 glifo
+   terminado em 0 e ainda fora da planilha (o extrator só pega textos de 2 glifos ou mais). Sobraram 3 de verdade,
+   todos desenhados por `func_8001F1A8` (argumento 4: 1 = fonte grande, 0 = pequena).
+
+| Achado | Situação |
+|---|---|
+| Placa "アドバイス" (RAISE_A/RAISE2, página 832,256; entrada 126) | **Corrigido**: "Advice" (fonte pequena, fundo 0xE). Conferido na imagem gerada; a tela do jogo que usa a entrada 126 ainda não foi vista |
+| CHESS D_80100F08 "／" entre dois números da ficha da peça (`func_800AA15C`, fonte grande) | **Corrigido** com `DADO_FIXO` (par "/ "). Não aparece nas fichas vistas até agora (é um caso condicional) |
+| CHESS D_80100D04 e D_80100D10 "×" | Fonte pequena: o índice ≥ 166 não muda, sai certo |
+| "パーツかえ" (RAISE_A/RAISE2 704,256) | Nenhum sprite usa: sobra do desenvolvimento |
+| MAIN_CHR (páginas de revista: メモリアルスポット, 美術館完成...), PARO_CHR (moais, "遊戯王あいう 14/13/12"), SELECT ("キャラクターセレクト(仮)") | Parecem restos de outros jogos da Konami e telas provisórias; estão na tabela de carga, mas nenhuma tela vista usa |
+| Kanji de nomes da equipe (END 768,384, ENDING) | Nenhum sprite usa; os créditos são texto e já estão em inglês |
+| Páginas de letras japonesas (FIRST/CHESS_A residentes, V_ASC, D_ASCI) | Atlas das frases montadas (já tratadas com `frase`) ou arquivos que o jogo não carrega |
+| Linha de copyright do título (OPENING) | Continua pendente |
+
+Os scripts da varredura ficaram fora do repositório (geram imagens do jogo).
 
 ### Pendente (fase 6)
 

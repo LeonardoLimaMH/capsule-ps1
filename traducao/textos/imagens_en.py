@@ -200,6 +200,8 @@ IMAGENS = {
     "RAISE_A.CVT": [
     # placa "はこにわ" no alto do jardim (896,256): miolo escuro (fundo 0xD), moldura fica
     G(pagina=(896, 256, 0), rets=[[(7, 7, 38, 11)]], texto="Garden", fonte="pequena", gap=1, fundo=0xD, cores="auto"),
+    # placa "アドバイス" da janela de conselho (entrada 126, página 832,256): miolo claro (fundo 0xE)
+    G(pagina=(832, 256, 0), rets=[[(10, 68, 48, 10)]], texto="Advice", fonte="pequena", gap=1, fundo=0xE, cores="auto"),
         # menus do criadouro e listas de itens (letras claras, fundo azul)
         G(pagina=(672, 256, 0), rets=[[(0, 16, 40, 16)]], texto='Food', fundo=0, alinhar="esquerda", cores=MENU),
         G(pagina=(672, 256, 0), rets=[[(40, 16, 40, 16)]], texto='Items', fundo=0, alinhar="esquerda", cores=MENU),
@@ -271,6 +273,8 @@ IMAGENS = {
     "RAISE2.CVT": [
     # placa "はこにわ" no alto do jardim (896,256): miolo escuro (fundo 0xD), moldura fica
     G(pagina=(896, 256, 0), rets=[[(7, 7, 38, 11)]], texto="Garden", fonte="pequena", gap=1, fundo=0xD, cores="auto"),
+    # placa "アドバイス" da janela de conselho (entrada 126, página 832,256): miolo claro (fundo 0xE)
+    G(pagina=(832, 256, 0), rets=[[(10, 68, 48, 10)]], texto="Advice", fonte="pequena", gap=1, fundo=0xE, cores="auto"),
     ],
     "CONT.CVT": [
         # atlas da gerência (320,0): títulos e botões (os botões têm fundo cinza 8 na própria peça)

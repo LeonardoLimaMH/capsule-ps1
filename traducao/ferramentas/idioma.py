@@ -88,7 +88,9 @@ CODIGO_FIXO = [
 #  - ETC D_800B385C "第" antes do número do campeão (func_800A90DC/func_800A9650): " #"
 DADO_FIXO = [("etc", 0x1C05C, 0x32E, " #"),
              # YUUGI D_8006D7CC "匹" depois do número de monstros do Zoo (func_80031EF0, x 0x78): vazio
-             ("yuugi", 0x5DFCC, 0x158, None)]
+             ("yuugi", 0x5DFCC, 0x158, None),
+             # CHESS D_80100F08 "／" entre dois números na ficha da peça (func_800AA15C, fonte grande)
+             ("chess", 0x69708, 0x288, "/ ")]
 # trocas de instrução no build traduzido: (arquivo, offset, palavra original, palavra nova, motivo)
 CODIGO_TROCA = [
     # YUUGI: "セーブ"/"ロード" (3 unidades) + "します。"/"できませんでした。" a x -0x34. "Save"/"Load" ocupam 2
