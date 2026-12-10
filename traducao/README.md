@@ -24,8 +24,8 @@ Regras:
   controlado pelo Claude via MCP, comparação com o patch inglês da romhacking.net e testes com o save do usuário (ver
   as seções da fase 6). O Breed Mode abre, o chess mostra os nomes das peças, as opções e as perguntas em inglês, e o
   teclado de apelido funciona em A–Z, 0–9 e símbolos. Falta o que está em "Pendente".
-- **Fonte cheia:** 761 de 761 vagas de par (u8: 210 de 211). Texto novo precisa economizar em outro lugar
-  ("Fonte de pares").
+- **Fonte cheia:** 761 de 761 vagas de par (u8: 210 de 210). A fonte pequena repete 230 desses pares. Texto novo
+  precisa economizar em outro lugar ("Fonte de pares").
 - **Garantia:** o build japonês continua idêntico ao original (5 SHA-1 e ida e volta byte a byte), conferido a cada
   commit.
 
@@ -211,7 +211,11 @@ Solução, **sem mudar nenhum código do jogo**:
   acentos do português (á à â ã é ê í ó ô õ ú ç e as maiúsculas). Contorno escuro (índice 0xA) e preenchimento com
   degradê por linha, claro em cima (índices 1..4, `fonte_latina.FAIXAS_G/P`). O primeiro desenho sombreava cada pixel
   pelos vizinhos, como os traços de 2 px do japonês, e com traço de 1 px ficava manchado e escuro nos menus.
-  Na fonte pequena (rara: só dois rótulos conhecidos) vai uma letra por célula.
+  **Fonte pequena (células de 10 px).** Desde o teste da tela de dados do monstro (fase 6), cada par da fonte grande
+  com índice abaixo de 288 é repetido no mesmo índice da fonte pequena, em miniatura (duas letras de até 4 px, colunas
+  0..3 e 5..8; `fonte_latina.celula_pequena_par`, com m/w/M/W/V estreitos em `PEQUENA_ESTREITA`). Motivo: um mesmo
+  texto u8 (espécie, tipo, estado) é desenhado ora com a fonte grande, ora com a pequena, e o byte é o mesmo nas
+  duas. Os rótulos escritos só para a fonte pequena (`fonte=pequena`) também usam esses pares.
 - **FIRST.CVT novo.** As páginas mudadas são comprimidas de novo, e todos os ponteiros internos do arquivo são
   corrigidos. O nosso compressor gera arquivos menores que o original (93.340 -> 84.884 bytes no teste), então a
   fonte não ocupa mais memória.
@@ -424,9 +428,14 @@ não adianta, o que vale é o texto que o código copia para dentro.
   dígitos (194..203), mãos (802..804) e, desde o teste do teclado, ♡ (0xDE) e ＆ (0xF0). Em `idioma.FIXOS` ficam
   o marcador 0x219 e os 4 pares presos ao índice do símbolo do teclado (`TECLADO_PARES`: "! " em ！, "? " em ？,
   ". " em 。, "- " em ー).
-- Situação em 2026-12-10, depois da varredura (a "／" do chess usou a última): **761 de 761 vagas**; os u8 usam
-  210 de 211. Qualquer
-  texto novo precisa economizar em outro lugar.
+- Situação em 2026-12-10, depois da tela de dados do monstro: **761 de 761 vagas**; os u8 usam 210 de 210 (o 0xE5
+  saiu do conjunto, ver abaixo). Qualquer texto novo precisa economizar em outro lugar.
+- **Fonte pequena:** só os índices abaixo de 288 (`idioma.LIMITE_PEQUENA`) existem nela. Ficam de fora do espelho
+  (`idioma.PEQUENA_SIMBOLOS`) o × (0xE5, usado pelo chess na fonte pequena) e 276..287, onde ficam os ícones
+  (espada, escudo, bota, coração, os ícones de tipo do painel da Gold Capsule). O `Fonte.alocar` dá os índices em
+  três níveis: primeiro os pares de textos u8 (índices 1..255), depois os pares de rótulos da fonte pequena (< 288,
+  fora dos símbolos) e por último o resto.
+- `variantes_u8` descarta, quando pode, as divisões com uma célula de dois espaços no meio (dava "Bone  Turtle").
 - `idioma.escolher_u8` escolhe, para cada texto u8, a divisão em pares que menos cria pares novos (pares que os textos
   u16 já usam custam menos). `variantes_u8` tenta também começar com espaço, para deslocar os pares.
 - **Letras largas:** palavras só de maiúsculas com 2+ letras usam uma célula por letra, como o japonês fazia, sem
@@ -570,12 +579,31 @@ Para achar japonês que sobrou sem jogar tela por tela:
 
 Os scripts da varredura ficaram fora do repositório (geram imagens do jogo).
 
+### Tela de dados do monstro (2026-12-10)
+
+Com os save states novos do usuário: View Monsters (Collection), Stats do Breed e Monster Zoo.
+
+| Sintoma | Causa | Correção |
+|---|---|---|
+| Espécie, tipo e estado em kana ou embaralhados ("ビスアち#", ":qa", "テゾ") no View Monsters | Esses campos são textos u8 desenhados com a **fonte pequena** (ETC `func_800A6198`, RAISE `func_800B55B8`). A fonte pequena ainda tinha kana nos índices onde a grande tem os pares | A fonte pequena repete os pares em miniatura (ver "Fase 3" e "Fonte de pares"). Conferido nas três telas: "Beeton / Insect / Cool / Fine", "Mothkid / Insect / Cool / Hungry", "Luckicky / Aqua / Smart" |
+| Tribo abreviada ("Rept.", "Bug", "Demi", "Ghost", "Dragn") | Rótulos da fonte pequena com uma letra por célula, sem espaço | Agora em pares: Aqua, Bird, Reptile, Plant, Beast, Insect, Demihuman, Zombie (ふし, como na Yugipedia), Dragon, None |
+| Tipo colado ao ícone em "Guts" e "Smart" | A divisão em pares de cada palavra dava larguras diferentes | " Guts", " Smart", " Cool": todos com o mesmo meio espaço depois do ícone |
+| "Bone  Turtle", "Blue  Scissors" (espaço duplo) | A escolha de pares usava uma célula de dois espaços | `variantes_u8` evita essa célula; não sobrou nenhum caso |
+| Ícones do painel da Gold Capsule trocados por letras (visto num teste intermediário) | Os índices 276..287 tinham sido espelhados | Ficam fora do espelho (`PEQUENA_SIMBOLOS`) |
+| "Field ·····1" no Free Battle (número longe do rótulo) | O número é desenhado num x fixo, logo depois das 8 células de "フィールドNO．" | `CODIGO_FIXO` no ETC (0x7C54): x −0x48 → −0x76, logo depois de "Field". Conferido: "Field 1/2/3" |
+
+Textos mudados para caber (a fonte estava cheia): "Field #" → "Field" e "charm point(?)" → "charm point".
+
+**Limitação que fica:** cerca de 21 nomes de espécie u8 (Luckicky, Crab King, Ninja Squid, Bone Turtle, Slime...) e
+os textos "No" e "Start?" começam com meio espaço, porque a divisão em pares que não começa com espaço criaria
+cerca de 30 pares novos, e os índices u8 acabaram.
+
 ### Pendente (fase 6)
 
 - Conferir numa batalha nova o rótulo "Skill" corrigido e por que "View Pieces" não abriu com ○ na Collection.
 - Decidir se vale redesenhar a fonte com letras mais baixas (maiúsculas de 7 px, como no patch da romhacking.net).
 - Linha de copyright do título ("©高橋和希／集英社 週刊少年ジャンプ", imagem no OPENING).
-- Marquinha à direita do "Note!" e do "Select" no tabuleiro; espaço sobrando em "Field # 1" e em "Choose  an egg".
+- Marquinha à direita do "Note!" e do "Select" no tabuleiro; espaço sobrando em "Choose  an egg".
 - Conferir as telas ainda não vistas no emulador: tutorial, final, cartão de memória, os 8 adversários.
 - O tabuleiro cinza no começo do Breed é do jogo (igual no original, antes de escolher o ovo).
 

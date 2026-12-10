@@ -2,7 +2,8 @@
 
 O jogo desenha cada glifo numa célula fixa (14 px na fonte grande, 10 px na pequena) e o código avança sempre o
 mesmo tanto. Para ter letras estreitas sem mudar o código, na fonte grande cada célula recebe DUAS letras de
-meia largura (7 px: traço de até 5 px + contorno). Na fonte pequena (rara) vai uma letra por célula.
+meia largura (7 px: traço de até 5 px + contorno). A fonte pequena recebe a mesma dupla no mesmo índice, com letras
+de até 4 px (celula_pequena_par): os textos u8 (espécie, tipo, estado) são desenhados com as duas fontes.
 
 Cada letra é desenhada como traço de 1 px ('#'). O contorno escuro (índice 0xA) e o degradê do preenchimento
 (índices 2..7) são gerados no estilo da fonte do jogo.
@@ -328,6 +329,28 @@ def celula_grande(par):
         if ch != " ":
             _por(m, GRANDE[ch], 1, 1 + 7 * k, 5)
     return estilizar_linhas(m, FAIXAS_G)
+
+
+# Pares na fonte pequena (10 px): duas letras de até 4 px (colunas 0..3 e 5..8; o contorno da coluna 4 separa as
+# letras e o da 9 separa da célula seguinte). As letras de 5 px da fonte pequena ganham uma versão de 4 px aqui.
+PEQUENA_ESTREITA = {
+    "m": (3, ["####", "#.#.", "#.#.", "#.#."]),
+    "w": (3, ["#..#", "#..#", "#.##", ".#.#"]),
+    "M": (1, ["#..#", "####", "#.##", "#..#", "#..#", "#..#"]),
+    "W": (1, ["#..#", "#..#", "#..#", "#.##", "####", "#..#"]),
+    "V": (1, ["#..#", "#..#", "#..#", "#..#", ".##.", ".##."]),
+    "#": (2, [".#.#", "####", ".#.#", "####", ".#.#"]),
+    "…": (6, ["#.#."]),
+}
+
+
+def celula_pequena_par(par):
+    """Glifo 10x10 da fonte pequena com as duas letras do `par` (a mesma dupla do glifo da fonte grande)."""
+    m = [[0] * 10 for _ in range(10)]
+    for k, ch in enumerate(par):
+        if ch != " ":
+            _por(m, PEQUENA_ESTREITA.get(ch, PEQUENA[ch]), 0, 5 * k, 4)
+    return estilizar_linhas(m, FAIXAS_P)
 
 
 def celula_pequena(ch):

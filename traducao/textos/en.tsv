@@ -5,7 +5,7 @@ yuugi:80063928	egg discarded.<FIM>	YUUGI
 yuugi:80065164	<@0>White{537}<@6>Amber{537}<@12>Lemon{537}<@18>Azure{537}<@24>Green{537}<@30>Spotted{537}<@36>Striped{537}<@42>Starlit{537}<@48>Blossom{537}<@54>Tiger{537}<@60>Persona{537}<@66>Festive{537}<@72>Happy{537}<@78>Lucky{537}<@84>Special{537}	YUUGI
 yuugi:80065218	<ED>You're carrying too many eggs.<N>Discard one of them?	YUUGI
 yuugi:800652CC	<VOZ:8022><E1><F1:0><ED>Congrats! All monsters registered!<FIM>	YUUGI
-yuugi:8006D60C	Aqua<@5>Bird<@10>Rept.<@15>Plant<@20>Beast<@25>Bug<@30>Demi<@35>Ghost<@40>Dragn<@45>None	YUUGI
+yuugi:8006D60C	Aqua<@5>Bird<@10>Reptile<@15>Plant<@20>Beast<@25>Insect<@30>Demihuman<@35>Zombie<@40>Dragon<@45>None	YUUGI
 yuugi:8006D688	Attack<@7>Defense<@14>Movement<@22>(Atk)<@25>(Eff)<@28>(Pas)	YUUGI
 yuugi:8006D6C8	System<@4>Breed<@8>Battle<@12>Data	YUUGI
 yuugi:8006D75C	On	YUUGI
@@ -177,7 +177,7 @@ etc:800AF748	A stylish bird in a hat and necktie. It cares a lot about its looks
 etc:800AF794	A monster with a big nose and fluffy ears. Laid-back and very gentle.<FIM>	perfil de monstro
 etc:800AF7EC	Looks like a sparrow, but it's actually vicious. Don't let its cute face fool you into getting bitten!<FIM>	perfil de monstro
 etc:800AF854	A big-nosed monster. Its wings withered, so it can't fly. Unlike its looks, it's selfish and mean.<FIM>	perfil de monstro
-etc:800AF8C0	A budgie gone wild. The barcode on its head is its charm point(?). It's actually a chatty parrot.<FIM>	perfil de monstro
+etc:800AF8C0	A budgie gone wild. The barcode on its head is its charm point. It's actually a chatty parrot.<FIM>	perfil de monstro
 etc:800AF92C	A bird with big wings and beak. Bad at close combat, but its Gale Beak Slash is very destructive.<FIM>	perfil de monstro
 etc:800AF9AC	Known for its huge, ill-fitting feet. It grabs any prey and never lets go. Its scratches really hurt.<FIM>	perfil de monstro
 etc:800AFA28	For some reason, a one-legged bird. Maybe that's why it's always wobbly. Its other leg is a mystery.<FIM>	perfil de monstro
@@ -385,7 +385,7 @@ etc:800B2958	Continue	rótulo ETC
 etc:800B2970	{236}{235}Pick	rótulo ETC
 etc:800B2978	{226}OK	rótulo ETC
 etc:800B2980	{229}Back	rótulo ETC
-etc:800B2988	Field #	rótulo ETC
+etc:800B2988	Field	rótulo ETC
 etc:800B2998	Press {226} to start	rótulo ETC
 etc:800B29B0	Press {226} to stop!	rótulo ETC
 etc:800B29C8	Is this OK?	rótulo ETC
@@ -902,9 +902,9 @@ yuugi:80065074	Demonis	monstro
 yuugi:800650B0	Spinner	monstro
 yuugi:800650EC	Shoey	monstro
 yuugi:80065128	Zorc	monstro
-yuugi:8006D670	Guts	tipo_monstro
-yuugi:8006D678	Smart	tipo_monstro
-yuugi:8006D680	Cool	tipo_monstro
+yuugi:8006D670	 Guts	tipo_monstro
+yuugi:8006D678	 Smart	tipo_monstro
+yuugi:8006D680	 Cool	tipo_monstro
 yuugi:8006388C	Yes	sim_nao
 yuugi:80063890	No	sim_nao
 etc:800B2DC4	Fine	estado

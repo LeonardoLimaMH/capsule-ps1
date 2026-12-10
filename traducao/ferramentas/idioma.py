@@ -5,7 +5,8 @@ Como funciona, sem mexer no código do jogo:
   latino ocupa metade das células, e um campo de 8 unidades comporta 16 letras;
 - os pares usados pela tradução recebem índices de glifo que eram de kana/kanji (inúteis na versão traduzida);
 - os textos u8 (nomes de monstros etc.) só alcançam os índices 1..255; seus pares ficam nos índices de kana (1..165);
-- na fonte pequena (rara) vai uma letra por célula;
+- a fonte pequena (10 px) recebe a mesma dupla no mesmo índice, em miniatura (letras de até 4 px): os
+  textos u8 são desenhados com as duas fontes (espécie, tipo e estado nas fichas do monstro usam a pequena);
 - quebra de linha automática pela largura da janela (em células) e páginas novas quando passam as linhas da janela.
 
 Glifos que continuam como no original (podem ser usados no texto traduzido): espaço (0), 0-9 de largura cheia
@@ -101,6 +102,9 @@ CODIGO_TROCA = [
     ("yuugi", 0x21914, 0x2404FFCC, 0x2404FFBE, "Save/Load + failed"),
     # ETC func que desenha o nome do campo (D_800B2BE0): fonte pequena -> grande (2 letras por célula)
     ("etc", 0x7CE4, 0x00C03821, 0x24070001, "nome do campo na fonte grande"),
+    # ETC func_8009F384: número do campo (func_8001F35C) a x -0x48, logo depois das 8 células de "フィールドNO．".
+    # "Field" ocupa 3 células: o número vem para x -0x76 (sem o buraco de 5 células)
+    ("etc", 0x7C54, 0x2404FFB8, 0x2404FF8A, "número do campo logo depois de Field"),
     # CHESS func_800EECC0 "ミス": fonte pequena -> grande ("Miss" = 2 células)
     ("chess", 0x5782C, 0x00003821, 0x24070001, "Miss na fonte grande"),
     # RAISE func_800D1CC4 (3 cópias): monstro sem apelido = dígito + "番のモンスター" (8 unidades a partir de
@@ -123,7 +127,14 @@ TAMANHOS = {("raise", "800EFA04"): (0x800EFA3C, "<H", 4, 7)}
 # nomes de campo do ETC: ponteiros D_800B2BE0, tamanhos D_800B2BB4 (s32), x D_800B2B9C (s16); textos
 # reempacotados em 0x800B28E0..0x800B294C (sem terminador). O x mantém o centro (célula pequena 10 px -> 14 px)
 CAMPOS_ETC = dict(ptr=0x800B2BE0, tam=0x800B2BB4, x=0x800B2B9C, n=11, area=(0x800B28E0, 0x800B294C))
-POOL_U8 = [i for i in range(1, 256) if i not in MANTIDOS and i not in FIXOS]   # alcançáveis por textos u8
+# símbolos que o código desenha com a fonte PEQUENA por número: × (0xE5, CHESS D_80100D04/D_80100D10) e os ícones
+# 276..287 (espada, escudo, bota, coração e tipos do painel da peça no chess). A fonte pequena espelha os pares da
+# grande (ver Fonte.paginas): esses índices não recebem miniatura, e os pares que a fonte pequena usa não vão para eles.
+PEQUENA_SIMBOLOS = {0xE5} | set(range(276, 288))
+POOL_U8 = [i for i in range(1, 256)
+           if i not in MANTIDOS and i not in FIXOS and i not in PEQUENA_SIMBOLOS]   # alcançáveis por textos u8
+# a fonte pequena tem 288 glifos (2 páginas de 144): os pares de textos da fonte pequena ficam abaixo disso
+LIMITE_PEQUENA = 288
 POOL = [i for i in range(256, 810) if i not in MANTIDOS and i not in FIXOS]   # o resto (só textos u16)
 PAGINAS_G = [320, 352, 384, 416, 448, 480, 512, 544, 576, 608]  # FIRST.CVT, fonte grande (81 glifos por página)
 PAGINAS_P = [640, 672]                                          # fonte pequena (144 por página)
@@ -336,7 +347,8 @@ def celulas(itens, pequena=False, palavra=False):
         elif isinstance(it, int):
             out.append(it)
         elif pequena:
-            out += [("p", ch) for ch in it]
+            # mesmo par da fonte grande ("q" = precisa de índice < LIMITE_PEQUENA)
+            out += [("q", c[1]) if isinstance(c, tuple) else c for c in _pares(it)]
         elif not palavra:
             out += _pares(it)
         else:
@@ -370,32 +382,45 @@ class Fonte:
                 k[1] |= u8
 
     def alocar(self):
+        """Índices dos pares. Ordem: os dos textos u8 (só 1..255), os dos textos da fonte pequena (< 288, porque a
+        fonte pequena espelha a grande nesses índices) e o resto (u16)."""
         livres_u8, livres = list(POOL_U8), list(POOL)
-        livres_p = list(range(1, 166))
-        itens = sorted(self.usos.items(), key=lambda kv: (not kv[1][1], -kv[1][0], kv[0]))
-        for (tipo, s), (n, u8) in itens:
+        nivel = {}
+        for (tipo, s), (n, u8) in self.usos.items():
             if tipo == "p":
-                if s in self.pequena:
-                    continue
-                if not livres_p:
-                    raise Erro("faltam índices na fonte pequena")
-                self.pequena[s] = livres_p.pop(0)
-                continue
+                raise Erro("célula de letra única na fonte pequena (use pares)")
+            k = nivel.setdefault(s, [0, 0])
+            k[0] += n
+            k[1] = max(k[1], 2 if u8 else 1 if tipo == "q" else 0)
+        for s, (n, nv) in sorted(nivel.items(), key=lambda kv: (-kv[1][1], -kv[1][0], kv[0])):
             if s in self.grande:
+                if nv == 1 and not self._espelha(s, self.grande[s]):
+                    raise Erro(f"par {s!r} da fonte pequena ficou no índice {self.grande[s]}")
                 continue
-            if u8:
-                if not livres_u8:
-                    raise Erro(f"faltam índices u8 para o par {s!r} ({len(self.grande)} pares)")
-                self.grande[s] = livres_u8.pop(0)
+            if nv == 2:
+                fonte = livres_u8
+            elif nv == 1:
+                ok = [i for i in livres if i < LIMITE_PEQUENA and i not in PEQUENA_SIMBOLOS]
+                fonte = [ok[0]] if ok else livres_u8
+                if ok:
+                    livres.remove(ok[0])
             else:
                 fonte = livres or livres_u8
-                if not fonte:
-                    raise Erro(f"faltam índices para o par {s!r} ({len(self.grande)} pares)")
-                self.grande[s] = fonte.pop(0)
-        return len(self.grande) - 1, len(self.pequena) - 1
+            if not fonte:
+                raise Erro(f"faltam índices{' u8' if nv == 2 else ''} para o par {s!r} ({len(self.grande)} pares)")
+            self.grande[s] = fonte.pop(0)
+            if nv == 1 and not self._espelha(s, self.grande[s]):
+                raise Erro(f"faltam índices da fonte pequena para o par {s!r}")
+        self.pequena = {s: i for s, i in self.grande.items() if self._espelha(s, i)}
+        return len(self.grande) - 1, len(self.pequena)
+
+    @staticmethod
+    def _espelha(s, i):
+        """O índice i da fonte pequena recebe a miniatura do par s? (não: marcadores, glifos copiados, FIXOS)"""
+        return 0 < i < LIMITE_PEQUENA and not s.startswith("#") and i not in FIXOS and i not in PEQUENA_SIMBOLOS
 
     def codigos(self, cels):
-        return [c if isinstance(c, int) else (self.grande if c[0] == "g" else self.pequena)[c[1]] for c in cels]
+        return [c if isinstance(c, int) else self.grande[c[1]] for c in cels]
 
     def paginas(self, originais):
         """{(x, 384): pixels} das páginas com os glifos novos, a partir das páginas originais {x: pixels}."""
@@ -428,11 +453,9 @@ class Fonte:
             else:
                 pix = fonte_latina.celula_grande(s)
             por(PAGINAS_G[i // 81], (k % 9) * 14, (k // 9) * 14, pix)
-        for s, i in self.pequena.items():
-            if i == 0:
-                continue
+        for s, i in self.pequena.items():     # miniatura do mesmo par na fonte pequena (textos u8 e rótulos)
             k = i % 144
-            por(PAGINAS_P[i // 144], (k % 12) * 10, (k // 12) * 10, fonte_latina.celula_pequena(s))
+            por(PAGINAS_P[i // 144], (k % 12) * 10, (k // 12) * 10, fonte_latina.celula_pequena_par(s))
         return {(x, 384): bytes(v) for x, v in pags.items()}
 
 
@@ -483,11 +506,15 @@ def variantes_u8(texto, cap):
     if len(itens) != 1 or not isinstance(itens[0], str):
         return [celulas(itens)]
     out = []
-    # com um espaço na frente (meia célula) os pares mudam de alinhamento: só se couber no campo
-    for frente in ("", " "):
+    # com um espaço na frente (meia célula) os pares mudam de alinhamento: só se couber no campo. Texto que já
+    # começa com espaço (tipos do monstro, afastados do ícone) fica como está.
+    for frente in (("",) if itens[0].startswith(" ") else ("", " ")):
         _variantes_palavras(frente + itens[0], out)
     cabem = [c for c in out if len(c) <= cap]
-    return cabem or [min(out, key=len)]
+    # célula vazia inteira entre palavras ("Bone  Turtle") = espaço de duas letras: só se não houver outra forma
+    # (o recuo de meia célula no começo pesa menos)
+    sem_buraco = [c for c in cabem if ("g", "  ") not in c]
+    return sem_buraco or cabem or [min(out, key=len)]
 
 
 def _variantes_palavras(texto, out):
@@ -517,8 +544,8 @@ def comuns_u16(listas):
     out = set()
     for cel in listas:
         for c in cel:
-            if isinstance(c, tuple) and c[0] == "g":
-                out.add(c)
+            if isinstance(c, tuple) and c[0] in "gq":
+                out.add(("g", c[1]))
             elif isinstance(c, tuple) and c[0] == "L":
                 for w in c[1].split(" "):
                     out.update(_pares(w) if w else [])
@@ -580,7 +607,7 @@ def resolver(listas, voltas=4):
     """Troca os pedaços ("L", texto) das listas de células pela divisão que usa menos pares diferentes no total
     (contando os pares já fixos das outras listas). Altera as listas no lugar."""
     from collections import Counter
-    fixos = Counter(c for cel in listas for c in cel if isinstance(c, tuple) and c[0] in "gp")
+    fixos = Counter(("g", c[1]) for cel in listas for c in cel if isinstance(c, tuple) and c[0] in "gq")
     pedacos = [(li, k, c[1]) for li, cel in enumerate(listas) for k, c in enumerate(cel)
                if isinstance(c, tuple) and c[0] == "L"]
     escolha = {}
