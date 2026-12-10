@@ -540,3 +540,153 @@ D009EB34 2821
 8009EB3C 0000
 D009EB34 2821
 8009EB3E A611
+
+[Breed - Jardim 1: atributos no maximo]
+Type = Gameshark
+Activation = EndFrame
+Author = Claude (RECOMP)
+Description = Mantem no maximo Power, Speed, Body, Brain, Belly e Mood do monstro do jardim 1 (LV vai a 5). Vale enquanto estiver ligado; se salvar, os valores ficam no cartao.
+800916F2 00FF
+800916F4 00FF
+800916F6 00FF
+800916EA 00FF
+800916F0 00FF
+800916F8 00FF
+800916EC 0000
+C20916B6 0002
+800916FE 0000
+
+[Breed - Jardim 2: atributos no maximo]
+Type = Gameshark
+Activation = EndFrame
+Author = Claude (RECOMP)
+Description = Mantem no maximo Power, Speed, Body, Brain, Belly e Mood do monstro do jardim 2 (LV vai a 5). Vale enquanto estiver ligado; se salvar, os valores ficam no cartao.
+8009189A 00FF
+8009189C 00FF
+8009189E 00FF
+80091892 00FF
+80091898 00FF
+800918A0 00FF
+80091894 0000
+C209185E 0002
+800918A6 0000
+
+[Breed - Jardim 3: atributos no maximo]
+Type = Gameshark
+Activation = EndFrame
+Author = Claude (RECOMP)
+Description = Mantem no maximo Power, Speed, Body, Brain, Belly e Mood do monstro do jardim 3 (LV vai a 5). Vale enquanto estiver ligado; se salvar, os valores ficam no cartao.
+80091A42 00FF
+80091A44 00FF
+80091A46 00FF
+80091A3A 00FF
+80091A40 00FF
+80091A48 00FF
+80091A3C 0000
+C2091A06 0002
+80091A4E 0000
+
+[Breed - Jardim 4: atributos no maximo]
+Type = Gameshark
+Activation = EndFrame
+Author = Claude (RECOMP)
+Description = Mantem no maximo Power, Speed, Body, Brain, Belly e Mood do monstro do jardim 4 (LV vai a 5). Vale enquanto estiver ligado; se salvar, os valores ficam no cartao.
+80091BEA 00FF
+80091BEC 00FF
+80091BEE 00FF
+80091BE2 00FF
+80091BE8 00FF
+80091BF0 00FF
+80091BE4 0000
+C2091BAE 0002
+80091BF6 0000
+
+[Breed - Jardim 5: atributos no maximo]
+Type = Gameshark
+Activation = EndFrame
+Author = Claude (RECOMP)
+Description = Mantem no maximo Power, Speed, Body, Brain, Belly e Mood do monstro do jardim 5 (LV vai a 5). Vale enquanto estiver ligado; se salvar, os valores ficam no cartao.
+80091D92 00FF
+80091D94 00FF
+80091D96 00FF
+80091D8A 00FF
+80091D90 00FF
+80091D98 00FF
+80091D8C 0000
+C2091D56 0002
+80091D9E 0000
+
+[Breed - Jardim 6: atributos no maximo]
+Type = Gameshark
+Activation = EndFrame
+Author = Claude (RECOMP)
+Description = Mantem no maximo Power, Speed, Body, Brain, Belly e Mood do monstro do jardim 6 (LV vai a 5). Vale enquanto estiver ligado; se salvar, os valores ficam no cartao.
+80091F3A 00FF
+80091F3C 00FF
+80091F3E 00FF
+80091F32 00FF
+80091F38 00FF
+80091F40 00FF
+80091F34 0000
+C2091EFE 0002
+80091F46 0000
+
+[Breed - Todos os jardins: atributos no maximo]
+Type = Gameshark
+Activation = EndFrame
+Author = Claude (RECOMP)
+Description = Mantem no maximo Power, Speed, Body, Brain, Belly e Mood do monstro dos 6 jardins (LV vai a 5). Vale enquanto estiver ligado; se salvar, os valores ficam no cartao.
+800916F2 00FF
+800916F4 00FF
+800916F6 00FF
+800916EA 00FF
+800916F0 00FF
+800916F8 00FF
+800916EC 0000
+C20916B6 0002
+800916FE 0000
+8009189A 00FF
+8009189C 00FF
+8009189E 00FF
+80091892 00FF
+80091898 00FF
+800918A0 00FF
+80091894 0000
+C209185E 0002
+800918A6 0000
+80091A42 00FF
+80091A44 00FF
+80091A46 00FF
+80091A3A 00FF
+80091A40 00FF
+80091A48 00FF
+80091A3C 0000
+C2091A06 0002
+80091A4E 0000
+80091BEA 00FF
+80091BEC 00FF
+80091BEE 00FF
+80091BE2 00FF
+80091BE8 00FF
+80091BF0 00FF
+80091BE4 0000
+C2091BAE 0002
+80091BF6 0000
+80091D92 00FF
+80091D94 00FF
+80091D96 00FF
+80091D8A 00FF
+80091D90 00FF
+80091D98 00FF
+80091D8C 0000
+C2091D56 0002
+80091D9E 0000
+80091F3A 00FF
+80091F3C 00FF
+80091F3E 00FF
+80091F32 00FF
+80091F38 00FF
+80091F40 00FF
+80091F34 0000
+C2091EFE 0002
+80091F46 0000

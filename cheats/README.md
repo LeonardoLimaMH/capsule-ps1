@@ -45,6 +45,8 @@ descrições: o DuckStation trata o resto da linha como comentário.
 | Chess - Pecas da CPU caem com 1 golpe | — | qualquer golpe que acerte uma peça da CPU/2P deixa o HP dela em 0 (errar não conta) |
 | Collection - Todos os 103 monstros registrados | — | marca os 103 como obtidos: o Monster Zoo mostra todas as fichas |
 | Breed - Ovo do jardim novo choca o monstro escolhido | os 103 monstros | o ovo que choca ao terminar de montar um jardim novo (Garden → Make) vira o monstro escolhido |
+| Breed - Jardim N: atributos no maximo (N = 1 a 6) | — | Power, Speed, Body, Brain, Belly e Mood do monstro do jardim N sempre no máximo (as 6 carinhas vermelhas do Stats) e LV 5 |
+| Breed - Todos os jardins: atributos no maximo | — | o mesmo para os 6 jardins de uma vez |
 
 Os quatro de atributo do chess são independentes: ligue só os que quiser, cada um com o seu multiplicador. Valem para a
 Campaign, o Free Battle e o 2P Battle; as peças da CPU e do 2P não mudam. Ligue antes de entrar na partida: o
@@ -55,6 +57,11 @@ Os dois cheats de dano podem ser ligados e desligados com a partida rodando, jun
 
 **Collection:** se você salvar o jogo com o cheat ligado, o registro dos 103 monstros vai para o cartão de memória
 e fica mesmo depois de desligar o cheat.
+
+**Atributos do jardim:** há um cheat por jardim; ligue os dos jardins que quiser (ou o de todos). Valem enquanto
+estiverem ligados, em qualquer modo. O LV sobe para 5 quando o jogo recalcula o nível (ao carregar o jogo, entrar
+na Collection ou numa evolução). Com tudo no máximo o monstro pode evoluir de outro jeito do que evoluiria sem o
+cheat. Se salvar com o cheat ligado, os valores vão para o cartão. Num jardim vazio o cheat não aparece em nada.
 
 O "All Max Status" que aparece na lista vem do banco do próprio DuckStation: só deixa o primeiro monstro do
 jardim no nível 5.
@@ -80,6 +87,11 @@ Breed feito num boot limpo, sem cheats):
 - **Ovo**: a opção do cheat escolhida e chocada um a um, do nº 0 (Luckicky) ao nº 15 (Toppo), mais o Blue-Eyes
   Dragon (93): todos nasceram como o escolhido, com a animação do ovo e o monstro certo no jardim (espécie gravada
   conferida na memória). O resto da lista foi acompanhado no jogo, sem erro.
+- **Atributos do jardim** (boot limpo, Load Game do seu cartão): com "Jardim 2", o LESMA ficou com as 6 carinhas
+  vermelhas no Stats; evoluiu como sem o cheat, para Mothkid, e foi a LV 5. Deu Meat a ele: "Belly UP" e os
+  valores continuaram no máximo. O jardim 3, sem cheat, ficou igual. Com "Todos os jardins", a memória mostrou os 6
+  jardins no máximo (barriga = capacidade de cada um, 150 ou 160), e o View Monsters mostrou LV 5 e as 6 carinhas
+  vermelhas no LESMA e no NOP; o jardim 1, vazio, continuou vazio.
 
 ## Como funcionam
 
@@ -124,6 +136,9 @@ O caminho usado em todos os cheats daqui, do mais simples ao que precisa de roti
   *watchpoint* de escrita (`breakpoint` com `type: write`) para o jogo na instrução que o grava. Foi assim no dano:
   o watchpoint no HP mostrou primeiro só a animação do painel (ficha+0x26) e depois o cálculo de verdade em
   0x800B9B28 (`subu v0, v0, v1`, gravando em ficha+0x83).
+- **Tela que se redesenha.** Se a tela recalcula o que mostra a cada quadro, salve um estado com ela aberta, mude
+  um campo com `write_memory` e tire um print. Foi assim nos atributos do jardim: com o Stats aberto, 250 em cada
+  campo mostrou qual carinha ele mexe (o View Monsters da Collection não serve: copia os valores ao abrir).
 - **Overlays.** O jogo troca de arquivo de código na mesma região (0x80097800): ETC.BIN (menus e montagem do
   tabuleiro), CHESS.BIN (partida), RAISE.BIN (Breed). O endereço de um overlay só vale enquanto ele está carregado.
 
@@ -136,6 +151,7 @@ O caminho usado em todos os cheats daqui, do mais simples ao que precisa de roti
 | Trocar instrução de um overlay | `D0AAAAAA VVVV` (só faz a linha seguinte se o valor for igual) + `80` | Ovo |
 | Valor que deve voltar ao original quando o cheat é desligado | `A7AAAAAA OOOONNNN` (grava NNNN se o atual for OOOO; desfaz ao desligar) | chaves e tabela do chess |
 | Opção escolhida pelo usuário | `??` no valor + linhas `Option = nome:valor` no `.cht` | multiplicadores, monstro do ovo |
+| Copiar um valor da RAM para outro lugar | `C2AAAAAA 00NN` + `80BBBBBB 0000` (copia NN bytes de A para B) | barriga = capacidade |
 
 Cuidados:
 - O `D0` só protege **a linha seguinte**. Repita o `D0` antes de cada escrita.
@@ -180,6 +196,25 @@ Regras da rotina:
 4. Confirme na tela (painel, batalha, Zoo...), não só na memória, e compare com a mesma jogada sem o cheat.
 5. Nos testes, use slots de save state só seus e apague-os no fim. Registre o resultado na seção "Testes".
 
+**Atributos do jardim.** Cada jardim tem uma ficha de 0x1A8 bytes em 0x80091618 + jardim×0x1A8 (tabela global
+do YUUGI.EXE, a mesma em todos os modos; espécie 0xFFFF = jardim vazio). As carinhas do Stats saem de
+`func_800B5034` no RAISE.BIN, que lê os campos a cada quadro (achado lendo o código e conferido mudando os campos
+com a tela aberta):
+
+| Campo | Atributo | Melhor carinha |
+|---|---|---|
+| +0xDA, +0xDC, +0xDE, +0xD2 (u16) | Power, Speed, Body, Brain | ≥ 200 |
+| +0xD8, +0xE0 (u16) | escondidos; somam no nível: LV = 1 + (D2+D8+DA+DC+DE+E0) / 367, teto 5 (ETC `func_800A4BCC`) | — |
+| +0xE6 (u16) | Belly (barriga) | entre 100% e uns 115% da capacidade; acima disso a carinha fica "passou do ponto" |
+| +0x9E | capacidade da barriga = byte +0x0B da espécie \| 0x80 (128..255), calculada ao entrar no Breed/Collection | — |
+| +0xD4 | estresse (sobe com o tempo) | 0 = melhor carinha de Mood |
+
+O cheat grava 255 nos seis atributos, 0 no estresse e copia a capacidade para a barriga com o código `C2` (cópia
+de memória: `C2AAAAAA 0002` + `80BBBBBB 0000` copia 2 bytes de A para B). Nenhum valor fixo de barriga serviria
+para todas as espécies, porque a capacidade vai de 128 a 255. É o mesmo que o jogo faz quando o ovo choca
+(`func_800A7340`: barriga = capacidade, estresse 0). O treino soma nesses campos sem teto (`func_800A1FDC`); 255
+basta para as carinhas e para o LV 5.
+
 ## Arquivos
 
 - `SLPM-86096.cht`: os cheats prontos.
@@ -192,6 +227,4 @@ Para regerar: `python3 gera_cheat.py` e `python3 monta_cht.py SLPM-86096.cht`, r
 ## Ideias que ficaram de fora (dá para fazer)
 
 - Todos os 15 tipos de ovo disponíveis: a lista de ovos especiais fica em `D_8006AF90` (contador + tipos 5..14).
-- Atributos do monstro do jardim (Power, Brain, Speed, Belly, Body, Mood), que aparecem em Collection → View
-  Monsters: falta achar os campos na ficha do jardim (0x80091618 + jardim×0x1A8).
 - Ovos de cruzamento (Merge) com o monstro escolhido: usam outro caminho de código.

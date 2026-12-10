@@ -44,6 +44,25 @@ blocos.append((
     "Escolha o monstro na opcao. Vale para o ovo que choca ao terminar de montar um jardim novo (Garden > Make).",
     [f"Option = {n}:{k}" for k, n in enumerate(nomes)], ovo))
 
+# Breed: ficha do monstro de cada jardim em 0x80091618 + jardim*0x1A8 (tabela global, vale em todos os modos).
+# Atributos u16 (func_800B5034 no RAISE desenha as carinhas; a melhor vem com >= 200):
+#   +0xDA Power, +0xDC Speed, +0xDE Body, +0xD2 Brain; +0xD8 e +0xE0 escondidos (entram no LV:
+#   LV = 1 + soma dos 6 / 367, teto 5). Mood: +0xD4 (estresse; 0 = melhor carinha).
+#   Belly: +0xE6 (barriga); a melhor carinha vem com barriga = capacidade (+0x9E, 128..255 conforme a espécie).
+def jardim_max(j):
+    b = 0x80091618 + j * 0x1A8
+    l = [f"{0x80000000 | (b + o) & 0xFFFFFF:08X} 00FF" for o in (0xDA, 0xDC, 0xDE, 0xD2, 0xD8, 0xE0)]
+    l += [f"{0x80000000 | (b + 0xD4) & 0xFFFFFF:08X} 0000"]
+    l += [f"{0xC2000000 | (b + 0x9E) & 0xFFFFFF:08X} 0002", f"{0x80000000 | (b + 0xE6) & 0xFFFFFF:08X} 0000"]
+    return l
+DESC_J = ("Mantem no maximo Power, Speed, Body, Brain, Belly e Mood do monstro {qual} (LV vai a 5). "
+          "Vale enquanto estiver ligado; se salvar, os valores ficam no cartao.")
+for j in range(6):
+    blocos.append((f"Breed - Jardim {j + 1}: atributos no maximo", DESC_J.format(qual=f"do jardim {j + 1}"),
+                   [], "\n".join(jardim_max(j))))
+blocos.append(("Breed - Todos os jardins: atributos no maximo", DESC_J.format(qual="dos 6 jardins"),
+               [], "\n".join(sum((jardim_max(j) for j in range(6)), []))))
+
 out = []
 for nome, desc, opts, corpo in blocos:
     out += [f"[{nome}]", "Type = Gameshark", "Activation = EndFrame", "Author = Claude (RECOMP)",
