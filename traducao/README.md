@@ -14,15 +14,17 @@ Regras:
   marcados na coluna `nota` para revisão.
 - O build normal deste branch continua gerando os 5 executáveis idênticos ao original (`make`).
 
-## Situação atual (2026-12-09)
+## Situação atual (2026-12-10)
 
 - **Plano:** inglês primeiro, depois português, entregue como patch (ou mod) aplicado sobre o disco original do
   usuário. A tradução é adaptada (mesmo sentido, cabendo no espaço, sem quebrar o jogo).
 - **Feito:** fases 0 a 5 (todo o texto em inglês e as imagens com texto). Ficou de fora só o que precisa de código
   ("Fase 5 → Pendente").
-- **Em andamento:** fase 6. O BIN/CUE de teste sai com `disco.py`. Já foram duas rodadas de teste (Android do usuário
-  e DuckStation controlado pelo Claude via MCP, ver "Como testar no emulador"). O Breed Mode abre, o chess mostra os
-  nomes das peças, as opções e as perguntas em inglês. Falta o que está em "Pendente".
+- **Em andamento:** fase 6. O BIN/CUE de teste sai com `disco.py`. Rodadas de teste: Android do usuário (2), DuckStation
+  controlado pelo Claude via MCP, comparação com o patch inglês da romhacking.net e testes com o save do usuário (ver
+  as seções da fase 6). O Breed Mode abre, o chess mostra os nomes das peças, as opções e as perguntas em inglês.
+  Falta o que está em "Pendente".
+- **Fonte cheia:** 767 de 767 pares. Texto novo precisa economizar em outro lugar ("Fonte de pares").
 - **Garantia:** o build japonês continua idêntico ao original (5 SHA-1 e ida e volta byte a byte), conferido a cada
   commit.
 
@@ -499,6 +501,8 @@ que o jogo lê do disco depois disso vem do BIN novo.
 
 ### Pendente (fase 6)
 
+- Conferir numa batalha nova o rótulo "Skill" corrigido e por que "View Pieces" não abriu com ○ na Collection.
+- Decidir se vale redesenhar a fonte com letras mais baixas (maiúsculas de 7 px, como no patch da romhacking.net).
 - Sprites ainda em japonês: rótulo "はこにわ" no alto do Breed e "パーツ" vermelho na mensagem "…: place!" (jardim).
 - Marquinha à direita do "Note!" e do "Select" no tabuleiro; espaço sobrando em "Field # 1" e em "Choose  an egg".
 - Conferir as telas ainda não vistas no emulador: tutorial, final, cartão de memória, os 8 adversários.
