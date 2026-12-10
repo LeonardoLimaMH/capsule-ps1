@@ -1503,7 +1503,7 @@ raise:800F0106	Flowerbed	RAISE objeto do jardim (花だん)
 raise:800F0110	Pyramid	RAISE objeto do jardim
 raise:800F011A	Cactus	RAISE objeto do jardim
 raise:800F0124	Snowman	RAISE objeto do jardim
-raise:800F012E	 Pitfall	RAISE objeto do jardim (おとしあな)
+raise:800F012E	Pit Trap	RAISE objeto do jardim (おとしあな)
 raise:800F0138	Pond	RAISE objeto do jardim
 raise:800F0142	Windmill	RAISE objeto do jardim
 raise:800F014C	Moai	RAISE objeto do jardim
@@ -1512,7 +1512,7 @@ raise:800F0160	Palm Tree	RAISE objeto do jardim
 raise:800F016A	Done	RAISE fim da lista (おわり)
 raise:800F0228	Straw	RAISE tipo de casa (わらぶき)
 raise:800F0232	Brick	RAISE tipo de casa
-raise:800F023C	 Igloo	RAISE tipo de casa (かまくら)
+raise:800F023C	Snow Hut	RAISE tipo de casa (かまくら)
 raise:800F0246	Big Tree	RAISE tipo de árvore
 raise:800F0250	Small Tree	RAISE tipo de árvore
 yuugi:8006D6E8	Sound	YUUGI opções (5 células)

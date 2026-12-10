@@ -522,6 +522,16 @@ símbolo original de largura cheia).
 O "t" que aparecia antes do nome no teste anterior não é defeito: um ○ a mais na fala anterior digitou a primeira
 tecla.
 
+### Lista de peças do jardim (2026-12-10)
+
+O usuário viu algo errado no fim da lista de peças do Breed (Garden → Make). No BIN anterior ao teste do teclado,
+as peças ainda bloqueadas (Moai, Pillar, Palm Tree), que o jogo desenha como ？？？？, apareciam como "brbrbrbr": o
+？ (0xDA) tinha virado um par. Com os pares do teclado (`TECLADO_PARES`) o ？ guarda "? " e a linha sai "? ? ? ?",
+como no japonês. Conferido no DuckStation com os dois BINs, rolando a lista até "Done".
+
+Também: " Pitfall" e " Igloo" tinham um espaço no começo (para alinhar os pares) e apareciam recuados na lista.
+Viraram "Pit Trap" (おとしあな) e "Snow Hut" (かまくら), que usam só pares que já existiam.
+
 ### Pendente (fase 6)
 
 - Conferir numa batalha nova o rótulo "Skill" corrigido e por que "View Pieces" não abriu com ○ na Collection.
