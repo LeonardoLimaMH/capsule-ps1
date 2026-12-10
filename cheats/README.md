@@ -95,11 +95,82 @@ passam a ser a escolhida. Condição: 0x8009EB34 = 0x2821 (só o RAISE.BIN). O n
 lista de nomes: a Collection (`func_800A6F10` no ETC) mostra `D_800B241C[n]` como nome e lê `D_80063940[n]`
 com o mesmo `n` (0 Luckicky ... 93 Blue-Eyes Dragon ... 102 Zorc).
 
+## Como criar um cheat novo
+
+O caminho usado em todos os cheats daqui, do mais simples ao que precisa de rotina própria.
+
+### 1. Achar o dado ou o código
+
+- **Pelo decomp.** Os `src/<overlay>/*.c` e os `asm/` deste repositório mostram onde o jogo guarda cada coisa.
+  Foi assim no ovo (`func_8009E74C` → `func_800A72E0` devolve a espécie) e na Collection (`func_800A6F10` lê o
+  bit `owned` de `D_80063940`). Procure pelo texto do jogo em `traducao/textos/en.tsv` para chegar à função que o
+  mostra.
+- **Pelo emulador.** Com o fork do DuckStation com MCP, `read_memory`/`search_memory` acham o valor na RAM e um
+  *watchpoint* de escrita (`breakpoint` com `type: write`) para o jogo na instrução que o grava. Foi assim no dano:
+  o watchpoint no HP mostrou primeiro só a animação do painel (ficha+0x26) e depois o cálculo de verdade em
+  0x800B9B28 (`subu v0, v0, v1`, gravando em ficha+0x83).
+- **Overlays.** O jogo troca de arquivo de código na mesma região (0x80097800): ETC.BIN (menus e montagem do
+  tabuleiro), CHESS.BIN (partida), RAISE.BIN (Breed). O endereço de um overlay só vale enquanto ele está carregado.
+
+### 2. Escolher o tipo de código
+
+| Caso | Código | Exemplo daqui |
+|---|---|---|
+| Valor fixo na RAM | `80AAAAAA VVVV` (16 bits) ou `30AAAAAA 00VV` (8 bits) | — |
+| Ligar bits sem apagar os outros | `31AAAAAA 00VV` (OU de 8 bits, extensão do DuckStation) | Collection |
+| Trocar instrução de um overlay | `D0AAAAAA VVVV` (só faz a linha seguinte se o valor for igual) + `80` | Ovo |
+| Valor que deve voltar ao original quando o cheat é desligado | `A7AAAAAA OOOONNNN` (grava NNNN se o atual for OOOO; desfaz ao desligar) | chaves e tabela do chess |
+| Opção escolhida pelo usuário | `??` no valor + linhas `Option = nome:valor` no `.cht` | multiplicadores, monstro do ovo |
+
+Cuidados:
+- O `D0` só protege **a linha seguinte**. Repita o `D0` antes de cada escrita.
+- Ao trocar uma instrução de 32 bits em duas metades, condicione as duas à metade que ainda não mudou: o dano
+  grava primeiro a metade alta (condição: metade baixa original) e depois a baixa.
+- A condição tem que ser **única do overlay certo**: confira que nenhum outro arquivo do disco tem aquele valor no
+  mesmo endereço (`python3 confere_unico.py ~/capsule-ps1/disc/MASTER 0x800B9B2C E6CE` deve listar só
+  `PSF/CHESS.BIN`). E confira na RAM, com o overlay carregado, que o valor
+  não muda durante o jogo: 0x80097A00 parecia bom no CHESS.BIN, mas é uma variável e vira 0.
+- `A7`, `31` e `??` só existem no DuckStation.
+
+### 3. Quando precisa de lógica: rotina própria
+
+Se o cheat precisa decidir algo (1P ou CPU, multiplicar com teto, ler uma chave), grave uma rotina MIPS na área
+livre do kernel **0x8000D000–0x8000D0FF** (zerada em todos os estados testados) e troque uma instrução do jogo por
+um `j` para ela. Mapa atual da área:
+
+| Endereço | Uso |
+|---|---|
+| 0x8000D000–D04B | rotina dos atributos do chess |
+| 0x8000D080–D0D3 | rotina do dano |
+| 0x8000D0F0–D0F7 | tabela dos atributos (halfword por atributo) |
+| 0x8000D0F8 / D0FA | chaves do dano (1P não perde HP / CPU com 1 golpe) |
+
+Regras da rotina:
+- Escolha um ponto de desvio cujo *delay slot* não atrapalhe e volte com `j` para a instrução seguinte. No dano, o
+  `sb` do delay slot roda antes da rotina, e a rotina só corrige o valor gravado.
+- Use só registradores que o jogo não precisa naquele ponto (`at` e os que o código recalcula logo depois), e
+  confira isso no asm.
+- As linhas que gravam a rotina rodam a cada quadro, então vários cheats podem gravar a mesma rotina sem conflito.
+  Cada cheat liga só a sua chave com `A7`.
+- Escreva as instruções no `gera_cheat.py`, com o asm comentado ao lado, como as que já estão lá.
+
+### 4. Gerar e testar
+
+1. Acrescente o cheat em `gera_cheat.py` (linhas em `codigos.json`) e em `monta_cht.py` (nome, descrição, opções)
+   e rode `python3 gera_cheat.py && python3 monta_cht.py SLPM-86096.cht`.
+2. Copie para `%LOCALAPPDATA%\DuckStation\cheats\SLPM-86096.cht`.
+3. Teste no DuckStation do jeito que o usuário vai usar: liga pela tela de cheats (ou pelo
+   `gamesettings\SLPM-86096.ini`, `[Cheats]` / `EnableCheats = true` / `Enable = <nome>` / `<nome> = <opção>`) e
+   reinicia o jogo. Prefira boot limpo; save states antigos podem ter memória de versões anteriores na área livre.
+4. Confirme na tela (painel, batalha, Zoo...), não só na memória, e compare com a mesma jogada sem o cheat.
+5. Nos testes, use slots de save state só seus e apague-os no fim. Registre o resultado na seção "Testes".
+
 ## Arquivos
 
 - `SLPM-86096.cht`: os cheats prontos.
 - `gera_cheat.py`: monta a rotina MIPS do chess e gera `codigos.json`.
 - `monta_cht.py` + `nomes.txt`: montam o `.cht` com as opções e a lista de monstros.
+- `confere_unico.py`: confere se a condição de um cheat só existe no overlay certo.
 
 Para regerar: `python3 gera_cheat.py` e `python3 monta_cht.py SLPM-86096.cht`, rodando dentro desta pasta.
 
