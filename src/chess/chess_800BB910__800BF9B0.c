@@ -228,7 +228,83 @@ INCLUDE_ASM("asm/chess/nonmatchings/chess_800BB910__800BF9B0", func_800BFFAC);
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess_800BB910__800BF9B0", func_800C01F4);
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800BB910__800BF9B0", func_800C0440);
+void func_800C0440(u8 *arg0) {
+    extern u16 D_8008EE50[];
+    extern s32 func_800C9338(u8 *, u8 *);
+    extern void func_800B3488(u8 *, u8 *);
+    extern s32 func_800B3338(u8 *, s32);
+    extern void func_80012604(s32);
+
+    u8 *base = arg0 + 0x5D0;
+    u32 player = base[0x5FA];
+    u8 current = (base + player)[0x5FB];
+    u8 *selection = arg0 + 0xCE2;
+    s32 state = *D_8008EE50;
+    register s32 i asm("a2");
+    s32 next;
+    u8 *dest;
+    u8 *p;
+
+    switch (state) {
+    case 0: {
+        register u8 *context asm("a0") = base;
+        s32 valid;
+
+        do {
+            selection[1]++;
+            valid = func_800C9338(context, selection);
+            context = base;
+        } while (valid == 0);
+        i = 0;
+        if (selection[1] < 5U) {
+            register u8 *row asm("v1");
+            register u8 *in asm("a0");
+
+            row = base + (selection[0] * 0x2E8 + 0x18);
+            func_800B3488(context, row + selection[1] * 0x7C);
+            i = 0;
+            dest = (u8 *)(player * 2 + (s32)base + 0x601);
+            do {
+                p = dest + i;
+                in = base + (selection[1] * 0x7C + selection[0] * 0x2E8) + i;
+                ++i;
+                *p = in[0x2D];
+            } while (i < 2);
+            next = 1;
+            base[0x70D] = 0;
+        } else {
+            u8 *inBase;
+
+            p = (u8 *)(player * 2 + (s32)base + 0x601);
+            inBase = base + (current * 0x7C + player * 0x2E8);
+            do {
+                u8 *out2 = p + i;
+                u8 *in2 = inBase + i;
+                ++i;
+                *out2 = in2[0x2D];
+            } while (i < 2);
+            next = 2;
+        }
+        func_8001264C(next);
+        base[0x615] = 0;
+        break;
+    }
+    case 1:
+        if (func_800B3338(arg0, 0)) {
+            func_800125D8();
+        }
+        break;
+    case 2:
+        if (func_800B3338(arg0, 1)) {
+            next = 0xB;
+            if (base[0x61E] == 5) {
+                next = 0xA;
+            }
+            func_80012604(next);
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess_800BB910__800BF9B0", func_800C0658);
 
