@@ -262,7 +262,50 @@ typedef struct {
     s32 unk20;
     s16 unk24;
 } Arg_80015E60;
-INCLUDE_ASM("asm/yuugi/nonmatchings/main__arVcount__80015540", func_80015E60);
+s32 func_80015E60(Arg_80015E60 *arg0) {
+    extern u8 D_8008ED68[];
+    register Arg_80015E60 *p asm("a0") = arg0;
+    S_8ED68 *base = (S_8ED68 *)D_8008ED68;
+    register s32 value asm("v0");
+
+    if (base->n == 0) {
+        s32 count = p->unk24;
+        value = 0;
+        if (count > 0) {
+            return value;
+        }
+        {
+            register s32 *end asm("v0") = p->unk1C;
+            register s32 next asm("v1") = p->unk20;
+            value = *end;
+            next++;
+            if (next == value) {
+                return 1;
+            }
+        }
+        value = 0;
+        if (count >= 0) {
+            return value;
+        }
+        return 1;
+    } else {
+        value = base->n - 1;
+        if (p->unk24 <= value) {
+            register s32 *end asm("v0") = p->unk1C;
+            register s32 next asm("v1") = p->unk20;
+            value = *end;
+            next++;
+            if (next == value) {
+                return 1;
+            }
+        }
+        value = 1;
+        if (p->unk24 < 0) {
+            return value;
+        }
+        return 0;
+    }
+}
 
 void func_80015EF8(Struct_80015EF8 *p) {
     u32 mask = 0xFFFF0FFF;
