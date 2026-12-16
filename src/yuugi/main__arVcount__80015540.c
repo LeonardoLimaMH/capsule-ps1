@@ -575,7 +575,91 @@ static inline s32 bright(s32 a) {
     }
 }
 
-INCLUDE_ASM("asm/yuugi/nonmatchings/main__arVcount__80015540", func_800188F0);
+void func_800188F0(s32 x, s32 y, s32 dig, s32 pal, s32 ot) {
+    extern u8 *D_8008ED68[];
+    extern void SetSprt();
+    extern void SetShadeTex();
+    extern void SetSemiTrans();
+    extern void AddPrim();
+    extern void SetDrawMode();
+    extern u16 GetClut();
+    extern s32 GetTPage();
+
+    register u8 *nx asm("a2");
+    register s32 s4_x asm("s4") = x;
+    register s32 s5_y asm("s5") = y;
+    register s32 s6_ot asm("s6") = ot;
+    register u8 *p asm("s2");
+    register u8 *q asm("s1");
+    register u8 *nx_q asm("t1");
+    register u8 *base_q asm("v0");
+    register u8 *b asm("t0");
+    register s32 xx asm("v0");
+    register s32 yy asm("v0");
+    register u32 mask2 asm("a1");
+    register s32 off asm("a0");
+    register u32 mask asm("a2");
+    u8 **g;
+    u8 *base;
+    s32 clut;
+    s32 tp;
+    s32 pal_arg;
+
+    g = D_8008ED68;
+    base = g[0];
+    nx = 0;
+    p = *(u8 **)(base + 0x1090);
+    if (p != 0 && p + 0x14 <= base + 0x4594) {
+        nx = p + 0x14;
+    }
+    *(u8 **)(base + 0x1090) = nx;
+    SetSprt(p);
+    SetShadeTex(p, 0);
+    SetSemiTrans(p, 0);
+    p[4] = bright(*(s32 *)((u8 *)g + 0xA6C));
+    p[5] = bright(*(s32 *)((u8 *)g + 0xA70));
+    p[6] = bright(*(s32 *)((u8 *)g + 0xA74));
+    {
+        s32 d = dig + 1;
+        p[0xC] = d * 10 - 0x80;
+    }
+    {
+        register u8 **s0_g asm("s0") = D_8008ED68;
+        p[0xD] = 0xEE;
+        pal_arg = pal + 0x178;
+        xx = s4_x + *(s32 *)((u8 *)s0_g + 0x108) / 2;
+        *(s16 *)(p + 8) = xx;
+        yy = *(s32 *)((u8 *)s0_g + 0x10C);
+        *(s16 *)(p + 0x10) = 10;
+        *(s16 *)(p + 0x12) = 10;
+        yy = s5_y + yy / 2;
+        *(s16 *)(p + 0xA) = yy;
+        clut = GetClut(0x3E0, pal_arg);
+        {
+            register u8 *prim asm("a1") = p;
+            off = s6_ot * 4;
+            *(u16 *)(prim + 0xE) = clut;
+            off += 0x70;
+            AddPrim((s32 *)((u8 *)g[0] + off), (s32 *)prim);
+        }
+        tp = (u16)GetTPage(0, 0, 0x2A0, 0x180);
+        base_q = s0_g[0];
+        nx_q = 0;
+        q = *(u8 **)(base_q + 0x1090);
+        b = base_q;
+        if (q != 0 && q + 0xC <= b + 0x4594) {
+            nx_q = q + 0xC;
+        }
+        *(u8 **)(b + 0x1090) = nx_q;
+        SetDrawMode(q, 0, 0, tp, 0);
+        mask2 = 0x00FFFFFF;
+        off = s6_ot * 4;
+        mask = 0xFF000000;
+        *(u32 *)q = (*(u32 *)q & mask) | (*(u32 *)((u8 *)off + (u32)s0_g[0] + 0x70) & mask2);
+        off += (s32)s0_g[0];
+        *(u32 *)(off + 0x70) = (*(u32 *)(off + 0x70) & mask) | ((u32)q & mask2);
+    }
+}
 
 void func_80018C00(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     extern u8 *D_8008ED68[];
