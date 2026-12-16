@@ -1,7 +1,5 @@
 #include "common.h"
 
-#include "common.h"
-
 void func_800BAD64(s32 arg0) {
     extern M2C_UNK D_800EFF58[];
     M2C_FIELD(D_800EFF58, s32 *, 0) = arg0;
@@ -57,8 +55,6 @@ void func_800BAD90(s32 arg0) {
     }
 }
 
-#include "common.h"
-
 void func_800BAF3C(void) {
     extern M2C_UNK D_800EFF58[];
     M2C_FIELD(D_800EFF58, s32 *, 0) = 1;
@@ -68,8 +64,6 @@ void func_800BAF3C(void) {
     M2C_FIELD(D_800EFF58, s32 *, 0x1C) = 1;
     func_8001E388(1);
 }
-
-#include "common.h"
 
 void func_800BAF7C(void) {
     extern u8 D_800EFF58[];
@@ -103,8 +97,6 @@ void func_800BAF7C(void) {
 
 INCLUDE_ASM("asm/raise/nonmatchings/raise_800B9C3C__800BAD64", func_800BB034);
 
-#include "common.h"
-
 extern u8 D_800EE5D0[];
 extern u8 D_800EFF58[];
 
@@ -115,10 +107,7 @@ s32 func_800BB194(void) {
     return r;
 }
 
-#include "common.h"
-
 extern u8 D_800EE5F0[];
-extern u8 D_800EFF58[];
 
 s32 func_800BB20C(void) {
     s32 r = func_800BBA38(0x1A, -0x180, 0x30, 5, 0, D_800EE5F0, M2C_GFIELD(D_800EFF58, s32, 0x24), 1, 0, 0, 2, 0, 0);
@@ -126,8 +115,6 @@ s32 func_800BB20C(void) {
     M2C_GFIELD(D_800EFF58, s32, 0x20) = r;
     return r;
 }
-
-#include "common.h"
 
 void func_800BB284(s32 arg0)
 {
@@ -149,12 +136,213 @@ void func_800BB284(s32 arg0)
   new_var->v = 0;
 }
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800B9C3C__800BAD64", func_800BB310);
+void func_800BB310(s32 arg0, s32 arg1) {
+    typedef struct {
+        u8 pad0[0x38];
+        u32 unk38;
+        u8 pad3C[0xA];
+        s16 x;
+        u8 pad48[2];
+        s16 y;
+    } Sprite_BB310;
+    typedef struct {
+        u8 pad0[0x28];
+        Sprite_BB310 *unk28[7];
+        u8 pad44[0x1C];
+        s32 unk60;
+    } Work_BB310;
+    typedef struct {
+        u8 pad0[0x108];
+        s32 unk108;
+        s32 unk10C;
+    } Screen_BB310;
 
-#include "common.h"
+    extern u8 D_800EFF58[];
+    extern s32 D_800EFF74[];
+    extern s16 D_800ED878[];
+    extern u8 D_8008ED68[];
 
-extern u8 D_800EE5F0[];
-extern u8 D_800EFF58[];
+    s32 valid;
+    s32 dir;
+    s32 cur;
+    s32 pos;
+
+    valid = 0;
+    cur = *D_800EFF74;
+    dir = *D_800ED878;
+    arg0 = arg0 / dir;
+    pos = 0;
+
+    if (cur == 0) {
+        if (dir > 0) {
+            if (arg0 == 5) {
+                pos = 0;
+                valid = 1;
+            } else if (arg0 == 6) {
+                pos = 1;
+                valid = 1;
+            } else if (arg0 == 0) {
+                pos = 2;
+                valid = 1;
+            } else if (arg0 == 1) {
+                pos = 3;
+                valid = 1;
+            }
+        } else {
+            if (arg0 == 6) {
+                pos = -1;
+                valid = 1;
+            } else if (arg0 == 0) {
+                pos = 0;
+                valid = 1;
+            } else if (arg0 == 1) {
+                pos = 1;
+                valid = 1;
+            } else if (arg0 == 2) {
+                pos = 2;
+                valid = 1;
+            }
+        }
+    } else if (cur == 1) {
+        if (dir > 0) {
+            if (arg0 == 6) {
+                pos = 0;
+                valid = 1;
+            } else if (arg0 == 0) {
+                pos = 1;
+                valid = 1;
+            } else if (arg0 == 1) {
+                pos = 2;
+                valid = 1;
+            } else if (arg0 == 2) {
+                pos = 3;
+                valid = 1;
+            }
+        } else {
+            if (arg0 == 0) {
+                pos = -1;
+                valid = 1;
+            } else if (arg0 == 1) {
+                pos = 0;
+                valid = 1;
+            } else if (arg0 == 2) {
+                pos = 1;
+                valid = 1;
+            } else if (arg0 == 3) {
+                pos = 2;
+                valid = 1;
+            }
+        }
+    } else if (cur == 5) {
+        if (dir > 0) {
+            if (arg0 == 3) {
+                pos = 0;
+                valid = 1;
+            } else if (arg0 == 4) {
+                pos = 1;
+                valid = 1;
+            } else if (arg0 == 5) {
+                pos = 2;
+                valid = 1;
+            } else if (arg0 == 6) {
+                pos = 3;
+                valid = 1;
+            }
+        } else {
+            if (arg0 == 4) {
+                pos = -1;
+                valid = 1;
+            } else if (arg0 == 5) {
+                pos = 0;
+                valid = 1;
+            } else if (arg0 == 6) {
+                pos = 1;
+                valid = 1;
+            } else if (arg0 == 0) {
+                pos = 2;
+                valid = 1;
+            }
+        }
+    } else if (cur == 6) {
+        if (dir > 0) {
+            if (arg0 == 4) {
+                pos = 0;
+                valid = 1;
+            } else if (arg0 == 5) {
+                pos = 1;
+                valid = 1;
+            } else if (arg0 == 6) {
+                pos = 2;
+                valid = 1;
+            } else if (arg0 == 0) {
+                pos = 3;
+                valid = 1;
+            }
+        } else {
+            if (arg0 == 5) {
+                pos = -1;
+                valid = 1;
+            } else if (arg0 == 6) {
+                pos = 0;
+                valid = 1;
+            } else if (arg0 == 0) {
+                pos = 1;
+                valid = 1;
+            } else if (arg0 == 1) {
+                pos = 2;
+                valid = 1;
+            }
+        }
+    } else {
+        if (dir > 0) {
+            if (arg0 == cur - 2) {
+                pos = 0;
+                valid = 1;
+            } else if (arg0 == cur - 1) {
+                pos = 1;
+                valid = 1;
+            } else if (arg0 == cur) {
+                pos = 2;
+                valid = 1;
+            } else if (arg0 == cur + 1) {
+                pos = 3;
+                valid = 1;
+            }
+        } else {
+            if (arg0 == cur - 1) {
+                pos = -1;
+                valid = 1;
+            } else if (arg0 == cur) {
+                pos = 0;
+                valid = 1;
+            } else if (arg0 == cur + 1) {
+                pos = 1;
+                valid = 1;
+            } else if (arg0 == cur + 2) {
+                pos = 2;
+                valid = 1;
+            }
+        }
+    }
+
+    if (valid) {
+        ((Work_BB310 *)D_800EFF58)->unk28[arg0]->x = pos * 0x60 - (u32)(((Screen_BB310 *)D_8008ED68)->unk108 / 2 - 0x18);
+        ((Work_BB310 *)D_800EFF58)->unk28[arg0]->y = 0x50 - ((Screen_BB310 *)D_8008ED68)->unk10C / 2;
+        ((Work_BB310 *)D_800EFF58)->unk28[arg0]->unk38 &= ~1;
+        if (arg1 != 0) {
+            if (pos >= 1 && pos <= 3) {
+                if (((Work_BB310 *)D_800EFF58)->unk60 == 0) {
+                    ((Work_BB310 *)D_800EFF58)->unk28[arg0]->x -= 0x180;
+                }
+                ((Work_BB310 *)D_800EFF58)->unk28[arg0]->x += (*D_800ED878 > 0) ? -0x60 : 0x60;
+            } else {
+                ((Work_BB310 *)D_800EFF58)->unk28[arg0]->unk38 |= 1;
+            }
+        }
+    } else {
+        ((Work_BB310 *)D_800EFF58)->unk28[arg0]->unk38 |= 1;
+    }
+}
 
 s32 func_800BB69C(void) {
     s32 r = func_800BBA38(0x1A, 0x38, 0x118, 5, 0, D_800EE5F0, M2C_GFIELD(D_800EFF58, s32, 0x70), 1, 0, 0, 2, 0, 0);
@@ -163,19 +351,12 @@ s32 func_800BB69C(void) {
     return r;
 }
 
-#include "common.h"
-
 void func_800BB714(void) {
     extern u8 D_800EE5F0[];
     extern s32 D_800EF2D8[];
     extern u8 D_800EFF58[];
     M2C_GFIELD(D_800EFF58, s32, 0x74) = func_800BBA38(0x1A, 0x78, 0x120, 4, 0, D_800EE5F0, M2C_GFIELD(D_800EFF58, s32, 0x78) + (*D_800EF2D8) + 1, 1, 0, 0, 2, 0, 0);
 }
-
-#include "common.h"
-
-extern u8 D_800EE5F0[];
-extern u8 D_800EFF58[];
 
 s32 func_800BB79C(void) {
     s32 r = func_800BBA38(0x19, 0x20, 0x38, 4, 0, D_800EE5F0, M2C_GFIELD(D_800EFF58, s32, 0x80), 0, 1, 0, 2, 0, 0);
