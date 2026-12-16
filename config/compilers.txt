@@ -690,3 +690,5 @@ src/chess/chess__800AF9D4__800B03B8.c 2.7.2-cdk
 src/chess/chess__800AF9D4__800AFFA4.c 2.7.2-cdk
 src/chess/chess_800BB910__800BBACC__800BE244.c 2.7.2-cdk
 src/chess/chess_800BB910__800BBACC__800BDBC0.c 2.7.2-cdk
+src/chess/chess__800B38B0__800B5BE0__800B698C.c 2.7.2-cdk
+src/chess/chess__800B38B0__800B5BE0__800B678C.c 2.7.2-cdk
