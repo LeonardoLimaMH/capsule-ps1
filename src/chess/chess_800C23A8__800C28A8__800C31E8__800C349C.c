@@ -99,7 +99,93 @@ void func_800C349C(void) {
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess_800C23A8__800C28A8__800C31E8__800C349C", func_800C372C);
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800C23A8__800C28A8__800C31E8__800C349C", func_800C3944);
+void func_800C3944(u8 *arg0) {
+    extern u8 D_8008ED68[];
+    extern s32 func_800CA6B0();
+    extern void func_800AFACC(u8 *, s32);
+    extern u32 func_800CA69C(void *);
+    extern void func_80033974(s32);
+    extern void func_800A84A0(u8 *, s32, s32, s32);
+    extern s32 func_800A8E34(u8 *, s32, s32);
+    extern void func_800B0F1C(void *);
+    extern s32 func_800B077C(u8 *, s32);
+    extern void func_8002CC74(void);
+    extern void func_8002CD50(void);
+    u8 *stats = D_8008ED68;
+    u8 *base = arg0 + 0x5D0;
+    register s32 team asm("s2");
+    register s32 piece asm("s0");
+    register s32 teamOffset asm("s6");
+    register s32 offset asm("s3");
+    register s32 unitOffset asm("s7");
+    u8 *unit;
+    register u8 *entry asm("s1");
+    s32 one;
+
+    {
+        register s32 row asm("a0");
+        register s32 col asm("v1");
+
+        team = 0;
+        row = team;
+        do {
+            piece = 0;
+            col = row;
+            do {
+                (base + col)[0x40] = 0;
+                piece++;
+                col += 0x7C;
+            } while (piece < 5);
+            team++;
+            row += 0x2E8;
+        } while (team < 2);
+    }
+
+    if (func_800CA6B0(arg0) == 0) {
+        func_800AFACC(arg0, 1);
+    }
+    if (base[0] != 2 && *(u32 *)(base + 0x5E8) < 18000) {
+        if ((arg0 + func_800CA69C(arg0))[0x5E0] == 0) {
+            (arg0 + func_800CA69C(arg0))[6] |= 0x20;
+        }
+    }
+
+    func_80033974(0);
+    team = 0;
+    one = 1;
+    unitOffset = 0x18;
+    teamOffset = team;
+    base[0x619] = 0;
+    base[0x610] = 0;
+    base[0x61B] = 0;
+    do {
+        piece = 0;
+        unit = base + unitOffset;
+        offset = teamOffset;
+        do {
+            entry = base + offset;
+            if (entry[0x43] != one) {
+                func_800A84A0(unit, team, piece, 1);
+            }
+            if (func_800A8E34(base, team, piece) == 0) {
+                entry[0x2F] = one;
+            }
+            unit += 0x7C;
+            piece++;
+            offset += 0x7C;
+        } while (piece < 5);
+        unitOffset += 0x2E8;
+        team++;
+        teamOffset += 0x2E8;
+    } while (team < 2);
+
+    func_800B0F1C(base);
+    base[0x615] = 2;
+    base[0x616] = 0xFF;
+    stats[0xA66] += func_800B077C(arg0, 0x1E);
+    func_8002CC74();
+    func_8002CD50();
+}
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess_800C23A8__800C28A8__800C31E8__800C349C", func_800C3B54);
 
