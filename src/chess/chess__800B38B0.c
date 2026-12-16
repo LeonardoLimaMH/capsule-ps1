@@ -214,7 +214,95 @@ u8 *arg0;
     }
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__800B38B0", func_800B3EC4);
+void func_800B3EC4(arg0)
+u8 *arg0;
+{
+    extern u8 D_8008ED68[];
+    extern void func_800AE504(u8 *, s32);
+    u8 *base = arg0 + 0x5D0;
+    s32 team = base[0x5FA];
+    u8 previous;
+    s32 keys;
+    register u8 *input asm("v0");
+    register u8 *entry asm("v1");
+    register s32 next asm("v0");
+    register s32 confirmKeys asm("v0");
+
+    if (base[0x61A] == 0) {
+        if ((base + team)[0x10] != 0) {
+            func_800AE504(base, team);
+        }
+        input = D_8008ED68;
+        entry = team * 0x10 + input;
+        confirmKeys = *(s32 *)(entry + 0x88);
+        previous = base[0x625];
+        if ((confirmKeys & 0x20) && (s8)previous != 4) {
+            func_80034AB0(0x48);
+            func_800125D8();
+        } else {
+            input = D_8008ED68;
+            entry = team * 0x10 + input;
+            keys = *(s32 *)(entry + 0x88);
+            if (keys & 0x40) {
+                if (base[0x60F] == 0 || base[0x60C] != 0) {
+                    func_80034AB0(0x5D);
+                    next = base[0x60C];
+                    if (next != 0) {
+                        next = -2;
+                    } else {
+                        next = -1;
+                    }
+                    base[0x625] = next;
+                    func_800125D8();
+                } else {
+                    func_80034AB0(0x4C);
+                }
+            } else if ((keys & 0x1000) && (s8)base[0x625] != 4) {
+                do {
+                    register s32 index asm("v1");
+
+                    do {
+                        next = *(s8 *)(base + 0x625);
+                    } while (0);
+                    index = *(volatile u8 *)(base + 0x625);
+                    if (next == 0) {
+                        next = 3;
+                    } else {
+                        next = index - 1;
+                    }
+                    base[0x625] = next;
+                } while ((arg0 + (s8)next)[0xBF0] == 0);
+            } else {
+                input = D_8008ED68;
+                entry = team * 0x10 + input;
+                if ((*(s32 *)(entry + 0x88) & 0x4000) && (s8)base[0x625] != 4) {
+                    do {
+                        register s32 index asm("v1");
+
+                        do {
+                            next = *(s8 *)(base + 0x625);
+                        } while (0);
+                        index = *(volatile u8 *)(base + 0x625);
+                        if (next >= 3) {
+                            next = 0;
+                        } else {
+                            next = index + 1;
+                        }
+                        base[0x625] = next;
+                    } while ((arg0 + (s8)next)[0xBF0] == 0);
+                }
+            }
+        }
+        if ((s8)base[0x625] == 2) {
+            base[0x614] = 1;
+        } else {
+            base[0x614] = 0;
+        }
+        if ((s8)previous != (s8)base[0x625]) {
+            func_80034AB0(0x84);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess__800B38B0", func_800B40F0);
 
