@@ -32,8 +32,6 @@ INCLUDE_ASM("asm/raise/nonmatchings/raise_800E2110__800E3810__800E3A04", func_80
 
 INCLUDE_ASM("asm/raise/nonmatchings/raise_800E2110__800E3810__800E3A04", func_800E3F38);
 
-#include "common.h"
-
 extern s32 D_800FAE10[];
 extern s32 D_800FDE08[];
 
@@ -171,8 +169,6 @@ s32 func_800E471C(void) {
     return 0;
 }
 
-#include "common.h"
-
 void func_800E4724(void) {
     extern u16 D_8008ED80[];
     extern u8 D_800F1F58[];
@@ -200,9 +196,6 @@ void func_800E47D8(void) {
     func_800E4AD0();
 }
 
-#include "common.h"
-#include "gte_inline.h"
-
 void func_800E47F8(void) {
     extern s16 D_80105990[];
     func_800E4838(1, 1);
@@ -215,7 +208,194 @@ INCLUDE_ASM("asm/raise/nonmatchings/raise_800E2110__800E3810__800E3A04", func_80
 
 INCLUDE_ASM("asm/raise/nonmatchings/raise_800E2110__800E3810__800E3A04", func_800E4AD0);
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800E2110__800E3810__800E3A04", func_800E53CC);
+void func_800E53CC(a0)
+    s16 a0;
+{
+    typedef struct {
+        u8 pad0[0x10];
+        u16 unk10;
+        s16 unk12;
+        s16 unk14[43];
+        u16 unk6A;
+        u8 pad6C[0xBE - 0x6C];
+        s16 unkBE;
+        u16 unkC0;
+        u8 padC2[2];
+        s32 unkC4;
+        u8 padC8[4];
+        s32 unkCC;
+        u8 padD0[2];
+        s16 unkD2[14];
+        u8 padEE[0x19C - 0xEE];
+        s16 unk19C;
+        s16 unk19E;
+        s16 unk1A0;
+        u16 unk1A2;
+        u8 pad1A4[4];
+    } S_80091618;
+    extern S_80091618 D_80091618[];
+    extern u8 D_80085428[];
+    extern u16 D_800F1FE8[], D_800ECFC4[][17], D_800EC368[][17], D_800EC278[][17], D_800EC898[][17];
+    extern s16 D_800E4C60[];
+    extern s32 D_8006AF84[], D_80078C38[];
+    extern s32 func_800E6A14();
+    extern void func_800E6AF4(u16, u16);
+    extern s32 func_800202A4(s32);
+    S_80091618 *base;
+    S_80091618 *e;
+    u32 offset;
+    s16 *p;
+    s16 i, j;
+
+    base = D_80091618;
+    offset = (u16)a0 * sizeof(*base);
+    e = (S_80091618 *)(offset + (u32)base);
+    e->unkCC++;
+    e->unkC4++;
+    if (D_8006AF84[0] % 1200 == 0) {
+        s16 r = func_800E6A14((s16)a0);
+        e->unkD2[10] += D_800ECFC4[r][12];
+        if (e->unkD2[10] < 0) e->unkD2[10] = 0;
+        if (e->unk6A == 2 && e->unk1A0 == 0) func_800E6AF4((u16)a0, 4);
+
+        if (D_80091618[(u16)a0].unkD2[10] == 0) {
+            p = (s16 *)((u16)a0 * sizeof(S_80091618) + (u32)&D_80091618->unkD2[1]);
+            for (i = 3; i < 12; i++, p++) {
+                *p += D_800F1FE8[i];
+                if (*p < 0) *p = 0;
+                else if (*p > 255) *p = 255;
+            }
+            {
+                register S_80091618 *base asm("a0") = D_80091618;
+                register u32 offset asm("v0") = (u16)a0 * sizeof(*base);
+                register S_80091618 *record asm("v1") = (S_80091618 *)(offset + (u32)base);
+                if (record->unkBE > 0) record->unkBE--;
+                else record->unkBE = 0;
+            }
+        }
+        {
+            S_80091618 *base = D_80091618;
+            register S_80091618 *e asm("a2") = &base[(u16)a0];
+            if (e->unk19E != 0) {
+                register s16 *attrs asm("v0") = base->unkD2;
+                p = (s16 *)((u16)a0 * sizeof(*base) + (u32)attrs);
+                for (i = 2; i < 12; i++, p++) {
+                    if ((u16)(i - 3) < 2) {
+                        *p += 2;
+                        if (*p >= 256) *p = 255;
+                    } else {
+                        *p -= 2;
+                        if (*p < 0) *p = 0;
+                    }
+                }
+            } else if (e->unk1A0 == 0 && e->unk19C == 0) {
+                u8 *s = D_80085428 + (u16)a0;
+                if (s[0xD7C] == 0) {
+                    s16 a = e->unkD2[1] - 200;
+                    s16 b;
+                    s32 n;
+                    if (a < 0) a = 0;
+                    b = e->unkD2[2] - 200;
+                    if (b < 0) b = 0;
+                    n = a + b;
+                    if (func_800202A4(1100) < n) {
+                        register s32 flag asm("v0");
+                        flag = func_800202A4(n) < a;
+                        if (flag == 0) flag = 2;
+                        else flag = 1;
+                        s[0xD7C] = flag;
+                    }
+                }
+            }
+        }
+        {
+            register S_80091618 *base asm("a0") = D_80091618;
+            u32 offset = (u16)a0 * sizeof(*base);
+            s16 *attrs = base->unkD2;
+            u16 *table;
+            register S_80091618 *record asm("v0");
+            p = (s16 *)(offset + (u32)attrs);
+            i = 2;
+            table = D_800ECFC4[0];
+            record = (S_80091618 *)(offset + (u32)base);
+            record->unk1A2 += record->unkC0;
+            do {
+                *p += table[i];
+                if (*p < 0) *p = 0;
+                else if (*p > 255) *p = 255;
+                i++;
+                p++;
+            } while (i < 8);
+        }
+        if (func_800202A4(10) == 0) {
+            S_80091618 *base = D_80091618;
+            u32 offset = (u16)a0 * sizeof(*base);
+            S_80091618 *e = (S_80091618 *)(offset + (u32)base);
+            if (e->unk1A0 == 0 && e->unk12 > 0) {
+                s32 choice = func_800202A4(e->unk12);
+                register s32 row asm("a0") = e->unk14[choice];
+                u16 (*table)[17] = D_800EC368;
+                u16 *t = (u16 *)(row * sizeof(*table) + (u32)table);
+                register s16 *attrs asm("v1") = base->unkD2;
+                p = (s16 *)(offset + (u32)attrs);
+                for (i = 2; i < 16; i++, p++) {
+                    *p += t[i];
+                    if (*p < 0) *p = 0;
+                    else {
+                        s16 limit;
+                        if (i >= 13) {
+                            if (*p <= 100) continue;
+                            limit = 100;
+                        } else {
+                            if (*p <= 255) continue;
+                            limit = 255;
+                        }
+                        *p = limit;
+                    }
+                }
+            }
+        }
+    }
+
+    if (D_8006AF84[0] % 4800 == 0 && D_80091618[(u16)a0].unk1A0 == 0) {
+        p = &D_80091618[(u16)a0].unkD2[0];
+        i = 2;
+        {
+            S_80091618 *e = &D_80091618[(u16)a0];
+            for (; i < 16; i++, p++) {
+                *p += D_800EC278[e->unk10][i];
+                *p += D_800EC898[D_800E4C60[D_80078C38[0]]][i];
+                if (*p < 0) *p = 0;
+                else {
+                    s16 limit;
+                    if (i >= 13) {
+                        if (*p <= 100) continue;
+                        limit = 100;
+                    } else {
+                        if (*p <= 255) continue;
+                        limit = 255;
+                    }
+                    *p = limit;
+                }
+            }
+        }
+        for (j = 0; j < (u16)D_80091618[(u16)a0].unk12; j++) {
+            S_80091618 *base = D_80091618;
+            u32 offset = (u16)a0 * sizeof(*base);
+            s16 *attrs = base->unkD2;
+            u16 (*table)[17] = D_800EC368;
+            S_80091618 *record = (S_80091618 *)(offset + (u32)base);
+            u16 *t;
+            p = (s16 *)(offset + (u32)attrs);
+            t = table[record->unk14[j]];
+            for (i = 2; i < 12; i++, p++) {
+                *p += t[i];
+                if (*p < 0) *p = 0;
+                else if (*p > 255) *p = 255;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/raise/nonmatchings/raise_800E2110__800E3810__800E3A04", func_800E5C08);
 
