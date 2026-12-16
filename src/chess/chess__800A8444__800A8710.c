@@ -330,7 +330,38 @@ u8 *func_800A8F3C(s32 arg0) {
     return D_8006B2A4 + *((u8 *) (p + 0x18)) * 0x58;
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__800A8444__800A8710", func_800A8FA0);
+s32 func_800A8FA0(void *arg0) {
+    u8 val = *(u8 *)((u8 *)arg0 + 0x16);
+    
+    switch (val) {
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+            return 1;
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+            return 2;
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+            return 3;
+        case 15:
+        case 16:
+        case 17:
+        case 18:
+            return 4;
+        case 0:
+        case 19:
+        default:
+            return 0;
+    }
+}
 
 void *func_800A8FFC(void *arg0)
 {
