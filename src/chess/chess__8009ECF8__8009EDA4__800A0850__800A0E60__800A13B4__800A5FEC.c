@@ -43,7 +43,141 @@ INCLUDE_ASM("asm/chess/nonmatchings/chess__8009ECF8__8009EDA4__800A0850__800A0E6
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess__8009ECF8__8009EDA4__800A0850__800A0E60__800A13B4__800A5FEC", func_800A6938);
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__8009ECF8__8009EDA4__800A0850__800A0E60__800A13B4__800A5FEC", func_800A6DA8);
+void func_800A6DA8(void *arg0) {
+    extern u8 D_80085428[];
+    extern s32 func_800CAE6C(void *);
+    extern void func_800CA730(u8 *, u8, s32 *, s32 *);
+    extern s32 func_800A8E34(u8 *, s32, s32);
+    extern void func_800AAAA0(u8 *, s32, s32, s32);
+    extern void func_800A9A78(u8 *, s32, s32, s32, s32);
+    extern void func_800A9C9C(u8 *, s32, s32, s32, s32);
+    u8 *state = D_80085428;
+    u8 *board = state + 0x5D0;
+    s32 side = M2C_FIELD(arg0, s32 *, 0x7C);
+    s32 selectedSide;
+    s32 selectedPiece;
+    s32 kind;
+    s32 image;
+
+    if (func_800CAE6C(board) >= 3 || *(s32 *)(state + 0x14) != 0 ||
+        (u32)(state[0x5CB] - 1) < 2) {
+        goto hide;
+    }
+
+    switch (board[0x610]) {
+        case 1:
+        case 2:
+            func_800CA730(state, board[0x5FA], &selectedSide, &selectedPiece);
+            if (selectedPiece == -1 || side != selectedSide) {
+                goto hide;
+            }
+            if (func_800A8E34(board, side, selectedPiece) == 0) {
+                goto show;
+            }
+            M2C_FIELD(arg0, u32 *, 0x38) |= 1;
+            return;
+
+        case 3:
+        case 4:
+            if (side == board[0x5FA]) {
+                selectedSide = side;
+                selectedPiece = (board + side)[0x5FB];
+            } else {
+                if (board[0x610] != 3) {
+                    goto hide;
+                }
+                func_800CA730(state, board[0x5FA], &selectedSide, &selectedPiece);
+                if (selectedPiece == -1 || side != selectedSide) {
+                    goto hide;
+                }
+            }
+            if (func_800A8E34(board, selectedSide, selectedPiece) != 0) {
+                goto hide;
+            }
+            break;
+
+        case 5:
+            if (side == board[0x5FA]) {
+                goto select;
+            }
+        case 0:
+hide:
+            M2C_FIELD(arg0, u32 *, 0x38) |= 1;
+            return;
+
+select:
+            selectedSide = side;
+            selectedPiece = (board + side)[0x6DB];
+    }
+
+show:
+    M2C_FIELD(arg0, u32 *, 0x38) &= ~1;
+    if (selectedPiece != 5) {
+        M2C_FIELD(arg0, s16 *, 0x46) = -0x98;
+        M2C_FIELD(arg0, s16 *, 0x4A) = 0x2C;
+        if (side != 0) {
+            M2C_FIELD(arg0, s16 *, 0x46) += 0xB4;
+        }
+        if (board[0x610] == 1) {
+            M2C_FIELD(arg0, s16 *, 0x4A) += 0x18;
+        }
+    } else {
+        M2C_FIELD(arg0, s16 *, 0x46) = -0x98;
+        M2C_FIELD(arg0, s16 *, 0x4A) = 0x2A;
+        if (side != 0) {
+            M2C_FIELD(arg0, s16 *, 0x46) += 0xCC;
+        }
+    }
+
+    kind = M2C_FIELD(arg0, u32 *, 0x34) & 0x7F;
+    if (kind != 0) {
+        if (kind != 1) {
+            return;
+        }
+        {
+            register u8 *base asm("a0") = state;
+
+            if (selectedPiece == 5) {
+                s32 x = M2C_FIELD(arg0, s16 *, 0x46);
+                s32 y = M2C_FIELD(arg0, s16 *, 0x4A);
+
+                do {
+                    image = 0x1C;
+                } while (0);
+                func_800AAAA0(base, selectedSide, x, y);
+            } else {
+                image = 0x17;
+                if (board[0x610] == kind) {
+                    image = 0x24;
+                    func_800A9A78(state, selectedSide, selectedPiece,
+                                  M2C_FIELD(arg0, s16 *, 0x46), M2C_FIELD(arg0, s16 *, 0x4A));
+                } else {
+                    s32 x;
+                    s32 y;
+
+                    do {
+                        x = M2C_FIELD(arg0, s16 *, 0x46);
+                    } while (0);
+                    y = M2C_FIELD(arg0, s16 *, 0x4A);
+                    func_800A9C9C(state, selectedSide, selectedPiece, x, y);
+                }
+            }
+        }
+    } else {
+        if (selectedPiece == 5) {
+            image = 0x1F;
+            if ((board + selectedSide)[0x10] == 0) {
+                image = selectedSide + 0x1D;
+            }
+        } else {
+            image = 0x1A;
+            if ((board + selectedSide)[0x10] == 0) {
+                image = selectedSide + 0x18;
+            }
+        }
+    }
+    M2C_FIELD(arg0, s32 *, 0x18) = func_80019F30(0x60012, image);
+}
 
 void func_800A70EC(void *arg0) {
     extern u8 D_80085428[];
