@@ -34,31 +34,31 @@ A [revisão de 30/10](docs/reviews/2026-10-30-byte-exact-audit.md) registra a
 auditoria anterior e os 60 testes selecionados das ferramentas.
 
 <!-- PROGRESS:START -->
-**Código do jogo decompilado em C (byte-matching; sobre o que pode virar C, sem o assembly do original):** `██████████░░░░░░░░░░` **48.18%**  
-**Total incluindo SDK PsyQ:** `█████████░░░░░░░░░░░` **45.36%**  
-**Cobertura (C + funções que já eram assembly no original):** `█████████░░░░░░░░░░░` **45.73%**  
-**Funcional (C byte-idêntico + C equivalente validado por teste diferencial, `equiv/`; sobre o código convertível em C):** `████████████████████` **99.48%**  
+**Código do jogo decompilado em C (byte-matching; sobre o que pode virar C, sem o assembly do original):** `███████████░░░░░░░░░` **53.20%**  
+**Total incluindo SDK PsyQ:** `██████████░░░░░░░░░░` **49.88%**  
+**Cobertura (C + funções que já eram assembly no original):** `██████████░░░░░░░░░░` **50.24%**  
+**Funcional (C byte-idêntico + C equivalente validado por teste diferencial, `equiv/`; sobre o código convertível em C):** `████████████████████` **99.36%**  
 **Rebuild byte-idêntico dos 5 binários:** ✅ (verificado por SHA-1 em `make check`)
 
 | Binário | Função | Código do jogo (C) | Funções | SDK PsyQ (C) | Total |
 |---|---|---|---|---|---|
-| `YUUGI.EXE` | executável principal | 50.71% (97,944 / 193,164 B) | 526 / 659 | 27.01% (175 / 303 fn) | **43.39%** |
+| `YUUGI.EXE` | executável principal | 56.43% (109,000 / 193,164 B) | 538 / 659 | 27.01% (175 / 303 fn) | **47.68%** |
 | `SLPM_860.96` | loader / boot | 17.21% (3,464 / 20,124 B) | 48 / 93 | 24.27% (133 / 215 fn) | **21.84%** |
-| `CHESS.BIN` | overlay de batalha (tabuleiro) | 37.16% (154,660 / 416,244 B) | 583 / 854 | 100.00% (2 / 2 fn) | **36.66%** |
-| `RAISE.BIN` | overlay de criação de monstros | 48.52% (156,428 / 322,408 B) | 780 / 934 | 100.00% (2 / 2 fn) | **47.91%** |
+| `CHESS.BIN` | overlay de batalha (tabuleiro) | 43.70% (181,904 / 416,244 B) | 613 / 854 | 100.00% (2 / 2 fn) | **43.12%** |
+| `RAISE.BIN` | overlay de criação de monstros | 52.87% (170,448 / 322,408 B) | 790 / 934 | 100.00% (2 / 2 fn) | **52.20%** |
 | `ETC.BIN` | overlay de menus/diversos | 100.00% (88,992 / 88,992 B) | 189 / 189 | 0.00% (0 / 0 fn) | **100.00%** |
-| **Total** | | **48.18%** (501,488 / 1,040,932 B) | 2126 / 2729 | 25.85% (312 / 522 fn) | **45.36%** |
+| **Total** | | **53.20%** (553,808 / 1,040,932 B) | 2178 / 2729 | 25.85% (312 / 522 fn) | **49.88%** |
 
 **Equivalentes e pendências por binário (jogo + SDK):**
 
 | Binário | C equivalente (`equiv/`) | Funcional (bytes convertíveis) | Funções em C | Assembly original | Faltam C |
 |---|---|---|---|---|---|
-| `YUUGI.EXE` | 54.37% (263 fn) | `██████████` **98.66%** | 964 / 970 (99.38%) | 65 | **6** |
+| `YUUGI.EXE` | 49.53% (250 fn) | `██████████` **98.10%** | 963 / 970 (99.28%) | 65 | **7** |
 | `SLPM_860.96` | 71.24% (119 fn) | `██████████` **95.85%** | 300 / 302 (99.34%) | 32 | **2** |
-| `CHESS.BIN` | 63.34% (284 fn) | `██████████` **100.00%** | 869 / 869 (100.00%) | 0 | **0** |
-| `RAISE.BIN` | 52.09% (160 fn) | `██████████` **100.00%** | 942 / 942 (100.00%) | 0 | **0** |
+| `CHESS.BIN` | 56.88% (254 fn) | `██████████` **100.00%** | 869 / 869 (100.00%) | 0 | **0** |
+| `RAISE.BIN` | 47.80% (150 fn) | `██████████` **100.00%** | 942 / 942 (100.00%) | 0 | **0** |
 | `ETC.BIN` | 0.00% (0 fn) | `██████████` **100.00%** | 189 / 189 (100.00%) | 0 | **0** |
-| **Total** | 53.75% (826 fn) | `██████████` **99.48%** | 3,264 / 3,272 (99.76%) | 97 | **8** |
+| **Total** | 49.12% (773 fn) | `██████████` **99.36%** | 3,263 / 3,272 (99.72%) | 97 | **9** |
 
 Equivalente conta somente `equiv/`; funcional soma byte-exact e equivalente, sem duplicar funções.
 As barras medem bytes de código convertível: ficam de fora as rotinas que já eram assembly no
