@@ -458,5 +458,3 @@ advance:
         break;
     }
 }
-
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800C4ECC__800CB844__800CBAA0__800CBBB4", func_800CEFA0);
