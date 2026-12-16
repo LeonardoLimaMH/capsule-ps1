@@ -48,7 +48,49 @@ u8 func_800D2CE4(u32 arg0, u32 arg1) {
     return ret;
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800C4ECC__800CB844__800CBAA0__800CBBB4__SsQuit__800CFC9C__800CFE1C__800D00B0__800D0360__800D08FC__800D09D8__800D10A0__800D113C__800D23F0__800D24B4", func_800D2DA8);
+static inline u32 distancia_800D2DA8(u8 arg0, u8 arg1, s32 eixo, u8 *base)
+{
+    u8 *p;
+    u8 *q;
+    u32 a, b;
+    s32 delta;
+
+    p = (((arg0 & 0x7F) - 1) * 0x7C + ((arg0 & 0xFF) >> 7) * 0x2E8) + base;
+    q = (((arg1 & 0x7F) - 1) * 0x7C + ((arg1 & 0xFF) >> 7) * 0x2E8) + base;
+    a = p[0x5FD + eixo];
+    b = q[0x5FD + eixo];
+    delta = a - b;
+    if (delta < 0) {
+        return (b - a) & 0xFF;
+    }
+    return delta & 0xFF;
+}
+
+u32 func_800D2DA8(arg0, arg1)
+u8 arg0, arg1;
+{
+    extern u8 D_80085428[];
+    register u8 *base asm("a3") = D_80085428;
+    register u8 *p asm("a2");
+    register u32 i asm("a0");
+    register u32 j asm("a1");
+    u8 *q;
+    s32 delta;
+    u32 a, b, d;
+    i = arg0 & 0x7F;
+    i -= 1;
+    p = (i * 0x7C + ((arg0 & 0xFF) >> 7) * 0x2E8) + base;
+    j = arg1 & 0x7F;
+    j -= 1;
+    q = (j * 0x7C + ((arg1 & 0xFF) >> 7) * 0x2E8) + base;
+    a = p[0x5FD];
+    b = q[0x5FD];
+    delta = a - b;
+    if (delta < 0) d = (b - a) & 0xFF;
+    else d = delta & 0xFF;
+    if (d == 0) d = distancia_800D2DA8(arg0, arg1, 1, D_80085428);
+    return d;
+}
 
 void func_800D2EEC(u32 arg0, u32 arg1, u32 arg2) {
     extern u8 D_80085428[];
