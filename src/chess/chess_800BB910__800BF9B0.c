@@ -306,7 +306,91 @@ void func_800C0440(u8 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800BB910__800BF9B0", func_800C0658);
+void func_800C0658(s32 arg0) {
+    struct UnkED68 { u8 unk0[0xE8]; u16 state; u8 unkEA[0x8B6]; u32 index; };
+    extern struct UnkED68 D_8008ED68;
+    extern u8 D_80119710[];
+    register u8 *p asm("s2");
+    u32 player;
+    u8 current;
+    u8 *selection;
+    register s32 state asm("s0");
+    u8 *table;
+    register s32 side asm("v1");
+    s32 index;
+    register s32 i asm("a2");
+    register s32 j asm("a2");
+    s32 next;
+    u8 value;
+    u8 *dest;
+    u8 *w;
+    register u8 *in asm("a0");
+
+    p = (u8 *)(arg0 + 0x5D0);
+    player = p[0x5FA];
+    current = *(u8 *)((s32)p + player + 0x5FB);
+    selection = (u8 *)(arg0 + 0xCE2);
+    state = D_8008ED68.state;
+
+    switch (state) {
+    case 0:
+        table = D_80119710;
+        if (D_8008ED68.index < table[0x3E]) {
+            value = table[0x3F + D_8008ED68.index];
+            ++D_8008ED68.index;
+            side = value >> 7;
+            index = (value & 0x7F) - 1;
+        } else {
+            side = -1;
+            index = -1;
+        }
+        if (index != -1) {
+            selection[0] = side;
+            selection[1] = index;
+            {
+                register u8 *q asm("v1");
+                q = p + (selection[0] * 0x2E8 + 0x18);
+                func_800B3488(p, q + selection[1] * 0x7C);
+            }
+            i = 0;
+            dest = (u8 *)(player * 2 + (s32)p + 0x601);
+            do {
+                w = dest + i;
+                in = p + (selection[1] * 0x7C + selection[0] * 0x2E8) + i;
+                ++i;
+                *w = in[0x2D];
+            } while (i < 2);
+            next = 1;
+            p[0x70D] = 0;
+        } else {
+            u8 *base2;
+
+            j = 0;
+            w = (u8 *)(player * 2 + (s32)p + 0x601);
+            base2 = p + (current * 0x7C + player * 0x2E8);
+            do {
+                u8 *out2 = w + j;
+                u8 *in2 = base2 + j;
+                ++j;
+                *out2 = in2[0x2D];
+            } while (j < 2);
+            next = 2;
+        }
+        func_8001264C(next);
+        p[0x615] = 0;
+        break;
+    case 1:
+        if (func_800B3338(arg0, 0)) {
+            func_800125D8();
+        }
+        break;
+    case 2:
+        if (func_800B3338(arg0, 1)) {
+            func_80012604(10);
+        }
+        break;
+    }
+}
 
 void func_800C087C(undefined4 param_1)
 
