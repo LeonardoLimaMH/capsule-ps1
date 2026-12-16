@@ -374,7 +374,166 @@ void func_800B4400(void *arg0) {
     func_8001F1A8(0, -0xC, var_a2_2, 1, 0, D_80063890, 0, 3, 3);
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__800B38B0", func_800B4518);
+void func_800B4518(u8 *arg0) {
+    extern u16 D_8008EE50[];
+    extern u8 D_8008ED68[];
+    extern void func_8001A998(void *, s32);
+    extern s32 func_800D4EEC(s32);
+    extern s32 func_800A8E34(s32, s32, s32);
+    extern void func_800A3FC0(u8 *, s32, s32, void *);
+    extern void func_800A0290(s32, s32);
+    extern void func_800A02BC(s32, s32);
+    extern void func_800AECC4(s32, s32);
+    extern void func_800125AC(s32);
+    extern void func_800125D8(void);
+    extern void func_80012628(void);
+    extern void func_80034AB0(s32);
+    extern void func_8001264C(s16);
+    u8 *base = arg0 + 0x5D0;
+    s32 piece;
+    s32 team = base[0x5FA];
+    u8 *input;
+    u8 *speedInput;
+    u32 speed;
+    register s32 frame asm("v1");
+    register s32 pieceOffset asm("a0");
+    u16 next;
+
+    piece = (base + team)[0x5FB];
+    switch (*D_8008EE50) {
+    case 0: {
+        s32 count;
+        s32 teamOffset;
+        u8 *unit;
+
+        func_8001A998(arg0 + 0xCB0, 0x2B);
+        count = func_800D4EEC((s32)(arg0 + 0xC00));
+        pieceOffset = piece * 0x7C;
+        teamOffset = team * 0x2E8;
+        pieceOffset += teamOffset;
+        unit = base + pieceOffset;
+        base[0x7A7] = 0;
+        if (unit[0x18] == 0x17 && unit[0x41] != 0) {
+            s32 i = 0;
+            s32 offset = teamOffset;
+            do {
+                if (func_800A8E34((s32)base, team, i) == 0) {
+                    u8 *slot = base + offset;
+                    s32 row = slot[0x2D];
+                    register u8 *cell asm("v0") = (u8 *)(row * 13 + (u32)base);
+                    s32 column = slot[0x2E];
+                    register u8 *dest asm("v1");
+                    cell += 0x630;
+                    dest = cell + column;
+                    if (*dest != 0) {
+                        count--;
+                        *dest = 0;
+                    }
+                }
+                i++;
+                offset += 0x7C;
+            } while (i < 6);
+        }
+        func_800A3FC0(arg0, team, piece, func_800B4384);
+        base[0x619] = 1;
+        if (count > 0) {
+            func_800125D8();
+            *(u16 *)(arg0 + 0xC) = 0;
+            return;
+        }
+        func_80012628();
+        *(u16 *)(arg0 + 0xC) = 0;
+        return;
+    }
+    case 1:
+        pieceOffset = piece * 0x7C;
+        pieceOffset += team * 0x2E8;
+        if ((base + pieceOffset)[0x29] != 0) {
+            func_800A0290((s32)arg0, *(u16 *)(arg0 + 0xC));
+        } else {
+            func_800A02BC((s32)arg0, *(u16 *)(arg0 + 0xC));
+        }
+        if (*(volatile u16 *)(arg0 + 0xC) < 6) {
+            u16 f;
+            speedInput = D_8008ED68;
+            f = *(u16 *)(arg0 + 0xC);
+            if (speedInput[0x103] >= 2) {
+                next = f + speedInput[0x103];
+            } else {
+                next = f + 1;
+            }
+            goto set_frame;
+        }
+        if ((base + team)[0x10] != 0) {
+            u16 f;
+            speedInput = D_8008ED68;
+            f = *(u16 *)(arg0 + 0xC);
+            if (speedInput[0x103] >= 2) {
+                next = f + speedInput[0x103];
+            } else {
+                next = f + 1;
+            }
+            *(u16 *)(arg0 + 0xC) = next;
+            if (next >= 0x1B) {
+                func_800AECC4((s32)base, team);
+            }
+        }
+        input = D_8008ED68;
+        if ((*(u32 *)(input + team * 0x10 + 0x88) & 0x40) != 0) {
+            register s32 clear asm("a0");
+            s32 active;
+            register s32 action asm("v0");
+            func_80034AB0(0x5D);
+            do {
+                clear = 0;
+            } while (0);
+            active = base[0x60E];
+            base[0x619] = 0;
+            base[0x7A7] = 1;
+            if (active != 0) {
+                action = base[0x61E];
+                clear = action == 7;
+            }
+            if (clear) {
+                base[0x60E] = 0;
+            }
+            func_8001264C(2);
+        }
+        return;
+
+    case 2:
+    case 3:
+        pieceOffset = piece * 0x7C;
+        pieceOffset += team * 0x2E8;
+        if ((base + pieceOffset)[0x29] != 0) {
+            func_800A0290((s32)arg0, *(u16 *)(arg0 + 0xC));
+        } else {
+            func_800A02BC((s32)arg0, *(u16 *)(arg0 + 0xC));
+        }
+        if (*(volatile u16 *)(arg0 + 0xC) != 0) {
+            speedInput = D_8008ED68;
+            speed = speedInput[0x103];
+            frame = *(u16 *)(arg0 + 0xC);
+            if (speed >= 2) {
+                next = frame - *(volatile u8 *)&speedInput[0x103];
+                goto set_frame;
+            }
+            next = frame - 1;
+        set_frame:
+            *(u16 *)(arg0 + 0xC) = next;
+            return;
+        }
+        if (*D_8008EE50 == 2) {
+            func_800125AC(3);
+        } else {
+            func_800125D8();
+        }
+        return;
+
+    default:
+        return;
+    }
+}
 
 void func_800B48F0(u8 *arg0) {
     struct D8ED68 {
