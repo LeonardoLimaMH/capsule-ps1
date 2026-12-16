@@ -120,7 +120,285 @@ finish:
     }
 }
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800B61E4", func_800B6624);
+void func_800B6624(void *arg0)
+{
+    typedef struct {
+        u8 _p00[0x18C];
+        void *unk18C;
+        u8 _p190[0x8C];
+        void *unk21C;
+        u8 _p220[0x8];
+        s16 unk228;
+        u8 _p22A[0x572];
+    } Player;
+    typedef struct {
+        u16 unk0;
+        u8 _p02[0x176];
+        s32 unk178;
+        u8 _p17C[0x2C];
+    } Slot;
+    extern s16 D_80078C20[];
+    extern s16 D_80078C28[];
+    extern u16 D_8008EE44[];
+    extern struct {
+        u8 _p00[0x18];
+        u32 unk18;
+        u8 _p1C[0x4];
+        u32 unk20;
+        u8 _p24[0x18];
+    } D_80063940[];
+    extern struct {
+        u8 _p00[0x36];
+        u16 unk36;
+        u16 unk38;
+    } D_8006AFCC;
+    extern Slot D_80091618[];
+    extern Player D_80100F38[];
+    extern s16 D_800F1A68[];
+    typedef struct {
+        u8 _p00[3];
+        u8 unk3;
+        u8 _p04;
+    } Effect;
+    extern Effect D_800F07D4[];
+    register void *obj asm("s5") = arg0;
+    register u32 flags asm("a0");
+    register u32 flags1 asm("v1");
+    register u32 flags2 asm("v1");
+    s32 r;
+    u16 id;
+    u32 k;
+    register u32 v asm("v1");
+    u32 raw;
+    s16 x;
+    s16 *t;
+    Player *p;
+    s32 mode;
+
+    flags = M2C_FIELD(obj, u32 *, 0x34);
+    if (((flags >> 8) & 1) != D_80078C20[0]) {
+        p = &D_80100F38[(u16)func_800B1260((flags >> 9) & 1)];
+        func_80013920(obj);
+        if (obj == p->unk18C) {
+            p->unk18C = 0;
+        }
+        return;
+    }
+    if (D_8008EE44[0] > 0x40) {
+        func_80013920(obj);
+        return;
+    }
+    mode = D_80078C28[0];
+    if (mode == 1) {
+        register Slot *q asm("s4");
+        register Slot *slots asm("v1");
+        register u32 slotOffset asm("v0");
+        if ((M2C_FIELD(obj, u32 *, 0x38) & 1) == mode) {
+            return;
+        }
+        r = func_800B1260((flags >> 9) & 1);
+        p = &D_80100F38[(u16)r];
+        do {
+            slots = D_80091618;
+        } while (0);
+        slotOffset = (u16)r * sizeof(*slots);
+        q = (Slot *)(slotOffset + (u8 *)slots);
+        id = q->unk0;
+        if (obj != p->unk21C) {
+            return;
+        }
+        if (p->unk228 == mode && func_800E16EC() == 0) {
+            return;
+        }
+        flags1 = M2C_FIELD(obj, u32 *, 0x34);
+        switch ((flags1 >> 10) & 3) {
+        case 0: {
+            register u32 kindBits asm("v0");
+            kindBits = flags1 >> 12;
+            k = kindBits & 0xF;
+            if (k - 4 < 2 || k == 8) {
+                raw = D_80063940[id].unk18 >> 17;
+            } else {
+                raw = D_80063940[id].unk18 >> 14;
+            }
+            v = raw & 7;
+            if (v == mode) {
+                goto recuo_1;
+            }
+            if (v == 7) {
+                goto avanco_1;
+            }
+            x = 0;
+            goto aplicar_1;
+        recuo_1:
+            x = -8;
+            goto aplicar_1;
+        avanco_1:
+            x = 8;
+        aplicar_1:
+            func_800C5850(D_80091618[(u16)r].unk178, obj, x, 0x10, -5);
+            break;
+        }
+        case 1: {
+            register u32 kindBits asm("v0");
+            register u32 kind asm("a0");
+            register u32 range asm("v0");
+            kindBits = flags1 >> 12;
+            kind = kindBits & 0xF;
+            do {
+                range = kind - 10;
+            } while (0);
+            if (range < 3) {
+                register s16 *offsets asm("a2");
+                register u32 row asm("a3");
+                register s32 column asm("v0");
+                register s32 columnOffset asm("a0");
+                register u32 rowOffset asm("v1");
+
+                raw = D_80063940[id].unk20;
+                offsets = D_800F1A68;
+                do {
+                    row = (raw >> 15) & 0xF;
+                } while (0);
+                do {
+                    column = (s16)kind - 10;
+                    column = (s32)((u32)column << 16);
+                    column >>= 16;
+                    columnOffset = column * 3;
+                } while (0);
+                rowOffset = row << 3;
+                rowOffset += row;
+                rowOffset += columnOffset;
+                rowOffset <<= 1;
+                t = (s16 *)(rowOffset + (u8 *)offsets);
+                func_800C5850(q->unk178, obj, t[0], t[1], (s16)(t[2] - 5));
+            } else if (kind == 0xE) {
+                register void *target asm("a1");
+                register u32 pattern asm("v0");
+                register u32 variant asm("a3");
+                register Effect *effects asm("v1");
+                register u32 effectOffset asm("v0");
+                Effect *effect;
+
+                target = obj;
+                pattern = D_80063940[id].unk20;
+                effects = D_800F07D4;
+                do {
+                    variant = pattern >> 15;
+                    variant &= 0xF;
+                } while (0);
+                effectOffset = variant << 2;
+                effectOffset += variant;
+                effect = (Effect *)(effectOffset + (u8 *)effects);
+                func_800C5850(q->unk178, target, 0, effect->unk3, -5);
+            }
+            break;
+        }
+        }
+    }
+    mode = 1;
+    if (D_8006AFCC.unk36 == mode || D_8006AFCC.unk38 == mode) {
+        Slot *q2;
+        register Slot *slots asm("v1");
+        register u32 slotOffset asm("v0");
+        r = func_800B1260((M2C_FIELD(obj, u32 *, 0x34) >> 9) & 1);
+        p = &D_80100F38[(u16)r];
+        do {
+            slots = D_80091618;
+        } while (0);
+        slotOffset = (u16)r * sizeof(*slots);
+        q2 = (Slot *)(slotOffset + (u8 *)slots);
+        id = q2->unk0;
+        if (obj != p->unk21C) {
+            return;
+        }
+        flags2 = M2C_FIELD(obj, u32 *, 0x34);
+        switch ((flags2 >> 10) & 3) {
+        case 0: {
+            register u32 kindBits asm("v0");
+            kindBits = flags2 >> 12;
+            k = kindBits & 0xF;
+            if (k - 4 < 2 || k == 8) {
+                raw = D_80063940[id].unk18 >> 17;
+            } else {
+                raw = D_80063940[id].unk18 >> 14;
+            }
+            v = raw & 7;
+            if (v == mode) {
+                goto recuo_2;
+            }
+            if (v == 7) {
+                goto avanco_2;
+            }
+            x = 0;
+            goto aplicar_2;
+        recuo_2:
+            x = -8;
+            goto aplicar_2;
+        avanco_2:
+            x = 8;
+        aplicar_2:
+            func_800C5850(D_80091618[(u16)r].unk178, obj, x, 0x10, -5);
+            break;
+        }
+        case 1: {
+            register u32 kindBits asm("v0");
+            register u32 kind asm("a0");
+            register u32 range asm("v0");
+            kindBits = flags2 >> 12;
+            kind = kindBits & 0xF;
+            do {
+                range = kind - 10;
+            } while (0);
+            if (range < 3) {
+                register s16 *offsets asm("a2");
+                register u32 row asm("a3");
+                register s32 column asm("v0");
+                register s32 columnOffset asm("a0");
+                register u32 rowOffset asm("v1");
+
+                raw = D_80063940[id].unk20;
+                offsets = D_800F1A68;
+                do {
+                    row = (raw >> 15) & 0xF;
+                } while (0);
+                do {
+                    column = (s16)kind - 10;
+                    column = (s32)((u32)column << 16);
+                    column >>= 16;
+                    columnOffset = column * 3;
+                } while (0);
+                rowOffset = row << 3;
+                rowOffset += row;
+                rowOffset += columnOffset;
+                rowOffset <<= 1;
+                t = (s16 *)(rowOffset + (u8 *)offsets);
+                func_800C5850(q2->unk178, obj, t[0], t[1], (s16)(t[2] - 5));
+            } else if (kind == 0xE) {
+                register void *target asm("a1");
+                register u32 pattern asm("v0");
+                register u32 variant asm("a3");
+                register Effect *effects asm("v1");
+                register u32 effectOffset asm("v0");
+                Effect *effect;
+
+                target = obj;
+                pattern = D_80063940[id].unk20;
+                effects = D_800F07D4;
+                do {
+                    variant = pattern >> 15;
+                    variant &= 0xF;
+                } while (0);
+                effectOffset = variant << 2;
+                effectOffset += variant;
+                effect = (Effect *)(effectOffset + (u8 *)effects);
+                func_800C5850(q2->unk178, target, 0, effect->unk3, -5);
+            }
+            break;
+        }
+        }
+    }
+}
 
 /* Objeto de carta/sprite usado por func_800B6624 (flags em 0x34/0x38). */
 typedef struct {
