@@ -49,6 +49,8 @@ segments:
       - [0x860, rodata]
       - [0x9A0, .rodata, main_8001A1DC__8001B0E0__8001BCE4]
       - [0x9F0, rodata]
+      - [0xABC, .rodata, main_8001A1DC__8001DF7C__8001E180]
+      - [0xB3C, rodata]
       - [0xB50, .rodata, main_8001A1DC__8001F918]
       - [0xB64, .rodata, main_8001A1DC__8001F918__80021618]
       - [0xB7C, .rodata, main_8001A1DC__8001F918__80021870__800220D4]
