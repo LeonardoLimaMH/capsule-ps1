@@ -1119,7 +1119,75 @@ void func_800B5DA0(u8 *arg0, u8 *arg1, s32 arg2) {
     } while (i < 4);
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__800B38B0", func_800B5F8C);
+void func_800B5F8C(u8 *arg0, u8 *arg1, s32 arg2) {
+    extern struct { s32 f0; u8 pad[0x30]; } D_801010B0[];
+    extern u8 func_800B7630(u8 *, u32, u32, s32);
+    extern s32 func_800B74BC(void *, void *, s32, s32, u32, s32);
+    extern s32 func_800B75C4(void *, s32, s32, s32, s32);
+    struct S { u8 pad0[2]; u8 f2; u8 f3; u8 pad4[4]; struct { u8 a; u8 b; } e[15]; u8 f26; u8 f27; };
+    register struct S *p asm("s3") = (struct S *)(arg0 + 0x6E0);
+    s32 r0 = arg1[0x15];
+    s32 c0 = arg1[0x16];
+    register s32 limit asm("s7") = arg1[0x11];
+    u32 (*board)[13] = (u32 (*)[13])D_801010B0[arg0[9]].f0;
+    register s32 i asm("s4");
+
+    if (func_800B7630(arg0, arg2, r0, c0) != 0) {
+        return;
+    }
+
+    i = 0;
+    do {
+        s32 r = r0;
+        register s32 c asm("s1") = c0;
+        register s32 j asm("s5") = 0;
+
+        p->f26 = 0;
+        if (limit != 0) {
+            do {
+                switch (i) {
+                case 0:
+                    c++;
+                    goto move_up;
+                case 1:
+                    c++;
+                    goto move_down;
+                case 2:
+                    c--;
+                move_down:
+                    r++;
+                    break;
+                case 3:
+                    c--;
+                move_up:
+                    r--;
+                    break;
+                }
+                if (func_800B74BC(p, board, c, r, (u8)arg2, 1) == 0) {
+                    break;
+                }
+                if (((board[r][c] >> 6) & 0x1FFF) != 2) {
+                    s32 result = func_800B75C4(p, c, r, j, 1);
+                    j++;
+                    if (result != 0) {
+                        return;
+                    }
+                    continue;
+                }
+                if (p->f2 == r && p->f3 == c) {
+                    break;
+                }
+                p->e[p->f26].a = r;
+                p->e[p->f26].b = c;
+                do {
+                    p->f26++;
+                } while (0);
+                j++;
+            } while (j < limit);
+        }
+        i++;
+    } while (i < 4);
+}
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess__800B38B0", func_800B61C4);
 
