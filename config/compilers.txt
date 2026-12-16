@@ -671,3 +671,4 @@ src/chess/chess__800B9248__800B97B4__800BB344.c 2.7.2-cdk
 src/chess/chess__800B9248__800B97B4__800BAF44.c 2.7.2-cdk
 src/chess/chess_800C4ECC__800C5300.c 2.7.2-cdk
 src/yuugi/main_8001A1DC__8001DBF4.c 2.7.2-cdk
+src/yuugi/main__80013028__8001312C.c 2.7.2-cdk
