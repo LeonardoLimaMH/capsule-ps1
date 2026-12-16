@@ -669,3 +669,4 @@ src/chess/chess_800C4ECC__800CB844__800CBAA0__800CBBB4__SsQuit__800CFC9C__800CFE
 src/chess/chess__800B38B0__800B7790.c 2.7.2-cdk
 src/chess/chess__800B9248__800B97B4__800BB344.c 2.7.2-cdk
 src/chess/chess__800B9248__800B97B4__800BAF44.c 2.7.2-cdk
+src/chess/chess_800C4ECC__800C5300.c 2.7.2-cdk
