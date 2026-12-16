@@ -353,7 +353,122 @@ INCLUDE_ASM("asm/raise/nonmatchings/raise_800B1700__800B284C", func_800B3204);
 
 INCLUDE_ASM("asm/raise/nonmatchings/raise_800B1700__800B284C", func_800B34FC);
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800B1700__800B284C", func_800B3824);
+s32 func_800B3824(u16 arg0, u16 arg1) {
+    typedef struct {
+        u16 unk_0;
+        u8 pad_2[0xE];
+        u16 unk_10;
+        u8 pad_12[0x178 - 0x12];
+        u32 unk_178;
+        u8 pad_17C[0x1A8 - 0x17C];
+    } Slot;
+    extern Slot D_80091618[];
+    extern s32 D_8006AF80[], D_8006AF84[], D_8006B014[];
+    extern u8 D_8006AFCC[];
+    extern s16 D_8006AFFC[], D_80105990[];
+    extern s32 func_800B4704(s32), func_800202A4(s32);
+    extern void func_800DC744(u16, s32), func_800DC6EC(u16, s32);
+    extern void func_800DC8F4(u16, s32), func_800DC878(u16, s32);
+    extern s32 func_800E14C4(s32), func_800E16AC(s32), func_800E1140(s32);
+    extern s32 func_800E1388(s32), func_800E1594(s32), func_800E1624(s32);
+    extern s32 func_800E0FB8(s32, s32);
+    extern void func_800C8320(u32, u32, s16);
+
+    s32 *clock = D_8006AF80;
+    Slot *slot = &D_80091618[arg0];
+    u8 *event = D_8006AFCC;
+    s32 state = *(u16 *)(event + 0x30);
+    s32 ticks = clock[1];
+    s32 i;
+
+    if (state != 1) {
+        s32 delay;
+        s32 last;
+        register s32 roll asm("a0");
+        u32 range;
+        s32 other;
+        s32 kind;
+        if (state >= 2) return 0;
+        if (state != 0) return 0;
+        delay = func_800B4704(2);
+        if (ticks < 1200) return 0;
+        ticks %= 1200;
+        if (ticks == 0) goto done;
+        if (ticks != (ticks / 600) * 600) return 0;
+        last = *(s32 *)(event + 0x48);
+        if (last && clock[1] - last < delay) return 0;
+        kind = slot->unk_10;
+        range = 24;
+        if (kind != 4) {
+            roll = func_800202A4(range);
+            other = arg1;
+            if (other == 0xFFFF) goto check_roll;
+            if (D_80091618[other].unk_10 != 4) goto check_roll;
+        }
+        range = 960;
+        roll = func_800202A4(range);
+    check_roll:
+        if (roll != range >> 1) return 0;
+        D_8006AFFC[0] = 2;
+        if (func_800202A4(10) == 5) {
+            func_800DC744(arg0, 0x21);
+            return 1;
+        }
+        func_800DC6EC(arg0, 0xF);
+        return 1;
+    }
+
+    if (*(u16 *)(event + 0x34) != 0) return 0;
+    {
+        s16 *info = D_80105990;
+        s32 otherState = info[1];
+        if (otherState == state && info[2] == otherState) return 0;
+    }
+    if (D_8006AF84[0] - D_8006B014[0] < 7200) {
+        if (ticks < 1200) return 0;
+        ticks %= 1200;
+        if (ticks == 0) goto done;
+        if (ticks != (ticks / 600) * 600) return 0;
+        if (func_800202A4(12) != 6) return 0;
+    }
+
+    if (D_80105990[0] == 1) {
+        func_800DC8F4(arg0, 0x22);
+        i = 1;
+    } else {
+        func_800DC878(arg0, 0x10);
+        i = 1;
+    }
+    {
+        s32 first = i;
+        Slot *slots = D_80091618;
+        do {
+            register s32 id asm("a0") = arg1;
+            s32 index;
+            Slot *entry;
+            s32 value;
+
+            if (i == first) id = arg0;
+            if (id == 0xFFFF) continue;
+            entry = (Slot *)(id * sizeof(Slot));
+            entry = (Slot *)((u8 *)entry + (u32)slots);
+            index = id & 0xFFFF;
+            if (entry->unk_0 != 10) continue;
+            if (func_800E14C4(index) != 0) continue;
+            if (func_800E16AC(index) == first) continue;
+            if (func_800E1140(index) == 0) continue;
+            value = func_800E1388(index);
+            if (value != first) continue;
+            if (func_800E1594(index) == value) continue;
+            if (func_800E1624(index) == value) continue;
+            if (func_800E0FB8(index, 0xFFFF) == value) continue;
+            func_800C8320(entry->unk_178, i, 5);
+        } while (--i >= 0);
+    }
+
+done:
+    return 0;
+}
 
 s32 func_800B3C38(s32 arg0) {
     extern s32 D_8006AF84[];
