@@ -632,7 +632,89 @@ void func_80021064(void *arg0, s32 arg1) {
 
 extern s32 (*D_80069AA4[])(void);
 
-INCLUDE_ASM("asm/yuugi/nonmatchings/main_8001A1DC__8001F918", func_800212AC);
+s32 func_800212AC(u8 *p, s32 arg1, s32 arg2, s32 arg3) {
+    extern u8 D_8008F702[];
+    extern u8 D_8008ED68[];
+    extern void func_800158C4(u32);
+    extern void func_8001E388(void);
+    extern s32 *func_8001E284(void);
+    extern void func_8001E2BC(void *, s32, s32, s32, s32, s32);
+    extern s32 func_80021A4C(s32, s32);
+    s32 ret = 0;
+
+    if (*D_8008F702 != 0) {
+        if (p[0x12] != 0) {
+            func_800158C4(*(s16 *)(p + 0x1C));
+        }
+        return 0;
+    }
+
+    switch (p[0x10]) {
+    case 0:
+        if (arg3 == 0 && func_80020458(p) == 0) {
+            *(s32 *)(p + 0x14) = 0;
+            *(s32 *)(p + 0x24) = 0;
+            *(s32 *)(p + 0x28) = 0;
+            p[0x12] = 0;
+            return 1;
+        }
+        *(u16 *)(p + 0x1E) = 0x20;
+        p[0x10]++;
+        break;
+    case 1: {
+        u8 *state = p + 0x10;
+        if (func_80021A4C((s32)p, 0) == 0) {
+            u8 *game = D_8008ED68;
+            u16 timer = *(u16 *)(state + 0xE);
+            u16 next;
+            if (game[0x103] >= 2) {
+                next = timer - game[0x103];
+            } else {
+                next = timer - 1;
+            }
+            *(u16 *)(state + 0xE) = next;
+            break;
+        }
+        func_8001E388();
+        *(s32 **)(state + 0x10) = func_8001E284();
+        func_8001E2BC(*(s32 **)(state + 0x10), *(s32 *)(state + 4), -0x8E, 0x38, 0, (u8)arg2);
+        *(u16 *)(state + 0xE) = 0;
+        goto advance;
+    }
+    case 2:
+        func_80021064(p, arg1);
+        break;
+    case 3:
+        if (func_80021A4C((s32)p, 1) == 0) {
+            u8 *game = D_8008ED68;
+            u16 timer = *(u16 *)(p + 0x1E);
+            u16 next;
+            if (game[0x103] >= 2) {
+                next = timer + game[0x103];
+            } else {
+                next = timer + 1;
+            }
+            *(u16 *)(p + 0x1E) = next;
+            break;
+        }
+    advance:
+        p[0x10]++;
+        break;
+    case 4: {
+        u8 choice = p[0x11];
+        *(s32 *)(p + 0x14) = 0;
+        *(s32 *)(p + 0x24) = 0;
+        *(s32 *)(p + 0x28) = 0;
+        p[0x12] = 0;
+        ret = choice + 1;
+        break;
+    }
+    }
+    if (p[0x12] != 0) {
+        func_800158C4(*(s16 *)(p + 0x1C));
+    }
+    return ret;
+}
 
 void func_800214B0(void *arg0) {
     extern u8 D_80085438[];
