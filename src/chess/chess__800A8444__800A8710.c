@@ -603,6 +603,392 @@ u8 *func_800AACAC(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5) 
     return s0;
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__800A8444__800A8710", func_800AADE0);
+#define CHESS_QUAD_O8(o) (*(u8 *)(obj + (o)))
+
+#define CHESS_QUAD_OS8(o) (*(s8 *)(obj + (o)))
+
+#define CHESS_QUAD_O16(o) (*(u16 *)(obj + (o)))
+
+#define CHESS_QUAD_OS16(o) (*(s16 *)(obj + (o)))
+
+#define CHESS_QUAD_O32(o) (*(u32 *)(obj + (o)))
+
+#define CHESS_QUAD_F16(p, o) (*(u16 *)((p) + (o)))
+
+#define CHESS_QUAD_FS16(p, o) (*(s16 *)((p) + (o)))
+
+typedef struct { u32 hidden:1; u32 other:31; } ChessQuad_Flags;
+
+static inline s32 ChessQuad_fade(u8 *global, s32 c) {
+    s32 f = *(s32 *)(global + 0xA74);
+    if (f == 0x1000) return c;
+    if (f < 0x1000) return (c * f) / 4096;
+    return ((0xFF - c) * (f - 0x1000)) / 4096 + c;
+}
+
+typedef struct {
+    s16 x;
+    s16 y;
+    u8 *tp;
+    u8 *cl;
+    u16 clut;
+    u16 u;
+    u16 v;
+    u16 flip;
+    u16 w;
+    u16 h;
+    u8 pad18[0xC];
+} ChessQuad_Frame;
+
+typedef struct {
+    s32 count;
+    s32 pad04;
+    ChessQuad_Frame *frames;
+} ChessQuad_Anim;
+
+static inline void ChessQuad_add_ot(u8 *global, u8 *obj, u8 *p) {
+    u32 *ot = (u32 *)(CHESS_QUAD_OS16(0x4E) * 4 + (u32)*(u8 **)global + 0x70);
+    *(u32 *)p = (*(u32 *)p & 0xFF000000) | (*ot & 0xFFFFFF);
+    ot = (u32 *)(CHESS_QUAD_OS16(0x4E) * 4 + (u32)*(u8 **)global + 0x70);
+    *ot = (*ot & 0xFF000000) | ((u32)p & 0xFFFFFF);
+}
+
+void func_800AADE0(u8 *obj) {
+    extern u8 D_8008ED68[];
+    extern u16 D_80100BC4[];
+    extern s32 func_80015D14(u8 *);
+    extern void func_80016148(u8 *);
+    extern void SetPolyFT4(u8 *);
+    extern void SetShadeTex(u8 *, s32), SetSemiTrans(u8 *, s32);
+    extern u16 GetTPage(s32, s32, s32, s32);
+    extern u16 GetClut(s32, s32);
+    extern s32 rcos(s32);
+
+    if ((((ChessQuad_Flags *)(obj + 0x38))->hidden) == 1) return;
+    while (func_80015D14(obj + 0x14));
+    if (*(u32 *)(obj + 0x18) == 0) return;
+    if ((CHESS_QUAD_O32(0x38) >> 3) & 1) func_80016148(obj);
+    if (CHESS_QUAD_OS16(0x54) == 0) {
+        ChessQuad_Anim *anim;
+        ChessQuad_Frame *base, *fr;
+        u8 r, g, b;
+        u16 cy, cx;
+        s32 x0, y0, cx_s;
+        u8 *p, *cl;
+        u8 *global = D_8008ED68;
+        anim = *(ChessQuad_Anim **)(obj + 0x18);
+        base = anim->frames;
+        fr = base + anim->count - 1;
+        r = ChessQuad_fade(global, CHESS_QUAD_O8(0x58));
+        g = ChessQuad_fade(global, CHESS_QUAD_O8(0x59));
+        b = ChessQuad_fade(global, CHESS_QUAD_O8(0x5A));
+        {
+            u8 *scr = D_8008ED68;
+            s32 halfWidth = (*(s32 *)(scr + 0x108)) / 2;
+            s32 halfHeight = (*(s32 *)(scr + 0x10C)) / 2;
+
+            x0 = CHESS_QUAD_OS16(0x46) + halfWidth;
+            y0 = CHESS_QUAD_OS16(0x4A) + halfHeight;
+        }
+        x0 += CHESS_QUAD_OS8(0x56);
+        cl = fr->cl;
+        cy = CHESS_QUAD_F16(cl, 6) + CHESS_QUAD_O16(0x2E);
+        y0 += CHESS_QUAD_OS8(0x57);
+        cx = CHESS_QUAD_F16(cl, 4) + CHESS_QUAD_O16(0x2C);
+        if (fr < base) return;
+        cx_s = (s16)cx;
+        do {
+            s32 xa, xb, ya, yb, t, tx, ty, u, v, w, flip;
+            s32 sx = 0, sy = 0;
+            register u8 *tp asm("a0");
+            s16 texX;
+            register u32 texBaseX asm("a1");
+            {
+                u32 var_a2 = 0;
+                u8 *ctx;
+                p = *(u8 **)(*(u8 **)global + 0x1090);
+                ctx = *(u8 **)global;
+                if (p != 0) {
+                    u32 end = (u32)(p + 0x28);
+                    if ((u32)(ctx + 0x4594) >= end) {
+                        var_a2 = end;
+                    }
+                }
+                *(u32 *)(ctx + 0x1090) = var_a2;
+            }
+            SetPolyFT4(p);
+            SetShadeTex(p, 0);
+            SetSemiTrans(p, (CHESS_QUAD_O32(0x38) >> 6) & 1);
+            p[4] = r;
+            p[5] = g;
+            p[6] = b;
+            if ((CHESS_QUAD_O32(0x34) & 0x7F) == 0) {
+                register s32 index asm("v1") = fr->clut;
+                register s32 adjusted asm("v0") = CHESS_QUAD_OS16(0x64);
+                register s32 cv asm("a2") = index + adjusted;
+                register s32 cq asm("a1");
+
+                adjusted = cv;
+                if (cv < 0) adjusted = cv + 15;
+                cq = adjusted >> 4;
+                {
+                    register s32 x asm("a0");
+
+                    adjusted = (cv - cq * 16) * 16;
+                    x = cx_s + adjusted;
+                    adjusted = (s16)cy + CHESS_QUAD_OS16(0x66);
+                    cq = adjusted + cq;
+                    CHESS_QUAD_F16(p, 0xE) = GetClut(x, cq);
+                }
+            } else if ((CHESS_QUAD_O32(0x34) & 0x7F) == 1) {
+                CHESS_QUAD_F16(p, 0xE) = GetClut(0x100, 0x1FE);
+            } else {
+                CHESS_QUAD_F16(p, 0xE) = GetClut(0x3F0, 0x17F);
+            }
+            xa = ((fr->x - CHESS_QUAD_OS8(0x56)) * CHESS_QUAD_OS16(0x50)) / 32;
+            xb = (fr->w * CHESS_QUAD_OS16(0x50)) / 32 + xa;
+            flip = fr->flip;
+            if (flip & 2) { t = xa; xa = xb; xb = t; }
+            ya = ((fr->y - CHESS_QUAD_OS8(0x57)) * CHESS_QUAD_OS16(0x52)) / 32;
+            yb = (fr->h * CHESS_QUAD_OS16(0x52)) / 32 + ya;
+            if (flip & 1) { t = ya; ya = yb; yb = t; }
+            {
+                CHESS_QUAD_F16(p, 8) = CHESS_QUAD_F16(p, 0x18) = xa / 128 + x0;
+                CHESS_QUAD_F16(p, 0x10) = CHESS_QUAD_F16(p, 0x20) = xb / 128 + x0;
+                if (CHESS_QUAD_FS16(p, 0x20) < CHESS_QUAD_FS16(p, 8)) sx = -1;
+                CHESS_QUAD_F16(p, 0xA) = CHESS_QUAD_F16(p, 0x12) = ya / 128 + y0;
+                CHESS_QUAD_F16(p, 0x1A) = CHESS_QUAD_F16(p, 0x22) = yb / 128 + y0;
+                if (CHESS_QUAD_FS16(p, 0xA) > CHESS_QUAD_FS16(p, 0x22)) sy = -1;
+            }
+            tp = fr->tp;
+            texX = CHESS_QUAD_FS16(tp, 4);
+            texBaseX = CHESS_QUAD_F16(tp, 4);
+            if (texX == 0x140) {
+                u8 *e = (u8 *)((CHESS_QUAD_O32(0x80) * 4 + CHESS_QUAD_O32(0x7C) * 24) + (u32)D_80100BC4);
+                tx = CHESS_QUAD_F16(e, 0);
+                ty = CHESS_QUAD_F16(e, 2);
+            } else if (texX == 0x160) {
+                u8 *e = (u8 *)((CHESS_QUAD_O32(0x80) * 4 + CHESS_QUAD_O32(0x7C) * 24) + (u32)D_80100BC4);
+                tx = CHESS_QUAD_F16(e, 0) + 0x20;
+                ty = CHESS_QUAD_F16(e, 2);
+            } else {
+                tx = texBaseX + CHESS_QUAD_O16(0x28);
+                ty = CHESS_QUAD_F16(tp, 6) + CHESS_QUAD_O16(0x2A);
+            }
+            CHESS_QUAD_F16(p, 0x16) = GetTPage(0, (CHESS_QUAD_O32(0x38) >> 4) & 3, (s16)tx, (s16)ty);
+            w = fr->w;
+            u = fr->u + ((tx & 0x20) << 2);
+            if ((CHESS_QUAD_O16(0x54) & 0xFFF) != 0) {
+                w--;
+            } else if (sx) {
+                if (u > 0) u--;
+                else w--;
+            }
+            v = u + w;
+            if (v >= 0x100) v = 0xFF;
+            if (CHESS_QUAD_OS16(0x50) >= 0x2000) {
+                if (!sx) v--;
+                else u++;
+            }
+            p[0xC] = u;
+            p[0x1C] = u;
+            p[0x24] = v;
+            p[0x14] = v;
+            w = fr->h;
+            v = fr->v + (ty & 0x80);
+            if ((CHESS_QUAD_O16(0x54) & 0xFFF) != 0) {
+                w--;
+            } else if (sy) {
+                if (v > 0) v--;
+                else w--;
+            }
+            { s32 h = w; w = v + h; }
+            if (w >= 0x100) w = 0xFF;
+            if (CHESS_QUAD_OS16(0x52) >= 0x2000) {
+                if (!sy) w--;
+                else v++;
+            }
+            p[0x25] = w;
+            p[0x1D] = w;
+            p[0xD] = v;
+            p[0x15] = v;
+            ChessQuad_add_ot(global, obj, p);
+            fr--;
+        } while (!(fr < base));
+    } else {
+        ChessQuad_Anim *anim;
+        ChessQuad_Frame *base, *fr;
+        u8 r, g, b;
+        u16 cy, cx;
+        s32 x0, y0;
+        u8 *p, *cl;
+        s32 C, S;
+        s32 sx, sy;
+        s32 cx_s;
+        u8 *global = D_8008ED68;
+        anim = *(ChessQuad_Anim **)(obj + 0x18);
+        base = anim->frames;
+        fr = base + anim->count - 1;
+        r = ChessQuad_fade(global, CHESS_QUAD_O8(0x58));
+        g = ChessQuad_fade(global, CHESS_QUAD_O8(0x59));
+        b = ChessQuad_fade(global, CHESS_QUAD_O8(0x5A));
+        {
+            u8 *scr = D_8008ED68;
+            s32 halfWidth = (*(s32 *)(scr + 0x108)) / 2;
+            s32 halfHeight;
+            x0 = CHESS_QUAD_OS16(0x46) + halfWidth;
+            halfHeight = (*(s32 *)(scr + 0x10C)) / 2;
+            cl = fr->cl;
+            cy = CHESS_QUAD_F16(cl, 6) + CHESS_QUAD_O16(0x2E);
+            y0 = CHESS_QUAD_OS16(0x4A) + halfHeight;
+        }
+        cx = CHESS_QUAD_F16(cl, 4) + CHESS_QUAD_O16(0x2C);
+        C = rcos(CHESS_QUAD_OS16(0x54));
+        S = rsin(CHESS_QUAD_OS16(0x54));
+        x0 += CHESS_QUAD_OS8(0x56);
+        y0 += CHESS_QUAD_OS8(0x57);
+        if (fr < base) return;
+        cx_s = (s16)cx;
+        do {
+            s32 xa, xb, ya, yb, t, tx, ty, u, v, w, flip;
+            register u8 *tp asm("a0");
+            s16 texX;
+            register u32 texBaseX asm("a1");
+            sx = 0;
+            sy = 0;
+            {
+                u32 var_a2 = 0;
+                u8 *ctx;
+                p = *(u8 **)(*(u8 **)global + 0x1090);
+                ctx = *(u8 **)global;
+                if (p != 0) {
+                    u32 end = (u32)(p + 0x28);
+                    if ((u32)(ctx + 0x4594) >= end) {
+                        var_a2 = end;
+                    }
+                }
+                *(u32 *)(ctx + 0x1090) = var_a2;
+            }
+            SetPolyFT4(p);
+            SetShadeTex(p, 0);
+            SetSemiTrans(p, (CHESS_QUAD_O32(0x38) >> 6) & 1);
+            p[4] = r;
+            p[5] = g;
+            p[6] = b;
+            if ((CHESS_QUAD_O32(0x34) & 0x7F) == 0) {
+                register s32 index asm("v1") = fr->clut;
+                register s32 adjusted asm("v0") = CHESS_QUAD_OS16(0x64);
+                register s32 cv asm("a2") = index + adjusted;
+                register s32 cq asm("a1");
+
+                adjusted = cv;
+                if (cv < 0) adjusted = cv + 15;
+                cq = adjusted >> 4;
+                {
+                    register s32 x asm("a0");
+
+                    adjusted = (cv - cq * 16) * 16;
+                    x = cx_s + adjusted;
+                    adjusted = (s16)cy + CHESS_QUAD_OS16(0x66);
+                    cq = adjusted + cq;
+                    CHESS_QUAD_F16(p, 0xE) = GetClut(x, cq);
+                }
+            } else if ((CHESS_QUAD_O32(0x34) & 0x7F) == 1) {
+                CHESS_QUAD_F16(p, 0xE) = GetClut(0x100, 0x1FE);
+            } else {
+                CHESS_QUAD_F16(p, 0xE) = GetClut(0x3F0, 0x17F);
+            }
+            xa = ((fr->x - CHESS_QUAD_OS8(0x56)) * CHESS_QUAD_OS16(0x50)) / 32;
+            xb = (fr->w * CHESS_QUAD_OS16(0x50)) / 32 + xa;
+            flip = fr->flip;
+            if (flip & 2) { t = xa; xa = xb; xb = t; }
+            ya = ((fr->y - CHESS_QUAD_OS8(0x57)) * CHESS_QUAD_OS16(0x52)) / 32;
+            yb = (fr->h * CHESS_QUAD_OS16(0x52)) / 32 + ya;
+            if (flip & 1) { t = ya; ya = yb; yb = t; }
+            {
+                s32 leftCos = xa * C;
+                s32 topSin = ya * S;
+                s32 rightCos = xb * C;
+                s32 bottomSin = yb * S;
+                s16 right;
+
+                CHESS_QUAD_F16(p, 8) = (leftCos - topSin) / 524288 + x0;
+                CHESS_QUAD_F16(p, 0x10) = (rightCos - topSin) / 524288 + x0;
+                CHESS_QUAD_F16(p, 0x18) = (leftCos - bottomSin) / 524288 + x0;
+                right = (rightCos - bottomSin) / 524288 + x0;
+                CHESS_QUAD_F16(p, 0x20) = right;
+                if (right < CHESS_QUAD_FS16(p, 8)) sx = -1;
+            }
+            {
+                s32 topCos = ya * C;
+                s32 rightSin = xb * S;
+                s32 bottomCos = yb * C;
+                s32 leftSin = xa * S;
+                s16 bottom;
+
+                CHESS_QUAD_F16(p, 0x12) = (rightSin + topCos) / 524288 + y0;
+                CHESS_QUAD_F16(p, 0xA) = (leftSin + topCos) / 524288 + y0;
+                CHESS_QUAD_F16(p, 0x1A) = (leftSin + bottomCos) / 524288 + y0;
+                bottom = (rightSin + bottomCos) / 524288 + y0;
+                CHESS_QUAD_F16(p, 0x22) = bottom;
+                if (bottom < CHESS_QUAD_FS16(p, 0xA)) sy = -1;
+            }
+            tp = fr->tp;
+            texX = CHESS_QUAD_FS16(tp, 4);
+            texBaseX = CHESS_QUAD_F16(tp, 4);
+            if (texX == 0x140) {
+                u8 *e = (u8 *)((CHESS_QUAD_O32(0x80) * 4 + CHESS_QUAD_O32(0x7C) * 24) + (u32)D_80100BC4);
+                tx = CHESS_QUAD_F16(e, 0);
+                ty = CHESS_QUAD_F16(e, 2);
+            } else if (texX == 0x160) {
+                u8 *e = (u8 *)((CHESS_QUAD_O32(0x80) * 4 + CHESS_QUAD_O32(0x7C) * 24) + (u32)D_80100BC4);
+                tx = CHESS_QUAD_F16(e, 0) + 0x20;
+                ty = CHESS_QUAD_F16(e, 2);
+            } else {
+                tx = texBaseX + CHESS_QUAD_O16(0x28);
+                ty = CHESS_QUAD_F16(tp, 6) + CHESS_QUAD_O16(0x2A);
+            }
+            CHESS_QUAD_F16(p, 0x16) = GetTPage(0, (CHESS_QUAD_O32(0x38) >> 4) & 3, (s16)tx, (s16)ty);
+            w = fr->w;
+            u = fr->u + ((tx & 0x20) << 2);
+            if ((CHESS_QUAD_O16(0x54) & 0xFFF) != 0) {
+                w--;
+            } else if (sx) {
+                if (u > 0) u--;
+                else w--;
+            }
+            v = u + w;
+            if (v >= 0x100) v = 0xFF;
+            if (CHESS_QUAD_OS16(0x50) >= 0x2000) {
+                if (!sx) v--;
+                else u++;
+            }
+            p[0xC] = u;
+            p[0x1C] = u;
+            p[0x24] = v;
+            p[0x14] = v;
+            w = fr->h;
+            v = fr->v + (ty & 0x80);
+            if ((CHESS_QUAD_O16(0x54) & 0xFFF) != 0) {
+                w--;
+            } else if (sy) {
+                if (v > 0) v--;
+                else w--;
+            }
+            { s32 h = w; w = v + h; }
+            if (w >= 0x100) w = 0xFF;
+            if (CHESS_QUAD_OS16(0x52) >= 0x2000) {
+                if (!sy) w--;
+                else v++;
+            }
+            p[0x25] = w;
+            p[0x1D] = w;
+            p[0xD] = v;
+            p[0x15] = v;
+            ChessQuad_add_ot(global, obj, p);
+            fr--;
+        } while (!(fr < base));
+    }
+}
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess__800A8444__800A8710", func_800ABD9C);
