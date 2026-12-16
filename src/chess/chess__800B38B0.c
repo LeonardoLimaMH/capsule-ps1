@@ -376,7 +376,169 @@ void func_800B4400(void *arg0) {
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess__800B38B0", func_800B4518);
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__800B38B0", func_800B48F0);
+void func_800B48F0(u8 *arg0) {
+    struct D8ED68 {
+        u8 pad0[0x88];
+        struct {
+            s32 btn;
+            u8 pad[0xC];
+        } pad_btn[2];
+        u8 padA8[0x40];
+        u16 mode;
+    };
+    extern struct D8ED68 D_8008ED68[];
+    extern void func_800AE728(u8 *, s32);
+    extern void func_800C8EF0(u8 *, s32, u8 *);
+    extern void func_80034AB0(s32);
+    extern void func_80012628(void);
+    extern void func_800125AC(s32);
+    extern s32 func_800C9414(void);
+    extern u8 func_800AED5C(s32, u8 *, u8, u8);
+    extern u8 func_800D8D48(u8, u8);
+    extern void func_80012604(s32);
+    u8 *base = arg0 + 0x5D0;
+    u8 *out = arg0 + 0xCB0;
+    s32 team = base[0x5FA];
+    u8 *selected = base + team;
+    s32 pair = team * 2;
+    s32 triple = pair + team;
+    s32 offset = triple * 0xF8;
+    u8 *units = base + (offset + 0x18);
+    s32 piece = selected[0x5FB];
+    u8 *unit = units + piece * 0x7C;
+
+    switch (D_8008ED68->mode) {
+    case 0: {
+        s32 state = base[0x61A];
+        s32 keys;
+        if (state != 0 && state != 5) {
+            return;
+        }
+        if (selected[0x10] != 0) {
+            func_800AE728(base, team);
+        }
+        func_800C8EF0(arg0, team, base + (pair + 0x601));
+        if (base[0x61A] == 5) {
+            return;
+        }
+        keys = D_8008ED68->pad_btn[team].btn;
+        if (keys & 0x20) {
+            u8 *row = base + pair;
+            u8 target = (base + row[0x601] * 13 + row[0x602])[0x630];
+            out[0x27] = target;
+            if (target != 0) {
+                register s32 i asm("a1");
+                s32 active;
+                register u8 *pos asm("a2");
+                register u8 *loopSelected asm("t0");
+                register s32 loopOffset asm("a0");
+                u8 *history;
+
+                func_80034AB0(0x48);
+                i = 0;
+                loopSelected = selected;
+                loopOffset = offset;
+                pos = row + 0x601;
+                history = base + triple * 2;
+                do {
+                    register u8 *coord asm("a3") = pos + i;
+                    u8 *dest = out + i;
+
+                    dest[0] = (base + (loopSelected[0x5FB] * 0x7C + loopOffset) + i)[0x2D];
+                    dest[2] = *coord;
+                    if (loopSelected[0x10] == 0) {
+                        (history + i)[0x5EE] = *coord;
+                    }
+                    i++;
+                } while (i < 2);
+                active = 0;
+                base[0x619] = 0;
+                base[0x7A7] = 1;
+                if (base[0x60E] != 0) {
+                    active = base[0x61E] == 7;
+                }
+                if (active != 0) {
+                    base[0x614] = 0;
+                }
+                func_80012628();
+                return;
+            }
+            func_80034AB0(0x4C);
+            return;
+        }
+        if (keys & 0x40) {
+            s32 active;
+            register s32 i asm("a1");
+            u8 *pos;
+
+            func_80034AB0(0x5D);
+            active = 0;
+            base[0x619] = 0;
+            base[0x7A7] = 1;
+            if (base[0x60E] != 0) {
+                active = base[0x61E] == 7;
+            }
+            i = 0;
+            if (active != 0) {
+                base[0x60E] = 0;
+            }
+            pos = (u8 *)(pair + (s32)base + 0x601);
+            for (; i < 2; i++) {
+                pos[i] = (unit + i)[0x15];
+            }
+            unit[0x17] = 0x81;
+            unit[0x23] = 0;
+            func_800125AC(3);
+        }
+        break;
+    }
+    case 1:
+        if (func_800C9414() == 0) {
+            register u8 *row asm("v0") = base + pair;
+            u8 x = row[0x601];
+            u8 y = row[0x602];
+            register s32 action asm("a0");
+
+            if (unit[0] == 0x17) {
+                action = 7;
+                if (unit[0x29] == 0) {
+                    goto tryMove;
+                }
+                base[0x615] = 0;
+            } else {
+tryMove:
+                if (func_800AED5C((s32)arg0, base, x, y) != 0) {
+                    action = 4;
+                    goto finish;
+                }
+                {
+                s32 active = 0;
+
+                base[0x615] = 0;
+                if (base[0x60E] != 0) {
+                    active = base[0x61E] == 7;
+                }
+                action = 3;
+                if (active == 0) {
+                    action = 7;
+                    if (unit[0] == 0x52 && piece != 5) {
+                        if (func_800D8D48((team << 7) | ((base + team)[0x5FB] + 1), 0) != 0) {
+                            action = 6;
+                            base[0x614] = 1;
+                            unit[0x29] = 1;
+                        } else {
+                            action = 7;
+                        }
+                    }
+                }
+                }
+            }
+finish:
+            func_80012604(action);
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess__800B38B0", func_800B4CA4);
 
