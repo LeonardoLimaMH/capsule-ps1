@@ -6,7 +6,9 @@ uma função C com switch gera a própria tabela de saltos, que então sobraria.
 símbolos do .rodata que a função usa (jtbl_*, ...) formam um trecho contíguo e o C
 compilado gera exatamente esse número de bytes, o trecho vira um subsegmento
 [início, .rodata, <arquivo>] no YAML (seguido de [fim, rodata]) e o INCLUDE_ASM é
-trocado pelo C. Só para arquivos que ainda não têm subsegmento .rodata.
+trocado pelo C. Se o arquivo já tem um subsegmento .rodata, o trecho novo precisa ser
+vizinho dele (logo antes ou logo depois): os dois viram um subsegmento só, na ordem em que
+as funções aparecem no arquivo C.
 
 Depois: rm -rf asm && ./run.sh make split && ./run.sh make (o SHA-1 deve continuar OK).
 
@@ -88,8 +90,7 @@ def main():
     if src is None:
         sys.exit("função não está em INCLUDE_ASM")
     y, start, vram = segment(a.target)
-    if re.search(rf"\.rodata, {re.escape(src.stem)}\]", y):
-        sys.exit(f"{src.stem} já tem subsegmento .rodata")
+    own = re.search(rf"- \[(0x[0-9A-Fa-f]+), \.rodata, {re.escape(src.stem)}\]", y)
 
     asm = next((ROOT / "asm" / a.target / "nonmatchings").rglob(f"{a.func}.s")).read_text(encoding="utf-8")
     syms = rodata_symbols(a.target)
@@ -109,6 +110,13 @@ def main():
     inside = [n for n, (s, _) in syms.items() if lo <= s < hi]
     if sorted(inside) != sorted(used):
         sys.exit(f"trecho {lo:#x}-{hi:#x} não é contíguo: {sorted(set(inside) - set(used))}")
+
+    if own:
+        # o arquivo já tem .rodata no C: só dá para juntar se o trecho novo encostar no que ele já tem
+        s0 = int(own.group(1), 16)
+        e0 = min((b for b in bounds if b > s0), default=None)
+        if hi != s0 and lo != e0:
+            sys.exit(f"{src.stem} já tem subsegmento .rodata ({s0:#x}) que não encosta em {lo:#x}-{hi:#x}")
 
     obj = match.compile_c(a.cand, a.gcc, "-O2 -G8", False, a.target)
     size = rodata_size(obj)
@@ -137,6 +145,10 @@ def main():
         y = y[:host.start()] + y[host.end():]
         pos -= host.end() - host.start()
     y = y[:pos] + ins + y[pos:]
+    # dois subsegmentos do mesmo arquivo lado a lado: fica o primeiro, que passa a cobrir os dois
+    mine = list(re.finditer(rf"^\s+- \[(0x[0-9A-Fa-f]+), \.rodata, {re.escape(src.stem)}\]\n", y, re.M))
+    if len(mine) == 2:
+        y = y[:mine[1].start()] + y[mine[1].end():]
     (ROOT / "config" / f"{a.target}.yaml").write_text(y, encoding="utf-8", newline="\n")
 
     # C: troca o INCLUDE_ASM pelo candidato (sem os #include)
