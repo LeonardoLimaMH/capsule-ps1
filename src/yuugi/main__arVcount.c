@@ -481,7 +481,158 @@ void func_80014DD8(void) {
     }
 }
 
-INCLUDE_ASM("asm/yuugi/nonmatchings/main__arVcount", func_80014EE0);
+void func_80014EE0(void) {
+    extern u8 D_8008FC80[];
+    extern void SetSprt(void *);
+    extern void SetShadeTex(void *, s32);
+    extern void SetSemiTrans(void *, s32);
+    extern void func_80018610(s32, s32);
+    extern u32 func_800202A4(u32);
+
+    s32 half;
+    s32 scroll;
+    s32 factor;
+    s32 shade;
+    s32 column;
+    s32 color;
+    u8 *g = D_8008ED68;
+    register u32 addressMask asm("s7");
+    u8 *entries;
+    register s32 row asm("s5");
+    register s32 col asm("s4");
+    register s32 offset asm("s3");
+
+    scroll = (*(u32 *)(g + 0x20) / 5) & 0x1FF;
+    factor = *(s32 *)(g + 0xA6C);
+    if (factor == 0x1000) {
+        shade = 0x80;
+    } else if (factor < 0x1000) {
+        shade = (factor << 7) / 0x1000;
+    } else {
+        s32 shadeRange = 0x7F;
+        s32 delta = factor - 0x1000;
+        shade = (delta * shadeRange) / 0x1000 + 0x80;
+    }
+    color = shade;
+    column = scroll / 128;
+    if ((column << 7) == scroll - 0x20) {
+        func_80014C4C((column + 3) % 4);
+    }
+
+    half = 0;
+    entries = D_8008FC80;
+    addressMask = 0xFFFFFF;
+    do {
+        row = 0;
+        do {
+            col = 0;
+            offset = row << 6;
+            do {
+                register u8 *p asm("s2");
+                u8 *base;
+                u8 *end;
+                u8 *next = 0;
+                u8 *entry;
+                register s32 phase asm("s0");
+                s32 size;
+                register s32 left asm("a0");
+                s32 v;
+                s32 vIndex;
+                u32 tile;
+                register u8 *coords asm("v1");
+
+                p = *(u8 **)(*(u8 **)g + 0x1090);
+                base = *(u8 **)g;
+                if (p != 0) {
+                    end = p + 0x14;
+                    if ((u32)end <= (u32)(base + 0x4594)) {
+                        next = end;
+                    }
+                }
+                *(u8 **)(base + 0x1090) = next;
+                SetSprt(p);
+                SetShadeTex(p, 0);
+                SetSemiTrans(p, 0);
+
+                coords = (u8 *)offset;
+                coords = (u8 *)(coords + (u32)entries);
+                p[6] = color;
+                p[5] = color;
+                p[4] = color;
+                if (coords[4] < 6) {
+                    p[0xC] = coords[4] * 8 - 0x80;
+                } else {
+                    p[0xC] = 0xB8;
+                }
+                coords = (u8 *)offset;
+                coords = (u8 *)(coords + (u32)entries);
+                tile = coords[4];
+                vIndex = coords[5];
+                if (tile < 5) {
+                    v = vIndex * 8;
+                } else {
+                    v = vIndex * 16;
+                }
+                entry = (u8 *)offset;
+                entry = (u8 *)(entry + (u32)entries);
+                p[0xD] = v - 0x80;
+                size = 8;
+                if (entry[4] >= 5) {
+                    size = 16;
+                }
+                *(s16 *)(p + 0x10) = size;
+                *(s16 *)(p + 0x12) = size;
+                *(u16 *)(p + 8) = *(u16 *)entry - scroll;
+                *(u16 *)(p + 0xA) = *(u16 *)(entry + 2);
+                if (half != 0) {
+                    *(u16 *)(p + 8) += 0x200;
+                }
+
+                phase = (*(u32 *)(g + 0x20) + *(s16 *)entry) % (u32)(entry[7] + 0xC8);
+                if (phase == 0) {
+                    entry[7] = func_800202A4(0x96);
+                }
+                if (entry[6] != 0 && phase >= 0x1E && phase < 0x28) {
+                    phase = 1;
+                } else if (((u8 *)offset + (u32)entries)[6] >= 2 && phase >= 0x32 && phase < 0x3C) {
+                    phase = 1;
+                } else if (((u8 *)offset + (u32)entries)[6] >= 3 && phase >= 0x46 && phase < 0x50) {
+                    phase = 1;
+                } else {
+                    phase = 0;
+                }
+                {
+                    register s32 paletteOffset asm("v1") = phase << 6;
+                    *(u16 *)(p + 0xE) = 0x7BD3 - paletteOffset;
+                }
+
+                left = *(s16 *)(p + 8);
+                if (left < 0x140) {
+                    register s32 right asm("v0") = left + *(s16 *)(p + 0x10);
+                    if (right > 0) {
+                        register u32 lenMask asm("a1") = 0xFF000000;
+                        register u8 *ot asm("a0");
+                        register u32 address asm("v1");
+                        u32 tag;
+
+                        *(u32 *)p = (*(u32 *)p & lenMask) |
+                                    (*(u32 *)(*(u8 **)g + 0x1078) & addressMask);
+                        ot = *(u8 **)g;
+                        tag = *(u32 *)(ot + 0x1078);
+                        address = (u32)p & addressMask;
+                        *(u32 *)(ot + 0x1078) = (tag & lenMask) | address;
+                    }
+                }
+                col++;
+                offset += 8;
+            } while (col < 8);
+            row++;
+        } while (row < 4);
+        half++;
+    } while (half < 2);
+
+    func_80018610(0x1B, 0x402);
+}
 
 void func_800152C8(void) {
     extern u8 D_8008ED68[];
