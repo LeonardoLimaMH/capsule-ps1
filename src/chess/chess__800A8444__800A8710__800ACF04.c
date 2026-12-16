@@ -342,7 +342,117 @@ extern s32 rsin(s32);
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess__800A8444__800A8710__800ACF04", func_800AD4D8);
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__800A8444__800A8710__800ACF04", func_800AD7B8);
+void func_800AD7B8(u8 *obj) {
+    extern u8 D_80085428[];
+    extern u8 *D_80069FB4[];
+    extern s32 D_80069BAC[];
+    extern u8 D_8008ED68[];
+    extern u8 D_80069AD4[];
+    typedef struct {
+        u8 pad[0x30];
+        u16 unk_30;
+        u16 pad_32;
+    } BoardEntry;
+    extern BoardEntry D_801010B0[];
+    extern void func_800185F8();
+    extern s32 func_80019F30();
+    extern s32 func_800C942C();
+    register u8 *arg0 asm("s1") = obj;
+    u8 *game = D_80085428;
+    s32 variant = *(s32 *)(arg0 + 0x8C);
+    u8 *positions = *D_80069FB4;
+    s32 posIndex = *(s32 *)(arg0 + 0x7C);
+    s32 kind = *(s32 *)(arg0 + 0x80);
+    u32 group = *(u32 *)(arg0 + 0x88);
+    u8 *state;
+    register u8 *screen asm("a0");
+    u8 *camera;
+    register u16 *pos asm("a1");
+    s32 sprite;
+    s16 depth;
+    register s32 numerator asm("v0");
+    register s32 denominator asm("v1");
+    register s16 scale asm("v0");
+    register u32 flags asm("v1");
+    register u16 phase asm("a0");
+
+    switch (*(u16 *)(arg0 + 0x7A)) {
+    case 0:
+        if (*D_80069BAC >= 0x380) {
+            return;
+        }
+        {
+            register u32 mask asm("v0") = ~1;
+            flags = *(volatile u32 *)(arg0 + 0x38);
+            phase = *(volatile u16 *)(arg0 + 0x7A);
+            flags &= mask;
+            phase += 1;
+            *(u32 *)(arg0 + 0x38) = flags;
+        }
+        *(u16 *)(arg0 + 0x7A) = phase;
+        /* Continua na fase 1. */
+    case 1:
+        state = D_8008ED68;
+        if (*(u16 *)(state + 0xE0) == 14 &&
+            *(u16 *)(state + 0xE4) == 3 &&
+            *(u16 *)(game + 0xC) >= 0x42) {
+            func_800185F8(arg0);
+            return;
+        }
+        if (kind >= 3) {
+            if (game[0xBEA] < 5) {
+                sprite = (kind - 3) * 2;
+            } else {
+                sprite = (kind - 3) * 2 + 1;
+            }
+        } else if (game[0xBEA] < 5) {
+            s32 k9;
+            s32 base;
+            variant = (variant + func_800C942C(game, 0)) % 8;
+            k9 = kind * 9;
+            base = variant + 0x14;
+            sprite = k9 + base;
+        } else {
+            sprite = kind * 9 + 0x1C;
+        }
+        *(s32 *)(arg0 + 0x18) = func_80019F30(group | 0x60000, sprite);
+        pos = (u16 *)(posIndex * 8);
+        screen = D_8008ED68;
+        pos = (u16 *)((u8 *)pos + (u32)positions);
+        *(s16 *)(arg0 + 0x46) = pos[0] - *(s32 *)(screen + 0x108) / 2;
+        {
+            register s32 centerY asm("v0") = *(s32 *)(screen + 0x10C);
+            *(s16 *)(arg0 + 0x4A) = pos[1] - centerY / 2;
+        }
+        depth = pos[2] - 15;
+        *(s16 *)(arg0 + 0x4E) = depth;
+        if (depth < 6) {
+            *(s16 *)(arg0 + 0x4E) = 6;
+        }
+        camera = D_80069AD4;
+        arg0[0x58] = *(s16 *)(camera + 0x70) / 16;
+        arg0[0x59] = *(s16 *)(camera + 0x76) / 16;
+        arg0[0x5A] = *(s16 *)(camera + 0x7C) / 16;
+
+        if (game[0xBEA] < 5) {
+            numerator = 0x140000;
+            denominator = *(s16 *)(arg0 + 0x4E);
+        } else {
+            register BoardEntry *boards asm("a0") = D_801010B0;
+            denominator = boards[game[0x5D9]].unk_30;
+            do {
+                numerator = 0xC00000;
+            } while (0);
+        }
+        scale = numerator / denominator;
+        *(volatile s16 *)(arg0 + 0x52) = scale;
+        *(volatile s16 *)(arg0 + 0x50) = scale;
+        scale = *(volatile u16 *)(arg0 + 0x50) & 0xFFF0;
+        *(s16 *)(arg0 + 0x52) = scale;
+        *(s16 *)(arg0 + 0x50) = scale;
+        break;
+    }
+}
 
 extern s32 rsin(s32);
 
