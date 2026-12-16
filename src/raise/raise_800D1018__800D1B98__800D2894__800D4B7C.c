@@ -46,7 +46,6 @@ typedef struct {
     s32 f_E0;
 } Struct_80069AD4;
 
-
 typedef struct { u8 pad[0x386]; s16 field; u8 tail[0x414]; } Record_800D2894;
 
 void func_800D4B7C(s32 unused_arg0, s32 arg1) {
@@ -63,7 +62,83 @@ void func_800D4B7C(s32 unused_arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800D1018__800D1B98__800D2894__800D4B7C", func_800D4BE4);
+void *func_800D4BE4(void) {
+    typedef struct Obj {
+        u8 pad0[0x18];
+        s32 unk18;
+        s32 unk1C;
+        u8 pad20[0x10];
+        s32 unk30;
+        s32 unk34;
+        s32 unk38;
+    } Obj;
+    extern void func_800D4EC0();
+    extern void func_800161C4();
+    extern void *func_80015B3C();
+    extern void func_80015EF8();
+    extern s32 func_80019F30();
+    extern s32 D_800EE5D0[];
+    extern s32 D_800EF320[];
+    extern s16 D_80078C20[];
+
+    Obj *obj = (Obj *)func_80015B3C(func_800D4EC0, func_800161C4, 1);
+    if (obj != NULL) {
+        s32 arg1;
+        register s32 f30 asm("v1");
+        register s32 f34 asm("a1");
+        register s32 mask30 asm("a2");
+        register s32 lado asm("v0");
+        register s32 f38 asm("v0");
+        register s32 mask38 asm("v1");
+        register s32 mask34 asm("a0");
+        s32 mask1C0;
+        func_80015EF8(obj);
+        arg1 = D_800EE5D0[3] + *D_800EF320;
+        obj->unk18 = func_80019F30(D_800EE5D0[0] | 0x60000, arg1);
+        do {
+            mask1C0 = ~0x1C0;
+            mask30 = ~0x30;
+        } while (0);
+        f30 = obj->unk30;
+        do {
+            f34 = obj->unk34;
+            mask34 = ~0x100;
+            obj->unk1C = 0;
+        } while (0);
+        f30 &= mask1C0;
+        f30 &= mask30;
+        f30 |= 0x20;
+        {
+            register s16 *ladoPtr asm("v0");
+
+            do {
+                ladoPtr = D_80078C20;
+            } while (0);
+            f34 &= mask34;
+            mask34 = ~8;
+            do {
+                lado = *ladoPtr;
+            } while (0);
+        }
+        f30 &= mask34;
+        do {
+            obj->unk30 = f30;
+        } while (0);
+        lado &= 1;
+        lado <<= 8;
+        f34 |= lado;
+        do {
+            f38 = obj->unk38;
+            mask38 = ~0x40;
+            obj->unk34 = f34;
+        } while (0);
+        f38 |= 1;
+        f38 &= mask30;
+        f38 &= mask38;
+        obj->unk38 = f38;
+    }
+    return obj;
+}
 
 INCLUDE_ASM("asm/raise/nonmatchings/raise_800D1018__800D1B98__800D2894__800D4B7C", func_800D4CC4);
 
