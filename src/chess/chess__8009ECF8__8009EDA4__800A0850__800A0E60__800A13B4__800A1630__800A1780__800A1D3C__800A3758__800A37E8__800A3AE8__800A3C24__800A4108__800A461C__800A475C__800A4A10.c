@@ -237,7 +237,215 @@ void func_800A4CB0(u8 *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__8009ECF8__8009EDA4__800A0850__800A0E60__800A13B4__800A1630__800A1780__800A1D3C__800A3758__800A37E8__800A3AE8__800A3C24__800A4108__800A461C__800A475C__800A4A10", func_800A4F2C);
+static inline void cria_marcadores_A4F2C(u8 *arg0, s32 arg1, void *arg3) {
+    extern void func_800A431C(void);
+    extern s32 func_800A44E8(void *, s32, s32);
+    extern void *func_800A4678(void *);
+    extern void func_800A4900(void *, void *, s32, s32);
+
+    s32 first = 0;
+    s32 i = 0;
+    s32 s8 = arg1;
+    register s32 dobro asm("v0");
+    u8 *s4;
+    u8 *s3;
+    u8 *s7;
+
+    dobro = arg1;
+    dobro += arg1;
+    s4 = arg0 + dobro;
+    s3 = arg0;
+
+    do {
+        s32 j = 0;
+        s7 = s3 + 0xC00;
+        do {
+            if (s7[j] != 0) {
+                u8 *temp_v0 = (u8 *)func_800A4678(arg3);
+                register void *fn asm("v0");
+                *(s32 *)(temp_v0 + 0x5C) = s8;
+                *(s32 *)(temp_v0 + 0x60) = i;
+                *(s32 *)(temp_v0 + 0x64) = j;
+                *(s32 *)(temp_v0 + 0x68) = s4[0xBD1];
+                *(s32 *)(temp_v0 + 0x6C) = s4[0xBD2];
+                *(s32 *)(temp_v0 + 0x50) = ((*(s32 *)(temp_v0 + 0x50) & ~1) | 0x40) & ~0x30;
+                func_800A4900(arg0, temp_v0 + 0x18, i, j);
+                fn = (void *)func_800A431C;
+                if (fn == arg3) {
+                    *(s32 *)(temp_v0 + 0x70) = func_800A44E8(arg0, i, j) & 0xFF;
+                }
+                *(u8 *)(temp_v0 + 0x58) = first;
+                first = 1;
+            }
+            j++;
+        } while (j < 13);
+        i++;
+        s3 += 13;
+    } while (i < 13);
+}
+
+void func_800A4F2C(u8 *p) {
+    extern u8 D_8008ED68[];
+    extern u8 D_80018600[];
+    extern void func_80012604(s32);
+    extern u8 *func_80015B3C(void *, void *, s32);
+    extern void func_8001602C(u8 *);
+    extern void func_80034AB0(s32);
+    extern void func_800A3E20(void);
+    extern void func_800A5B00(u8 *);
+    extern void func_800A8548(u8 *, u8 *, s32);
+    extern void func_800A87C8(u8 *, s32, s32, s32);
+    extern void func_800AE35C(u8 *, u8 *, s32);
+    extern void func_800C8EF0(u8 *, s32, u8 *);
+    extern void func_800CA730(u8 *, s32, u32 *, s32 *);
+    extern s32 func_800CAE6C(void *);
+    extern s32 func_800D4EEC(u8 *);
+    struct {
+        u32 equipeAlvo;
+        s32 indiceAlvo;
+    } locais;
+    u8 *base = p + 0x5d0;
+    u8 *ed = D_8008ED68;
+    s32 equipe = base[0x5fa];
+    u8 *entrada = ed + equipe * 0x10;
+    s32 modo;
+    u8 *objeto;
+
+    if (*(u32 *)(entrada + 0x88) != 0) {
+        *(u16 *)(p + 0xc) = 0;
+    }
+    if (func_800CAE6C(base) != 0) {
+        return;
+    }
+    modo = base[0x61a];
+    if (modo != 0) {
+        if (modo != 5) {
+            return;
+        }
+        func_800C8EF0(p, equipe, base + (equipe * 2 + 0x601));
+        if (base[0x7a7] != 0 || (*(u32 *)(entrada + 0x88) & 0x20) == 0) {
+            return;
+        }
+        func_800CA730(p, equipe, &locais.equipeAlvo, &locais.indiceAlvo);
+        if (locais.equipeAlvo == equipe || locais.indiceAlvo == -1) {
+            return;
+        }
+        func_80034AB0(0x48);
+        if (func_800D4EEC(p + 0xc00) != 0) {
+            cria_marcadores_A4F2C(p, equipe, (void *)func_800A3E20);
+            goto marca_estado;
+        }
+    } else {
+        s32 par;
+        u16 tempo;
+        register s32 novoTempo asm("v0");
+        register u8 *edAtual asm("v1");
+        u8 *entradaAtual;
+
+        if ((base + equipe)[0x10] != 0) {
+            func_800AE35C(p, base, equipe);
+        }
+        if (base[0x624] != 0) {
+            return;
+        }
+        tempo = *(u16 *)(p + 0xc);
+        if (ed[0x103] >= 2) {
+            novoTempo = tempo + *(volatile u8 *)(ed + 0x103);
+        } else {
+            novoTempo = tempo + 1;
+        }
+        *(volatile u16 *)(p + 0xc) = novoTempo;
+        if ((u16)novoTempo > 8000) {
+            s32 alvo = (p + equipe)[0x5e4];
+            u8 *outro;
+            if (alvo != 0xff) {
+                goto encerra_tempo;
+            }
+            do {
+                outro = p + 0x5e5;
+            } while (0);
+            if (*(outro - equipe) != alvo) {
+            encerra_tempo:
+                func_80012604(6);
+            }
+            *(u16 *)(p + 0xc) = 0;
+        }
+        par = equipe * 2;
+        func_800C8EF0(p, equipe, base + (par + 0x601));
+        func_800A8548(p, base, equipe);
+        do {
+            edAtual = D_8008ED68;
+        } while (0);
+        entradaAtual = equipe * 0x10 + edAtual;
+        if ((*(u32 *)(entradaAtual + 0x88) & 0x20) == 0) {
+            return;
+        }
+        func_800CA730(p, equipe, &locais.equipeAlvo, &locais.indiceAlvo);
+        {
+            register s32 indice asm("a2") = locais.indiceAlvo;
+            if (indice == -1) {
+                return;
+            }
+            if (locais.equipeAlvo != equipe) {
+                goto outra_equipe;
+            }
+            {
+            u8 *coord;
+            u8 *unidade;
+            s32 offset;
+
+            func_800A87C8(p, equipe, indice, 0);
+            (base + equipe)[0x5fb] = *(u8 *)&locais.indiceAlvo;
+            base[0x61b] = 0;
+            if ((base + equipe)[0x10] == 0) {
+                s32 deslocamento = (par + equipe) * 2;
+                u8 *destino = base + deslocamento;
+                destino[0x5ec] = *(u8 *)&locais.indiceAlvo;
+            }
+            coord = base + par;
+            base[0x6e0] = coord[0x601];
+            base[0x6e1] = coord[0x602];
+            offset = locais.indiceAlvo * 0x7c;
+            offset += locais.equipeAlvo * 0x2e8;
+            unidade = base + offset;
+            if (unidade[0x40] == 0) {
+                func_80012604(7);
+            } else {
+                func_80012604(5);
+            }
+            return;
+            }
+        }
+    outra_equipe:
+        if (p[0xd77] != 0) {
+            return;
+        }
+        if (func_800D4EEC(base + 0x630) != 0) {
+            cria_marcadores_A4F2C(p, equipe, (void *)func_800A3E20);
+            goto marca_estado;
+        }
+    }
+
+    objeto = func_80015B3C(func_800A5B00, D_80018600, 3);
+    func_8001602C(objeto);
+    {
+        register s32 lado asm("v0");
+        u8 *coord;
+
+        do {
+            lado = equipe;
+        } while (0);
+        lado = (u8)lado;
+        *(u32 *)(objeto + 0x5c) = lado;
+        coord = p + lado * 2;
+        *(u32 *)(objeto + 0x68) = coord[0xbd1];
+        *(u32 *)(objeto + 0x6c) = coord[0xbd2];
+    }
+
+marca_estado:
+    base[0x7a7] = 1;
+    base[0x610] = 2;
+}
 
 void func_800A549C(u8 *arg0) {
     extern u16 D_8008EE50[];
