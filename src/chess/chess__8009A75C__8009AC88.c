@@ -2,7 +2,201 @@
 #include "matching.h"
 #include "common.h"
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__8009A75C__8009AC88", func_8009AC88);
+void func_8009AC88(void)
+{
+    extern u8 D_80085428[], D_8008ED68[], D_8008EE6A[];
+    extern u16 D_8008EE48[];
+    extern s32 D_801010B0[][13];
+    extern char D_800978B4[], D_800978D4[];
+    extern s32 rand(void);
+    extern void func_8001DB8C(char *, ...);
+    extern void func_8009A498(u8 *), func_8009A608(u8 *);
+    extern void func_8009C1B4(u8 *, s32, s32);
+    extern void func_8009C6F8(u8 *), func_8009C758(u8 *), func_8009C7D4(u8 *);
+    extern void func_8009C898(void), func_80012578(void), func_80012508(void);
+    extern void func_8001A49C(s32), func_8009B4C8(u8 *), func_80099B48(u8 *);
+    extern void func_8009C0E4(u8 *), func_8009C964(u8 *), func_8009BB98(u8 *);
+    extern void func_8009BE30(s32, s32, s32), func_8009A75C(s32);
+    extern void func_800A461C(u8 *), func_800B881C(u8 *), func_800AF9D4(u8 *);
+    extern void func_80099D38(u8 *), func_8009A8B4(u8 *), func_800CA574(u8 *);
+    extern s32 func_80019654(void), func_800CA4CC(u8 *), func_800337EC(void);
+    extern void func_800338DC(s32), func_8009AAA4(void *);
+    extern void D_8002E640(void), func_80012200(s32), func_8001611C(s32);
+    extern void func_8009A48C(u8 *), func_8009A30C(u8 *, s32);
+    extern void func_800CA35C(void), func_800152C8(void);
+    u8 *tabuleiro = D_80085428;
+    u8 *estado;
+    char *resumo;
+    register s32 atualizar asm("s3");
+
+    rand();
+    atualizar = 0;
+    if (tabuleiro[1] != 0) {
+        u8 *entrada = D_8008ED68;
+
+        if ((*(u32 *)(entrada + 0x88) & 0x800) ||
+            (*(u32 *)(entrada + 0x98) & 0x800)) {
+            atualizar = 1;
+        }
+    }
+
+    resumo = D_800978B4;
+    estado = D_8008ED68;
+    func_8001DB8C(resumo, *(u16 *)(estado + 0xDC), *(u16 *)(estado + 0xE0),
+                  *(u16 *)(estado + 0xE4), *(u16 *)(estado + 0xE8), *(u16 *)(estado + 0xEC));
+    if (tabuleiro[1] != 0) {
+        char *formato = D_800978D4;
+
+        func_8001DB8C(formato,
+                      tabuleiro[0x5E8] + 1, tabuleiro[0x664] + 1, tabuleiro[0x6E0] + 1,
+                      tabuleiro[0x75C] + 1, tabuleiro[0x7D8] + 1, tabuleiro[0x854] + 1,
+                      tabuleiro[0x869], tabuleiro[0x86A]);
+        func_8001DB8C(formato,
+                      tabuleiro[0x8D0] + 1, tabuleiro[0x94C] + 1, tabuleiro[0x9C8] + 1,
+                      tabuleiro[0xA44] + 1, tabuleiro[0xAC0] + 1, tabuleiro[0xB3C] + 1,
+                      tabuleiro[0xB51], tabuleiro[0xB52]);
+    }
+
+    switch (*(u16 *)(estado + 0xDC)) {
+    case 0:
+        func_8009A498(tabuleiro);
+        break;
+    case 1:
+        switch ((s32)*D_8008EE48) {
+        case 0:
+            func_8009C1B4(tabuleiro, 0, 0);
+            func_8009C1B4(tabuleiro, 0, 1);
+            func_8009C1B4(tabuleiro, 1, 0);
+            func_8009C1B4(tabuleiro, 1, 1);
+        avanca:
+            func_80012578();
+            break;
+        case 1:
+            func_8009C6F8(tabuleiro);
+            goto avanca;
+        case 2:
+            func_8009C758(tabuleiro);
+            goto avanca;
+        case 3:
+            func_8009C7D4(tabuleiro);
+            func_8009C898();
+        conclui:
+            func_80012508();
+            break;
+        }
+        break;
+    case 2:
+        func_8009A608(tabuleiro);
+        break;
+    case 3:
+        switch ((s32)*D_8008EE48) {
+        case 0:
+            goto avanca;
+        case 1:
+            func_8001A49C(0x8013B9B4);
+            func_8001A49C(D_801010B0[tabuleiro[0x5D9]][11]);
+            goto avanca;
+        case 2:
+            func_8009B4C8(tabuleiro);
+            goto avanca;
+        case 3:
+            if (tabuleiro[1] != 0) {
+                func_80099B48(tabuleiro);
+            }
+            func_8009C0E4(tabuleiro);
+            func_8009C964(tabuleiro);
+            goto conclui;
+        }
+        break;
+    case 4:
+        switch ((s32)*D_8008EE48) {
+        case 0:
+            func_8009BB98(tabuleiro);
+            *(u16 *)(tabuleiro + 0xC) = 0;
+            goto avanca;
+        case 1:
+            break;
+        case 2:
+            goto conclui;
+        }
+        break;
+    case 5: {
+        u8 *entrada = D_8008ED68;
+        u32 fase = *(u16 *)(entrada + 0xE0);
+
+        entrada[0x102] = 2;
+        func_8009BE30((s32)tabuleiro, (u16)(fase / 5), (u16)(fase % 5));
+        func_80012578();
+        if (*(u16 *)(entrada + 0xE0) == 10) {
+            goto conclui;
+        }
+        break;
+    }
+    case 6:
+        func_8009A75C((s32)tabuleiro);
+        break;
+    case 7:
+        *D_8008EE6A = 0;
+        func_800A461C(tabuleiro);
+        func_800B881C(tabuleiro);
+        func_800AF9D4(tabuleiro);
+        tabuleiro[0xBE9] = 0;
+        tabuleiro[0xBEB] = 0;
+        if (tabuleiro[1] != 0) {
+            func_80099D38(tabuleiro);
+        }
+        goto conclui;
+    case 8:
+        func_8009A8B4(tabuleiro);
+        break;
+    case 9:
+        switch ((s32)*D_8008EE48) {
+        case 0:
+            func_800CA574(tabuleiro);
+            goto avanca;
+        case 1:
+            if (func_80019654() != 0) {
+                goto avanca;
+            }
+            break;
+        case 2:
+            *(u16 *)(tabuleiro + 8) = func_800CA4CC(tabuleiro);
+            goto conclui;
+        }
+        break;
+    case 10:
+        switch ((s32)*D_8008EE48) {
+        case 0:
+            func_800338DC(*(u16 *)(tabuleiro + 8));
+            *(u16 *)(tabuleiro + 0xC) = 0;
+            goto avanca;
+        case 1:
+            if ((func_800337EC() & 0x80) || !(tabuleiro[0x5C8] & 4)) {
+                goto conclui;
+            }
+            break;
+        }
+        break;
+    case 11:
+        func_8009AAA4(tabuleiro);
+        break;
+    case 12:
+        func_80012200((s32)D_8002E640);
+        func_8001611C(0x1000);
+        break;
+    case 13:
+        func_8009A48C(tabuleiro);
+        break;
+    }
+
+    if (tabuleiro[1] != 0) {
+        func_8009A30C(tabuleiro, atualizar);
+    }
+    if (tabuleiro[0xBE8] != 0) {
+        func_800CA35C();
+        func_800152C8();
+    }
+}
 
 void func_8009B23C(void *arg0) {
     typedef struct {
