@@ -770,7 +770,166 @@ void func_80019088(void) {
     M2C_FIELD(D_8008F7E0, s32 *, 0x414) = 0;
 }
 
-INCLUDE_ASM("asm/yuugi/nonmatchings/main__arVcount__80015540", func_800190F4);
+s32 func_800190F4(s32 cmd, u32 arg, u8 *ext, s32 tag) {
+    extern u8 D_8008ED68[];
+    extern M2C_UNK D_8008F7E0[];
+    extern void func_8001AA70(void *, void *, s32);
+    u8 *estado = D_8008ED68;
+    u8 *filaBase = (u8 *)D_8008F7E0;
+    register u8 *fila asm("t1");
+    u8 *entrada;
+    s32 resultado = -1;
+
+#define LER_POSICAO()                                  \
+    fila = (u8 *)D_8008F7E0;                          \
+    indice = fila[1]
+#define CALCULAR_RESTO()                               \
+    proximo = indice + 1;                             \
+    alinhado = proximo;                               \
+    if (proximo < 0) {                                 \
+        alinhado = indice + 0x20;                      \
+    }                                                 \
+    resto = proximo - (alinhado & 0x1E0)
+#define FILA_CHEIA() (resto == (*(u8 *)D_8008F7E0 & 0x1F))
+#define ENTRADA(i) ((i) * 32 + fila)
+#define GRAVAR_DADOS(valor)                            \
+    *(s32 *)(ENTRADA(fila[1]) + 8) = tag;              \
+    *(u32 *)(ENTRADA(fila[1]) + 0xC) = (valor);        \
+    ENTRADA(fila[1])[0x23] = 0
+#define AVANCAR_FILA()                                 \
+    fila[1]++;                                        \
+    if (fila[1] >= 0x20) {                             \
+        fila[1] = 0;                                   \
+    }
+
+    if ((u8)cmd != 0xFF && (u8)cmd != 0xFD && (u8)cmd != 0xFE && arg > 0x4AB50) {
+        arg = 0x4AB50;
+    }
+
+    cmd = (u8)cmd;
+    switch (cmd) {
+    case 0: {
+        u8 *fila;
+        s32 indice, proximo, alinhado, resto;
+
+        LER_POSICAO();
+        CALCULAR_RESTO();
+        if (FILA_CHEIA()) {
+            goto cheia;
+        }
+        ENTRADA(indice)[4] = 0;
+        GRAVAR_DADOS(0);
+        AVANCAR_FILA();
+        resultado = 1;
+        break;
+    }
+    case 2:
+    case 0xFD:
+    case 0xFF: {
+        s32 indice, proximo, alinhado, resto;
+
+        LER_POSICAO();
+        CALCULAR_RESTO();
+        if (FILA_CHEIA()) {
+            goto cheia;
+        }
+        entrada = ENTRADA(indice);
+        goto gravar;
+    }
+    case 6: {
+        u8 *fila;
+        s32 indice, proximo, alinhado, resto;
+
+        {
+            u8 *fila;
+            s32 indice, proximo, alinhado, resto;
+
+            LER_POSICAO();
+            *(s32 *)(estado + 0xF8) = 1;
+            CALCULAR_RESTO();
+            if (!FILA_CHEIA()) {
+                ENTRADA(indice)[4] = 0;
+                GRAVAR_DADOS(0);
+                AVANCAR_FILA();
+            }
+        }
+
+        LER_POSICAO();
+        *(u32 *)(filaBase + 0x414) = arg;
+        CALCULAR_RESTO();
+        if (FILA_CHEIA()) {
+            goto cheia;
+        }
+        ENTRADA(indice)[4] = 6;
+        GRAVAR_DADOS(arg);
+        if ((s32)ext == 1) {
+            ENTRADA(fila[1])[0x23] = 0xFF;
+        } else if (ext != NULL) {
+            u8 *dados = (u8 *)(fila[1] * 32 + 4);
+            dados += (u32)fila;
+            func_8001AA70(dados + 0x10, ext, 0x10);
+        }
+        AVANCAR_FILA();
+        resultado = 1;
+        break;
+    }
+    case 0x15: {
+        u8 *fila;
+        s32 indice, proximo, alinhado, resto;
+
+        {
+            u8 *fila;
+            s32 indice, proximo, alinhado, resto;
+
+            LER_POSICAO();
+            CALCULAR_RESTO();
+            if (!FILA_CHEIA()) {
+                ENTRADA(indice)[4] = 2;
+                GRAVAR_DADOS(arg);
+                AVANCAR_FILA();
+            }
+        }
+
+        LER_POSICAO();
+        CALCULAR_RESTO();
+        if (FILA_CHEIA()) {
+            goto cheia;
+        }
+        ENTRADA(indice)[4] = 0x15;
+        GRAVAR_DADOS(arg);
+        AVANCAR_FILA();
+        resultado = 1;
+        break;
+    }
+    case 0xFE: {
+        s32 indice, proximo, alinhado, resto;
+
+        LER_POSICAO();
+        CALCULAR_RESTO();
+        if (FILA_CHEIA()) {
+cheia:
+            resultado = -1;
+            break;
+        }
+        entrada = ENTRADA(indice);
+gravar:
+        entrada[4] = cmd;
+        GRAVAR_DADOS(arg);
+        AVANCAR_FILA();
+        resultado = 1;
+        break;
+    }
+    }
+
+#undef LER_POSICAO
+#undef CALCULAR_RESTO
+#undef FILA_CHEIA
+#undef ENTRADA
+#undef GRAVAR_DADOS
+#undef AVANCAR_FILA
+
+    return resultado;
+}
 
 s32 func_80019654(void) {
     extern s32 func_800337EC();
