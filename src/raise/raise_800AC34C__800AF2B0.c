@@ -216,7 +216,92 @@ extern s32 func_800E1820(u16), func_800E17F8(u16), func_800E16AC(u16), func_800E
 extern s32 func_800E1140(u16), func_800E1388(u16), func_800E1594(u16), func_800E1624(u16);
 extern void func_800B0740(u16, u16, u16, u16);
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800AC34C__800AF2B0", func_800AFAC0);
+void func_800AFAC0(void) {
+    extern u16 D_8006AF80[];
+    extern u32 D_8008EDF0[];
+    extern s16 D_800EEAE4[];
+    extern u16 D_800EEB14[];
+    extern u8 D_80069AD4[];
+    extern u32 D_80063940[][15];
+    extern s32 func_800D1548();
+    extern s32 func_800B1198(void);
+    extern void func_800CC46C(s32, s32, s32, s32);
+    extern void func_800B0DE4(s32, s32), func_800B0B0C(s32, s32);
+    extern void func_800B1088(s32, s32, s32);
+    s32 *relogio = (s32 *)D_8006AF80;
+    s32 tempo = relogio[1];
+    s32 resto = tempo % 1200;
+    s32 faixa = (tempo % 28800) / 1200;
+    u8 *estado = D_80069AD4;
+    s32 valor = D_800EEB14[faixa] + (resto * D_800EEAE4[faixa]) / 1200;
+    s32 i;
+    s32 relacao;
+
+    *(s16 *)(estado + 0x7C) = valor;
+    *(s16 *)(estado + 0x76) = valor;
+    *(s16 *)(estado + 0x70) = valor;
+    if (resto % 20 == 0) {
+        s32 passo = resto / 20;
+
+        for (i = 0; i < 6; i++) {
+            u16 slot = i;
+
+            if (D_80091618[slot].unk10 == 0xFFFF) {
+                relacao = -1;
+            } else if (slot == *D_8006AF80) {
+                relacao = 1;
+            } else {
+                relacao = (slot != D_80091618[*D_8006AF80].unk8A) * 2;
+            }
+            if (relacao != -1) {
+                func_800CC46C(relacao, i, faixa, passo);
+            }
+        }
+    }
+
+    i = 0;
+    if (*D_8008EDF0 & 0xC) {
+        return;
+    }
+    for (; i < 6; i++) {
+        u16 slot = i;
+
+        if (D_80091618[slot].unk10 == 0xFFFF) {
+            relacao = -1;
+        } else if (slot == *D_8006AF80) {
+            relacao = 1;
+        } else {
+            relacao = (slot != D_80091618[*D_8006AF80].unk8A) * 2;
+        }
+        if (relacao == -1) {
+            continue;
+        }
+        if (func_800D1548() == 0) {
+            u16 id = D_80091618[i].unk0;
+
+            if (((D_80063940[id][2] >> 14) & 7) == 4) {
+                continue;
+            }
+            if (relacao != 2) {
+                if (func_800B1198() != 0) continue;
+                if (func_800E0FB8((u16)i, 0xFFFF) != 0) continue;
+                if (func_800E1140((u16)i) == 0) continue;
+                if (func_800E1388((u16)i) == 0) continue;
+                if (func_800E1624((u16)i) == 1) continue;
+                if (func_800E1594((u16)i) == 1) continue;
+                if (func_800E1140((u16)i) == 0) continue;
+            }
+            if (func_800E14C4((u16)i) == 1) {
+                func_800B0DE4(relacao, i);
+            } else {
+                func_800B0B0C(relacao, i);
+            }
+        }
+        if (resto == 0) {
+            func_800B1088(relacao, i, 0);
+        }
+    }
+}
 
 /* entrada de 0x1A8 bytes da tabela D_80091618 */
 typedef struct {
