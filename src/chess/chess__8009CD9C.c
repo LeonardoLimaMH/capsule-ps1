@@ -563,7 +563,129 @@ void func_8009E024(u8 *arg0, u8 *arg1, s32 arg2)
   }
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__8009CD9C", func_8009E1BC);
+void func_8009E1BC(u8 *arg0) {
+    extern u8 D_8008ED68[];
+    extern void func_80034AB0(s32);
+    extern s32 func_800C9414(void);
+    extern s32 func_800CAE6C(void *);
+    extern s32 func_8009EB3C(u8 *, s32, s32);
+    extern void func_8009EC40(u8 *);
+    extern void func_8009ECF8(void *);
+    extern s32 func_8009ED2C(u8 *);
+    u8 *p = arg0 + 0x5D0;
+    u8 side = p[0x5FA];
+    u8 state;
+    s32 next;
+    register s32 direction asm("a1");
+    unsigned short mode;
+    u8 *base;
+    register u8 *flags_base asm("v0");
+    register u8 *selection asm("a0");
+
+    if (p[0x61A] != 0) {
+        return;
+    }
+    base = D_8008ED68;
+    if (*(u16 *)(base + 0xE0) == 0xD) {
+        return;
+    }
+    if ((*(s32 *)(side * 0x10 + (u32)base + 0x88) & 0x10)
+        && p[0x62A] == 0 && func_800CAE6C(p) == 0) {
+        func_80034AB0(0x48);
+        p[0x624] = 1;
+        func_800125AC(0xD);
+    }
+
+    flags_base = D_8008ED68;
+    if ((*(s32 *)(side * 0x10 + (u32)flags_base + 0x88) & 1)
+        && p[0x62A] == 0) {
+        state = p[0x624];
+        next = 5;
+        if (state == next) {
+            goto check_other;
+        }
+        selection = p;
+        if (state == 6) {
+            goto change_first;
+        }
+        if (func_800C9414() != 0) {
+            p[0x624] = 3;
+            goto update;
+        }
+        selection = p;
+        direction = 0;
+        mode = 1;
+        goto select;
+change_first:
+        direction = 0;
+        goto change_side;
+    }
+
+check_other:
+    flags_base = D_8008ED68;
+    if ((*(s32 *)(side * 0x10 + (u32)flags_base + 0x88) & 2)
+        && p[0x62A] == 0) {
+        next = 6;
+        state = p[0x624];
+        if (state == next) {
+            goto update;
+        }
+        selection = p;
+        if (state == 5) {
+            goto change_second;
+        }
+        if (func_800C9414() != 0) {
+            p[0x624] = 4;
+            goto update;
+        }
+        selection = p;
+        direction = 1;
+        mode = direction;
+        goto select;
+
+change_second:
+        direction = 1;
+change_side:
+        mode = 2;
+select:
+        func_8009EB3C(selection, direction, mode);
+        p[0x624] = next;
+    }
+
+update:
+    if (func_800CAE6C(p) == 0) {
+        return;
+    }
+    state = p[0x624];
+    if (state == 7) {
+        if (func_8009ED2C(p) != 0) {
+            p[0x624] = 0;
+        }
+        return;
+    }
+    if (state == 3) {
+        if (func_800C9414() == 0) {
+            func_8009EB3C(p, 0, 1);
+            p[0x624] = 5;
+        }
+        return;
+    }
+    if (state == 4) {
+        if (func_800C9414() == 0) {
+            direction = 1;
+            func_8009EB3C(p, direction, direction);
+            p[0x624] = 6;
+        }
+        return;
+    }
+    flags_base = D_8008ED68;
+    if ((*(s32 *)(side * 0x10 + (u32)flags_base + 0x88) & 0x40)
+        && p[0x62A] == 0) {
+        func_8009ECF8(p);
+        return;
+    }
+    func_8009EC40(p);
+}
 
 void func_8009E448(void *arg0) {
     extern int func_800161C4();
