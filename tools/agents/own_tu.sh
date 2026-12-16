@@ -14,7 +14,14 @@ n=$(grep -lE "INCLUDE_ASM\(.*, $f\)" src/$t/*.c | head -1)
 others=$(grep -cE '^INCLUDE_ASM\(' "$n")
 [ "$others" = 1 ] || { echo "TU com $others funções"; exit 1; }
 s_asm=$(ls asm/$t/nonmatchings/*/$f.s 2>/dev/null | head -1)
-if [ -n "$s_asm" ] && grep -qE '%(hi|lo)\(jtbl_' "$s_asm"; then
+# usa algo do .rodata (tabela de switch ou dado constante, ex.: D_80098250 de func_800B678C)?
+uses_ro=0
+if [ -n "$s_asm" ]; then
+  for sym in $(grep -oE '%(hi|lo)\(\w+\)' "$s_asm" | sed -E 's/.*\((\w+)\)/\1/' | sort -u); do
+    grep -qE "^dlabel $sym\$" asm/$t/data/*.rodata.s 2>/dev/null && { uses_ro=1; break; }
+  done
+fi
+if [ "$uses_ro" = 1 ]; then
   cp config/$t.yaml .cache/agents/yaml_tu.bak
   out=$(./run.sh python3 tools/rodata_migrate.py $t $f $s --gcc $g < /dev/null 2>&1 | tail -1)
   cmp -s config/$t.yaml .cache/agents/yaml_tu.bak && { echo "rodata: $out"; exit 1; }

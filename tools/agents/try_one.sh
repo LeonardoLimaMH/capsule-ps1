@@ -47,6 +47,9 @@ undo
 # TU própria: o candidato inteiro (compila sozinho) vira o arquivo da função
 if [ -z "$pr" ]; then
   setup
+  # o build da tentativa anterior pode ter deixado o build/<alvo>.map com endereços deslocados (ex.: .rodata 4 bytes
+  # maior); o isolate.py corta o arquivo pelos endereços do map, então ele precisa vir do código atual
+  ./run.sh make -j10 < /dev/null > /dev/null 2>&1
   if bash $A/own_tu.sh "$t" "$f" "$p" .cache/agents/try/$f.alone.c > .cache/agents/own_tu.log 2>&1 && ok5; then commit " (TU própria)"; fi
   undo
 fi

@@ -66,7 +66,15 @@ def between_decls(text, as_list=False):
     text, out, i = "".join(rest), [], 0
     while i < len(text):
         ch = text[i]
-        if ch == "{" and re.search(r"\)\s*$", "".join(out[-400:])):
+        tail = "".join(out[-400:])
+        # definição K&R: "f(a, b)\n  u8 *a; s32 b;\n{": os ";" das declarações dos parâmetros não encerram
+        # um statement de arquivo (senão o cabeçalho viraria uma "declaração" copiada para o novo arquivo)
+        kr = None if ch != "{" else re.search(r"\)((?:\s*[A-Za-z_][^;{}()=]*;)+)\s*$", tail)
+        if kr:
+            for k in range(len(out) - len(tail) + kr.start(1), len(out)):
+                if out[k] == ";":
+                    out[k] = " "
+        if ch == "{" and (kr or re.search(r"\)\s*$", tail)):
             depth = 0
             while i < len(text):
                 depth += {"{": 1, "}": -1}.get(text[i], 0)
