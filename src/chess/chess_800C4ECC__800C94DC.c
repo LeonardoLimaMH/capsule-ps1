@@ -332,7 +332,32 @@ s32 func_800CA6B8(u8 *p, s32 a1, s32 a2, s32 a3) {
     return 0;
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess_800C4ECC__800C94DC", func_800CA730);
+void func_800CA730(u8 *p, s32 idx, u32 *out1, s32 *out2) {
+    typedef struct {
+        u32 (*b)[13];
+        u8 _pad[0x30];
+    } BoardEntry;
+    extern BoardEntry D_801010B0[];
+    register BoardEntry *tbl asm("t0");
+    s32 boardIdx;
+    u32 col;
+    u32 row;
+    BoardEntry *ent;
+    u8 *e;
+
+    do {
+        tbl = D_801010B0;
+    } while (0);
+    idx *= 2;
+    boardIdx = p[0x5D9];
+    p += idx;
+    col = p[0xBD2];
+    row = p[0xBD1];
+    ent = &tbl[boardIdx];
+    e = (u8 *)(col * 4 + (row * 0x34 + (u32)ent->b));
+    *out1 = e[3] >> 7;
+    *out2 = (e[3] & 0x7F) - 1;
+}
 
 void func_800CA7B0(u8 *p0, u8 *p, s32 a2, s32 a3, s16 v) {
     u8 *t = p + a2;
