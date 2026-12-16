@@ -2,7 +2,74 @@
 #include "matching.h"
 #include "common.h"
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__8009ECF8__8009EDA4__800A0850__800A0E60__800A13B4__800A77E8", func_800A77E8);
+void func_800A77E8(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3)
+{
+    s32 base;
+    s32 piece;
+    s32 bit;
+    u32 flags;
+
+    base = arg0 + arg2 * 0x2E8;
+    base += 0x5E8;
+    piece = base + arg3 * 0x7C;
+    flags = M2C_FIELD(piece, u32 *, 0x1C);
+    bit = 0;
+    do {
+        if ((flags >> bit) & 1) {
+            switch (bit) {
+            case 8:
+                func_80034AB0(6);
+                func_800C523C(arg0, arg1, arg2, arg3);
+                func_800C5928(arg0, arg1, arg2, arg3);
+                M2C_FIELD(piece, u32 *, 0x1C) ^= 0x100;
+                break;
+            case 9:
+                func_800EE02C(arg0, arg1, arg2, arg3);
+                M2C_FIELD(piece, u32 *, 0x1C) ^= 0x200;
+                break;
+            case 10:
+                func_800EE224(arg0, arg1, arg2, arg3);
+                M2C_FIELD(piece, u32 *, 0x1C) ^= 0x400;
+                break;
+            case 11:
+                M2C_FIELD(piece, u32 *, 0x1C) ^= 0x800;
+                break;
+            case 12:
+                func_800C553C(arg0, arg1, arg2, arg3);
+                M2C_FIELD(piece, u32 *, 0x1C) ^= 0x1000;
+                break;
+            case 13:
+                func_800EE434(arg0, arg1, arg2, arg3);
+                M2C_FIELD(piece, u32 *, 0x1C) ^= 0x2000;
+                break;
+            case 14:
+                func_800EE690(arg0, arg1, arg2, arg3);
+                M2C_FIELD(piece, u32 *, 0x1C) ^= 0x4000;
+                break;
+            case 15:
+                M2C_FIELD(piece, u32 *, 0x1C) ^= 0x8000;
+                break;
+            case 18:
+                func_800EF1FC(arg0, arg1, arg2, arg3);
+                M2C_FIELD(piece, u32 *, 0x1C) ^= 0x40000;
+                break;
+            case 3:
+                func_800C44BC(arg0, arg1, arg2, arg3, 0);
+                M2C_FIELD(piece, u32 *, 0x1C) ^= 0x8;
+                break;
+            case 4:
+                func_800C44BC(arg0, arg1, arg2, arg3, 1);
+                M2C_FIELD(piece, u32 *, 0x1C) ^= 0x10;
+                break;
+            case 5:
+                func_800C44BC(arg0, arg1, arg2, arg3, 2);
+                M2C_FIELD(piece, u32 *, 0x1C) ^= 0x20;
+                break;
+            }
+        }
+        bit++;
+    } while (bit < 0x20);
+}
 
 void func_800A7A60(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
     register s32 i asm("s0");
