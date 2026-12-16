@@ -218,7 +218,164 @@ extern void func_800B0740(u16, u16, u16, u16);
 
 INCLUDE_ASM("asm/raise/nonmatchings/raise_800AC34C__800AF2B0", func_800AFAC0);
 
-INCLUDE_ASM("asm/raise/nonmatchings/raise_800AC34C__800AF2B0", func_800AFEB8);
+/* entrada de 0x1A8 bytes da tabela D_80091618 */
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u8 pad4[2];
+    s16 unk6;
+    u8 pad8[8];
+    u16 unk10;
+    u8 pad12[0x78];
+    u16 unk8A;
+    u8 pad8C[6];
+    u16 unk92;
+    u8 pad94[0x38];
+    s32 unkCC;
+    s16 unkD0;
+    u8 padD2[0xA6];
+    void *unk178;
+    u8 pad17C[0x2C];
+} S_80091618_AFEB8;
+
+s32 func_800AFEB8(void) {
+    extern u16 D_8006AF80[];
+    extern s16 D_80078C28[];
+    extern u32 D_8008EDF0[];
+    extern s16 D_800ED1C4[][5];
+    extern s16 D_800EEAA4[];
+    extern s32 D_800EEBA8[];
+    extern s16 D_800EFA4A[], D_800EFA4C[];
+    extern s16 D_800F0710[];
+    extern s32 D_800F1924[];
+    extern u8 D_80100F38[];
+    extern s32 func_800E16EC(void);
+    extern s16 func_800E6DCC(u16);
+    extern void func_800DEBA0();
+    S_800EEB9C_local *state;
+    u32 flags = *D_8008EDF0;
+    s32 result = 0;
+    s32 i;
+
+    if (flags & 0xC) {
+        return result;
+    }
+    if (flags & 3) {
+        return 0;
+    }
+    if ((flags & 0x20) != 0) {
+        return 0;
+    }
+    state = &D_800EEB9C;
+    if (state->unkC == 3 && state->unk24 == 6 && state->unkD0 == 1) {
+        return 0;
+    }
+    if ((u32)(*D_800EEBA8 - 0x24) < 4 && *D_800F1924 == 0x1C) {
+        return 0;
+    }
+    if (func_800E16EC() == 1) {
+        return 0;
+    }
+    if (*D_800EFA4C != *D_800EFA4A) {
+        return 0;
+    }
+    if (*D_80078C28 != 0) {
+        return 0;
+    }
+    if (*D_800F0710 == 1) {
+        return 0;
+    }
+
+    i = 0;
+    do {
+        u16 slot = i;
+        S_80091618_AFEB8 *entry = &D_80091618[i];
+        s32 relation;
+        s32 active;
+        u16 arg;
+        s32 level;
+        s32 kind;
+        s32 id;
+        register s32 skip asm("v0");
+        register s16 next asm("a1");
+        register s32 nextArg asm("s0");
+        u8 *work;
+
+        if (D_80091618[slot].unk10 == 0xFFFF) {
+            relation = -1;
+        } else if (slot == *D_8006AF80) {
+            relation = 1;
+        } else {
+            relation = (slot != D_80091618[*D_8006AF80].unk8A) * 2;
+        }
+        if (relation == -1 || relation == 2) {
+            continue;
+        }
+        active = M2C_FIELD(entry->unk178, s32 *, 0x38) & 1;
+        if (active == 1) {
+            continue;
+        }
+        arg = i;
+        if (func_800E1820(arg) != 0 || func_800E17F8(arg) == 0 ||
+            func_800E16AC(arg) == 1 || func_800E1674(arg) == 1 ||
+            func_800E1624(arg) == 1 || func_800E1140(arg) == 0 ||
+            func_800E1388(arg) == 0 || func_800E1594(arg) == 1) {
+            continue;
+        }
+        if (*D_800EEAA4 == 1) {
+            *D_800EEAA4 = 0;
+        } else {
+            level = entry->unkD0;
+            kind = entry->unk92;
+            if (level >= 5) {
+                continue;
+            }
+            if (entry->unkCC / 28800 < D_800ED1C4[kind][level]) {
+                continue;
+            }
+        }
+        arg = i;
+        do {
+            work = &D_80100F38[arg * 0x79C];
+        } while (0);
+        id = *M2C_FIELD(work, u8 **, 0x2BC);
+        skip = func_800E14C4(arg);
+        if (skip != 0) {
+            skip = 0;
+        } else {
+            skip = (u32)(id - 0x52) < 2;
+            if (skip) {
+                skip = 1;
+            } else {
+                register s32 special asm("v0");
+
+                do {
+                    special = 0x69;
+                } while (0);
+                if (id != special) {
+                    skip = 0;
+                } else {
+                    skip = 1;
+                }
+            }
+        }
+        nextArg = (u16)i;
+        if (skip == 1) {
+            continue;
+        }
+        next = func_800E6DCC(nextArg);
+        if (next == -1) {
+            continue;
+        }
+        result = 0x10;
+        slot = entry->unk0;
+        entry->unk6 = next;
+        entry->unk2 = slot;
+        func_800DEBA0(relation, nextArg);
+    } while (++i < 6);
+
+    return result;
+}
 
 /* entrada de 0x1A8 bytes da tabela D_80091618 */
 
