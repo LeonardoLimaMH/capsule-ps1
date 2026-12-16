@@ -404,7 +404,230 @@ void *func_80013C6C(s32 a0) {
 
 INCLUDE_ASM("asm/yuugi/nonmatchings/main__arVcount", func_80013DFC);
 
-INCLUDE_ASM("asm/yuugi/nonmatchings/main__arVcount", func_800142E4);
+void func_800142E4(void) {
+    extern void SetSprt(void *);
+    extern void SetShadeTex(void *, s32);
+    extern void SetSemiTrans(void *, s32);
+    extern void func_80018610(s32, s32);
+
+    u8 *g = D_8008ED68;
+    u32 scroll;
+    u16 clut;
+    s32 wrap;
+    register u32 ticks asm("v0");
+    register s32 brightness asm("a0");
+    register s32 fade asm("v1");
+    register s32 positive asm("v0");
+    register s32 baseShade asm("a1");
+    register s32 shade asm("a0");
+    register s32 scaled asm("v0");
+    s32 color;
+    s32 factor;
+    s32 i;
+    s32 j;
+    register s32 odd asm("s5");
+    s32 firstX;
+    register u32 addressMask asm("s4");
+    register s32 tileSize asm("s7");
+    register s32 x0 asm("s5");
+    s32 x1;
+
+    ticks = *(u32 *)(g + 0x20) / 5;
+    clut = (*(volatile u8 *)(g + 0x25) << 6) + 0x7813;
+    brightness = *(volatile u8 *)(g + 0x26);
+    fade = *(volatile u8 *)(g + 0x2A);
+    ticks &= 0x1FF;
+    scroll = ticks;
+    positive = (u32)fade < (u32)brightness;
+    color = brightness - fade;
+    if (!positive) {
+        color = 0;
+    }
+
+    shade = (u8)color;
+    factor = *(s32 *)(g + 0xA6C);
+    baseShade = shade;
+    if (factor == 0x1000) {
+        scaled = shade;
+    } else if (factor < 0x1000) {
+        scaled = (shade * factor) / 0x1000;
+    } else {
+        scaled = ((0xFF - shade) * (factor - 0x1000)) / 0x1000 + baseShade;
+    }
+
+    color = scaled;
+    i = 0;
+    tileSize = 0x80;
+    addressMask = 0xFFFFFF;
+    do {
+        s32 offset;
+        register s32 col asm("v0");
+        j = 0;
+        odd = i & 1;
+        offset = scroll;
+        col = i << 7;
+        firstX = col - offset;
+        wrap = firstX + 0x200;
+        do {
+            register u8 *p asm("s0");
+            u8 *base;
+            u8 *end;
+            u8 *next = 0;
+            s32 left;
+            s32 visible;
+
+            p = *(u8 **)(*(u8 **)g + 0x1090);
+            base = *(u8 **)g;
+            if (p != 0) {
+                end = p + 0x14;
+                if ((u32)end <= (u32)(base + 0x4594)) {
+                    next = end;
+                }
+            }
+            *(u8 **)(base + 0x1090) = next;
+            SetSprt(p);
+            SetShadeTex(p, 0);
+            SetSemiTrans(p, 0);
+
+            p[6] = color;
+            p[5] = color;
+            p[4] = color;
+            if (odd != 0) {
+                p[0xC] = tileSize;
+            } else {
+                p[0xC] = 0;
+            }
+            p[0xD] = tileSize;
+            *(s16 *)(p + 0x10) = tileSize;
+            *(s16 *)(p + 0x12) = tileSize;
+            *(u16 *)(p + 0xE) = clut;
+            *(s16 *)(p + 8) = firstX;
+            if (j != 0) {
+                *(s16 *)(p + 8) = wrap;
+            }
+
+            left = *(s16 *)(p + 8);
+            visible = left < 0x140;
+            if (left < 0) {
+                register s32 right asm("v0") = left + *(s16 *)(p + 0x10);
+                if (right > 0) {
+                    register s32 clippedWidth asm("a0") = right;
+                    u8 width = p[0x10];
+                    u8 u = p[0xC];
+                    *(s16 *)(p + 8) = 0;
+                    *(s16 *)(p + 0x10) = clippedWidth;
+                    p[0xC] = u + (width - clippedWidth);
+                }
+                left = *(s16 *)(p + 8);
+                visible = left < 0x140;
+            }
+            *(s16 *)(p + 0xA) = 0;
+            if (visible && left + *(s16 *)(p + 0x10) > 0) {
+                register u32 lenMask asm("a1") = 0xFF000000;
+                register u8 *ot asm("a0");
+                register u32 address asm("v1");
+                u32 tag;
+                *(u32 *)p = (*(u32 *)p & lenMask) |
+                            (*(u32 *)(*(u8 **)g + 0x107C) & addressMask);
+                ot = *(u8 **)g;
+                tag = *(u32 *)(ot + 0x107C);
+                address = (u32)p & addressMask;
+                *(u32 *)(ot + 0x107C) = (tag & lenMask) | address;
+            }
+
+            if (j == 1 && odd != 0) {
+                s32 page = 0x1C;
+                if (i >= 2) {
+                    page = 0x1D;
+                }
+                func_80018610(page, 0x403);
+            }
+            j++;
+        } while (j < 2);
+        i++;
+    } while (i < 4);
+
+    i = 0;
+    do {
+        tileSize = 0x80;
+        addressMask = 0xFFFFFF;
+    } while (0);
+    do {
+        s32 offset;
+        register s32 col asm("v0");
+        j = 0;
+        offset = scroll;
+        col = i << 7;
+        x0 = col - offset;
+        x1 = x0 + 0x200;
+        do {
+            register u8 *p asm("s0");
+            u8 *base;
+            u8 *end;
+            u8 *next = 0;
+            s32 left;
+            s32 visible;
+
+            p = *(u8 **)(*(u8 **)g + 0x1090);
+            base = *(u8 **)g;
+            if (p != 0) {
+                end = p + 0x14;
+                if ((u32)end <= (u32)(base + 0x4594)) {
+                    next = end;
+                }
+            }
+            *(u8 **)(base + 0x1090) = next;
+            SetSprt(p);
+            SetShadeTex(p, 0);
+            SetSemiTrans(p, 0);
+
+            p[6] = color;
+            p[5] = color;
+            p[4] = color;
+            p[0xC] = 0;
+            p[0xD] = tileSize;
+            *(s16 *)(p + 0x10) = tileSize;
+            *(s16 *)(p + 0x12) = 0x70;
+            *(u16 *)(p + 0xE) = clut;
+            *(s16 *)(p + 8) = x0;
+            if (j != 0) {
+                *(s16 *)(p + 8) = x1;
+            }
+
+            left = *(s16 *)(p + 8);
+            visible = left < 0x140;
+            if (left < 0) {
+                register s32 right asm("v0") = left + *(s16 *)(p + 0x10);
+                if (right > 0) {
+                    register s32 clippedWidth asm("a0") = right;
+                    u8 width = p[0x10];
+                    u8 u = p[0xC];
+                    *(s16 *)(p + 8) = 0;
+                    *(s16 *)(p + 0x10) = clippedWidth;
+                    p[0xC] = u + (width - clippedWidth);
+                }
+                left = *(s16 *)(p + 8);
+                visible = left < 0x140;
+            }
+            *(s16 *)(p + 0xA) = tileSize;
+            if (visible && left + *(s16 *)(p + 0x10) > 0) {
+                register u8 *ot asm("a0");
+                register u32 address asm("v1");
+                u32 tag;
+                *(u32 *)p = (*(u32 *)p & 0xFF000000) |
+                            (*(u32 *)(*(u8 **)g + 0x107C) & addressMask);
+                ot = *(u8 **)g;
+                tag = *(u32 *)(ot + 0x107C);
+                address = (u32)p & addressMask;
+                *(u32 *)(ot + 0x107C) = (tag & 0xFF000000) | address;
+            }
+            j++;
+        } while (j < 2);
+        i++;
+    } while (i < 4);
+
+    func_80018610(0x1E, 0x403);
+}
 
 INCLUDE_ASM("asm/yuugi/nonmatchings/main__arVcount", func_80014728);
 
