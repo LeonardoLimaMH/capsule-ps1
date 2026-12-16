@@ -465,7 +465,80 @@ void func_800A954C(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg2, u16 *, 2) = (u16) M2C_FIELD(arg1, u16 *, 2);
 }
 
-INCLUDE_ASM("asm/chess/nonmatchings/chess__800A8444__800A8710", func_800A95F8);
+s32 func_800A95F8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    extern u8 D_8008ED68[];
+    extern void SetPolyF4();
+    extern void SetSemiTrans();
+    extern s32 GetTPage();
+    extern void func_80018610();
+    u8 *g = D_8008ED68;
+    s32 w;
+    s32 ot;
+    s32 h;
+
+    if (arg5 < 2) {
+        s32 tx = arg3 + 0x35;
+        s32 dy;
+        s32 ty;
+        arg3 = tx + *(s32 *)(g + 0x108) / 2;
+        dy = *(s32 *)(g + 0x10C) / 2;
+        if (arg5 != 0) {
+            ty = arg4 + 0x28;
+        } else {
+            ty = arg4 + 0x10;
+        }
+        arg4 = ty + dy;
+        w = (arg2 * 0x34) >> 16;
+        h = 6;
+        ot = 5;
+    } else {
+        s32 tx;
+        s32 ty;
+        w = (arg2 * 0x5D) >> 16;
+        h = 8;
+        ot = 3;
+        tx = arg3 + 0x2C;
+        arg3 = tx + *(s32 *)(g + 0x108) / 2;
+        ty = arg4 + 0x72;
+        arg4 = ty + *(s32 *)(g + 0x10C) / 2;
+    }
+
+    if (w != 0 || arg2 != 0) {
+        u8 *poly;
+        u8 *next;
+        u8 *base;
+        s32 off;
+        if (w == 0) {
+            w = 1;
+        }
+        poly = *(u8 **)(*(u8 **)g + 0x1090);
+        next = 0;
+        base = *(u8 **)g;
+        if (poly != 0) {
+            if ((u32)(poly + 0x18) <= (u32)(base + 0x4594)) {
+                next = poly + 0x18;
+            }
+        }
+        *(u8 **)(base + 0x1090) = next;
+        SetPolyF4(poly);
+        SetSemiTrans(poly, 0);
+        *(s16 *)(poly + 0x14) = arg3 + w;
+        *(s16 *)(poly + 0xC) = arg3 + w;
+        *(s16 *)(poly + 0x16) = arg4 + h;
+        *(s16 *)(poly + 0x12) = arg4 + h;
+        poly[4] = 0xAF;
+        poly[5] = 0xAF;
+        *(s16 *)(poly + 0x10) = arg3;
+        *(s16 *)(poly + 0x8) = arg3;
+        *(s16 *)(poly + 0xE) = arg4;
+        *(s16 *)(poly + 0xA) = arg4;
+        poly[6] = 0x20;
+        off = ot * 4;
+        *(u32 *)poly = (*(u32 *)poly & 0xFF000000) | (*(u32 *)(off + (u32)*(u8 **)g + 0x70) & 0xFFFFFF);
+        *(u32 *)(off + (u32)*(u8 **)g + 0x70) = (*(u32 *)(off + (u32)*(u8 **)g + 0x70) & 0xFF000000) | ((u32)poly & 0xFFFFFF);
+        func_80018610(GetTPage(0, 0, 0, 0) & 0xFFFF, ot);
+    }
+}
 
 INCLUDE_ASM("asm/chess/nonmatchings/chess__800A8444__800A8710", func_800A9810);
 
